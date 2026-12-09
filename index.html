@@ -246,7 +246,7 @@ const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return dk(d)};
 const diffD=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
 const today=()=>dk(new Date());
 const fmt=n=>Math.round(n).toLocaleString('ru-RU');
-const tg=window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.initData!==undefined?window.Telegram.WebApp:null;
+const tg=(()=>{const w=window.Telegram&&window.Telegram.WebApp;return w&&(w.initData||(w.platform&&w.platform!=='unknown'))?w:null})();
 
 /* ---------------- texts [ru, az, en] ---------------- */
 const T={

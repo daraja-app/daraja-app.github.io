@@ -798,7 +798,7 @@ if(tg){try{tg.ready();tg.expand();const th=()=>{document.documentElement.dataset
 catchUp();
 render();
 if(pendingY)showYesterday();
-if(!tg&&'serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+if(!tg&&'serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!rl&&navigator.serviceWorker.controller){rl=true;location.reload()}})}catch(e){}}
 }
 </script>
 </body>

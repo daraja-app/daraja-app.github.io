@@ -174,6 +174,57 @@ button{cursor:pointer;-webkit-user-select:none;user-select:none}
 @keyframes tick{0%{transform:scale(.8)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (max-width:360px){.lv{font-size:26px}.big{font-size:38px}}
+/* rating & friends */
+.tb{position:relative}
+.bdg{position:absolute;top:3px;right:4px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#FF3B30;color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center;box-shadow:0 0 0 2px var(--base)}
+.rseg{display:flex;gap:4px;margin-top:14px;padding:3px;border-radius:15px;background:var(--inBg);border:1px solid var(--bd)}
+.rseg button{flex:1;position:relative;min-height:38px;border:0;border-radius:12px;background:none;color:var(--mut);font-size:14px;font-weight:600;padding:0 4px}
+.rseg button.on{background:var(--tabOn);color:var(--tabOnInk);box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.rseg .bdg{top:-6px;right:-2px}
+.pod{display:grid;grid-template-columns:1fr 1.12fr 1fr;align-items:end;gap:10px;margin-top:34px}
+.pd{position:relative;text-align:center;border-radius:22px;padding:16px 6px 12px;min-width:0}
+.pd .av{width:54px;height:54px;margin:0 auto 8px;font-size:21px}
+.pd .n{position:absolute;top:-11px;left:50%;transform:translateX(-50%);width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;color:#0B1530}
+.pd .pn{display:block;font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pd .ps{display:block;font-size:12px;color:var(--mut);margin-top:1px}
+.pd .crown{position:absolute;top:-36px;left:50%;transform:translateX(-50%);width:34px;height:24px;filter:drop-shadow(0 2px 6px rgba(233,178,60,.6))}
+.p1{padding-top:22px;border:1px solid rgba(255,255,255,.7);background:linear-gradient(120deg,rgba(255,255,255,.30),rgba(150,215,255,.22) 25%,rgba(255,170,235,.20) 50%,rgba(160,255,215,.20) 75%,rgba(255,255,255,.30));background-size:300% 300%;animation:shim 6s ease-in-out infinite;box-shadow:0 0 28px rgba(160,210,255,.45),inset 0 1px 0 rgba(255,255,255,.7)}
+.p1 .av{width:64px;height:64px;box-shadow:0 0 0 3px #EAF7FF,0 0 18px rgba(190,235,255,.9)}
+.p1 .n{background:linear-gradient(135deg,#fff,#BDE8FF,#FFD3F3)}
+.p2{border:1px solid rgba(246,196,83,.75);background:linear-gradient(160deg,rgba(255,206,92,.34),rgba(190,130,30,.14))}
+.p2 .av{box-shadow:0 0 0 3px #F6C453}.p2 .n{background:#F6C453}
+.p3{border:1px solid rgba(214,224,240,.75);background:linear-gradient(160deg,rgba(228,235,247,.32),rgba(140,155,182,.14))}
+.p3 .av{box-shadow:0 0 0 3px #DCE4F2}.p3 .n{background:#DCE4F2}
+@keyframes shim{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@media (prefers-reduced-motion:reduce){.p1{animation:none}}
+.lb{display:flex;flex-direction:column;gap:7px;margin-top:14px}
+.lr{display:flex;align-items:center;gap:10px;width:100%;min-height:54px;padding:8px 12px;border-radius:17px;background:var(--card);border:1px solid var(--bd);color:var(--ink);text-align:left;font:inherit}
+.lr .k{width:28px;flex:none;text-align:center;font-size:14px;color:var(--mut)}
+.lr .av,.mebar .av{width:36px;height:36px;font-size:15px}
+.lr .nm{flex:1;min-width:0;font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lr .nm small{display:block;font-size:12px;font-weight:500;color:var(--mut);white-space:normal}
+.lr .pt{font-size:15px}
+.lr .chip{min-height:34px;padding:0 12px;flex:none}
+.lr .chip.ok{background:#34C759;border-color:#34C759;color:#fff;font-weight:600}
+.lr.sap{border-color:rgba(100,160,255,.6);background:linear-gradient(90deg,rgba(47,107,255,.26),rgba(47,107,255,.08))}
+.lr.sap .k{color:var(--acc);font-weight:700}
+.lr.mine,.pd.mine{border-color:rgba(52,199,89,.85);box-shadow:0 0 18px rgba(52,199,89,.40)}
+.lr.mine{background:linear-gradient(135deg,rgba(52,199,89,.30),rgba(30,150,90,.16))}
+.rk{display:inline-block;font-style:normal;font-size:10px;font-weight:800;border-radius:6px;padding:1px 5px;margin-left:3px;vertical-align:2px;background:var(--track);color:var(--ink)}
+.mebar{position:fixed;z-index:20;left:50%;transform:translateX(-50%);width:min(calc(100% - 36px),440px);bottom:calc(16px + 64px + 10px + env(safe-area-inset-bottom,0px));border-radius:20px;padding:10px 13px;color:var(--ink);background:linear-gradient(135deg,rgba(52,199,89,.42),rgba(25,150,95,.30)),var(--base);border:1px solid rgba(90,230,150,.85);box-shadow:0 0 24px rgba(52,199,89,.42),0 10px 30px rgba(0,0,0,.25)}
+.mebar .t{display:flex;align-items:center;gap:10px}
+.mebar .k{font-size:15px;min-width:38px}
+.mebar .nm{flex:1;font-weight:700}
+.mebar .l{font-size:12.5px;line-height:1.45;margin-top:6px;opacity:.92}
+.fcode{font-size:30px;font-weight:800;letter-spacing:.08em;margin:4px 0 10px}
+.ffind{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:14px}
+.ffind input{min-height:48px;padding:10px 14px;border:1px solid var(--bd);border-radius:14px;background:var(--inBg);font-size:16px;color:var(--ink);text-transform:uppercase;min-width:0}
+.ffind input::placeholder{text-transform:none}
+.ffind .btn{margin:0;min-height:48px;width:auto;padding:0 18px;font-size:15px}
+.sw{position:relative;flex:none;width:51px;height:31px;border:0;border-radius:16px;background:var(--track);transition:background .2s}
+.sw::after{content:"";position:absolute;left:2px;top:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:left .2s}
+.sw.on{background:#34C759}.sw.on::after{left:22px}
+.tm{min-height:36px;padding:4px 8px;border:1px solid var(--bd);border-radius:10px;background:var(--inBg);color:var(--ink);font-size:15px}
 </style>
 </head>
 <body>
@@ -701,6 +752,7 @@ function vProfile(C){
   let h=`<header style="display:flex;align-items:center;gap:14px"><div class="av" style="width:64px;height:64px;font-size:26px">${avatar()}</div><div><h1 class="h1 grad" style="font-size:28px">${esc(S.name||'—')}</h1><div class="mut" style="font-size:14px">${L3(MZ[S.madhab])} · ${t('rank')} ${RANKS[S.rank].l}</div></div></header>`;
   h+=S.gender==='m'?card(t('avatar'),'',`<div style="display:flex;gap:8px;flex-wrap:wrap"><label class="chip" style="display:inline-flex;align-items:center;cursor:pointer">${t('upPhoto')}<input id="ph" type="file" accept="image/*" hidden></label>${S.photo?`<button class="chip" data-a="delphoto">${t('delPhoto')}</button>`:''}</div>`)
    :card(t('avaF'),t('avaNote'),`<div class="avs">${AVA.slice(0,avMore?30:10).map((_,i)=>`<div><button class="${S.ava===i?'sel':''}" data-a="ava" data-v="${i}" aria-label="${L3(AVN[i])}">${avSvg(i)}</button><small>${L3(AVN[i])}</small></div>`).join('')}</div><button class="chip" style="margin-top:12px;margin-right:6px" data-a="avmore">${avMore?'▲ '+t('avLess'):'▼ '+t('avMore')}</button>${S.ava!=null?`<button class="chip" style="margin-top:12px" data-a="ava" data-v="-1">${t('noAva')}</button>`:''}`);
+  h+=vNtf();
   h+=`<section class="card" style="padding:6px 16px">
   <div class="set" style="flex-wrap:wrap;padding:8px 0;border-top:0"><span>${t('thm')}</span><span class="pills">${['auto','light','dark'].map(k=>`<button class="chip ${(S.theme||'auto')===k?'sel':''}" data-a="theme" data-v="${k}">${t('th_'+k)}</button>`).join('')}</span></div>
   <div class="set" style="flex-wrap:wrap;padding:8px 0"><span>${t('sty')}</span><span class="pills">${['std','glass'].map(k=>`<button class="chip ${(S.style||'std')===k?'sel':''}" data-a="style" data-v="${k}">${t('sy_'+k)}</button>`).join('')}</span></div>
@@ -782,9 +834,10 @@ function renderOb(){
 let lastLv=null;
 const IC={home:'<path d="M4 11l8-6.5 8 6.5V20h-5.5v-5h-5v5H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
 quests:'<path d="M9 6h11M9 12h11M9 18h11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="4.5" cy="6" r="1.3" fill="currentColor"/><circle cx="4.5" cy="12" r="1.3" fill="currentColor"/><circle cx="4.5" cy="18" r="1.3" fill="currentColor"/>',
+top:'<path d="M8 4h8v5a4 4 0 0 1-8 0z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M10 17h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
 ranks:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
 profile:'<circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="1.8"/>'};
-const LAB={home:'tabHome',quests:'tabQ',ranks:'tabR',profile:'tabP'};
+const LAB={home:'tabHome',quests:'tabQ',top:'tabT',ranks:'tabR',profile:'tabP'};
 function render(){
   document.documentElement.lang=S.lang;
   if(!S.onboarded){renderOb();$('#tabs').hidden=true;save();return}
@@ -793,9 +846,12 @@ function render(){
   const C=calc(),lv=lvlOf(C.xp);
   if(lastLv!==null&&lv>lastLv)toast(`${t('lvUp')} · ${t('level')} ${lv}`);
   lastLv=lv;
-  $('#view').innerHTML=tab==='home'?vHome(C):tab==='quests'?vQuests(C):tab==='ranks'?vRanks(C):vProfile(C);
+  $('#view').innerHTML=tab==='home'?vHome(C):tab==='quests'?vQuests(C):tab==='ranks'?vRanks(C):tab==='top'?vTop():vProfile(C);
   $('#tabs').innerHTML=Object.keys(IC).map(k=>`<button class="tb ${tab===k?'on':''}" data-a="tab" data-v="${k}" aria-label="${t(LAB[k])}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>${tab===k?t(LAB[k]):''}</button>`).join('');
+  updBadge();
   save();
+  syncSoon();
+  if(tab==='top')netLoad(topSeg);
 }
 function toast(msg){const el=document.createElement('div');el.textContent=msg;$('#toast').appendChild(el);setTimeout(()=>el.remove(),2600)}
 function sheet(html){const w=$('#sheetW');w.innerHTML=`<div class="sh" role="dialog"><div class="grab"></div>${html}</div>`;w.hidden=false}
@@ -815,6 +871,7 @@ function showYesterday(){
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;
   const a=b.dataset.a,id=b.dataset.id,v=b.dataset.v,d=today();
+  if(netClick(a,v,b))return;
   if(a==='tab'){tab=v;render();scrollTo(0,0);return}
   if(a==='seg'){seg=v;render();return}
   if(a==='tg'){const day=getDay(d);day.done[id]=!day.done[id];if(!day.done[id])delete day.done[id];haptic();render();return}
@@ -845,7 +902,7 @@ document.addEventListener('click',e=>{
   if(a==='hoff'){S.hOff=+v;render();return}
   if(a==='tghome'){try{tg.addToHomeScreen()}catch(err){}return}
   if(a==='reset'){sheet(`<h2 class="h2" style="font-size:22px;color:var(--red)">${t('reset')}</h2><p class="mut">${t('resetQ')}</p><button class="btn red" data-a="resetok">${t('reset')}</button><button class="btn ghost" data-a="close">${t('cancel')}</button>`);return}
-  if(a==='resetok'){const lang=S.lang,th=S.theme,sy=S.style;S=fresh();S.lang=lang;S.theme=th;S.style=sy;CAT=null;closeSheet();lastLv=null;obStep=0;tab='home';render();return}
+  if(a==='resetok'){const lang=S.lang,th=S.theme,sy=S.style,acc=S.acc,code=S.code,n=S.n;S=fresh();S.lang=lang;S.theme=th;S.style=sy;if(acc){S.acc=acc;S.code=code;S.rst=1}if(n)S.n=n;lastSent='';NET.week=NET.all=NET.fr=null;NET.at={};CAT=null;closeSheet();lastLv=null;obStep=0;tab='home';render();return}
   if(a==='exam'){const C=calc();if(!canPromote(C))return;const from=RANKS[S.rank].l;S.rank++;const R=RANKS[S.rank];haptic('heavy');render();
     sheet(`<div style="display:flex;justify-content:center;margin-top:6px">${ring(S.rank,1,150)}</div><h2 class="big grad" style="text-align:center;font-size:36px;margin-top:12px">${t('rankUp')}</h2><p class="mut" style="text-align:center;font-size:17px">${from} → ${R.l} · ${t('r'+S.rank)}</p><button class="btn" data-a="close">${t('accept')}</button>`);return}
   if(a==='ytg'){b.classList.toggle('on');return}
@@ -866,9 +923,12 @@ document.addEventListener('change',e=>{
   if(e.target.id==='pn'){S.name=e.target.value.trim();render()}
   if(e.target.id==='pm'){S.madhab=e.target.value;CAT=null;render()}
   if(e.target.id==='pp'){S.pray=e.target.value;S.prayStart=today();render()}
+  if((e.target.id==='nrem'||e.target.id==='nmorn')&&/^\d\d:\d\d$/.test(e.target.value)){nP()[e.target.id==='nrem'?'rem':'morn']=e.target.value;save();prefsSoon()}
 });
+document.addEventListener('input',e=>{if(e.target.id==='fcode')frCode=e.target.value});
 document.addEventListener('submit',e=>{
   e.preventDefault();const f=e.target;
+  if(f.id==='ff'){fFind();return}
   if(f.id==='qf'){const n=$('#qn').value.trim();if(!n)return;S.custom.push({id:'c_'+Date.now().toString(36),name:n,s:$('#qs').value,p:+$('#qd').value,daily:false});CAT=null;render();return}
   if(f.id==='wl'){const x=parseFloat($('#wlv').value);if(!(x>25&&x<350))return;const L=S.w.log;if(L.length&&L[L.length-1][0]===today())L[L.length-1][1]=x;else L.push([today(),x]);render();return}
   if(f.id==='wf'){
@@ -881,7 +941,244 @@ document.addEventListener('submit',e=>{
     S.w={h,start:c,goal:g,sd:today(),log:[[today(),c]],max:0,banked};render();return}
 });
 $('#sheetW').addEventListener('click',e=>{if(e.target.id==='sheetW'&&!pendingY)closeSheet()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){syncNow().catch(()=>{})}else if(S.onboarded){syncSoon();if(tab==='top'){NET.at[topSeg]=0;netLoad(topSeg)}}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!pendingY&&S.onboarded){const before=S.lastFinal;catchUp();if(S.lastFinal!==before||pendingY){render();if(pendingY)showYesterday()}}});
+
+/* ---------------- online: rating, friends, push ---------------- */
+const API='https://api.daraja.workers.dev';
+const VAPID='BFYasNNM2OXz4N0vN689y939wtik7r7iLl4gDYgv2bkOzoA5RCO5CoJz-eMiQELVPRvpb_C2YOT3xzYE0-0P1eg';
+Object.assign(T,{
+tabT:['Рейтинг','Reytinq','Ranking'],
+rkWeek:['Эта неделя','Bu həftə','This week'],rkAll:['За всё время','Bütün vaxt','All time'],rkFr:['Друзья','Dostlar','Friends'],
+rkSubW:['Неделя {r} · новая через {n} дн.','Həftə {r} · {n} gün sonra yenilənir','Week {r} · resets in {n} d'],
+rkSubA:['Сумма очков за все дни','Bütün günlərin xalları','Points from every day'],
+rkSubF:['Соревнуйтесь со своими','Öz dostlarınızla yarışın','Compete with your own people'],
+rkLoad:['Загрузка…','Yüklənir…','Loading…'],rkErr:['Нет связи с сервером','Serverlə əlaqə yoxdur','No connection to the server'],retry:['Повторить','Yenidən','Retry'],
+rkEmpty:['Пока здесь пусто. Выполните задания — и станете первым.','Hələ boşdur. Tapşırıqları yerinə yetirin və birinci olun.','Nobody here yet. Complete your tasks and be the first.'],
+you:['Вы','Siz','You'],myPlace:['Ваше место: {n}','Yeriniz: {n}','Your place: {n}'],
+toNext:['До {p}-го места — {n} очков','{p}-ci yerə — {n} xal','To place {p}: {n} pts'],toTop:['До топ-100 — {n} очков','Top-100-ə — {n} xal','To the top 100: {n} pts'],
+first:['Вы на 1-м месте — удерживайте!','Siz 1-ci yerdəsiniz — qoruyun!','You are #1. Hold it!'],
+rkStart:['Выполните задания, чтобы попасть в рейтинг','Reytinqə düşmək üçün tapşırıqları yerinə yetirin','Complete tasks to enter the ranking'],
+hidden:['Вы скрыты из мирового рейтинга (Профиль)','Siz dünya reytinqində gizlisiniz (Profil)','You are hidden from the world ranking (Profile)'],
+myCode:['Ваш код','Kodunuz','Your code'],copy:['Скопировать','Kopyala','Copy'],copied:['Скопировано','Kopyalandı','Copied'],share:['Поделиться','Paylaş','Share'],
+shareTx:['Добавь меня в друзья в DARAJA: {c}','DARAJA-da məni dost əlavə et: {c}','Add me as a friend in DARAJA: {c}'],
+findF:['Найти друга','Dost tap','Find a friend'],codePh:['DRJ-XXXX','DRJ-XXXX','DRJ-XXXX'],send:['Отправить','Göndər','Send'],
+reqs:['Заявки','Sorğular','Requests'],wants:['хочет добавить вас','sizi əlavə etmək istəyir','wants to add you'],accept:['Принять','Qəbul et','Accept'],
+sentT:['Отправленные','Göndərilənlər','Sent'],waiting:['ждёт ответа','cavab gözlənilir','waiting'],
+frWeek:['Друзья · неделя','Dostlar · həftə','Friends · week'],
+noFr:['Добавьте друга по коду — вместе легче дойти до конца.','Dostu kodla əlavə edin — birlikdə sona çatmaq asandır.','Add a friend by code. It is easier to go the distance together.'],
+streakN:['серия {n} дн.','seriya {n} gün','streak {n} d'],
+e_notfound:['Код не найден','Kod tapılmadı','Code not found'],e_self:['Это ваш код','Bu sizin kodunuzdur','That is your own code'],e_already:['Вы уже друзья','Siz artıq dostsunuz','You are already friends'],
+e_sent:['Заявка уже отправлена','Sorğu artıq göndərilib','Request already sent'],e_limit:['Слишком много заявок','Həddən çox sorğu','Too many requests'],e_net:['Нет связи с сервером','Serverlə əlaqə yoxdur','No connection to the server'],
+reqSent:['Заявка отправлена','Sorğu göndərildi','Request sent'],nowFr:['Теперь вы друзья','İndi dostsunuz','You are friends now'],delFr:['Удалить из друзей','Dostlardan sil','Remove friend'],
+weekP:['Неделя','Həftə','Week'],
+ntf:['Уведомления','Bildirişlər','Notifications'],ntfOn:['Включить уведомления','Bildirişləri aç','Turn on notifications'],ntfFr:['Заявки в друзья','Dostluq sorğuları','Friend requests'],
+ntfRem:['Напоминание о заданиях','Tapşırıq xatırlatması','Task reminder'],ntfRemN:['если день ещё не закрыт','gün hələ bağlanmayıbsa','if the day is not closed yet'],
+ntfMorn:['Утреннее напоминание','Səhər xatırlatması','Morning reminder'],ntfWk:['Итоги недели (воскр. 20:00)','Həftənin yekunu (bazar 20:00)','Weekly results (Sun 20:00)'],
+ntfTest:['Проверить','Yoxla','Send a test'],ntfOk:['Уведомления включены','Bildirişlər açıldı','Notifications are on'],
+ntfFail:['Не удалось включить уведомления','Bildirişləri açmaq alınmadı','Could not turn on notifications'],
+ntfDenied:['Уведомления запрещены. Разрешите: Настройки iPhone → Уведомления → DARAJA.','Bildirişlər qadağandır. İcazə verin: iPhone Ayarları → Bildirişlər → DARAJA.','Notifications are blocked. Allow them in iPhone Settings → Notifications → DARAJA.'],
+ntfIos:['На iPhone уведомления работают, когда DARAJA открыта с экрана «Домой» (iOS 16.4+): Safari → «Поделиться» → «На экран Домой». Затем включите их здесь.','iPhone-da bildirişlər DARAJA «Əsas ekran»dan açıldıqda işləyir (iOS 16.4+): Safari → «Paylaş» → «Əsas ekrana». Sonra burada açın.','On iPhone, notifications work when DARAJA is opened from the Home Screen (iOS 16.4+): Safari → Share → Add to Home Screen. Then turn them on here.'],
+ntfTg:['В Telegram уведомления не приходят. Добавьте DARAJA на экран «Домой» из Safari и включите их там.','Telegram-da bildirişlər gəlmir. DARAJA-nı Safari-dən «Əsas ekran»a əlavə edin və orada açın.','Notifications do not work inside Telegram. Add DARAJA to the Home Screen from Safari and turn them on there.'],
+ntfNo:['Этот браузер не поддерживает уведомления','Bu brauzer bildirişləri dəstəkləmir','This browser does not support notifications'],
+pubT:['Показывать меня в мировом рейтинге','Məni dünya reytinqində göstər','Show me in the world ranking'],
+pubN:['В рейтинге видны имя, ранг и аватар. Друзья видят вас всегда. Засчитываются очки за задания дня, кроме своих заданий; не больше 450 в день.','Reytinqdə ad, rütbə və avatar görünür. Dostlar sizi həmişə görür. Günün tapşırıqlarının xalları sayılır (öz tapşırıqlarınız istisna), gündə 450-dən çox deyil.','The ranking shows your name, rank and avatar. Friends always see you. Points from daily tasks count, except your own custom tasks, up to 450 a day.']
+});
+let topSeg='week',frCode='',prT=null,syncT=null,lastSent='',accP=null;
+const NET={week:null,all:null,fr:null,err:{},at:{},req:0};
+const rb64=n=>btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(n)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+function ensureAcc(){
+  if(S.acc&&S.acc.ok)return Promise.resolve();
+  if(accP)return accP;
+  accP=(async()=>{
+    if(!S.acc){S.acc={id:rb64(16),key:rb64(32)};save()}
+    const r=await fetch(API+'/reg',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:S.acc.id,key:S.acc.key,name:S.name})});
+    const j=await r.json().catch(()=>({}));
+    if(r.status===409){S.acc=null;save();throw Object.assign(new Error('taken'),{code:'net'})}
+    if(!r.ok)throw Object.assign(new Error('net'),{code:'net'});
+    S.acc.ok=1;if(j.code)S.code=j.code;save();
+  })().finally(()=>{accP=null});
+  return accP;
+}
+async function api(p,body){
+  await ensureAcc();
+  let r;
+  try{r=await fetch(API+p,{method:body?'POST':'GET',headers:{'content-type':'application/json',authorization:'Bearer '+S.acc.id+'.'+S.acc.key},body:body?JSON.stringify(body):undefined})}
+  catch(e){throw Object.assign(new Error('net'),{code:'net'})}
+  const j=await r.json().catch(()=>({}));
+  if(r.status===401){S.acc.ok=0;S.synced=0;lastSent='';save()}
+  if(!r.ok)throw Object.assign(new Error(j.error||'net'),{code:j.error||'net'});
+  return j;
+}
+function rPts(d){
+  const day=S.days[d];if(!day)return 0;
+  const m=day.mult||1;let p=0;
+  for(const it of catalogue()){if(it.custom)continue;const r=rawPts(it,day.done[it.id]);if(r>0)p+=Math.round(r*m)}
+  if(day.done.fast){const fi=fastInfo(d);if(fi.p>0)p+=Math.round(fi.p*m)}
+  return p+(day.pen||0);
+}
+function todayDone(){
+  const d=today(),day=S.days[d]||{done:{}};
+  const ids=dailyIds(S.rank,d).filter(id=>{const it=byId(id);return it&&!(it.men&&S.gender!=='m')});
+  return [ids.filter(id=>satisfied(byId(id),day.done[id])).length,ids.length];
+}
+function thumb(){return new Promise(res=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=112;c.getContext('2d').drawImage(im,0,0,112,112);res(c.toDataURL('image/jpeg',.8))};im.onerror=()=>res(null);im.src=S.photo})}
+async function syncNow(){
+  if(!S.onboarded)return;
+  const full=!S.synced,d={},lo=addD(today(),-3);
+  for(const k of Object.keys(S.days).sort())if(full||k>=lo)d[k]=rPts(k);
+  const [dn,nd]=todayDone();
+  const p={n:S.name,r:S.rank,g:S.gender,a:S.gender==='f'&&S.ava!=null?S.ava:null,l:S.lang,tz:-new Date().getTimezoneOffset(),s:S.streak,td:today(),dn,nd,pub:S.pub===0?0:1};
+  const phK=S.gender==='m'&&S.photo?S.photo.length+':'+S.photo.slice(-40):'';
+  const body={p,d},sig=JSON.stringify(body)+'|'+phK+(full?'|F':'');
+  if(sig===lastSent)return;
+  if((S.phK||'')!==phK)p.ph=phK?await thumb():null;
+  if(full&&S.rst)body.reset=1;
+  if(tg&&tg.initData)body.tg=tg.initData;
+  const j=await api('/sync',body);
+  lastSent=sig;S.synced=1;S.phK=phK;delete S.rst;if(j.code)S.code=j.code;
+  if(j.req!==NET.req){NET.req=j.req||0;updBadge()}
+  save();
+}
+function syncSoon(){clearTimeout(syncT);syncT=setTimeout(()=>syncNow().catch(()=>{}),1500)}
+async function netLoad(seg,force){
+  if(!S.onboarded)return;
+  if(!force&&NET.at[seg]&&Date.now()-NET.at[seg]<30000)return;
+  NET.at[seg]=Date.now();
+  try{
+    await syncNow().catch(()=>{});
+    const j=seg==='fr'?await api('/friends'):await api('/top?w='+seg);
+    NET[seg]=j;NET.err[seg]=0;
+    if(j.req!==undefined)NET.req=j.req;else if(seg==='fr')NET.req=j.reqs.length;
+    if(j.code)S.code=j.code;
+  }catch(e){NET.err[seg]=1;NET.at[seg]=0}
+  updBadge();
+  if(tab==='top'&&topSeg===seg&&$('#sheetW').hidden)render();
+}
+function updBadge(){
+  const b=document.querySelector('.tb[data-v="top"]');
+  if(b){const o=b.querySelector('.bdg');if(o)o.remove();if(NET.req)b.insertAdjacentHTML('beforeend',`<span class="bdg">${NET.req}</span>`)}
+  try{if('setAppBadge' in navigator){NET.req?navigator.setAppBadge(NET.req):navigator.clearAppBadge()}}catch(e){}
+}
+const rl=r=>(RANKS[r]||RANKS[0]).l;
+function avFor(x){
+  if(x.ph)return `<img src="${API}/ph/${encodeURIComponent(x.p)}?v=${x.ph}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`;
+  if(x.g==='f'&&x.a!=null&&AVA[x.a])return avSvg(x.a);
+  return esc((x.n||'?').trim().charAt(0).toUpperCase()||'?');
+}
+const CROWN='<svg class="crown" viewBox="0 0 32 22" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF4C2"/><stop offset="1" stop-color="#E9B23C"/></linearGradient></defs><path d="M3 19 1 5l8 6 7-10 7 10 8-6-2 14z" fill="url(#cg)" stroke="#B9862A" stroke-width="1" stroke-linejoin="round"/><circle cx="16" cy="13" r="2.2" fill="#9FE3FF"/></svg>';
+const ddmm=s=>s?s.slice(8,10)+'.'+s.slice(5,7):'';
+function vTop(){
+  let sub='';
+  if(topSeg==='week'){const W=NET.week&&NET.week.week,left=7-(new Date().getDay()+6)%7;sub=t('rkSubW',left).replace('{r}',W?ddmm(W[0])+'–'+ddmm(W[1]):'')}
+  else sub=t(topSeg==='all'?'rkSubA':'rkSubF');
+  let h=`<header><h1 class="h1 grad" style="font-size:30px">${t('tabT')}</h1><div class="mut" style="font-size:14px;margin-top:2px">${sub}</div></header>
+  <div class="rseg">${[['week','rkWeek'],['all','rkAll'],['fr','rkFr']].map(([k,l])=>`<button class="${topSeg===k?'on':''}" data-a="rseg" data-v="${k}">${t(l)}${k==='fr'&&NET.req?`<span class="bdg">${NET.req}</span>`:''}</button>`).join('')}</div>`;
+  const D=NET[topSeg];
+  if(!D)return h+(NET.err[topSeg]?`<section class="card" style="text-align:center"><p class="mut">${t('rkErr')}</p><button class="btn ghost" data-a="rretry">${t('retry')}</button></section>`:`<p class="mut" style="text-align:center;margin-top:48px">${t('rkLoad')}</p>`);
+  if(topSeg==='fr')return h+vFriends(D);
+  const L=D.list,me=D.me,mine=x=>x.p===D.mypid;
+  if(!L.length)h+=`<section class="card" style="text-align:center"><p class="mut" style="margin:6px 0">${t('rkEmpty')}</p></section>`;
+  const pod=(x,pl)=>x?`<div class="pd p${pl} ${mine(x)?'mine':''}">${pl===1?CROWN:''}<b class="n">${pl}</b><span class="av">${mine(x)?avatar():avFor(x)}</span><b class="pn">${esc(x.n||'—')}</b><span class="ps">${rl(x.r)} · ${fmt(x.s)}</span></div>`:'<div class="pd"></div>';
+  if(L.length)h+=`<div class="pod">${pod(L[1],2)}${pod(L[0],1)}${pod(L[2],3)}</div>`;
+  h+=`<div class="lb">${L.slice(3).map((x,i)=>`<div class="lr ${i+4<=10?'sap':''} ${mine(x)?'mine':''}"><b class="k">${i+4}</b><span class="av">${mine(x)?avatar():avFor(x)}</span><span class="nm">${esc(x.n||'—')} <i class="rk">${rl(x.r)}</i></span><b class="pt">${fmt(x.s)}</b></div>`).join('')}</div>`;
+  let ln;
+  if(me.pub===0)ln=t('hidden');
+  else if(me.s<=0)ln=t('rkStart');
+  else{const a=[t('myPlace',me.place)];if(me.place===1)a.push(t('first'));else if(me.up)a.push(t('toNext',me.up).replace('{p}',me.place-1));if(me.top>0)a.push(t('toTop',me.top));ln=a.join(' · ')}
+  h+=`<div style="height:96px"></div><div class="mebar"><div class="t"><b class="k">#${me.pub===0||me.s<=0?'—':me.place}</b><span class="av">${avatar()}</span><span class="nm">${t('you')} <i class="rk">${rl(S.rank)}</i></span><b class="pt">${fmt(me.s)}</b></div><div class="l">${ln}</div></div>`;
+  return h;
+}
+function vFriends(F){
+  let h=`<section class="card"><div class="mut sm" style="text-transform:uppercase;letter-spacing:.06em;font-weight:600">${t('myCode')}</div><div class="fcode">${esc(F.code||S.code||'')}</div>
+  <div class="pills"><button class="chip" data-a="fcopy">${t('copy')}</button>${navigator.share?`<button class="chip" data-a="fshare">${t('share')}</button>`:''}</div>
+  <form id="ff" class="ffind"><input id="fcode" placeholder="${t('codePh')}" aria-label="${t('findF')}" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" value="${esc(frCode)}"><button class="btn" type="submit">${t('findF')}</button></form></section>`;
+  const fr=(x,extra)=>`<div class="lr"><span class="av">${avFor(x)}</span><span class="nm">${esc(x.n||'—')} <i class="rk">${rl(x.r)}</i><small>${extra}</small></span>`;
+  if(F.reqs.length)h+=card(`${t('reqs')} · ${F.reqs.length}`,'',F.reqs.map(x=>fr(x,t('wants'))+`<button class="chip ok" data-a="facc" data-v="${esc(x.p)}">${t('accept')}</button><button class="chip" data-a="fno" data-v="${esc(x.p)}" aria-label="${t('cancel')}">✕</button></div>`).join(''));
+  if(F.sent.length)h+=card(t('sentT'),'',F.sent.map(x=>fr(x,t('waiting'))+`<button class="chip" data-a="fcancel" data-v="${esc(x.p)}" aria-label="${t('cancel')}">✕</button></div>`).join(''));
+  const L=F.list;
+  h+=card(t('frWeek'),'',(L.length<2?`<p class="mut sm" style="margin:0 0 4px">${t('noFr')}</p>`:'')+`<div class="lb" style="margin:0">${L.map((x,i)=>`<button class="lr ${x.me?'mine':''}" ${x.me?'':`data-a="fsheet" data-v="${esc(x.p)}"`}><b class="k">${i+1}</b><span class="av">${x.me?avatar():avFor(x)}</span><span class="nm">${x.me?t('you'):esc(x.n||'—')} <i class="rk">${rl(x.r)}</i><small>${t('streakN',x.st)}</small></span><b class="pt">${fmt(x.s)}</b></button>`).join('')}</div>`);
+  return h;
+}
+function errMsg(e){return t('e_'+(e&&e.code))!=='e_'+(e&&e.code)?t('e_'+e.code):t('e_net')}
+async function fAct(p,act){
+  try{const j=await api('/fans',{p,act});NET.req=j.req||0;if(act==='ok')toast(t('nowFr'));haptic()}catch(e){toast(errMsg(e))}
+  closeSheet();netLoad('fr',true);
+}
+async function fFind(){
+  const c=frCode.trim();if(!c)return;
+  try{const j=await api('/freq',{code:c});frCode='';toast((j.accepted?t('nowFr'):t('reqSent'))+(j.n?' · '+j.n:''));haptic()}catch(e){toast(errMsg(e))}
+  netLoad('fr',true);
+}
+function fSheet(p){
+  const x=NET.fr&&NET.fr.list.find(y=>y.p===p);if(!x)return;
+  sheet(`<div style="display:flex;align-items:center;gap:14px"><span class="av" style="width:64px;height:64px;font-size:26px">${avFor(x)}</span><div><h2 class="h2" style="font-size:22px">${esc(x.n||'—')}</h2><div class="mut sm">${t('rank')} ${rl(x.r)} · ${t('streakN',x.st)}</div></div></div>
+  <div class="grid2" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px"><div class="row" style="display:block"><div class="mut sm">${t('weekP')}</div><b style="font-size:22px">${fmt(x.s)}</b></div><div class="row" style="display:block"><div class="mut sm">${t('rkAll')}</div><b style="font-size:22px">${fmt(x.all)}</b></div></div>
+  <button class="btn red" data-a="fdel" data-v="${esc(x.p)}">${t('delFr')}</button><button class="btn ghost" data-a="close">${t('cancel')}</button>`);
+}
+/* push */
+const pushOK=()=>!tg&&'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&location.protocol==='https:';
+const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent);
+const isSA=()=>(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+const nP=()=>S.n||(S.n={on:0,fr:1,rem:'21:00',morn:'',wk:1});
+const u8=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
+async function pushOn(){
+  let perm;
+  try{perm=await Notification.requestPermission()}catch(e){perm='default'}
+  if(perm!=='granted'){toast(t(perm==='denied'?'ntfDenied':'ntfFail'));render();return}
+  try{
+    const reg=await navigator.serviceWorker.ready;
+    let sub=await reg.pushManager.getSubscription();
+    if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(VAPID)});
+    const n=nP();n.on=1;S.nDay=today();save();
+    await api('/prefs',{sub:sub.toJSON(),n});
+    toast(t('ntfOk'));haptic();
+  }catch(e){toast(t('ntfFail'))}
+  render();
+}
+async function pushOff(){
+  const n=nP();n.on=0;save();render();
+  try{const reg=await navigator.serviceWorker.ready,s=await reg.pushManager.getSubscription();await api('/prefs',{n,unsub:s?s.endpoint:undefined});if(s)await s.unsubscribe()}catch(e){}
+}
+function prefsSoon(){clearTimeout(prT);prT=setTimeout(()=>api('/prefs',{n:nP()}).catch(()=>{}),700)}
+function pushRefresh(){
+  if(!S.n||!S.n.on||!pushOK()||S.nDay===today()||Notification.permission!=='granted')return;
+  navigator.serviceWorker.ready.then(r=>r.pushManager.getSubscription()).then(s=>{if(s)return api('/prefs',{sub:s.toJSON(),n:S.n}).then(()=>{S.nDay=today();save()})}).catch(()=>{});
+}
+const swB=(on,a,v)=>`<button class="sw ${on?'on':''}" role="switch" aria-checked="${on?'true':'false'}" data-a="${a}" ${v?`data-v="${v}"`:''}></button>`;
+function vNtf(){
+  const n=nP();let b='';
+  if(tg)b=`<p class="mut sm" style="margin:0">${t('ntfTg')}</p>`;
+  else if(!pushOK()||(isIOS&&!isSA()))b=`<p class="mut sm" style="margin:0">${isIOS?t('ntfIos'):t('ntfNo')}</p>`;
+  else{
+    b=`<div class="set" style="border-top:0"><span style="flex:1">${t('ntfOn')}</span>${swB(n.on&&Notification.permission==='granted','ntf')}</div>`;
+    if(n.on&&Notification.permission==='granted'){
+      b+=`<div class="set"><span style="flex:1">${t('ntfFr')}</span>${swB(n.fr,'nsw','fr')}</div>
+      <div class="set"><span style="flex:1">${t('ntfRem')}<small class="mut" style="display:block;font-size:12px">${t('ntfRemN')}</small></span>${n.rem?`<input type="time" id="nrem" class="tm" value="${n.rem}">`:''}${swB(n.rem,'ntm','rem')}</div>
+      <div class="set"><span style="flex:1">${t('ntfMorn')}</span>${n.morn?`<input type="time" id="nmorn" class="tm" value="${n.morn}">`:''}${swB(n.morn,'ntm','morn')}</div>
+      <div class="set"><span style="flex:1">${t('ntfWk')}</span>${swB(n.wk,'nsw','wk')}</div>
+      <button class="chip" style="margin:6px 0 10px" data-a="ntest">${t('ntfTest')}</button>`;
+    }
+  }
+  return card(t('ntf'),'',b)+card(t('tabT'),'',`<div class="set" style="border-top:0"><span style="flex:1">${t('pubT')}</span>${swB(S.pub!==0,'pub')}</div><p class="mut sm" style="margin:4px 0 0">${t('pubN')}</p>`);
+}
+function netClick(a,v,b){
+  if(a==='rseg'){topSeg=v;render();netLoad(v);return true}
+  if(a==='rretry'){NET.err[topSeg]=0;render();netLoad(topSeg,true);return true}
+  if(a==='fcopy'){const c=S.code||'';try{navigator.clipboard.writeText(c).then(()=>toast(t('copied')),()=>toast(c))}catch(e){toast(c)}return true}
+  if(a==='fshare'){navigator.share({text:t('shareTx').replace('{c}',S.code||''),url:'https://daraja-app.github.io/'}).catch(()=>{});return true}
+  if(a==='facc'){fAct(v,'ok');return true}
+  if(a==='fno'){fAct(v,'no');return true}
+  if(a==='fcancel'){fAct(v,'cancel');return true}
+  if(a==='fdel'){fAct(v,'del');return true}
+  if(a==='fsheet'){fSheet(v);return true}
+  if(a==='ntf'){if(nP().on&&Notification.permission==='granted')pushOff();else pushOn();return true}
+  if(a==='nsw'){const n=nP();n[v]=n[v]?0:1;save();render();prefsSoon();return true}
+  if(a==='ntm'){const n=nP();n[v]=n[v]?'':(v==='rem'?'21:00':'06:30');save();render();prefsSoon();return true}
+  if(a==='ntest'){api('/prefs',{n:nP(),test:1}).then(j=>{if(!j.sent)toast(t('ntfFail'))}).catch(e=>toast(errMsg(e)));return true}
+  if(a==='pub'){S.pub=S.pub===0?1:0;save();render();syncNow().then(()=>{NET.at.week=NET.at.all=0}).catch(()=>{});return true}
+  return false;
+}
 
 /* ---------------- boot ---------------- */
 const MQ=window.matchMedia?matchMedia('(prefers-color-scheme: light)'):null;
@@ -896,7 +1193,9 @@ if(MQ&&MQ.addEventListener)MQ.addEventListener('change',()=>{if((S.theme||'auto'
 if(tg){try{tg.ready();tg.expand();tg.onEvent&&tg.onEvent('themeChanged',()=>{if((S.theme||'auto')==='auto')applyTheme()})}catch(e){}}
 applyTheme();
 catchUp();
+{const q=new URLSearchParams(location.search);if(q.get('tab')==='top'&&S.onboarded){tab='top';if(q.get('seg')==='fr')topSeg='fr'}if(q.has('tab'))try{history.replaceState(null,'',location.pathname)}catch(e){}}
 render();
+pushRefresh();
 if(pendingY)showYesterday();
 if(!tg&&'serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!rl&&navigator.serviceWorker.controller){rl=true;location.reload()}})}catch(e){}}
 }

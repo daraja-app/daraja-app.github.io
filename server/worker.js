@@ -1,0 +1,338 @@
+// DARAJA API: world rating, friends, push reminders. Cloudflare Worker + D1 (binding DB).
+// Secrets: VAPID_JWK (private P-256 JWK as JSON), optional BOT_TOKEN (Telegram bot, for Mini App users).
+const DAY_MAX = 450, DAY_MIN = -300, BAKU = 240;
+const CODE_ABC = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
+const H = { 'content-type': 'application/json; charset=utf-8', 'access-control-allow-origin': '*', 'access-control-allow-headers': 'authorization,content-type', 'access-control-allow-methods': 'GET,POST,OPTIONS', 'cache-control': 'no-store' };
+const J = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: H });
+const E = (code, s = 400) => J({ error: code }, s);
+const enc = new TextEncoder();
+const now = () => Date.now();
+
+const b64u = buf => { let s = ''; const b = new Uint8Array(buf); for (let i = 0; i < b.length; i++) s += String.fromCharCode(b[i]); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '') };
+const ub64 = s => { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; const r = atob(s), o = new Uint8Array(r.length); for (let i = 0; i < r.length; i++) o[i] = r.charCodeAt(i); return o };
+const hex = buf => [...new Uint8Array(buf)].map(x => x.toString(16).padStart(2, '0')).join('');
+const sha = async s => hex(await crypto.subtle.digest('SHA-256', enc.encode(s)));
+const rnd = n => crypto.getRandomValues(new Uint8Array(n));
+const cat = (...a) => { const o = new Uint8Array(a.reduce((n, x) => n + x.length, 0)); let i = 0; for (const x of a) { o.set(x, i); i += x.length } return o };
+
+// dates: YYYY-MM-DD in a fixed offset (minutes)
+const dk = (ms, tz) => new Date(ms + tz * 60000).toISOString().slice(0, 10);
+const addD = (d, n) => new Date(Date.parse(d + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+function weekRange(ms = now()) {
+  const d = dk(ms, BAKU), wd = (new Date(d + 'T00:00:00Z').getUTCDay() + 6) % 7;
+  const a = addD(d, -wd); return [a, addD(a, 6)];
+}
+
+const clean = (s, n) => String(s || '').replace(/[\u0000-\u001f\u007f<>]/g, '').trim().slice(0, n);
+const okDay = d => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d);
+
+async function auth(req, env) {
+  const m = /^Bearer ([A-Za-z0-9_-]{16,40})\.([A-Za-z0-9_-]{32,64})$/.exec(req.headers.get('authorization') || '');
+  if (!m) return null;
+  const u = await env.DB.prepare('SELECT * FROM users WHERE id=?').bind(m[1]).first();
+  if (!u || u.kh !== await sha(m[2])) return null;
+  return u;
+}
+
+async function newCode(env) {
+  for (let k = 0; k < 20; k++) {
+    const r = rnd(4); let c = 'DRJ-'; for (const x of r) c += CODE_ABC[x % CODE_ABC.length];
+    if (!await env.DB.prepare('SELECT 1 FROM users WHERE code=?').bind(c).first()) return c;
+  }
+  throw new Error('code');
+}
+
+const pub = u => ({ p: u.pid, n: u.name, r: u.rank, g: u.gender, a: u.ava, ph: u.phv || 0 });
+
+async function weekScore(env, uid, w = weekRange()) {
+  const r = await env.DB.prepare('SELECT COALESCE(SUM(pts),0) s FROM days WHERE uid=? AND day>=? AND day<=?').bind(uid, w[0], w[1]).first();
+  return r.s;
+}
+async function pendingIn(env, uid) {
+  return (await env.DB.prepare('SELECT COUNT(*) c FROM friends WHERE b=? AND st=0').bind(uid).first()).c;
+}
+
+// ---------- telegram ----------
+async function hmac(key, data) {
+  const k = await crypto.subtle.importKey('raw', typeof key === 'string' ? enc.encode(key) : key, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  return new Uint8Array(await crypto.subtle.sign('HMAC', k, enc.encode(data)));
+}
+async function tgUser(initData, env) {
+  if (!env.BOT_TOKEN || !initData) return null;
+  const p = new URLSearchParams(initData), h = p.get('hash'); if (!h) return null;
+  p.delete('hash');
+  const dcs = [...p.entries()].sort((a, b) => a[0] < b[0] ? -1 : 1).map(([k, v]) => k + '=' + v).join('\n');
+  const sec = await hmac('WebAppData', env.BOT_TOKEN);
+  if (hex(await hmac(sec, dcs)) !== h) return null;
+  try { return JSON.parse(p.get('user')).id } catch (e) { return null }
+}
+async function tgSend(env, chat, text) {
+  if (!env.BOT_TOKEN || !chat) return false;
+  const r = await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/sendMessage`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ chat_id: chat, text, reply_markup: { inline_keyboard: [[{ text: 'DARAJA', web_app: { url: 'https://daraja-app.github.io/' } }]] } }) });
+  return r.ok;
+}
+
+// ---------- web push (RFC 8291 aes128gcm + RFC 8292 VAPID) ----------
+let VK = null;
+async function vapid(env) {
+  if (VK) return VK;
+  const jwk = JSON.parse(env.VAPID_JWK);
+  const key = await crypto.subtle.importKey('jwk', jwk, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']);
+  const pubRaw = cat(new Uint8Array([4]), ub64(jwk.x), ub64(jwk.y));
+  VK = { key, pub: b64u(pubRaw) };
+  return VK;
+}
+async function vapidHeader(env, endpoint) {
+  const v = await vapid(env), aud = new URL(endpoint).origin;
+  const h = b64u(enc.encode(JSON.stringify({ typ: 'JWT', alg: 'ES256' })));
+  const p = b64u(enc.encode(JSON.stringify({ aud, exp: Math.floor(now() / 1000) + 12 * 3600, sub: 'https://daraja-app.github.io/' })));
+  const sig = await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, v.key, enc.encode(h + '.' + p));
+  return `vapid t=${h}.${p}.${b64u(sig)}, k=${v.pub}`;
+}
+async function hkdf(salt, ikm, info, len) {
+  const k = await crypto.subtle.importKey('raw', ikm, 'HKDF', false, ['deriveBits']);
+  return new Uint8Array(await crypto.subtle.deriveBits({ name: 'HKDF', hash: 'SHA-256', salt, info }, k, len * 8));
+}
+export async function encryptPush(p256dh, authS, payload) {
+  const ua = ub64(p256dh), au = ub64(authS);
+  const eph = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveBits']);
+  const as = new Uint8Array(await crypto.subtle.exportKey('raw', eph.publicKey));
+  const uaKey = await crypto.subtle.importKey('raw', ua, { name: 'ECDH', namedCurve: 'P-256' }, false, []);
+  const shared = new Uint8Array(await crypto.subtle.deriveBits({ name: 'ECDH', public: uaKey }, eph.privateKey, 256));
+  const ikm = await hkdf(au, shared, cat(enc.encode('WebPush: info\0'), ua, as), 32);
+  const salt = rnd(16);
+  const cek = await hkdf(salt, ikm, enc.encode('Content-Encoding: aes128gcm\0'), 16);
+  const nonce = await hkdf(salt, ikm, enc.encode('Content-Encoding: nonce\0'), 12);
+  const k = await crypto.subtle.importKey('raw', cek, 'AES-GCM', false, ['encrypt']);
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv: nonce }, k, cat(enc.encode(payload), new Uint8Array([2]))));
+  const hdr = new Uint8Array(21); hdr.set(salt); new DataView(hdr.buffer).setUint32(16, 4096); hdr[20] = 65;
+  return cat(hdr, as, ct);
+}
+async function pushOne(env, s, msg) {
+  try {
+    const body = await encryptPush(s.p256dh, s.auth, JSON.stringify(msg));
+    const r = await fetch(s.ep, { method: 'POST', headers: { authorization: await vapidHeader(env, s.ep), 'content-encoding': 'aes128gcm', 'content-type': 'application/octet-stream', ttl: '86400', urgency: 'normal' }, body });
+    if (r.status === 404 || r.status === 410) await env.DB.prepare('DELETE FROM subs WHERE ep=?').bind(s.ep).run();
+    return r.status;
+  } catch (e) { return 0 }
+}
+async function notify(env, u, msg) {
+  const subs = (await env.DB.prepare('SELECT * FROM subs WHERE uid=?').bind(u.id).all()).results;
+  let ok = false;
+  for (const s of subs) { const st = await pushOne(env, s, msg); if (st >= 200 && st < 300) ok = true }
+  if (!ok && u.tgid) ok = await tgSend(env, u.tgid, msg.title + '\n' + msg.body);
+  return ok;
+}
+
+// ---------- texts for notifications [az, ru, en] ----------
+const TX = {
+  fr: ['{n} sizə dostluq sorğusu göndərdi', '{n} отправил(а) вам заявку в друзья', '{n} sent you a friend request'],
+  frs: ['Qəbul etmək üçün açın', 'Откройте, чтобы принять', 'Open to accept'],
+  fok: ['{n} sorğunuzu qəbul etdi', '{n} принял(а) вашу заявку', '{n} accepted your request'],
+  foks: ['İndi birlikdə yarışırsınız', 'Теперь вы соревнуетесь вместе', 'Now you compete together'],
+  rem: ['Bu gün {n} tapşırıq qalıb', 'Осталось заданий на сегодня: {n}', '{n} tasks left for today'],
+  rems: ['Seriyanı itirməyin 🔥 {s} gün', 'Не теряйте серию 🔥 {s} дн.', 'Keep your streak 🔥 {s} days'],
+  rems0: ['Günü tamamlayın, seriya başlayır', 'Закройте день — начнётся серия', 'Close the day and start a streak'],
+  morn: ['Sabahınız xeyir', 'Доброе утро', 'Good morning'],
+  morns: ['Bu gün {n} tapşırıq. Bismillah', 'Сегодня {n} заданий. Бисмиллях', '{n} tasks today. Bismillah'],
+  wk: ['Həftənin yekunu: {p}-ci yer', 'Итоги недели: {p}-е место', 'Week result: place {p}'],
+  wks: ['{s} xal. Yeni həftə sabah başlayır', '{s} очков. Новая неделя начинается завтра', '{s} points. A new week starts tomorrow'],
+  test: ['Bildirişlər işləyir ✓', 'Уведомления работают ✓', 'Notifications work ✓'],
+};
+const tx = (u, k, v = {}) => { const a = TX[k], i = { az: 0, ru: 1, en: 2 }[u.lang] ?? 0; return (a[i] || a[1]).replace(/\{(\w)\}/g, (_, x) => v[x] ?? '') };
+
+// ---------- handlers ----------
+async function reg(req, env) {
+  const b = await req.json().catch(() => ({}));
+  if (!/^[A-Za-z0-9_-]{16,40}$/.test(b.id || '') || !/^[A-Za-z0-9_-]{32,64}$/.test(b.key || '')) return E('bad');
+  const ex = await env.DB.prepare('SELECT kh FROM users WHERE id=?').bind(b.id).first();
+  if (ex) return ex.kh === await sha(b.key) ? J({ ok: 1 }) : E('taken', 409);
+  const code = await newCode(env), pid = b64u(rnd(9)), t = now();
+  await env.DB.prepare('INSERT INTO users(id,kh,pid,code,name,created,seen) VALUES(?,?,?,?,?,?,?)').bind(b.id, await sha(b.key), pid, code, clean(b.name, 24), t, t).run();
+  return J({ ok: 1, code });
+}
+
+async function sync(req, env, u) {
+  const b = await req.json().catch(() => ({}));
+  const p = b.p || {}, st = [];
+  const tz = Math.max(-720, Math.min(840, parseInt(p.tz) || 0));
+  const g = p.g === 'f' ? 'f' : 'm';
+  const ava = g === 'f' && Number.isInteger(p.a) && p.a >= 0 && p.a < 30 ? p.a : null;
+  st.push(env.DB.prepare('UPDATE users SET name=?,rank=?,gender=?,ava=?,lang=?,tz=?,streak=?,tday=?,tdone=?,tneed=?,pub=?,seen=? WHERE id=?')
+    .bind(clean(p.n, 24), Math.max(0, Math.min(5, parseInt(p.r) || 0)), g, ava, ['az', 'ru', 'en'].includes(p.l) ? p.l : 'az', tz,
+      Math.max(0, Math.min(5000, parseInt(p.s) || 0)), okDay(p.td) ? p.td : null, Math.max(0, Math.min(60, parseInt(p.dn) || 0)), Math.max(0, Math.min(60, parseInt(p.nd) || 0)), p.pub === 0 ? 0 : 1, now(), u.id));
+  // photo (men only): small JPEG data URL, or null to delete
+  if (p.ph !== undefined) {
+    if (g === 'm' && typeof p.ph === 'string' && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p.ph) && p.ph.length < 40000) {
+      st.push(env.DB.prepare('INSERT OR REPLACE INTO photos(uid,img) VALUES(?,?)').bind(u.id, p.ph));
+      st.push(env.DB.prepare('UPDATE users SET phv=phv+1 WHERE id=?').bind(u.id));
+    } else if (p.ph === null || g === 'f') {
+      st.push(env.DB.prepare('DELETE FROM photos WHERE uid=?').bind(u.id));
+      st.push(env.DB.prepare('UPDATE users SET phv=0 WHERE id=?').bind(u.id));
+    }
+  }
+  if (g === 'f' && u.phv) { st.push(env.DB.prepare('DELETE FROM photos WHERE uid=?').bind(u.id)); st.push(env.DB.prepare('UPDATE users SET phv=0 WHERE id=?').bind(u.id)) }
+  // daily points: capped; after the first sync only recent days are accepted
+  const loc = dk(now(), tz), lo = addD(loc, -3), hi = addD(loc, 1);
+  const hist = u.hist && !b.reset;
+  if (b.reset) st.push(env.DB.prepare('DELETE FROM days WHERE uid=?').bind(u.id));
+  const days = b.d && typeof b.d === 'object' ? Object.entries(b.d).slice(0, 2000) : [];
+  for (const [d, v] of days) {
+    if (!okDay(d) || (hist && d < lo) || d > hi) continue;
+    const pts = Math.max(DAY_MIN, Math.min(DAY_MAX, Math.round(+v) || 0));
+    st.push(env.DB.prepare('INSERT INTO days(uid,day,pts) VALUES(?,?,?) ON CONFLICT(uid,day) DO UPDATE SET pts=excluded.pts').bind(u.id, d, pts));
+  }
+  st.push(env.DB.prepare('UPDATE users SET hist=1,total=(SELECT COALESCE(SUM(pts),0) FROM days WHERE uid=?) WHERE id=?').bind(u.id, u.id));
+  if (b.tg) { const id = await tgUser(b.tg, env); if (id) st.push(env.DB.prepare('UPDATE users SET tgid=? WHERE id=?').bind(String(id), u.id)) }
+  await env.DB.batch(st);
+  const me = await env.DB.prepare('SELECT code,total,phv FROM users WHERE id=?').bind(u.id).first();
+  return J({ code: me.code, all: me.total, week: await weekScore(env, u.id), req: await pendingIn(env, u.id), ph: me.phv });
+}
+
+async function top(url, env, u) {
+  const all = url.searchParams.get('w') === 'all', w = weekRange();
+  let list, mine;
+  if (all) {
+    list = (await env.DB.prepare('SELECT pid,name,rank,gender,ava,phv,total s FROM users WHERE pub=1 AND total>0 ORDER BY total DESC,created ASC LIMIT 100').all()).results;
+    mine = u.total;
+  } else {
+    list = (await env.DB.prepare('SELECT u.pid,u.name,u.rank,u.gender,u.ava,u.phv,SUM(d.pts) s FROM days d JOIN users u ON u.id=d.uid WHERE u.pub=1 AND d.day>=? AND d.day<=? GROUP BY d.uid HAVING s>0 ORDER BY s DESC,u.created ASC LIMIT 100').bind(w[0], w[1]).all()).results;
+    mine = await weekScore(env, u.id, w);
+  }
+  const higher = all
+    ? await env.DB.prepare('SELECT COUNT(*) c, MIN(total) m FROM users WHERE pub=1 AND id<>? AND total>0 AND (total>? OR (total=? AND created<?))').bind(u.id, mine, mine, u.created).first()
+    : await env.DB.prepare('SELECT COUNT(*) c, MIN(s) m FROM (SELECT d.uid,SUM(d.pts) s,MAX(u.created) cr FROM days d JOIN users u ON u.id=d.uid WHERE u.pub=1 AND d.day>=? AND d.day<=? AND d.uid<>? GROUP BY d.uid HAVING s>0 AND (s>? OR (s=? AND cr<?)))').bind(w[0], w[1], u.id, mine, mine, u.created).first();
+  const place = higher.c + 1;
+  const me = { s: mine, place, up: higher.c ? higher.m - mine + 1 : 0, top: 0, pub: u.pub };
+  if (place > 100 && list.length >= 100) me.top = list[99].s - mine + 1;
+  const ids = list.map(x => ({ p: x.pid, n: x.name, r: x.rank, g: x.gender, a: x.ava, ph: x.phv || 0, s: x.s }));
+  return J({ list: ids, me, mypid: u.pid, week: w, req: await pendingIn(env, u.id) });
+}
+
+async function friends(env, u) {
+  const w = weekRange();
+  const reqs = (await env.DB.prepare('SELECT u.pid,u.name,u.rank,u.gender,u.ava,u.phv FROM friends f JOIN users u ON u.id=f.a WHERE f.b=? AND f.st=0 ORDER BY f.ts DESC LIMIT 50').bind(u.id).all()).results.map(pub);
+  const sent = (await env.DB.prepare('SELECT u.pid,u.name,u.rank,u.gender,u.ava,u.phv FROM friends f JOIN users u ON u.id=f.b WHERE f.a=? AND f.st=0 ORDER BY f.ts DESC LIMIT 50').bind(u.id).all()).results.map(pub);
+  const fl = (await env.DB.prepare(`SELECT u.id,u.pid,u.name,u.rank,u.gender,u.ava,u.phv,u.streak,u.total,
+     (SELECT COALESCE(SUM(pts),0) FROM days d WHERE d.uid=u.id AND d.day>=? AND d.day<=?) s
+     FROM users u WHERE u.id IN (SELECT b FROM friends WHERE a=? AND st=1 UNION SELECT a FROM friends WHERE b=? AND st=1 UNION SELECT ?)`).bind(w[0], w[1], u.id, u.id, u.id).all()).results
+    .map(x => ({ ...pub(x), s: x.s, all: x.total, st: x.streak, me: x.id === u.id ? 1 : 0 }))
+    .sort((a, b) => b.s - a.s || b.all - a.all);
+  return J({ code: u.code, reqs, sent, list: fl, week: w });
+}
+
+async function freq(req, env, u) {
+  const b = await req.json().catch(() => ({}));
+  let c = String(b.code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (c.startsWith('DRJ')) c = c.slice(3);
+  if (c.length !== 4) return E('notfound', 404);
+  const t = await env.DB.prepare('SELECT * FROM users WHERE code=?').bind('DRJ-' + c).first();
+  if (!t) return E('notfound', 404);
+  if (t.id === u.id) return E('self');
+  const ex = await env.DB.prepare('SELECT * FROM friends WHERE (a=? AND b=?) OR (a=? AND b=?)').bind(u.id, t.id, t.id, u.id).first();
+  if (ex && ex.st === 1) return E('already');
+  if (ex && ex.a === u.id) return E('sent');
+  if (ex && ex.a === t.id) { // they already asked me: accept
+    await env.DB.prepare('UPDATE friends SET st=1,ts=? WHERE a=? AND b=?').bind(now(), t.id, u.id).run();
+    if (t.n_on && t.n_fr) await notify(env, t, { title: tx(t, 'fok', { n: u.name || 'DARAJA' }), body: tx(t, 'foks'), tag: 'fr', url: '/?tab=top&seg=fr' });
+    return J({ ok: 1, accepted: 1, n: t.name });
+  }
+  const out = (await env.DB.prepare('SELECT COUNT(*) c FROM friends WHERE a=? AND st=0').bind(u.id).first()).c;
+  if (out >= 30) return E('limit', 429);
+  await env.DB.prepare('INSERT INTO friends(a,b,st,ts) VALUES(?,?,0,?)').bind(u.id, t.id, now()).run();
+  if (t.n_on && t.n_fr) await notify(env, t, { title: tx(t, 'fr', { n: u.name || 'DARAJA' }), body: tx(t, 'frs'), tag: 'fr', url: '/?tab=top&seg=fr' });
+  return J({ ok: 1, n: t.name });
+}
+
+async function fans(req, env, u) {
+  const b = await req.json().catch(() => ({}));
+  const o = await env.DB.prepare('SELECT * FROM users WHERE pid=?').bind(String(b.p || '')).first();
+  if (!o) return E('notfound', 404);
+  if (b.act === 'ok') {
+    const r = await env.DB.prepare('UPDATE friends SET st=1,ts=? WHERE a=? AND b=? AND st=0').bind(now(), o.id, u.id).run();
+    if (r.meta.changes && o.n_on && o.n_fr) await notify(env, o, { title: tx(o, 'fok', { n: u.name || 'DARAJA' }), body: tx(o, 'foks'), tag: 'fr', url: '/?tab=top&seg=fr' });
+  } else if (b.act === 'no') await env.DB.prepare('DELETE FROM friends WHERE a=? AND b=? AND st=0').bind(o.id, u.id).run();
+  else if (b.act === 'cancel') await env.DB.prepare('DELETE FROM friends WHERE a=? AND b=? AND st=0').bind(u.id, o.id).run();
+  else if (b.act === 'del') await env.DB.prepare('DELETE FROM friends WHERE st=1 AND ((a=? AND b=?) OR (a=? AND b=?))').bind(u.id, o.id, o.id, u.id).run();
+  else return E('bad');
+  return J({ ok: 1, req: await pendingIn(env, u.id) });
+}
+
+const hm = s => typeof s === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(s) ? s : '';
+async function prefs(req, env, u) {
+  const b = await req.json().catch(() => ({}));
+  const st = [];
+  if (b.sub && typeof b.sub.endpoint === 'string' && /^https:\/\//.test(b.sub.endpoint) && b.sub.keys && b.sub.keys.p256dh && b.sub.keys.auth) {
+    st.push(env.DB.prepare('INSERT INTO subs(ep,uid,p256dh,auth,ts) VALUES(?,?,?,?,?) ON CONFLICT(ep) DO UPDATE SET uid=excluded.uid,p256dh=excluded.p256dh,auth=excluded.auth,ts=excluded.ts')
+      .bind(b.sub.endpoint.slice(0, 1000), u.id, String(b.sub.keys.p256dh).slice(0, 200), String(b.sub.keys.auth).slice(0, 100), now()));
+  }
+  if (b.unsub) st.push(env.DB.prepare('DELETE FROM subs WHERE ep=? AND uid=?').bind(String(b.unsub), u.id));
+  const n = b.n || {};
+  st.push(env.DB.prepare('UPDATE users SET n_on=?,n_fr=?,n_rem=?,n_morn=?,n_wk=? WHERE id=?').bind(n.on ? 1 : 0, n.fr === 0 ? 0 : 1, hm(n.rem), hm(n.morn), n.wk === 0 ? 0 : 1, u.id));
+  await env.DB.batch(st);
+  if (b.test) {
+    const fu = await env.DB.prepare('SELECT * FROM users WHERE id=?').bind(u.id).first();
+    return J({ ok: 1, sent: await notify(env, fu, { title: 'DARAJA', body: tx(fu, 'test'), tag: 'test', url: '/' }) });
+  }
+  return J({ ok: 1 });
+}
+
+async function photo(pid, env) {
+  const r = await env.DB.prepare('SELECT p.img FROM photos p JOIN users u ON u.id=p.uid WHERE u.pid=?').bind(pid).first();
+  if (!r) return new Response('', { status: 404, headers: { 'access-control-allow-origin': '*' } });
+  const b = ub64(r.img.split(',')[1].replace(/\+/g, '-').replace(/\//g, '_'));
+  return new Response(b, { headers: { 'content-type': 'image/jpeg', 'cache-control': 'public, max-age=604800, immutable', 'access-control-allow-origin': '*' } });
+}
+
+// ---------- cron: reminders every 5 minutes ----------
+const mins = s => { const [h, m] = s.split(':'); return +h * 60 + +m };
+async function cron(env, at = now()) {
+  const us = (await env.DB.prepare('SELECT * FROM users WHERE n_on=1').all()).results;
+  const w = weekRange(at);
+  for (const u of us) {
+    const loc = new Date(at + u.tz * 60000), ld = loc.toISOString().slice(0, 10), m = loc.getUTCHours() * 60 + loc.getUTCMinutes();
+    const due = s => s && m >= mins(s) && m < mins(s) + 20;
+    const left = u.tday === ld ? Math.max(0, u.tneed - u.tdone) : u.tneed;
+    const st = u.tday === addD(ld, -1) || u.tday === ld ? u.streak : 0;
+    if (due(u.n_rem) && u.l_rem !== ld) {
+      await env.DB.prepare('UPDATE users SET l_rem=? WHERE id=?').bind(ld, u.id).run();
+      if (left > 0 && u.tneed > 0) await notify(env, u, { title: tx(u, 'rem', { n: left }), body: st > 0 ? tx(u, 'rems', { s: st }) : tx(u, 'rems0'), tag: 'rem', url: '/' });
+    }
+    if (due(u.n_morn) && u.l_morn !== ld) {
+      await env.DB.prepare('UPDATE users SET l_morn=? WHERE id=?').bind(ld, u.id).run();
+      await notify(env, u, { title: tx(u, 'morn'), body: tx(u, 'morns', { n: u.tneed || 3 }), tag: 'morn', url: '/' });
+    }
+    if (u.n_wk && loc.getUTCDay() === 0 && due('20:00') && u.l_wk !== ld) {
+      await env.DB.prepare('UPDATE users SET l_wk=? WHERE id=?').bind(ld, u.id).run();
+      const s = await weekScore(env, u.id, w);
+      if (s > 0) {
+        const c = (await env.DB.prepare('SELECT COUNT(*) c FROM (SELECT d.uid,SUM(d.pts) s FROM days d JOIN users x ON x.id=d.uid WHERE x.pub=1 AND d.day>=? AND d.day<=? AND d.uid<>? GROUP BY d.uid HAVING s>?)').bind(w[0], w[1], u.id, s).first()).c;
+        await notify(env, u, { title: tx(u, 'wk', { p: c + 1 }), body: tx(u, 'wks', { s }), tag: 'wk', url: '/?tab=top' });
+      }
+    }
+  }
+}
+
+export default {
+  async fetch(req, env) {
+    if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: H });
+    const url = new URL(req.url), p = url.pathname;
+    try {
+      if (p === '/' ) return J({ app: 'DARAJA', ok: 1 });
+      if (p === '/vapid') return J({ key: env.VAPID_JWK ? (await vapid(env)).pub : null });
+      if (p.startsWith('/ph/')) return photo(p.slice(4), env);
+      if (p === '/reg' && req.method === 'POST') return reg(req, env);
+      const u = await auth(req, env);
+      if (!u) return E('auth', 401);
+      if (p === '/sync' && req.method === 'POST') return sync(req, env, u);
+      if (p === '/top') return top(url, env, u);
+      if (p === '/friends') return friends(env, u);
+      if (p === '/freq' && req.method === 'POST') return freq(req, env, u);
+      if (p === '/fans' && req.method === 'POST') return fans(req, env, u);
+      if (p === '/prefs' && req.method === 'POST') return prefs(req, env, u);
+      return E('nf', 404);
+    } catch (e) { return J({ error: 'server', m: String(e && e.message || e) }, 500) }
+  },
+  async scheduled(ev, env, ctx) { ctx.waitUntil(cron(env, ev.scheduledTime)) },
+};
+export { cron, weekRange };

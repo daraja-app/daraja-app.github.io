@@ -226,7 +226,11 @@ rating:['Рейтинг недели','Həftənin reytinqi','Weekly rating'],rat
 titles:['Титулы','Titullar','Titles'],noTitles:['Первый титул: 30 дней без пропуска фарда.','İlk titul: 30 gün fərzi buraxmadan.','First title: 30 days without missing fard.'],
 t_hajj:['Хаджи','Hacı','Hajji'],t_umrah:['Совершивший умру','Ümrə edən','Umrah pilgrim'],t_khatm:['Читающий Коран','Quran oxuyan','Reader of the Quran'],t_tah:['Стоящий ночью','Gecə ibadətçisi','Night worshipper'],
 t_salah:['Хранитель намаза','Namazın keşikçisi','Guardian of prayer'],t_streak:['Несгибаемый','Sarsılmaz','Unbreakable'],t_weight:['Победивший себя','Özünə qalib gələn','Self-conqueror'],
-name:['Имя','Ad','Name'],save:['Сохранить','Yadda saxla','Save'],cropT:['Выбери область','Sahəni seç','Choose the area'],cropS:['Двигай фото пальцем, увеличивай двумя пальцами или ползунком.','Şəkli barmaqla sürüşdür, iki barmaqla və ya sürgü ilə böyüt.','Drag the photo, zoom with two fingers or the slider.'],avatar:['Фото профиля','Profil şəkli','Profile photo'],upPhoto:['Загрузить фото','Şəkil yüklə','Upload photo'],delPhoto:['Удалить фото','Şəkli sil','Remove photo'],avaF:['Аватар профиля','Profil avatarı','Profile avatar'],avaNote:['без лиц — в рамках шариата','üzsüz — şəriət çərçivəsində','faceless, within Shariah'],noAva:['Без аватара','Avatarsız','No avatar'],lang:['Язык','Dil','Language'],gender:['Пол','Cins','Gender'],male:['Мужчина','Kişi','Male'],female:['Женщина','Qadın','Female'],madhab:['Мазхаб','Məzhəb','Madhab'],prayMode:['Намаз','Namaz','Prayer'],
+name:['Имя','Ad','Name'],obHt:['Выбери свои привычки','Vərdişlərini seç','Choose your habits'],obHs:['Фард-намазы уже в задании дня — они обязательны. Добавь минимум 3 своих привычки.','Fərz namazlar artıq günün tapşırığındadır — onlar məcburidir. Ən azı 3 öz vərdişini əlavə et.','Fard prayers are already in your daily quest, they are required. Add at least 3 habits of your own.'],
+hLock:['Выбранные привычки нельзя убрать 7 дней. Добавлять новые можно всегда.','Seçdiyin vərdişləri 7 gün ərzində çıxarmaq olmaz. Yenilərini istənilən vaxt əlavə edə bilərsən.','You can\'t remove chosen habits for 7 days. You can add new ones any time.'],
+hLockNow:['Убрать привычки можно с {d}. Добавлять новые можно сейчас.','Vərdişləri {d} tarixindən çıxarmaq olar. Yenilərini indi əlavə edə bilərsən.','You can remove habits from {d}. You can add new ones now.'],
+hFixed:['до конца недели','həftənin sonuna qədər','until the week ends'],hSel:['Выбрано: {n}','Seçilib: {n}','Selected: {n}'],hMin:['минимум {n}','minimum {n}','at least {n}'],hNeed:['Выбери минимум {n}','Ən azı {n} seç','Choose at least {n}'],
+myH:['Мои привычки','Vərdişlərim','My habits'],hEdit:['изменить','dəyiş','edit'],hMore:['Новый ранг: добавь ещё привычек — {n}','Yeni rütbə: daha {n} vərdiş əlavə et','New rank: add {n} more habit(s)'],avMore:['Ещё 20 аватаров','Daha 20 avatar','20 more avatars'],avLess:['Свернуть','Yığ','Show less'],save:['Сохранить','Yadda saxla','Save'],cropT:['Выбери область','Sahəni seç','Choose the area'],cropS:['Двигай фото пальцем, увеличивай двумя пальцами или ползунком.','Şəkli barmaqla sürüşdür, iki barmaqla və ya sürgü ilə böyüt.','Drag the photo, zoom with two fingers or the slider.'],avatar:['Фото профиля','Profil şəkli','Profile photo'],upPhoto:['Загрузить фото','Şəkil yüklə','Upload photo'],delPhoto:['Удалить фото','Şəkli sil','Remove photo'],avaF:['Аватар профиля','Profil avatarı','Profile avatar'],avaNote:['без лиц — в рамках шариата','üzsüz — şəriət çərçivəsində','faceless, within Shariah'],noAva:['Без аватара','Avatarsız','No avatar'],lang:['Язык','Dil','Language'],gender:['Пол','Cins','Gender'],male:['Мужчина','Kişi','Male'],female:['Женщина','Qadın','Female'],madhab:['Мазхаб','Məzhəb','Madhab'],prayMode:['Намаз','Namaz','Prayer'],
 hOff:['Поправка календаря хиджры','Hicri təqvim düzəlişi','Hijri calendar adjustment'],hOffNote:['Если месяц начался на день раньше или позже.','Ay bir gün tez və ya gec başlayıbsa.','If the month began a day earlier or later.'],
 weight:['Цель по весу','Çəki məqsədi','Weight goal'],height:['Рост, см','Boy, sm','Height, cm'],curW:['Сейчас, кг','İndi, kq','Now, kg'],goalW:['Цель, кг','Məqsəd, kq','Goal, kg'],
 setGoal:['Поставить цель','Məqsəd qoy','Set goal'],newGoal:['Новая цель','Yeni məqsəd','New goal'],logW:['Записать','Yaz','Log'],
@@ -284,7 +288,8 @@ function fresh(){
 }
 let S=load()||fresh();
 if(!S.madhab){S.madhab='hanafi';S.pray='all';S.prayStart=S.created||today();S.v=2}
-let tab='home',seg='ibadah',obStep=0;
+if(S.onboarded&&!S.habits){const L=[['water','sleep','quran'],['s_fajr'],['adh_m','steps','read'],['adh_e','workout'],['istighfar','ilm'],['duha']];S.habits=L.slice(0,S.rank+1).flat().concat(S.custom.filter(c=>c.daily).map(c=>c.id));S.hSet=today()}
+let tab='home',seg='ibadah',obStep=0,OBH=null,avMore=false;
 const li=()=>({ru:0,az:1,en:2}[S.lang]||0);
 const t=(k,n)=>{const a=T[k];if(!a)return k;const v=a[li()]??a[0];return n===undefined?v:v.replace('{n}',fmt(n))};
 const L3=a=>a[li()]??a[0];
@@ -324,15 +329,30 @@ function catalogue(){
 const byId=id=>catalogue().find(x=>x.id===id);
 const nm=id=>{const it=byId(id);if(it&&it.custom){const c=S.custom.find(x=>x.id===id);return c?esc(c.name):''}const k=(it&&it.nk)||id;return L3(NM[k]||[k])};
 const ACH={hajj:5000,umrah:1500,khatm:500,surah_s:20,surah_m:80,surah_l:300};
+const HMIN=[3,4,5,6,7,8];
+const witrReq=d=>S.madhab==='hanafi'&&activeFard(d).length===5;
 function dailyIds(rank,d){
-  const M=S.madhab,J=M==='jafari';
-  const lv=[activeFard(d||today()).concat(['water','sleep']),
-    J?['j_fajr','quran']:['witr','s_fajr','quran'],
-    ['adh_m','steps','read'],
-    (J?['j_maghrib','j_isha']:M==='maliki'?['s_dhuhr_b','s_maghrib']:['s_dhuhr_b','s_dhuhr_a','s_maghrib','s_isha']).concat(['adh_e','workout']),
-    ['istighfar','ilm'],
-    J?['j_dhuhr']:['duha']];
-  return lv.slice(0,rank+1).flat().concat(S.custom.filter(c=>c.daily).map(c=>c.id));
+  d=d||today();
+  return activeFard(d).concat(witrReq(d)?['witr']:[],(S.habits||[]).filter(id=>byId(id)&&!(id==='witr'&&witrReq(d))));
+}
+function hPool(){return catalogue().filter(it=>['sunnah','nafl','quran','dhikr','body','mind','dunya','custom'].includes(it.g)&&visible(it))}
+const hLocked=()=>!!S.hSet&&diffD(S.hSet,today())<7;
+const hUnlockDate=()=>{const x=pd(S.hSet);x.setDate(x.getDate()+7);return x.toLocaleDateString(S.lang,{day:'numeric',month:'long'})};
+const ptsOf=it=>it.t==='tier'?it.tiers.map(x=>x[1]).join('/'):it.t==='count'?it.p+'×':it.p;
+function hPicker(sel,orig,lock){
+  const pool=hPool(),groups=[...new Set(pool.map(i=>i.g))];
+  return groups.map(g=>`<div class="h2" style="font-size:14px;margin:14px 2px 6px;color:var(--mut)">${g==='sunnah'&&S.madhab==='jafari'?t('g_sunnahJ'):t('g_'+g)}</div>`+pool.filter(i=>i.g===g).map(it=>{
+    const on=sel.includes(it.id),fixed=lock&&orig.includes(it.id);
+    return `<button class="row ${on?'on':''}" data-a="hp" data-id="${it.id}" ${fixed?'aria-disabled="true" style="opacity:.75"':''}><span class="lb"><span>${nm(it.id)}</span><em>+${ptsOf(it)}${fixed?' · '+t('hFixed'):''}</em></span><span class="ck">${CK}</span></button>`}).join('')).join('');
+}
+let HP=null;
+function openHabits(){HP={sel:(S.habits||[]).slice(),orig:(S.habits||[]).slice(),lock:hLocked()};drawHabits()}
+function drawHabits(){
+  const min=HMIN[S.rank],n=HP.sel.length;
+  sheet(`<h2 class="h2" style="font-size:22px">${t('myH')}</h2><p class="mut sm" style="margin:4px 0 0">${HP.lock?t('hLockNow').replace('{d}',hUnlockDate()):t('hLock')}</p>
+  <div class="sm" style="margin-top:8px;font-weight:600;color:${n<min?'var(--red)':'var(--acc)'}">${t('hSel',n)} · ${t('hMin',min)}</div>
+  ${hPicker(HP.sel,HP.orig,HP.lock)}
+  <button class="btn" data-a="hpsave">${t('save')}</button><button class="btn ghost" data-a="close">${t('cancel')}</button>`);
 }
 const ORD={none:['maghrib','isha','dhuhr','asr','fajr'],some:['dhuhr','maghrib','isha','asr','fajr']};
 function activeFard(d){
@@ -437,7 +457,7 @@ function finalizeDay(d,extra){
   const missed=[];let pen=0;
   if(has){
     for(const id of activeFard(d))if(!day.done[id]){pen-=15;missed.push(id)}
-    if(S.madhab==='hanafi'&&S.rank>=1&&!day.done.witr){pen-=5;missed.push('witr')}
+    if(witrReq(d)&&!day.done.witr){pen-=5;missed.push('witr')}
     const fi=fastInfo(d);
     if(fi.k==='ramadan'&&!day.done.fast&&!day.done.fastEx){pen-=50;missed.push('fast')}
   }
@@ -474,7 +494,7 @@ const visible=it=>!(it.men&&S.gender!=='m');
 function rowFor(it,d){
   const day=getDay(d),v=day.done[it.id];
   const act=!FARD.includes(it.id)||activeFard(d).includes(it.id);
-  const penOn=act&&it.pen&&!(it.id==='witr'&&S.rank<1);
+  const penOn=act&&it.pen&&!(it.id==='witr'&&!witrReq(d));
   let note=it.note?L3(NOTE[it.note]):'';
   if(!act)note=t('notActive');
   const em=note?`<em>${note}</em>`:'';
@@ -497,30 +517,65 @@ const initial=()=>esc((S.name||'?').trim().charAt(0).toUpperCase()||'?');
 /* ---------------- avatars (faceless) ---------------- */
 const SK='#E9C3A0';
 const avBg=(a,b)=>`<defs><linearGradient id="avg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="100" height="100" fill="url(#avg)"/>`;
-const avHij=(c,c2,face=true)=>`<path d="M14 104 C16 82 30 70 50 70 C70 70 84 82 86 104Z" fill="${c2}"/><path d="M50 16 C32 16 24 31 24 47 C24 60 29 69 35 75 L65 75 C71 69 76 60 76 47 C76 31 68 16 50 16Z" fill="${c}"/>${face?`<ellipse cx="50" cy="47" rx="13.5" ry="16.5" fill="${SK}"/><path d="M36.5 41 C38 30 62 30 63.5 41 C60 35 40 35 36.5 41Z" fill="${c}"/>`:''}`;
+const avBody=c=>`<path d="M14 104 C16 82 30 70 50 70 C70 70 84 82 86 104Z" fill="${c}"/>`;
+const avHood=c=>`<path d="M50 16 C32 16 24 31 24 47 C24 60 29 69 35 75 L65 75 C71 69 76 60 76 47 C76 31 68 16 50 16Z" fill="${c}"/>`;
+const avFace=c=>`<ellipse cx="50" cy="47" rx="13.5" ry="16.5" fill="${SK}"/><path d="M36.5 41 C38 30 62 30 63.5 41 C60 35 40 35 36.5 41Z" fill="${c}"/>`;
+const avHij=(c,c2,f=true)=>avBody(c2)+avHood(c)+(f?avFace(c):'');
+const avNiq=(c,c2,slit='#3A4766')=>avBody(c2)+avHood(c)+`<path d="M35 40 C40 37 60 37 65 40 L65 44 C60 42 40 42 35 44Z" fill="${slit}"/>`;
+const avHair=(h,cl)=>`${avBody(cl)}<path d="M50 18 C33 18 27 32 28 48 C29 64 30 78 34 96 L66 96 C70 78 71 64 72 48 C73 32 67 18 50 18Z" fill="${h}"/>`;
 const AVA=[
-  // 1 classic navy hijab
-  ()=>avBg('#BFD6FF','#6E9BEA')+avHij('#16356E','#1E4FA8'),
-  // 2 pink hijab with brooch
-  ()=>avBg('#FFE0EA','#F2A7C0')+avHij('#C2477A','#D9709A')+`<circle cx="61" cy="70" r="3.2" fill="#FFF3CF" stroke="#E6C474" stroke-width="1.2"/>`,
-  // 3 niqab
-  ()=>avBg('#D8E3F5','#8FA6CC')+avHij('#121A2B','#1C2740',false)+`<path d="M35 40 C40 37 60 37 65 40 L65 44 C60 42 40 42 35 44Z" fill="#3A4766"/>`,
-  // 4 burqa (full cover, mesh)
-  ()=>avBg('#CFEFEA','#6CC2B6')+`<path d="M50 14 C33 14 26 30 26 46 C26 60 20 78 12 104 L88 104 C80 78 74 60 74 46 C74 30 67 14 50 14Z" fill="#2E7FB8"/>${[0,1,2,3].map(i=>`<line x1="${40+i*6.7}" y1="36" x2="${40+i*6.7}" y2="50" stroke="#1F5F8E" stroke-width="1.4"/>`).join('')}<path d="M38 35 H62" stroke="#1F5F8E" stroke-width="1.6"/>`,
-  // 5 turban-style hijab
-  ()=>avBg('#FFF0D6','#F0C27B')+`<path d="M14 104 C16 82 30 72 50 72 C70 72 84 82 86 104Z" fill="#6B4E9E"/><path d="M38 62 H62 V76 H38Z" fill="#8466BC"/><ellipse cx="50" cy="48" rx="13.5" ry="16.5" fill="${SK}"/><path d="M33 44 C31 24 69 24 67 44 C62 32 38 32 33 44Z" fill="#8466BC"/><circle cx="50" cy="24" r="7" fill="#6B4E9E"/>`,
-  // 6 long hair, back view
-  ()=>avBg('#E4DBFF','#A996F0')+`<path d="M14 104 C16 84 30 74 50 74 C70 74 84 84 86 104Z" fill="#2B2F55"/><path d="M50 18 C33 18 27 32 28 48 C29 64 30 78 34 96 L66 96 C70 78 71 64 72 48 C73 32 67 18 50 18Z" fill="#4A2E22"/><path d="M50 20 C46 40 47 70 50 94" stroke="#3A2219" stroke-width="2" fill="none"/>`,
-  // 7 hijab with Quran
-  ()=>avBg('#D9F2E4','#7FCB9F')+avHij('#1F6B4A','#2A8A61')+`<path d="M28 86 L50 80 L72 86 L72 102 L50 97 L28 102Z" fill="#F5EBD4"/><path d="M50 80 V97" stroke="#C9A35C" stroke-width="1.5"/><path d="M28 86 L50 80 L72 86" stroke="#C9A35C" stroke-width="2" fill="none"/>`,
-  // 8 silhouette under the crescent
-  ()=>avBg('#1A3160','#06102A')+`<circle cx="70" cy="28" r="14" fill="#FFF1C4"/><circle cx="76" cy="24" r="12" fill="#14275A"/><circle cx="24" cy="20" r="1.3" fill="#fff"/><circle cx="40" cy="12" r="1" fill="#fff"/><circle cx="86" cy="52" r="1" fill="#fff"/>`+avHij('#0B1530','#0B1530',false).replace(/fill="#0B1530"/g,'fill="#2B4C8C"'),
-  // 9 prayer (sujud) silhouette
-  ()=>avBg('#FFE7CC','#F5A96B')+`<path d="M8 84 H92 V92 H8Z" fill="#A4462E" opacity=".9"/><path d="M8 84 H92" stroke="#E6C474" stroke-width="1.4" stroke-dasharray="3 3"/><path d="M22 84 C22 70 30 62 42 60 C54 58 66 62 74 72 C78 76 80 80 80 84Z" fill="#3B2A5C"/><circle cx="20" cy="79" r="6" fill="#3B2A5C"/>`,
-  // 10 rose (no figure)
-  ()=>avBg('#FFE3EA','#F7A3B8')+`<path d="M50 56 V92" stroke="#3E8E5A" stroke-width="3"/><path d="M50 76 C40 70 34 74 32 80 C40 82 46 80 50 76Z" fill="#4FA86C"/><path d="M50 70 C60 64 66 68 68 74 C60 76 54 74 50 70Z" fill="#4FA86C"/><circle cx="50" cy="40" r="17" fill="#D63E64"/><path d="M50 26 C58 30 60 40 50 46 C42 42 42 32 50 26Z" fill="#B82B50"/><path d="M38 38 C40 50 52 56 62 46" stroke="#F27C98" stroke-width="2.4" fill="none"/>`
+()=>avBg('#BFD6FF','#6E9BEA')+avHij('#16356E','#1E4FA8'),
+()=>avBg('#FFE0EA','#F2A7C0')+avHij('#C2477A','#D9709A')+`<circle cx="61" cy="70" r="3.2" fill="#FFF3CF" stroke="#E6C474" stroke-width="1.2"/>`,
+()=>avBg('#D8E3F5','#8FA6CC')+avNiq('#121A2B','#1C2740'),
+()=>avBg('#CFEFEA','#6CC2B6')+`<path d="M50 14 C33 14 26 30 26 46 C26 60 20 78 12 104 L88 104 C80 78 74 60 74 46 C74 30 67 14 50 14Z" fill="#2E7FB8"/>${[0,1,2,3].map(i=>`<line x1="${40+i*6.7}" y1="36" x2="${40+i*6.7}" y2="50" stroke="#1F5F8E" stroke-width="1.4"/>`).join('')}<path d="M38 35 H62" stroke="#1F5F8E" stroke-width="1.6"/>`,
+()=>avBg('#FFF0D6','#F0C27B')+`${avBody('#6B4E9E')}<path d="M38 62 H62 V76 H38Z" fill="#8466BC"/><ellipse cx="50" cy="48" rx="13.5" ry="16.5" fill="${SK}"/><path d="M33 44 C31 24 69 24 67 44 C62 32 38 32 33 44Z" fill="#8466BC"/><circle cx="50" cy="24" r="7" fill="#6B4E9E"/>`,
+()=>avBg('#E4DBFF','#A996F0')+avHair('#4A2E22','#2B2F55')+`<path d="M50 20 C46 40 47 70 50 94" stroke="#3A2219" stroke-width="2" fill="none"/>`,
+()=>avBg('#D9F2E4','#7FCB9F')+avHij('#1F6B4A','#2A8A61')+`<path d="M28 86 L50 80 L72 86 L72 102 L50 97 L28 102Z" fill="#F5EBD4"/><path d="M50 80 V97" stroke="#C9A35C" stroke-width="1.5"/><path d="M28 86 L50 80 L72 86" stroke="#C9A35C" stroke-width="2" fill="none"/>`,
+()=>avBg('#1A3160','#06102A')+`<circle cx="80" cy="22" r="10" fill="#FFF1C4"/><circle cx="85" cy="19" r="8.5" fill="#132657"/><circle cx="24" cy="20" r="1.3" fill="#fff"/><circle cx="40" cy="12" r="1" fill="#fff"/>`+avHij('#2B4C8C','#2B4C8C',false),
+()=>avBg('#FFE7CC','#F5A96B')+`<path d="M8 84 H92 V92 H8Z" fill="#A4462E"/><path d="M8 84 H92" stroke="#E6C474" stroke-width="1.4" stroke-dasharray="3 3"/><path d="M22 84 C22 70 30 62 42 60 C54 58 66 62 74 72 C78 76 80 80 80 84Z" fill="#3B2A5C"/><circle cx="20" cy="79" r="6" fill="#3B2A5C"/>`,
+()=>avBg('#FFE3EA','#F7A3B8')+`<path d="M50 56 V92" stroke="#3E8E5A" stroke-width="3"/><path d="M50 76 C40 70 34 74 32 80 C40 82 46 80 50 76Z" fill="#4FA86C"/><path d="M50 70 C60 64 66 68 68 74 C60 76 54 74 50 70Z" fill="#4FA86C"/><circle cx="50" cy="40" r="17" fill="#D63E64"/><path d="M50 26 C58 30 60 40 50 46 C42 42 42 32 50 26Z" fill="#B82B50"/><path d="M38 38 C40 50 52 56 62 46" stroke="#F27C98" stroke-width="2.4" fill="none"/>`,
+// 11 beige hijab
+()=>avBg('#F6EBDD','#D9BFA0')+avHij('#B08A66','#C9A27C'),
+// 12 black hijab gold trim
+()=>avBg('#2A2F3D','#0E1118')+avHij('#15171E','#1D2029')+`<path d="M36 74 L64 74" stroke="#E6C474" stroke-width="2.5"/><circle cx="50" cy="74" r="3" fill="#E6C474"/>`,
+// 13 white hijab
+()=>avBg('#9CC3FF','#4F7FD6')+avHij('#F4F6FA','#E1E7F2'),
+// 14 polka hijab
+()=>avBg('#FFF4D6','#F3CF7A')+avHij('#E0523F','#E86E5D')+[[32,30],[44,22],[58,22],[68,32],[30,58],[70,58],[40,88],[60,90],[26,96],[74,96]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.2" fill="#FFF"/>`).join(''),
+// 15 hijab with glasses frames
+()=>avBg('#E2ECFF','#A8C1F0')+avHij('#3D4B7A','#4C5C92')+`<g fill="none" stroke="#14182A" stroke-width="2"><circle cx="44" cy="46" r="5"/><circle cx="56" cy="46" r="5"/><path d="M49 46 H51"/></g>`,
+// 16 hijab with laptop
+()=>avBg('#DDF1FF','#86C3F0')+avHij('#2C5D8F','#3A75AD')+`<path d="M26 82 H74 L70 100 H30Z" fill="#C9D3E3"/><rect x="30" y="66" width="40" height="18" rx="2" fill="#5E6B85"/><circle cx="50" cy="75" r="2.4" fill="#C9D3E3"/>`,
+// 17 sport: dumbbell
+()=>avBg('#E0FFF1','#6FD3A6')+avHij('#0F5E4A','#178A6B')+`<rect x="30" y="84" width="40" height="5" rx="2" fill="#2B2F3A"/><rect x="24" y="78" width="8" height="17" rx="2" fill="#2B2F3A"/><rect x="68" y="78" width="8" height="17" rx="2" fill="#2B2F3A"/>`,
+// 18 coffee
+()=>avBg('#F3E6D8','#C79E76')+avHij('#6B4A35','#82593F')+`<path d="M40 82 H58 V96 C58 100 54 102 49 102 C44 102 40 100 40 96Z" fill="#FFF"/><path d="M58 86 C64 86 64 94 58 94" fill="none" stroke="#FFF" stroke-width="3"/><path d="M45 74 C43 70 47 69 45 65 M51 74 C49 70 53 69 51 65" stroke="#fff" stroke-width="1.5" fill="none" opacity=".8"/>`,
+// 19 cat
+()=>avBg('#FFEFD9','#F2B880')+avHij('#5A3F8C','#6E52A8')+`<path d="M36 100 C34 88 40 80 50 80 C60 80 66 88 64 100Z" fill="#F08A3C"/><path d="M40 84 L38 74 L45 80Z M60 84 L62 74 L55 80Z" fill="#F08A3C"/>`,
+// 20 bouquet
+()=>avBg('#F0FFE8','#B5E39A')+avHij('#C25A7C','#D57594')+`<path d="M44 102 L50 84 L56 102Z" fill="#7BB661"/><circle cx="44" cy="80" r="5" fill="#FFD166"/><circle cx="50" cy="76" r="5" fill="#EF476F"/><circle cx="56" cy="80" r="5" fill="#FFFFFF"/><circle cx="50" cy="84" r="4" fill="#F78C6B"/>`,
+// 21 niqab navy gold band
+()=>avBg('#C9D8F2','#6C86B8')+avNiq('#0F2550','#16356E','#2A4C88')+`<path d="M27 34 C36 26 64 26 73 34" fill="none" stroke="#E6C474" stroke-width="2"/>`,
+// 22 niqab brown with crescent pin
+()=>avBg('#F2E4D4','#C7A27E')+avNiq('#4A3426','#5A4030','#6E5544')+`<circle cx="62" cy="72" r="4" fill="#E6C474"/><circle cx="63.5" cy="71" r="3.4" fill="#5A4030"/>`,
+// 23 blonde braid back
+()=>avBg('#E6F3FF','#9CC8F0')+`${avBody('#3D6FA8')}<path d="M50 18 C34 18 28 32 29 46 C30 56 36 62 44 64 L56 64 C64 62 70 56 71 46 C72 32 66 18 50 18Z" fill="#D9A85B"/>${[0,1,2,3,4].map(i=>`<ellipse cx="50" cy="${68+i*7}" rx="${5-i*.5}" ry="4" fill="#C9954A"/>`).join('')}`,
+// 24 bun back view
+()=>avBg('#FDE2E4','#F2A3B1')+`${avBody('#7A2E4A')}<circle cx="50" cy="20" r="9" fill="#1B1414"/><path d="M50 22 C34 22 29 34 30 48 C31 58 38 66 50 66 C62 66 69 58 70 48 C71 34 66 22 50 22Z" fill="#241A1A"/>`,
+// 25 side profile silhouette
+()=>avBg('#E8E0FF','#9C8CE0')+`<path d="M18 104 C20 86 30 76 44 74 L60 74 C74 78 84 88 86 104Z" fill="#2E2354"/><path d="M54 18 C38 18 30 30 30 46 C30 60 36 70 44 76 L62 76 C60 70 62 64 66 60 C70 58 70 54 68 52 C70 50 70 48 68 46 C70 42 66 38 66 34 C66 24 62 18 54 18Z" fill="#2E2354"/>`,
+// 26 tulip
+()=>avBg('#FFF3D6','#FFC76B')+`<path d="M50 58 V96" stroke="#2F8F5B" stroke-width="3"/><path d="M50 80 C38 72 30 76 28 86 C38 88 46 86 50 80Z" fill="#3FA66C"/><path d="M36 30 C36 50 42 60 50 60 C58 60 64 50 64 30 L57 38 L50 26 L43 38Z" fill="#E4405F"/>`,
+// 27 lantern
+()=>avBg('#1C2E5C','#0A1430')+`<path d="M50 14 V22" stroke="#E6C474" stroke-width="2.5"/><path d="M40 22 H60 L64 30 H36Z" fill="#E6C474"/><path d="M38 30 H62 L66 66 C66 74 58 80 50 80 C42 80 34 74 34 66Z" fill="#FFD98A"/><path d="M50 34 C58 44 58 60 50 74 C42 60 42 44 50 34Z" fill="none" stroke="#C08A2E" stroke-width="2"/><path d="M40 80 H60 L56 88 H44Z" fill="#E6C474"/>`,
+// 28 crescent & star
+()=>avBg('#14336E','#0A1A3E')+`<circle cx="46" cy="50" r="26" fill="#F4F8FF"/><circle cx="56" cy="44" r="22" fill="#11295C"/><path d="M70 36 l3 6 6.5 1 -4.8 4.5 1.2 6.5 -5.9 -3.1 -5.9 3.1 1.2 -6.5 -4.8 -4.5 6.5 -1z" fill="#E6C474"/>`,
+// 29 umbrella in rain
+()=>avBg('#D7E3F4','#8EA8CF')+`${[[20,10],[34,20],[78,14],[86,32],[14,40]].map(([x,y])=>`<path d="M${x} ${y} l-2 6" stroke="#5C7BB0" stroke-width="1.6"/>`).join('')}<path d="M18 34 C22 12 78 12 82 34 C76 30 70 30 66 34 C62 30 56 30 50 34 C44 30 38 30 34 34 C30 30 24 30 18 34Z" fill="#E4405F"/><path d="M50 34 V40" stroke="#333" stroke-width="2"/>`+avBody('#2E4A7C')+`<path d="M50 38 C36 38 30 48 30 58 C30 66 34 72 38 76 L62 76 C66 72 70 66 70 58 C70 48 64 38 50 38Z" fill="#26406E"/><ellipse cx="50" cy="60" rx="11" ry="13" fill="${SK}"/>`,
+// 30 headphones
+()=>avBg('#E1E4FF','#8F96F0')+avHij('#2D2A6E','#3B3790')+`<path d="M26 48 C26 24 74 24 74 48" fill="none" stroke="#111" stroke-width="4"/><rect x="21" y="44" width="9" height="15" rx="4" fill="#111"/><rect x="70" y="44" width="9" height="15" rx="4" fill="#111"/>`
 ];
-const AVN=[['Хиджаб','Hicab','Hijab'],['Брошь','Broş','Brooch'],['Никаб','Niqab','Niqab'],['Паранджа','Bürqə','Burqa'],['Тюрбан','Türban','Turban'],['Волосы','Saçlar','Hair'],['С Кораном','Quranla','With Quran'],['Полумесяц','Hilal','Crescent'],['Намаз','Namaz','Prayer'],['Роза','Qızılgül','Rose']];
+const AVN=[["Хиджаб", "Hicab", "Hijab"], ["Брошь", "Broş", "Brooch"], ["Никаб", "Niqab", "Niqab"], ["Паранджа", "Bürqə", "Burqa"], ["Тюрбан", "Türban", "Turban"], ["Волосы", "Saçlar", "Hair"], ["С Кораном", "Quranla", "With Quran"], ["Полумесяц", "Hilal", "Crescent"], ["Намаз", "Namaz", "Prayer"], ["Роза", "Qızılgül", "Rose"], ["Бежевый", "Bej", "Beige"], ["Золото", "Qızılı", "Gold"], ["Белый", "Ağ", "White"], ["Горошек", "Xallı", "Polka"], ["Очки", "Eynək", "Glasses"], ["Учёба", "Təhsil", "Study"], ["Спорт", "İdman", "Sport"], ["Кофе", "Qəhvə", "Coffee"], ["Кошка", "Pişik", "Cat"], ["Цветы", "Çiçəklər", "Flowers"], ["Синий никаб", "Göy niqab", "Navy niqab"], ["Никаб с луной", "Hilallı niqab", "Crescent niqab"], ["Коса", "Hörük", "Braid"], ["Пучок", "Topuz", "Bun"], ["Силуэт", "Siluet", "Silhouette"], ["Тюльпан", "Lalə", "Tulip"], ["Фонарь", "Fənər", "Lantern"], ["Луна и звезда", "Ay və ulduz", "Moon & star"], ["Зонт", "Çətir", "Umbrella"], ["Наушники", "Qulaqlıq", "Headphones"]];
 let avid=0;
 function avSvg(i){const id='av'+(avid++);return `<svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true">${AVA[i]().replace(/avg/g,id)}</svg>`}
 function avatar(){
@@ -577,7 +632,9 @@ function vHome(C){
   const dn=ids.filter(it=>satisfied(it,day.done[it.id])).length,all=dn===ids.length;
   let foot=all?t('dailyDone'):t('dailyNote');
   if(S.pray!=='all'&&activeFard(d).length<5){const left=7-(diffD(S.prayStart,d)%7);foot+=' '+t('newPrayer',left)}
-  h+=card(t('daily'),`${dn} / ${ids.length}`,`<div class="bar" style="margin-top:10px"><i style="width:${dn/ids.length*100}%"></i></div>${ids.map(it=>rowFor(it,d)).join('')}<p class="mut sm" style="margin:10px 2px 0">${foot}</p>`,'sheet');
+  const need=HMIN[S.rank]-(S.habits||[]).length;
+  if(need>0)h+=card(t('hMore',need),'',`<button class="btn" data-a="habits">${t('myH')}</button>`,'pen');
+  h+=card(t('daily'),`${dn} / ${ids.length}`,`<div class="bar" style="margin-top:10px"><i style="width:${dn/ids.length*100}%"></i></div>${ids.map(it=>rowFor(it,d)).join('')}<p class="mut sm" style="margin:10px 2px 0">${foot}</p><button class="chip" style="margin-top:10px" data-a="habits">${t('myH')} · ${t('hEdit')}</button>`,'sheet');
   const nx=RANKS[S.rank+1];
   if(nx)h+=card(`${t('nextRank')}: ${nx.l}`,t('r'+(S.rank+1)),reqList(nx,C)+(canPromote(C)?`<button class="btn" data-a="exam">${t('exam')}</button>`:''));
   const mx=Math.max(50,...Object.values(C.st));
@@ -591,7 +648,7 @@ function vQuests(C){
   for(const g of SEGS[seg]){
     if(g==='fast'){h+=card(t('g_fast'),esc(hijLabel(d)),fastRows(d));continue}
     if(g==='ach'){h+=card(t('g_ach'),'',`<p class="mut sm" style="margin:6px 0 2px">${t('achNote')}</p>`+Object.keys(ACH).map(id=>{const n=S.ach.filter(a=>a.id===id).length;return `<button class="row" data-a="ach" data-id="${id}"><span class="lb"><span>${L3(NM[id])}</span>${n?`<em>× ${n}</em>`:''}</span><span class="pt">+${fmt(ACH[id])}</span></button>`}).join('')+(S.ach.length?`<button class="btn ghost" data-a="achundo">${t('undo')}: ${L3(NM[S.ach[S.ach.length-1].id])}</button>`:''));continue}
-    if(g==='custom'){h+=card(t('g_custom'),'',(S.custom.length?S.custom.map(c=>rowFor(byId(c.id),d)+`<div class="pills" style="justify-content:flex-end;margin-top:6px"><button class="chip ${c.daily?'sel':''}" data-a="cdaily" data-id="${c.id}">${t('inDaily')}</button><button class="chip" data-a="cdel" data-id="${c.id}">${t('del')}</button></div>`).join(''):`<p class="mut sm" style="margin:6px 0 0">${t('noCustom')}</p>`)+newQuestForm());continue}
+    if(g==='custom'){h+=card(t('g_custom'),'',(S.custom.length?S.custom.map(c=>rowFor(byId(c.id),d)+`<div class="pills" style="justify-content:flex-end;margin-top:6px"><button class="chip" data-a="habits">${t('myH')}</button><button class="chip" data-a="cdel" data-id="${c.id}">${t('del')}</button></div>`).join(''):`<p class="mut sm" style="margin:6px 0 0">${t('noCustom')}</p>`)+newQuestForm());continue}
     const its=catalogue().filter(it=>it.g===g&&visible(it));
     if(!its.length)continue;
     let title=t('g_'+g),small='';
@@ -630,7 +687,7 @@ function vProfile(C){
   const w=S.w,wi=C.wi;
   let h=`<header style="display:flex;align-items:center;gap:14px"><div class="av" style="width:64px;height:64px;font-size:26px">${avatar()}</div><div><h1 class="h1 grad" style="font-size:28px">${esc(S.name||'—')}</h1><div class="mut" style="font-size:14px">${L3(MZ[S.madhab])} · ${t('rank')} ${RANKS[S.rank].l}</div></div></header>`;
   h+=S.gender==='m'?card(t('avatar'),'',`<div style="display:flex;gap:8px;flex-wrap:wrap"><label class="chip" style="display:inline-flex;align-items:center;cursor:pointer">${t('upPhoto')}<input id="ph" type="file" accept="image/*" hidden></label>${S.photo?`<button class="chip" data-a="delphoto">${t('delPhoto')}</button>`:''}</div>`)
-   :card(t('avaF'),t('avaNote'),`<div class="avs">${AVA.map((_,i)=>`<div><button class="${S.ava===i?'sel':''}" data-a="ava" data-v="${i}" aria-label="${L3(AVN[i])}">${avSvg(i)}</button><small>${L3(AVN[i])}</small></div>`).join('')}</div>${S.ava!=null?`<button class="chip" style="margin-top:12px" data-a="ava" data-v="-1">${t('noAva')}</button>`:''}`);
+   :card(t('avaF'),t('avaNote'),`<div class="avs">${AVA.slice(0,avMore?30:10).map((_,i)=>`<div><button class="${S.ava===i?'sel':''}" data-a="ava" data-v="${i}" aria-label="${L3(AVN[i])}">${avSvg(i)}</button><small>${L3(AVN[i])}</small></div>`).join('')}</div><button class="chip" style="margin-top:12px;margin-right:6px" data-a="avmore">${avMore?'▲ '+t('avLess'):'▼ '+t('avMore')}</button>${S.ava!=null?`<button class="chip" style="margin-top:12px" data-a="ava" data-v="-1">${t('noAva')}</button>`:''}`);
   h+=`<section class="card" style="padding:6px 16px">
   <div class="set"><span>${t('name')}</span><input id="pn" value="${esc(S.name)}" maxlength="40" aria-label="${t('name')}"></div>
   <div class="set" style="flex-wrap:wrap;padding:8px 0"><span>${t('lang')}</span><span class="pills">${[['az','AZ'],['ru','RU'],['en','EN']].map(x=>`<button class="chip ${S.lang===x[0]?'sel':''}" data-a="lang" data-v="${x[0]}">${x[1]}</button>`).join('')}</span></div>
@@ -670,7 +727,7 @@ function vProfile(C){
 function renderOb(){
   const ob=$('#ob');ob.hidden=false;
   rid=0;
-  const steps=obStep>0&&obStep<4?`<div class="steps">${[1,2,3].map(i=>`<i class="${i<=obStep?'on':''}"></i>`).join('')}</div>`:'';
+  const steps=obStep>0&&obStep<5?`<div class="steps">${[1,2,3,4].map(i=>`<i class="${i<=obStep?'on':''}"></i>`).join('')}</div>`:'';
   let body='',btn='';
   if(obStep===0){
     body=`<div style="margin-top:auto"></div><h1 class="big grad" style="white-space:pre-line">${t('ob0t')}</h1><p class="mut" style="font-size:16px;margin:12px 0 0">${t('ob0s')}</p>
@@ -689,11 +746,19 @@ function renderOb(){
     body=`<div style="margin-top:72px"></div><h1 class="h1 grad">${t('ob3t')}</h1><p class="mut" style="margin:8px 0 6px">${t('ob3s')}</p>
     ${Object.keys(MZ).map(k=>`<button class="row ${S.madhab===k?'on':''}" data-a="obm" data-v="${k}"><span class="lb"><span>${L3(MZ[k])}</span></span><span class="ck">${CK}</span></button>`).join('')}`;
     btn=t('next');
+  } else if(obStep===4){
+    if(!OBH)OBH={sel:S.habits||[],orig:[],lock:false};S.habits=OBH.sel;
+    const n=OBH.sel.length;
+    body=`<div style="margin-top:72px"></div><h1 class="h1 grad">${t('obHt')}</h1><p class="mut" style="margin:8px 0 4px">${t('obHs')}</p>
+    <p class="sm" style="margin:6px 0 0;padding:10px 12px;border-radius:14px;background:var(--card);border:1px solid var(--bd)">🔒 ${t('hLock')}</p>
+    <div class="sm" style="margin-top:10px;font-weight:600;color:${n<3?'var(--red)':'var(--acc)'}">${t('hSel',n)} · ${t('hMin',3)}</div>
+    ${hPicker(OBH.sel,[],false)}`;
+    btn=t('next');
   } else {
     body=`<div style="margin-top:auto;display:flex;justify-content:center">${ring(0,.03,170)}</div><h1 class="big grad" style="white-space:pre-line;margin-top:22px;text-align:center">${t('ob4t')}</h1><p class="mut" style="font-size:16px;margin:12px 0 0;text-align:center">${t('ob4s')}</p>`;
     btn=t('accept');
   }
-  ob.innerHTML=`<div class="glow"></div><div class="in"><div style="display:flex;justify-content:space-between;align-items:center;min-height:38px"><span class="brand">DARAJA</span>${obStep>0&&obStep<4?`<button class="chip" data-a="obback">${t('back')}</button>`:''}</div>${steps}${body}<div style="margin-top:auto;padding-top:24px"><button class="btn" data-a="obnext">${btn}</button></div></div>`;
+  ob.innerHTML=`<div class="glow"></div><div class="in"><div style="display:flex;justify-content:space-between;align-items:center;min-height:38px"><span class="brand">DARAJA</span>${obStep>0&&obStep<5?`<button class="chip" data-a="obback">${t('back')}</button>`:''}</div>${steps}${body}<div style="margin-top:auto;padding-top:24px"><button class="btn" data-a="obnext">${btn}</button></div></div>`;
 }
 
 /* ---------------- render ---------------- */
@@ -717,7 +782,7 @@ function render(){
 }
 function toast(msg){const el=document.createElement('div');el.textContent=msg;$('#toast').appendChild(el);setTimeout(()=>el.remove(),2600)}
 function sheet(html){const w=$('#sheetW');w.innerHTML=`<div class="sh" role="dialog"><div class="grab"></div>${html}</div>`;w.hidden=false}
-const closeSheet=()=>{const w=$('#sheetW');w.hidden=true;w.innerHTML=''};
+const closeSheet=()=>{HP=null;const w=$('#sheetW');w.hidden=true;w.innerHTML=''};
 const haptic=(k='light')=>{try{tg&&tg.HapticFeedback&&tg.HapticFeedback.impactOccurred(k)}catch(e){}};
 function showYesterday(){
   const d=pendingY,day=getDay(d);
@@ -746,12 +811,17 @@ document.addEventListener('click',e=>{
   if(a==='achok'){S.ach.push({id,d});closeSheet();haptic('heavy');toast(`+${fmt(ACH[id])} · ${L3(NM[id])}`);render();return}
   if(a==='achundo'){S.ach.pop();render();return}
   if(a==='close'){closeSheet();return}
+  if(a==='habits'){openHabits();return}
+  if(a==='hp'){const P=HP||OBH;if(!P)return;if(P.lock&&P.orig.includes(id))return;const i=P.sel.indexOf(id);if(i>=0)P.sel.splice(i,1);else P.sel.push(id);haptic();if(HP)drawHabits();else renderOb();return}
+  if(a==='hpsave'){if(HP.sel.length<HMIN[S.rank]){toast(t('hNeed',HMIN[S.rank]));return}
+    const removed=HP.orig.some(x=>!HP.sel.includes(x));S.habits=HP.sel.slice();if(removed||!S.hSet)S.hSet=today();HP=null;closeSheet();render();return}
   if(a==='cdaily'){const c=S.custom.find(x=>x.id===id);if(c)c.daily=!c.daily;render();return}
   if(a==='cdel'){S.custom=S.custom.filter(x=>x.id!==id);render();return}
   if(a==='lang'){S.lang=v;render();return}
   if(a==='gender'){S.gender=v;if(v==='f')delete S.photo;render();return}
   if(a==='ava'){S.ava=+v<0?null:+v;haptic();render();return}
   if(a==='cropok'){if(CR)cropSave();return}
+  if(a==='avmore'){avMore=!avMore;render();return}
   if(a==='delphoto'){delete S.photo;render();return}
   if(a==='hoff'){S.hOff=+v;render();return}
   if(a==='tghome'){try{tg.addToHomeScreen()}catch(err){}return}
@@ -768,8 +838,9 @@ document.addEventListener('click',e=>{
   if(a==='obback'){if(obStep===1)S.name=($('#obn')||{}).value||S.name;obStep=Math.max(0,obStep-1);renderOb();return}
   if(a==='obnext'){
     if(obStep===1){const n=($('#obn').value||'').trim();if(!n){$('#obn').focus();return}S.name=n}
-    if(obStep<4){obStep++;haptic();renderOb();$('#ob').scrollTo(0,0);return}
-    S.onboarded=true;S.created=today();S.prayStart=today();S.lastFinal=null;haptic('heavy');render();return}
+    if(obStep===4&&(S.habits||[]).length<3){toast(t('hNeed',3));return}
+    if(obStep<5){obStep++;haptic();renderOb();$('#ob').scrollTo(0,0);return}
+    S.onboarded=true;S.created=today();S.prayStart=today();S.lastFinal=null;S.hSet=today();OBH=null;haptic('heavy');render();return}
 });
 document.addEventListener('change',e=>{
   if(e.target.id==='ph'&&e.target.files&&e.target.files[0]){photoIn(e.target.files[0])}

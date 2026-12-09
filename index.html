@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0D2347">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="DARAJA">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
+<link rel="icon" type="image/png" href="icon-192.png?v=3">
+<title>DARAJA</title>
+<meta name="claude:search" content="A premium self-improvement app in deep navy blue with frosted glass cards. The user ticks off daily Islamic worship by madhab and healthy habits, earns points, climbs ranks from E to S over a year, keeps streaks and clears penalty quests. Russian, Azerbaijani and English; an RPG-style habit tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE premium everyday: calm, expensive, Apple-like, with a quiet game layer
+   IDEA a frosted-glass card system on deep navy, the rank ring as the jewel
+   PICTURE the hero card: thin glowing ring around the rank letter, level in large type
+   COLOUR deep navy ground, white ink, sky-blue accent, gold only for rank S; light mode is pale ice with a navy hero
+   TYPE Inter light/semibold, tight tracking
+   LAYOUT one column up to 520px, floating capsule tab bar; onboarding as full screens */
+:root{color-scheme:dark;
+--bgimg:radial-gradient(80% 40% at 15% 0%,rgba(90,150,255,.35),transparent 70%),linear-gradient(180deg,#173A70 0%,#0D2347 45%,#081631 100%);
+--ink:#F2F6FF;--mut:rgba(220,232,255,.70);--card:rgba(255,255,255,.09);--card2:rgba(255,255,255,.11);--bd:rgba(255,255,255,.16);
+--acc:#8CC0FF;--accG:linear-gradient(135deg,#A9D0FF,#3D7BFF);--title:linear-gradient(180deg,#FFFFFF,#CFE1FF);--track:rgba(255,255,255,.16);
+--tab:rgba(30,52,96,.62);--tabOn:#FFFFFF;--tabOnInk:#0D2347;--red:#FF9494;--redBg:rgba(255,110,110,.12);--ckBd:rgba(255,255,255,.34);
+--heroBg:rgba(255,255,255,.09);--heroInk:#F2F6FF;--heroMut:rgba(220,232,255,.70);
+--shBg:rgba(236,243,255,.95);--shInk:#0B1530;--shMut:#55617D;--shRow:#FFFFFF;--shBd:rgba(13,35,71,.08);--shCk:rgba(11,21,48,.24);--shAcc:#2F6BFF;--shTrack:rgba(13,35,71,.09);
+--inBg:rgba(255,255,255,.08);--shadow:0 20px 40px rgba(0,0,0,.22);--sheetBg:rgba(16,36,74,.97);--base:#0D2347}
+:root[data-theme=light]{color-scheme:light;
+--bgimg:radial-gradient(80% 40% at 100% 0%,rgba(120,170,255,.35),transparent 70%),radial-gradient(70% 40% at 0% 100%,rgba(150,190,255,.35),transparent 70%),linear-gradient(#EDF3FC,#EDF3FC);
+--ink:#0B1530;--mut:#56627F;--card:rgba(255,255,255,.80);--card2:rgba(255,255,255,.96);--bd:rgba(20,60,140,.09);
+--acc:#2F6BFF;--accG:linear-gradient(135deg,#5B9BFF,#2456E6);--title:linear-gradient(180deg,#0B1530,#1E3F8F);--track:rgba(20,60,140,.10);
+--tab:rgba(255,255,255,.88);--tabOn:#0B1530;--tabOnInk:#FFFFFF;--red:#D93A40;--redBg:rgba(229,72,77,.08);--ckBd:rgba(11,21,48,.24);
+--heroBg:linear-gradient(160deg,#16356E,#081631);--heroInk:#F3F6FF;--heroMut:rgba(226,234,255,.74);
+--shBg:rgba(255,255,255,.82);--shInk:#0B1530;--shMut:#56627F;--shRow:#FFFFFF;--shBd:rgba(20,60,140,.08);--shCk:rgba(11,21,48,.24);--shAcc:#2F6BFF;--shTrack:rgba(20,60,140,.10);
+--inBg:#FFFFFF;--shadow:0 12px 32px rgba(30,70,150,.10);--sheetBg:rgba(255,255,255,.97);--base:#EDF3FC}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]){color-scheme:light;
+--bgimg:radial-gradient(80% 40% at 100% 0%,rgba(120,170,255,.35),transparent 70%),radial-gradient(70% 40% at 0% 100%,rgba(150,190,255,.35),transparent 70%),linear-gradient(#EDF3FC,#EDF3FC);
+--ink:#0B1530;--mut:#56627F;--card:rgba(255,255,255,.80);--card2:rgba(255,255,255,.96);--bd:rgba(20,60,140,.09);
+--acc:#2F6BFF;--accG:linear-gradient(135deg,#5B9BFF,#2456E6);--title:linear-gradient(180deg,#0B1530,#1E3F8F);--track:rgba(20,60,140,.10);
+--tab:rgba(255,255,255,.88);--tabOn:#0B1530;--tabOnInk:#FFFFFF;--red:#D93A40;--redBg:rgba(229,72,77,.08);--ckBd:rgba(11,21,48,.24);
+--heroBg:linear-gradient(160deg,#16356E,#081631);--heroInk:#F3F6FF;--heroMut:rgba(226,234,255,.74);
+--shBg:rgba(255,255,255,.82);--shInk:#0B1530;--shMut:#56627F;--shRow:#FFFFFF;--shBd:rgba(20,60,140,.08);--shCk:rgba(11,21,48,.24);--shAcc:#2F6BFF;--shTrack:rgba(20,60,140,.10);
+--inBg:#FFFFFF;--shadow:0 12px 32px rgba(30,70,150,.10);--sheetBg:rgba(255,255,255,.97);--base:#EDF3FC}}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color:var(--ink);font:16px/1.45 Inter,-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;-webkit-tap-highlight-color:transparent;background:var(--base)}
+#bg{position:fixed;inset:0;z-index:-1;background:var(--bgimg)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-user-select:none;user-select:none}
+#app{max-width:520px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) calc(120px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px))}
+.mut{color:var(--mut)}
+.grad{background:var(--title);-webkit-background-clip:text;background-clip:text;color:transparent}
+.h1{margin:0;font-size:34px;font-weight:600;letter-spacing:-.03em;line-height:1.1}
+.h2{margin:0;font-size:17px;font-weight:600;letter-spacing:-.01em}
+.sm{font-size:13px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:26px;padding:16px;margin-top:12px;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:var(--shadow)}
+.hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.hd small{font-size:14px;color:var(--mut);white-space:nowrap}
+.row{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 14px;border-radius:16px;background:var(--card2);border:1px solid var(--bd);margin-top:8px;text-align:left}
+.ck{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;border:1.5px solid var(--ckBd)}
+.ck svg{opacity:0}
+.on .ck{background:var(--accG);border-color:transparent;box-shadow:0 0 14px rgba(61,123,255,.45);animation:tick .25s ease-out}
+.on .ck svg{opacity:1}
+.lb{flex:1;font-size:16px}
+.lb em{display:block;font-style:normal;font-size:13px;color:var(--mut)}
+.on .lb>span{color:var(--mut);text-decoration:line-through;text-decoration-color:var(--mut)}
+.pt{font-size:14px;font-weight:600;color:var(--acc);white-space:nowrap;text-align:right}
+.pt s{display:block;text-decoration:none;font-weight:500;font-size:12px;color:var(--red)}
+.cnt{display:flex;align-items:center;gap:6px}
+.cnt button{width:40px;height:40px;border-radius:50%;border:1px solid var(--bd);background:var(--inBg);font-size:20px;line-height:1}
+.cnt b{min-width:26px;text-align:center;font-weight:600}
+.bar{height:6px;border-radius:3px;background:var(--track);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:3px;background:var(--accG);transition:width .4s}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:0 14px;border-radius:999px;background:var(--card2);border:1px solid var(--bd);font-size:14px;white-space:nowrap}
+.pill.on{background:var(--tabOn);color:var(--tabOnInk);border-color:transparent;font-weight:600}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.seg{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:14px -18px 0;padding:0 18px 2px}
+.seg::-webkit-scrollbar{display:none}
+.seg .pill{flex:none}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border:0;border-radius:999px;background:var(--accG);color:#fff;font-size:17px;font-weight:600;margin-top:14px;box-shadow:0 10px 30px rgba(47,107,255,.35)}
+.btn.ghost{background:var(--card2);color:var(--ink);border:1px solid var(--bd);box-shadow:none;font-weight:500}
+.btn.red{background:var(--redBg);color:var(--red);border:1px solid var(--red);box-shadow:none}
+.hero{background:var(--heroBg);border:1px solid var(--bd);border-radius:28px;padding:18px;margin-top:16px;color:var(--heroInk);box-shadow:var(--shadow);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.hero .mut{color:var(--heroMut)}
+.hero .pill{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.16);color:var(--heroInk);padding:0 8px;font-size:13px}
+.htop{display:flex;gap:16px;align-items:center}
+.lv{font-size:30px;font-weight:600;letter-spacing:-.03em;line-height:1.15}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.sheet{background:var(--shBg);color:var(--shInk);border-color:var(--shBd)}
+.sheet .mut,.sheet .hd small,.sheet .lb em{color:var(--shMut)}
+.sheet .row{background:var(--shRow);border-color:var(--shBd)}
+.sheet .ck{border-color:var(--shCk)}
+.sheet .on .ck{border-color:transparent}
+.sheet .pt{color:var(--shAcc)}
+.sheet .on .lb>span{color:#8A94AB;text-decoration-color:#8A94AB}
+.sheet .bar{background:var(--shTrack)}
+.sheet .chip,.sheet .cnt button{background:#F2F6FD;border-color:var(--shBd);color:var(--shInk)}
+.sheet .chip.sel{background:var(--accG);color:#fff}
+.pen{background:var(--redBg);border-color:var(--red)}
+.pen .h2{color:var(--red)}
+.chip{min-height:38px;padding:0 12px;border-radius:999px;border:1px solid var(--bd);background:var(--inBg);font-size:14px;white-space:nowrap}
+.chip.sel{background:var(--accG);color:#fff;border-color:transparent;font-weight:600}
+.req{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:4px 0}
+.req.ok{color:var(--acc)}
+.st{display:grid;grid-template-columns:7em minmax(0,1fr) 3.6em;gap:10px;align-items:center;min-height:32px;font-size:15px}
+.st b{text-align:right;font-weight:600;font-size:14px}
+.rung{display:flex;align-items:center;gap:14px;min-height:56px;border-top:1px solid var(--bd)}
+.rung:first-child{border-top:0}
+.rl{width:30px;text-align:center;font-size:26px;font-weight:300}
+.set{display:flex;align-items:center;gap:12px;min-height:50px;border-top:1px solid var(--bd)}
+.set:first-child{border-top:0}
+.set>span:first-child{flex:1}
+.set select,.set input{border:0;background:none;font-size:16px;color:var(--mut);text-align:right;max-width:60%}
+.fld{display:grid;gap:4px;margin-top:10px;font-size:14px;color:var(--mut)}
+.fld input,.fld select{width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--bd);border-radius:14px;background:var(--inBg);font-size:16px;color:var(--ink)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.src{font-size:14px;color:var(--mut);padding-left:18px;margin:8px 0}
+.src li{margin-bottom:6px}
+.av{width:46px;height:46px;border:0;border-radius:50%;background:var(--accG);display:grid;place-items:center;color:#fff;font-weight:600;font-size:18px;flex:none}
+.tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(calc(100% - 36px),440px);height:64px;border-radius:32px;background:var(--tab);border:1px solid var(--bd);-webkit-backdrop-filter:blur(24px) saturate(150%);backdrop-filter:blur(24px) saturate(150%);display:flex;align-items:center;justify-content:space-between;padding:0 7px;z-index:5;box-shadow:0 12px 30px rgba(0,0,0,.28)}
+.tabbar[hidden]{display:none}
+.tb{height:50px;min-width:50px;border:0;border-radius:25px;display:flex;align-items:center;justify-content:center;gap:8px;background:none;color:var(--mut);padding:0 12px;font-size:15px;font-weight:600}
+.tb.on{background:var(--tabOn);color:var(--tabOnInk);padding:0 18px}
+.tb svg{width:22px;height:22px;flex:none}
+#ob{position:fixed;inset:0;z-index:30;overflow:auto;background:var(--base)}
+#ob::before{content:"";position:fixed;inset:0;background:var(--bgimg)}
+#ob[hidden]{display:none}
+#ob .glow{position:absolute;left:-30%;right:-30%;top:-160px;height:480px;background:radial-gradient(50% 50% at 50% 50%,rgba(90,150,255,.7),transparent 70%);pointer-events:none}
+#ob .in{position:relative;max-width:520px;min-height:100%;margin:0 auto;display:flex;flex-direction:column;padding:calc(22px + env(safe-area-inset-top,0px)) 18px calc(28px + env(safe-area-inset-bottom,0px))}
+#ob .on .lb,#ob .on .lb>span{color:var(--ink);text-decoration:none}
+.steps{display:flex;gap:6px;margin-top:14px}
+.steps i{flex:1;height:4px;border-radius:2px;background:var(--track)}
+.steps i.on{background:var(--acc)}
+.brand{font-weight:700;letter-spacing:.18em;font-size:15px}
+.big{font-size:44px;font-weight:300;letter-spacing:-.03em;line-height:1.05;margin:0}
+#sheetW{position:fixed;inset:0;z-index:40;background:rgba(3,8,20,.55);display:flex;align-items:flex-end;justify-content:center}
+#sheetW[hidden]{display:none}
+#sheetW .sh{width:100%;max-width:520px;max-height:88vh;overflow:auto;background:var(--sheetBg);-webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px);border:1px solid var(--bd);border-radius:28px 28px 0 0;padding:10px 18px calc(24px + env(safe-area-inset-bottom,0px));animation:up .3s ease-out}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--track);margin:0 auto 14px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(14px + env(safe-area-inset-top,0px));z-index:50;display:grid;gap:8px;width:min(92vw,420px);pointer-events:none}
+#toast div{background:var(--tabOn);color:var(--tabOnInk);border-radius:999px;padding:12px 18px;text-align:center;font-weight:600;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.25);animation:drop .3s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@keyframes drop{from{transform:translateY(-12px);opacity:0}to{transform:none;opacity:1}}
+@keyframes tick{0%{transform:scale(.8)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:360px){.lv{font-size:26px}.big{font-size:38px}}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<div id="app"><main id="view"></main></div>
+<nav class="tabbar" id="tabs" hidden></nav>
+<div id="ob" hidden></div>
+<div id="sheetW" hidden></div>
+<div id="toast"></div>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const dk=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const pd=s=>{const a=s.split('-').map(Number);return new Date(a[0],a[1]-1,a[2])};
+const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return dk(d)};
+const diffD=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const today=()=>dk(new Date());
+const fmt=n=>Math.round(n).toLocaleString('ru-RU');
+const tg=window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.initData!==undefined?window.Telegram.WebApp:null;
+
+/* ---------------- texts [ru, az, en] ---------------- */
+const T={
+tabHome:['Статус','Status','Status'],tabQ:['Задания','Tapşırıqlar','Quests'],tabR:['Ранги','Rütbələr','Ranks'],tabP:['Профиль','Profil','Profile'],
+salam:['Ас-саляму алейкум,','Əssəlamu aleykum,','Assalamu alaikum,'],
+level:['Уровень','Səviyyə','Level'],rank:['Ранг','Rütbə','Rank'],pts:['очков','xal','pts'],toLv:['до уровня','səviyyəyə qədər','to level'],
+streakP:['Серия','Seriya','Streak'],bonusP:['Бонус','Bonus','Bonus'],frzP:['Заморозка','Dondurma','Freeze'],
+daily:['Задание дня','Günün tapşırığı','Daily quest'],dailyDone:['Задание выполнено. Серия продолжается.','Tapşırıq yerinə yetirildi. Seriya davam edir.','Quest complete. Your streak continues.'],
+dailyNote:['Не выполнишь до конца дня — серия сгорит, если нет заморозки.','Gün bitənə qədər etməsən, dondurma yoxdursa seriya yanacaq.','Miss it by the end of the day and the streak burns unless you have a freeze.'],
+newPrayer:['Следующий намаз добавится в задание через {n} дн.','Növbəti namaz {n} gün sonra tapşırığa əlavə olunacaq.','The next prayer joins your quest in {n} days.'],
+pen:['Штрафное задание','Cəza tapşırığı','Penalty quest'],penNote:['Пока штраф не закрыт, бонус серии не действует.','Cəza bağlanana qədər seriya bonusu işləmir.','Until the penalty is cleared, the streak bonus is off.'],
+qadaBtn:['Возместил','Qəza etdim','Made up'],istPen:['100 истигфаров','100 istiğfar','100 × istighfar'],done:['Готово','Hazır','Done'],qadaW:['Каза','Qəza','Qada'],fastW:['пост','oruc','fast'],
+stats:['Характеристики','Xüsusiyyətlər','Stats'],iman:['Иман','İman','Iman'],body:['Тело','Bədən','Body'],mind:['Разум','Ağıl','Mind'],disc:['Дисциплина','İntizam','Discipline'],dunya:['Дунья','Dünya','Dunya'],
+nextRank:['Следующий ранг','Növbəti rütbə','Next rank'],exam:['Пройти экзамен на ранг','Rütbə imtahanından keç','Take the rank exam'],missPen:['пропуск −','buraxsan −','miss −'],
+s_ibadah:['Ибадат','İbadət','Worship'],s_fast:['Пост','Oruc','Fasting'],s_body:['Тело','Bədən','Body'],s_mind:['Разум','Ağıl','Mind'],s_dunya:['Дунья','Dünya','Dunya'],s_mine:['Мои','Mənim','Mine'],s_ach:['Достижения','Nailiyyətlər','Achievements'],
+g_fard:['Фард-намазы','Fərz namazlar','Fard prayers'],g_wajib:['Ваджиб','Vacib','Wajib'],g_sunnah:['Сунна-намазы','Sünnə namazlar','Sunnah prayers'],g_sunnahJ:['Нафилы','Nafilələr','Nafila prayers'],
+g_nafl:['Нафиль','Nafilə','Nafl'],g_quran:['Коран','Quran','Quran'],g_dhikr:['Зикр и благие дела','Zikr və xeyirli işlər','Dhikr and good deeds'],g_fast:['Пост сегодня','Bu günün orucu','Today\'s fast'],
+g_body:['Тело','Bədən','Body'],g_mind:['Разум','Ağıl','Mind'],g_dunya:['Работа и цели','İş və məqsədlər','Work and goals'],g_custom:['Мои задания','Mənim tapşırıqlarım','My quests'],
+g_ach:['Достижения на всю жизнь','Ömürlük nailiyyətlər','Lifetime achievements'],achNote:['Дают титул и очки опыта, но не идут в недельный рейтинг.','Titul və təcrübə xalı verir, həftəlik reytinqə düşmür.','Give a title and XP but do not count in the weekly rating.'],
+achConfirm:['Подтверди честно. Аллах видит.','Səmimi təsdiqlə. Allah görür.','Confirm honestly. Allah sees.'],yes:['Подтверждаю','Təsdiq edirəm','I confirm'],cancel:['Отмена','Ləğv et','Cancel'],undo:['Отменить последнее','Sonuncunu ləğv et','Undo last'],
+notActive:['ещё не в задании','hələ tapşırıqda deyil','not in your quest yet'],
+newQ:['Новое задание','Yeni tapşırıq','New quest'],qName:['Название','Ad','Name'],qStat:['Характеристика','Xüsusiyyət','Stat'],qDiff:['Сложность','Çətinlik','Difficulty'],
+d1:['Лёгкое +3','Asan +3','Easy +3'],d2:['Среднее +8','Orta +8','Medium +8'],d3:['Тяжёлое +15','Çətin +15','Hard +15'],d4:['Эпик +30','Epik +30','Epic +30'],
+inDaily:['В задание дня','Günün tapşırığına','In daily quest'],addBtn:['Добавить','Əlavə et','Add'],del:['Удалить','Sil','Delete'],noCustom:['Добавь свою цель: например, «учить английский 30 минут».','Öz məqsədini əlavə et: məsələn, «30 dəqiqə ingilis dili».','Add your own goal, for example "30 minutes of English".'],
+fastForbidden:['Сегодня поститься запрещено (праздник Ид).','Bu gün oruc tutmaq qadağandır (Bayram).','Fasting is forbidden today (Eid).'],
+fastForbiddenT:['Сегодня поститься запрещено (Ид или дни ташрика).','Bu gün oruc tutmaq qadağandır (Bayram və ya təşriq günləri).','Fasting is forbidden today (Eid or the days of tashriq).'],
+fastNoJ:['В джафаритском мазхабе пост в этот день не поощряется.','Cəfəri məzhəbində bu gün oruc təşviq olunmur.','In the Ja\'fari school fasting on this day is not encouraged.'],
+fastEx:['Уважительная причина','Üzrlü səbəb','Valid excuse'],fastExNote:['болезнь, путь, хайд — пост возмещается позже','xəstəlik, səfər, heyz — sonra qəza edilir','illness, travel, menses — made up later'],
+fastCap:['Лимит: 15 добровольных постов в месяц','Limit: ayda 15 könüllü oruc','Limit: 15 voluntary fasts a month'],
+f_ramadan:['Пост Рамадана (фард)','Ramazan orucu (fərz)','Ramadan fast (fard)'],f_arafa:['Пост дня Арафа','Ərəfə günü orucu','Fast of Arafah'],f_ashura:['Пост Ашуры','Aşura orucu','Fast of Ashura'],
+f_tasua:['Пост 9 Мухаррама','9 Məhərrəm orucu','Fast of 9 Muharram'],f_white:['Пост белых дней (13–15)','Ağ günlərin orucu (13–15)','Fast of the white days (13–15)'],
+f_shawwal:['Пост 6 дней Шавваля','Şəvvalın 6 günü orucu','Six days of Shawwal'],f_monthu:['Пост понедельника / четверга','Bazar ertəsi / cümə axşamı orucu','Monday / Thursday fast'],f_vol:['Добровольный пост','Könüllü oruc','Voluntary fast'],
+f_jthree:['Пост трёх дней месяца','Ayın üç günü orucu','Three days of the month fast'],f_rajab:['Пост в Раджаб / Шаабан','Rəcəb / Şaban orucu','Rajab / Sha\'ban fast'],
+r0:['Новичок','Başlanğıc','Novice'],r1:['Ученик','Şagird','Apprentice'],r2:['Стойкий','Möhkəm','Steadfast'],r3:['Воин','Döyüşçü','Warrior'],r4:['Мастер','Usta','Master'],r5:['Ихсан','İhsan','Ihsan'],
+rq_xp:['{n} очков','{n} xal','{n} pts'],rq_days:['{n} дней в приложении','Tətbiqdə {n} gün','{n} days in the app'],rq_streak:['Серия заданий {n} дней','{n} günlük tapşırıq seriyası','{n}-day quest streak'],
+rq_nomiss:['{n} дней подряд без пропуска фарда','{n} gün ardıcıl fərzi buraxmadan','{n} days in a row without missing fard'],rq_tah:['Ночной намаз {n} раз','{n} dəfə gecə namazı','Night prayer {n} times'],rq_khatm:['Хатм Корана {n} раз','{n} dəfə Quran xətmi','Complete the Quran {n} time(s)'],
+youAre:['ты здесь','sən buradasan','you are here'],minTime:['не быстрее чем за','ən tezi','no faster than'],
+tm1:['1 неделю','1 həftə','1 week'],tm2:['1 месяц','1 ay','1 month'],tm3:['3 месяца','3 ay','3 months'],tm4:['6 месяцев','6 ay','6 months'],tm5:['1 год','1 il','1 year'],start:['старт','başlanğıc','start'],
+daysLeft:['ещё {n} дн.','daha {n} gün','{n} more days'],
+rating:['Рейтинг недели','Həftənin reytinqi','Weekly rating'],ratingSoon:['Появится, когда подключим бота: очки за неделю, отсчёт с понедельника. Видны только ранг и очки, без списка поклонений, ради искренности.','Bot qoşulanda açılacaq: həftəlik xal, bazar ertəsindən sayılır. Yalnız rütbə və xal görünür, ibadətlərin siyahısı yox — ixlas üçün.','Arrives when we connect the bot: weekly points, reset every Monday. Only rank and points are shown, never the list of worship, for sincerity.'],
+titles:['Титулы','Titullar','Titles'],noTitles:['Первый титул: 30 дней без пропуска фарда.','İlk titul: 30 gün fərzi buraxmadan.','First title: 30 days without missing fard.'],
+t_hajj:['Хаджи','Hacı','Hajji'],t_umrah:['Совершивший умру','Ümrə edən','Umrah pilgrim'],t_khatm:['Читающий Коран','Quran oxuyan','Reader of the Quran'],t_tah:['Стоящий ночью','Gecə ibadətçisi','Night worshipper'],
+t_salah:['Хранитель намаза','Namazın keşikçisi','Guardian of prayer'],t_streak:['Несгибаемый','Sarsılmaz','Unbreakable'],t_weight:['Победивший себя','Özünə qalib gələn','Self-conqueror'],
+name:['Имя','Ad','Name'],lang:['Язык','Dil','Language'],gender:['Пол','Cins','Gender'],male:['Мужчина','Kişi','Male'],female:['Женщина','Qadın','Female'],madhab:['Мазхаб','Məzhəb','Madhab'],prayMode:['Намаз','Namaz','Prayer'],
+hOff:['Поправка календаря хиджры','Hicri təqvim düzəlişi','Hijri calendar adjustment'],hOffNote:['Если месяц начался на день раньше или позже.','Ay bir gün tez və ya gec başlayıbsa.','If the month began a day earlier or later.'],
+weight:['Цель по весу','Çəki məqsədi','Weight goal'],height:['Рост, см','Boy, sm','Height, cm'],curW:['Сейчас, кг','İndi, kq','Now, kg'],goalW:['Цель, кг','Məqsəd, kq','Goal, kg'],
+setGoal:['Поставить цель','Məqsəd qoy','Set goal'],newGoal:['Новая цель','Yeni məqsəd','New goal'],logW:['Записать','Yaz','Log'],
+wRule:['+100 очков за каждый килограмм к цели. Безопасный темп: похудение до 1 кг в неделю, набор до 0,5 кг. Быстрее — лишних очков нет.','Məqsədə doğru hər kq üçün +100 xal. Təhlükəsiz temp: həftədə 1 kq-a qədər arıqlama, 0,5 kq-a qədər kökəlmə. Daha sürətli — əlavə xal yoxdur.','+100 points per kilogram toward the goal. Safe pace: lose up to 1 kg a week, gain up to 0.5 kg. Faster earns nothing extra.'],
+wLow:['Цель ниже здорового веса (ИМТ 18,5). Выбери цель выше.','Məqsəd sağlam çəkidən aşağıdır (BKİ 18,5). Daha yuxarı seç.','Goal is below a healthy weight (BMI 18.5). Choose a higher one.'],
+wHigh:['Цель выше здорового веса (ИМТ 25). Выбери цель ниже.','Məqsəd sağlam çəkidən yuxarıdır (BKİ 25). Daha aşağı seç.','Goal is above a healthy weight (BMI 25). Choose a lower one.'],
+wFast:['Вес меняется быстрее безопасного темпа. Это вредно: ешь достаточно. Очки за лишнее не начисляются.','Çəki təhlükəsiz tempdən sürətli dəyişir. Bu zərərlidir: kifayət qədər ye. Artıq üçün xal verilmir.','Your weight is changing faster than the safe pace. That is harmful: eat enough. No points for the excess.'],
+wBad:['Проверь числа.','Rəqəmləri yoxla.','Check the numbers.'],kg:['кг','kq','kg'],earned:['заработано','qazanılıb','earned'],
+home:['Иконка на экране телефона','Telefon ekranında ikon','Icon on your phone screen'],homeTxt:['iPhone: открой ссылку в Safari → «Поделиться» → «На экран „Домой“».','iPhone: linki Safari-də aç → «Paylaş» → «Ana ekrana əlavə et».','iPhone: open the link in Safari → Share → Add to Home Screen.'],homeBtn:['Добавить на главный экран','Ana ekrana əlavə et','Add to home screen'],
+about:['Почему так устроено','Niyə belə qurulub','Why it works this way'],
+discl:['Очки — только инструмент дисциплины. Награда за поклонение — у Аллаха, и её не измерить очками. Списки по каждому мазхабу стоит показать знающему человеку.','Xallar yalnız intizam alətidir. İbadətin mükafatı Allahın yanındadır və xalla ölçülmür. Hər məzhəb üzrə siyahıları bilikli bir insana göstərmək yaxşıdır.','Points are only a discipline tool. The reward for worship is with Allah and cannot be measured in points. Have someone knowledgeable review the lists for each madhab.'],
+local:['Данные пока хранятся только на этом устройстве.','Məlumatlar hələlik yalnız bu cihazda saxlanılır.','For now, data is stored only on this device.'],
+reset:['Сбросить все данные','Bütün məlumatları sil','Reset all data'],resetQ:['Удалить весь прогресс? Это нельзя отменить.','Bütün irəliləyiş silinsin? Bu geri qaytarılmır.','Delete all progress? This cannot be undone.'],
+yTitle:['Отчёт за вчера','Dünənin hesabatı','Yesterday\'s report'],yTxt:['Отметь, что ты совершил вчера. Неотмеченное станет долгом (каза) и штрафом.','Dünən etdiklərini qeyd et. Qeyd olunmayan borc (qəza) və cəza olacaq.','Mark what you did yesterday. Anything unmarked becomes a debt (qada) and a penalty.'],confirm:['Подтвердить','Təsdiqlə','Confirm'],
+ob0t:['Поднимись\nот E до S','E-dən S-ə\nyüksəl','Rise\nfrom E to S'],ob0s:['Каждый день Система даёт задание: намаз, Коран, тело, разум, цели. Выполняй — и расти в ранге.','Sistem hər gün tapşırıq verir: namaz, Quran, bədən, ağıl, məqsədlər. Yerinə yetir və rütbədə yüksəl.','Every day the System gives you a quest: prayer, Quran, body, mind, goals. Complete it and rise in rank.'],
+begin:['Начать','Başla','Begin'],next:['Продолжить','Davam et','Continue'],back:['Назад','Geri','Back'],
+ob1t:['Как тебя зовут?','Adın nədir?','What is your name?'],ob2t:['Совершаешь ли ты намаз?','Namaz qılırsan?','Do you pray?'],ob3t:['Твой мазхаб','Məzhəbin','Your madhab'],
+ob2s:['Система подстроит задания под тебя.','Sistem tapşırıqları sənə uyğunlaşdıracaq.','The System adapts the quests to you.'],ob3s:['От него зависят сунна-намазы, витр и дни поста. Можно поменять в профиле.','Sünnə namazlar, vitr və oruc günləri ondan asılıdır. Profildə dəyişmək olar.','It sets the sunnah prayers, witr and fasting days. You can change it in your profile.'],
+p_all:['Да, все 5 каждый день','Bəli, hər gün 5 vaxt','Yes, all 5 every day'],p_some:['Иногда, не все','Bəzən, hamısını yox','Sometimes, not all'],p_none:['Пока нет, хочу начать','Hələ yox, başlamaq istəyirəm','Not yet, I want to start'],
+p_someN:['Начнём с 3 намазов, каждую неделю +1.','3 namazla başlayırıq, hər həftə +1.','We start with 3 prayers, +1 each week.'],p_noneN:['Начнём с одного намаза, каждую неделю +1. Все пять — фард, Система поможет дойти до них.','Bir namazla başlayırıq, hər həftə +1. Beşi də fərzdir, Sistem çatmağa kömək edəcək.','We start with one prayer, +1 each week. All five are fard; the System helps you get there.'],
+ob4t:['Система\nактивирована','Sistem\naktivləşdi','System\nactivated'],ob4s:['Ты стал Игроком. Ранг E. Самый быстрый путь до S — один год.','Sən Oyunçu oldun. Rütbə E. S-ə ən sürətli yol — bir il.','You are now a Player. Rank E. The fastest path to S is one year.'],accept:['Принять','Qəbul et','Accept'],
+lvUp:['Уровень повышен','Səviyyə yüksəldi','Level up'],rankUp:['Повышение ранга','Rütbə yüksəldi','Rank up'],
+};
+const MZ={hanafi:['Ханафитский','Hənəfi','Hanafi'],shafii:['Шафиитский','Şafii','Shafi\'i'],maliki:['Маликитский','Maliki','Maliki'],hanbali:['Ханбалитский','Hənbəli','Hanbali'],jafari:['Джафаритский','Cəfəri','Ja\'fari']};
+const NM={
+fajr:['Фаджр','Sübh','Fajr'],dhuhr:['Зухр','Zöhr','Dhuhr'],asr:['Аср','Əsr','Asr'],maghrib:['Магриб','Şam','Maghrib'],isha:['Иша','Xiftən','Isha'],
+jamaat:['Намазов в джамаате','Camaatla namaz','Prayers in congregation'],witr:['Витр','Vitr','Witr'],shafwitr:['Шафъ и витр','Şəf və vitr','Shaf\' and witr'],
+s_fajr:['2 ракаата перед Фаджром','Sübhdən əvvəl 2 rükət','2 before Fajr'],s_dhuhr_b4:['4 ракаата перед Зухром','Zöhrdən əvvəl 4 rükət','4 before Dhuhr'],s_dhuhr_b2:['2 ракаата перед Зухром','Zöhrdən əvvəl 2 rükət','2 before Dhuhr'],
+s_dhuhr_a:['2 ракаата после Зухра','Zöhrdən sonra 2 rükət','2 after Dhuhr'],s_maghrib:['2 ракаата после Магриба','Şamdan sonra 2 rükət','2 after Maghrib'],s_isha:['2 ракаата после Иши','Xiftəndən sonra 2 rükət','2 after Isha'],
+s_asr:['4 ракаата перед Асром','Əsrdən əvvəl 4 rükət','4 before Asr'],
+m_fajr:['Рагиба фаджра (2 ракаата)','Sübhün rağibəsi (2 rükət)','Raghiba of Fajr (2)'],m_dhuhr_b:['Нафиль до Зухра','Zöhrdən əvvəl nafilə','Nafl before Dhuhr'],m_dhuhr_a:['Нафиль после Зухра','Zöhrdən sonra nafilə','Nafl after Dhuhr'],
+m_maghrib:['Нафиль после Магриба','Şamdan sonra nafilə','Nafl after Maghrib'],m_isha:['Нафиль после Иши','Xiftəndən sonra nafilə','Nafl after Isha'],
+j_fajr:['Нафила Фаджра (2 ракаата)','Sübh nafiləsi (2 rükət)','Fajr nafila (2)'],j_dhuhr:['Нафила Зухра (8 ракаатов)','Zöhr nafiləsi (8 rükət)','Dhuhr nafila (8)'],j_asr:['Нафила Асра (8 ракаатов)','Əsr nafiləsi (8 rükət)','Asr nafila (8)'],
+j_maghrib:['Нафила Магриба (4 ракаата)','Şam nafiləsi (4 rükət)','Maghrib nafila (4)'],j_isha:['Ватира (2 ракаата после Иши)','Vətirə (xiftəndən sonra 2 rükət)','Watira (2 after Isha)'],j_layl:['Ночной намаз (11 ракаатов)','Gecə namazı (11 rükət)','Night prayer (11)'],
+duha:['Духа','Zühə (Duha)','Duha'],tahajjud:['Тахаджуд','Təhəccüd','Tahajjud'],quran:['Чтение Корана','Quran oxumaq','Reading the Quran'],
+adh_m:['Утренние азкары','Səhər zikrləri','Morning adhkar'],adh_e:['Вечерние азкары','Axşam zikrləri','Evening adhkar'],istighfar:['Истигфар','İstiğfar','Istighfar'],
+salawat:['Салават 100 раз','100 salavat','100 × salawat'],ilm:['Изучение религии, 20 мин','Dini elm, 20 dəq','Religious study, 20 min'],sadaqa:['Садака (любая сумма)','Sədəqə (istənilən məbləğ)','Sadaqa (any amount)'],parents:['Добро родителям','Valideynlərə yaxşılıq','Kindness to parents'],
+water:['Вода 2 литра','2 litr su','2 litres of water'],sleep:['Сон 7–9 часов','7–9 saat yuxu','Sleep 7–9 hours'],early:['Лёг спать до 23:00','23:00-dan əvvəl yatdım','In bed before 23:00'],
+steps:['Шаги','Addım','Steps'],workout:['Тренировка, минут','Məşq, dəqiqə','Workout, minutes'],cold:['Холодный душ','Soyuq duş','Cold shower'],nosugar:['День без сахара','Şəkərsiz gün','No-sugar day'],
+read:['Чтение книги, 20 мин','Kitab, 20 dəq','Reading, 20 min'],noshorts:['День без коротких видео','Qısa videosuz gün','No short-video day'],
+deep:['Глубокая работа или учёба, 2 ч','Dərin iş və ya dərs, 2 saat','Deep work or study, 2 h'],skill:['Новый навык, 1 ч','Yeni bacarıq, 1 saat','New skill, 1 h'],budget:['Записал расходы','Xərcləri yazdım','Logged expenses'],
+hajj:['Хадж','Həcc','Hajj'],umrah:['Умра','Ümrə','Umrah'],khatm:['Хатм Корана','Quranı xətm','Completed the Quran'],
+surah_s:['Выучил короткую суру (до 10 аятов)','Qısa surə əzbərlədim (10 ayəyədək)','Memorized a short surah (up to 10 ayahs)'],surah_m:['Выучил суру средней длины','Orta surə əzbərlədim','Memorized a medium surah'],surah_l:['Выучил длинную суру (100+ аятов)','Uzun surə əzbərlədim (100+ ayə)','Memorized a long surah (100+ ayahs)'],
+};
+const NOTE={cold:['не при болезнях сердца','ürək xəstəliyində yox','not with heart conditions'],quran:['любой объём: страница или 5 минут — главное постоянство','istənilən həcm: bir səhifə və ya 5 dəqiqə — əsas olan davamlılıqdır','any amount, a page or 5 minutes: consistency is what counts'],jamaat:['+3 за каждый, до 5','hər biri +3, 5-ə qədər','+3 each, up to 5'],
+witrH:['ваджиб в ханафитском мазхабе','Hənəfi məzhəbində vacib','wajib in the Hanafi school'],witrS:['сунна муаккада','müəkkəd sünnə','sunnah mu\'akkadah'],sasr:['желательная сунна','müstəhəb sünnə','optional sunnah']};
+
+/* ---------------- state ---------------- */
+const KEY='daraja_v1';
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+function fresh(){
+  const u=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user;
+  const lc=((u&&u.language_code)||navigator.language||'ru').toLowerCase();
+  return {v:2,lang:lc.startsWith('az')?'az':lc.startsWith('en')?'en':'ru',name:(u&&u.first_name)||'',gender:'m',madhab:'hanafi',pray:'all',prayStart:today(),created:today(),rank:0,days:{},streak:0,bestStreak:0,freezes:0,noMiss:0,bestNoMiss:0,qada:[],penIst:0,qadaPts:0,ach:[],custom:[],w:null,hOff:0,lastFinal:null,onboarded:false};
+}
+let S=load()||fresh();
+if(!S.madhab){S.madhab='hanafi';S.pray='all';S.prayStart=S.created||today();S.v=2}
+let tab='home',seg='ibadah',obStep=0;
+const li=()=>({ru:0,az:1,en:2}[S.lang]||0);
+const t=(k,n)=>{const a=T[k];if(!a)return k;const v=a[li()]??a[0];return n===undefined?v:v.replace('{n}',fmt(n))};
+const L3=a=>a[li()]??a[0];
+
+/* ---------------- catalogue by madhab ---------------- */
+const FARD=['fajr','dhuhr','asr','maghrib','isha'];
+const COMMON=[
+{id:'quran',g:'quran',s:'iman',p:8,note:'quran'},
+{id:'adh_m',g:'dhikr',s:'iman',p:4},{id:'adh_e',g:'dhikr',s:'iman',p:4},{id:'istighfar',g:'dhikr',s:'iman',t:'tier',tiers:[[100,5],[1000,30]]},
+{id:'salawat',g:'dhikr',s:'iman',p:5},{id:'ilm',g:'dhikr',s:'mind',p:10},{id:'sadaqa',g:'dhikr',s:'iman',p:10},{id:'parents',g:'dhikr',s:'iman',p:10},
+{id:'water',g:'body',s:'body',p:2},{id:'sleep',g:'body',s:'body',p:5},{id:'early',g:'body',s:'body',p:3},{id:'steps',g:'body',s:'body',t:'tier',tiers:[[8000,3],[12000,6]]},
+{id:'workout',g:'body',s:'body',t:'tier',tiers:[[30,10],[60,15]]},{id:'cold',g:'body',s:'body',p:5,note:'cold'},{id:'nosugar',g:'body',s:'body',p:5},
+{id:'read',g:'mind',s:'mind',p:8},{id:'noshorts',g:'mind',s:'mind',p:10},
+{id:'deep',g:'dunya',s:'dunya',p:15},{id:'skill',g:'dunya',s:'dunya',p:10},{id:'budget',g:'dunya',s:'dunya',p:3}];
+let CAT=null,CATK='';
+function catalogue(){
+  const key=S.madhab+'|'+S.custom.map(c=>c.id+c.p+c.s).join();
+  if(CAT&&CATK===key)return CAT;
+  const M=S.madhab,J=M==='jafari',ML=M==='maliki',H=M==='hanafi';
+  const it=[{id:'fajr',g:'fard',s:'iman',p:5,pen:15},{id:'dhuhr',g:'fard',s:'iman',p:3,pen:15},{id:'asr',g:'fard',s:'iman',p:3,pen:15},{id:'maghrib',g:'fard',s:'iman',p:3,pen:15},{id:'isha',g:'fard',s:'iman',p:3,pen:15},
+    {id:'jamaat',g:'fard',s:'iman',p:3,t:'count',max:5,men:1,note:'jamaat'}];
+  if(H)it.push({id:'witr',g:'wajib',s:'iman',p:4,pen:5,note:'witrH'});
+  else if(!J)it.push({id:'witr',g:'sunnah',s:'iman',p:4,nk:ML?'shafwitr':'witr',note:'witrS'});
+  if(!J){
+    it.push({id:'s_fajr',g:'sunnah',s:'iman',p:3,nk:ML?'m_fajr':'s_fajr'},
+      {id:'s_dhuhr_b',g:'sunnah',s:'iman',p:2,nk:H?'s_dhuhr_b4':ML?'m_dhuhr_b':'s_dhuhr_b2'},
+      {id:'s_dhuhr_a',g:'sunnah',s:'iman',p:2,nk:ML?'m_dhuhr_a':'s_dhuhr_a'},
+      {id:'s_asr',g:'sunnah',s:'iman',p:2,note:'sasr'},
+      {id:'s_maghrib',g:'sunnah',s:'iman',p:2,nk:ML?'m_maghrib':'s_maghrib'},
+      {id:'s_isha',g:'sunnah',s:'iman',p:2,nk:ML?'m_isha':'s_isha'},
+      {id:'duha',g:'nafl',s:'iman',p:5},{id:'tahajjud',g:'nafl',s:'iman',p:15});
+  } else {
+    it.push({id:'j_fajr',g:'sunnah',s:'iman',p:3},{id:'j_dhuhr',g:'sunnah',s:'iman',p:4},{id:'j_asr',g:'sunnah',s:'iman',p:4},{id:'j_maghrib',g:'sunnah',s:'iman',p:3},{id:'j_isha',g:'sunnah',s:'iman',p:2},{id:'j_layl',g:'nafl',s:'iman',p:15});
+  }
+  CAT=it.concat(COMMON,S.custom.map(c=>({id:c.id,g:'custom',s:c.s,p:c.p,custom:1})));CATK=key;return CAT;
+}
+const byId=id=>catalogue().find(x=>x.id===id);
+const nm=id=>{const it=byId(id);if(it&&it.custom){const c=S.custom.find(x=>x.id===id);return c?esc(c.name):''}const k=(it&&it.nk)||id;return L3(NM[k]||[k])};
+const ACH={hajj:5000,umrah:1500,khatm:500,surah_s:20,surah_m:80,surah_l:300};
+function dailyIds(rank,d){
+  const M=S.madhab,J=M==='jafari';
+  const lv=[activeFard(d||today()).concat(['water','sleep']),
+    J?['j_fajr','quran']:['witr','s_fajr','quran'],
+    ['adh_m','steps','read'],
+    (J?['j_maghrib','j_isha']:M==='maliki'?['s_dhuhr_b','s_maghrib']:['s_dhuhr_b','s_dhuhr_a','s_maghrib','s_isha']).concat(['adh_e','workout']),
+    ['istighfar','ilm'],
+    J?['j_dhuhr']:['duha']];
+  return lv.slice(0,rank+1).flat().concat(S.custom.filter(c=>c.daily).map(c=>c.id));
+}
+const ORD={none:['maghrib','isha','dhuhr','asr','fajr'],some:['dhuhr','maghrib','isha','asr','fajr']};
+function activeFard(d){
+  if(S.pray==='all')return FARD.slice();
+  const w=Math.max(0,Math.floor(diffD(S.prayStart,d)/7));
+  const n=(S.pray==='none'?1:3)+w;
+  if(n>=5)return FARD.slice();
+  const set=new Set(ORD[S.pray].slice(0,n));return FARD.filter(f=>set.has(f));
+}
+const RANKS=[
+{l:'E',x:0,days:0,c:'#B8C4D6',tm:'start',req:[]},
+{l:'D',x:800,days:7,c:'#6CC7E8',tm:'tm1',req:[['streak',7]]},
+{l:'C',x:3500,days:30,c:'#5B9BFF',tm:'tm2',req:[['nomiss',30]]},
+{l:'B',x:14000,days:90,c:'#8A96FF',tm:'tm3',req:[['streak',60],['tah',10]]},
+{l:'A',x:30000,days:180,c:'#B6A2FF',tm:'tm4',req:[['nomiss',150],['khatm',1]]},
+{l:'S',x:60000,days:365,c:'#F5C86B',tm:'tm5',req:[['nomiss',300],['tah',60],['streak',100]]}];
+
+/* ---------------- hijri & fasting ---------------- */
+let HF=null;try{HF=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric'})}catch(e){}
+const hcache={};
+function hij(d){
+  const key=d+'|'+(S.hOff||0);if(key in hcache)return hcache[key];
+  let r=null;
+  if(HF){try{const dt=pd(d);dt.setDate(dt.getDate()+(S.hOff||0));const p=HF.formatToParts(dt);const g=ty=>parseInt((p.find(x=>x.type===ty)||{}).value);r={d:g('day'),m:g('month'),y:g('year')||g('relatedYear')};if(!r.d||!r.m)r=null}catch(e){r=null}}
+  return hcache[key]=r;
+}
+function hijLabel(d){try{const dt=pd(d);dt.setDate(dt.getDate()+(S.hOff||0));return new Intl.DateTimeFormat(S.lang+'-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(dt)}catch(e){return ''}}
+function fastInfo(d){
+  const h=hij(d),wd=pd(d).getDay(),J=S.madhab==='jafari';
+  if(!h)return {k:'vol',p:20};
+  if(h.m===9)return {k:'ramadan',p:10,pen:50};
+  if(J){if((h.m===10&&h.d===1)||(h.m===12&&h.d===10))return {k:'forbidden',p:0}}
+  else if((h.m===10&&h.d===1)||(h.m===12&&h.d>=10&&h.d<=13))return {k:'forbiddenT',p:0};
+  let k='vol',p=20;
+  if(h.m===12&&h.d===9){k='arafa';p=60}
+  else if(h.m===1&&(h.d===10||h.d===9)){if(J)return {k:'nofast',p:0};k=h.d===10?'ashura':'tasua';p=h.d===10?40:30}
+  else if(h.d>=13&&h.d<=15){k='white';p=30}
+  else if(J&&((h.d<=7&&wd===4)||(h.d>=11&&h.d<=17&&wd===3)||(h.d>=23&&wd===4))){k='jthree';p=30}
+  else if(J&&(h.m===7||h.m===8)){k='rajab';p=25}
+  else if(!J&&h.m===10){k='shawwal';p=30}
+  else if(!J&&(wd===1||wd===4)){k='monthu';p=30}
+  let n=0;
+  for(const x in S.days){if(x!==d&&S.days[x].done.fast){const hx=hij(x);if(hx&&hx.m===h.m&&hx.y===h.y)n++}}
+  if(k==='shawwal'&&n>=6){k='vol';p=20}
+  if(n>=15)return {k,p:0,cap:true};
+  return {k,p};
+}
+
+/* ---------------- points ---------------- */
+function rawPts(it,v){
+  if(!v)return 0;
+  if(it.t==='count')return Math.min(+v||0,it.max)*it.p;
+  if(it.t==='tier'){const tr=it.tiers.find(x=>x[0]===v);return tr?tr[1]:0}
+  return it.p;
+}
+function satisfied(it,v){if(!it)return true;if(it.t==='count')return (+v||0)>=1;if(it.t==='tier')return (+v||0)>=it.tiers[0][0];return !!v}
+const penaltyActive=()=>S.qada.length>0||S.penIst>0;
+const multFor=s=>s>=66?1.5:s>=30?1.25:s>=7?1.1:1;
+const curMult=()=>penaltyActive()?1:multFor(S.streak);
+function getDay(d){if(!S.days[d])S.days[d]={done:{},mult:curMult()};return S.days[d]}
+function dayEarn(d){
+  const day=S.days[d],m=day.mult||1,st={iman:0,body:0,mind:0,dunya:0};let pts=0;
+  for(const it of catalogue()){const r=rawPts(it,day.done[it.id]);if(r>0){const v=Math.round(r*m);pts+=v;st[it.s]=(st[it.s]||0)+v}}
+  if(day.done.fast){const fi=fastInfo(d);if(fi.p>0){const v=Math.round(fi.p*m);pts+=v;st.iman+=v}}
+  pts+=day.pen||0;
+  return {pts,st};
+}
+function wInfo(){
+  const w=S.w;if(!w)return null;
+  const cur=w.log.length?w.log[w.log.length-1][1]:w.start;
+  const loss=w.goal<w.start,total=Math.abs(w.goal-w.start),prog=loss?w.start-cur:cur-w.start;
+  const weeks=Math.max(0,diffD(w.sd,today())/7);
+  const allowed=loss?weeks+1:weeks*0.5+0.5;
+  const cred=Math.max(0,Math.floor(Math.min(prog,allowed,total)+1e-9));
+  if(cred>(w.max||0))w.max=cred;
+  let fast=false;
+  const old=w.log.slice().reverse().find(e=>diffD(e[0],today())>=7);
+  if(old){const wk=diffD(old[0],today())/7;const rate=(loss?old[1]-cur:cur-old[1])/wk;fast=rate>(loss?1:0.5)+0.05}
+  return {cur,loss,total,prog:Math.max(0,prog),pts:(w.banked||0)+(w.max||0)*100,fast,reached:total>0&&prog>=total-0.05};
+}
+function calc(){
+  let xp=0,tah=0,ok=0;const st={iman:0,body:0,mind:0,disc:0,dunya:0};
+  for(const d in S.days){const r=dayEarn(d);xp+=r.pts;for(const k in r.st)st[k]+=r.st[k];const dn=S.days[d].done;if(dn.tahajjud||dn.j_layl)tah++;if(S.days[d].ok)ok++}
+  for(const a of S.ach){xp+=ACH[a.id]||0;st.iman+=ACH[a.id]||0}
+  const wi=wInfo();if(wi){xp+=wi.pts;st.body+=wi.pts}
+  xp+=S.qadaPts||0;
+  st.disc=ok*10+S.bestNoMiss*2+S.bestStreak*3;
+  const cnt=id=>S.ach.filter(a=>a.id===id).length;
+  return {xp:Math.max(0,xp),st,tah,khatm:cnt('khatm'),hajj:cnt('hajj'),umrah:cnt('umrah'),wi,daysIn:diffD(S.created,today())+1};
+}
+const lvlOf=xp=>{let n=1;while(25*(n+1)*n<=xp)n++;return n};
+const lvNeed=n=>25*n*(n-1);
+const reqVal=(k,C)=>k==='streak'?S.bestStreak:k==='nomiss'?S.bestNoMiss:k==='tah'?C.tah:k==='khatm'?C.khatm:k==='days'?C.daysIn:C.xp;
+const reqRows=R=>[['xp',R.x],['days',R.days]].concat(R.req);
+function canPromote(C){const n=RANKS[S.rank+1];return !!n&&reqRows(n).every(r=>reqVal(r[0],C)>=r[1])}
+
+/* ---------------- day closing ---------------- */
+function finalizeDay(d,extra){
+  const day=getDay(d);
+  if(extra)Object.assign(day.done,extra);
+  const has=Object.keys(day.done).some(k=>day.done[k]);
+  const missed=[];let pen=0;
+  if(has){
+    for(const id of activeFard(d))if(!day.done[id]){pen-=15;missed.push(id)}
+    if(S.madhab==='hanafi'&&S.rank>=1&&!day.done.witr){pen-=5;missed.push('witr')}
+    const fi=fastInfo(d);
+    if(fi.k==='ramadan'&&!day.done.fast&&!day.done.fastEx){pen-=50;missed.push('fast')}
+  }
+  day.pen=pen;
+  missed.forEach(k=>S.qada.push({d,k}));
+  if(missed.length)S.penIst+=100;
+  day.ok=has&&dailyIds(S.rank,d).every(id=>{const it=byId(id);return !it||(it.men&&S.gender!=='m')||satisfied(it,day.done[id])});
+  if(day.ok){S.streak++;if(S.streak%7===0&&S.freezes<2)S.freezes++}
+  else if(S.streak>0&&S.freezes>0){S.freezes--;day.frozen=true}
+  else S.streak=0;
+  S.bestStreak=Math.max(S.bestStreak,S.streak);
+  if(has&&!missed.some(k=>FARD.includes(k)))S.noMiss++;else S.noMiss=0;
+  S.bestNoMiss=Math.max(S.bestNoMiss,S.noMiss);
+  day.final=true;S.lastFinal=d;
+}
+let pendingY=null;
+function catchUp(){
+  if(!S.onboarded)return;
+  const td=today(),y=addD(td,-1);
+  let d=S.lastFinal?addD(S.lastFinal,1):S.created;
+  while(d<td){if(d===y){pendingY=d;break}finalizeDay(d);d=addD(d,1)}
+  save();
+}
+
+/* ---------------- ui pieces ---------------- */
+const CK='<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+let rid=0;
+function ring(r,pct,size){
+  const R=RANKS[r],rad=size/2-6,c=2*Math.PI*rad,id='g'+(rid++);
+  pct=Math.max(0,Math.min(1,pct||0));
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="${t('rank')} ${R.l}" style="flex:none"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E3EEFF"/><stop offset="1" stop-color="${R.c}"/></linearGradient><linearGradient id="${id}t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="${r===5?'#F5C86B':'#A9CCFF'}"/></linearGradient></defs><circle cx="${size/2}" cy="${size/2}" r="${rad}" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="6"/><circle cx="${size/2}" cy="${size/2}" r="${rad}" fill="none" stroke="url(#${id})" stroke-width="6" stroke-linecap="round" stroke-dasharray="${(c*pct).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 ${size/2} ${size/2})"/><text x="50%" y="${(size/2+size*0.155).toFixed(1)}" text-anchor="middle" font-family="Inter,sans-serif" font-weight="300" font-size="${(size*0.44).toFixed(1)}" fill="url(#${id}t)">${R.l}</text></svg>`;
+}
+const visible=it=>!(it.men&&S.gender!=='m');
+function rowFor(it,d){
+  const day=getDay(d),v=day.done[it.id];
+  const act=!FARD.includes(it.id)||activeFard(d).includes(it.id);
+  const penOn=act&&it.pen&&!(it.id==='witr'&&S.rank<1);
+  let note=it.note?L3(NOTE[it.note]):'';
+  if(!act)note=t('notActive');
+  const em=note?`<em>${note}</em>`:'';
+  if(it.t==='count')return `<div class="row ${v?'on':''}"><span class="lb"><span>${nm(it.id)}</span>${em}</span><span class="cnt"><button data-a="dec" data-id="${it.id}" aria-label="−">−</button><b>${+v||0}</b><button data-a="inc" data-id="${it.id}" aria-label="+">+</button></span></div>`;
+  if(it.t==='tier')return `<div class="row ${v?'on':''}" style="flex-wrap:wrap"><span class="lb"><span>${nm(it.id)}</span></span><span class="pills">${it.tiers.map(x=>`<button class="chip ${v===x[0]?'sel':''}" data-a="tier" data-id="${it.id}" data-v="${x[0]}">${fmt(x[0])} · +${x[1]}</button>`).join('')}</span></div>`;
+  return `<button class="row ${v?'on':''}" data-a="tg" data-id="${it.id}" aria-pressed="${!!v}"><span class="ck">${CK}</span><span class="lb"><span>${nm(it.id)}</span>${em}</span><span class="pt">+${it.p}${penOn?`<s>${t('missPen')}${it.pen}</s>`:''}</span></button>`;
+}
+function fastRows(d){
+  const fi=fastInfo(d),day=getDay(d);
+  if(fi.k==='forbidden'||fi.k==='forbiddenT')return `<p class="mut sm" style="margin:8px 0 0">${t(fi.k==='forbidden'?'fastForbidden':'fastForbiddenT')}</p>`;
+  if(fi.k==='nofast')return `<p class="mut sm" style="margin:8px 0 0">${t('fastNoJ')}</p>`;
+  const v=day.done.fast;
+  let h=`<button class="row ${v?'on':''}" data-a="tg" data-id="fast" aria-pressed="${!!v}"><span class="ck">${CK}</span><span class="lb"><span>${t('f_'+fi.k)}</span>${fi.cap?`<em>${t('fastCap')}</em>`:''}</span><span class="pt">+${fi.p}${fi.pen?`<s>${t('missPen')}${fi.pen}</s>`:''}</span></button>`;
+  if(fi.k==='ramadan')h+=`<button class="row ${day.done.fastEx?'on':''}" data-a="tg" data-id="fastEx"><span class="ck">${CK}</span><span class="lb"><span>${t('fastEx')}</span><em>${t('fastExNote')}</em></span></button>`;
+  return h;
+}
+const card=(title,small,body,cls='')=>`<section class="card ${cls}"><div class="hd"><h2 class="h2">${title}</h2>${small?`<small>${small}</small>`:''}</div>${body}</section>`;
+const initial=()=>esc((S.name||'?').trim().charAt(0).toUpperCase()||'?');
+
+/* ---------------- views ---------------- */
+function reqList(R,C){
+  return reqRows(R).map(r=>{const v=reqVal(r[0],C),ok=v>=r[1];return `<div class="req ${ok?'ok':''}"><span>${ok?'✓ ':''}${t('rq_'+r[0],r[1])}</span><span style="white-space:nowrap">${fmt(Math.min(v,r[1]))} / ${fmt(r[1])}</span></div>`}).join('');
+}
+function vHome(C){
+  const d=today(),day=getDay(d),R=RANKS[S.rank],lv=lvlOf(C.xp),a=lvNeed(lv),b=lvNeed(lv+1);
+  const dt=new Date();
+  let h=`<header style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+  <div><div class="mut" style="font-size:15px">${t('salam')}</div><h1 class="h1 grad" style="font-size:30px">${esc(S.name||'—')}</h1></div><button class="av" data-a="tab" data-v="profile" aria-label="${t('tabP')}">${initial()}</button></header>
+  <div class="mut sm" style="margin-top:4px">${esc(dt.toLocaleDateString(S.lang,{weekday:'long',day:'numeric',month:'long'}))} · ${esc(hijLabel(d))}</div>
+  <section class="hero"><div class="htop">${ring(S.rank,(C.xp-a)/(b-a),118)}<div><div class="mut" style="font-size:14px">${t('rank')} ${R.l} · ${t('r'+S.rank)}</div><div class="lv">${t('level')} ${lv}</div><div class="mut sm">${fmt(b-C.xp)} ${t('pts')} ${t('toLv')} ${lv+1}</div></div></div>
+  <div class="trio"><span class="pill">${t('streakP')} <b>${S.streak}</b></span><span class="pill">${t('bonusP')} <b>×${String(curMult()).replace('.',',')}</b></span><span class="pill">${t('frzP')} <b>${S.freezes}</b></span></div></section>`;
+  if(penaltyActive()){
+    let body='';
+    S.qada.forEach((q,i)=>{body+=`<div class="row"><span class="lb"><span>${t('qadaW')}: ${q.k==='fast'?t('fastW'):nm(q.k)}</span><em>${esc(pd(q.d).toLocaleDateString(S.lang))}</em></span><button class="chip" data-a="qada" data-i="${i}">${t('qadaBtn')}</button></div>`});
+    if(S.penIst>0)body+=`<div class="row"><span class="lb"><span>${t('istPen')}${S.penIst>100?` × ${S.penIst/100}`:''}</span></span><button class="chip" data-a="penist">${t('done')}</button></div>`;
+    h+=card(t('pen'),'',body+`<p class="sm" style="color:var(--red);margin:10px 0 0">${t('penNote')}</p>`,'pen');
+  }
+  const ids=dailyIds(S.rank,d).map(byId).filter(x=>x&&visible(x));
+  const dn=ids.filter(it=>satisfied(it,day.done[it.id])).length,all=dn===ids.length;
+  let foot=all?t('dailyDone'):t('dailyNote');
+  if(S.pray!=='all'&&activeFard(d).length<5){const left=7-(diffD(S.prayStart,d)%7);foot+=' '+t('newPrayer',left)}
+  h+=card(t('daily'),`${dn} / ${ids.length}`,`<div class="bar" style="margin-top:10px"><i style="width:${dn/ids.length*100}%"></i></div>${ids.map(it=>rowFor(it,d)).join('')}<p class="mut sm" style="margin:10px 2px 0">${foot}</p>`,'sheet');
+  const nx=RANKS[S.rank+1];
+  if(nx)h+=card(`${t('nextRank')}: ${nx.l}`,t('r'+(S.rank+1)),reqList(nx,C)+(canPromote(C)?`<button class="btn" data-a="exam">${t('exam')}</button>`:''));
+  const mx=Math.max(50,...Object.values(C.st));
+  h+=card(t('stats'),'',['iman','body','mind','disc','dunya'].map(k=>`<div class="st"><span>${t(k)}</span><div class="bar"><i style="width:${C.st[k]/mx*100}%"></i></div><b>${fmt(C.st[k])}</b></div>`).join(''));
+  return h;
+}
+const SEGS={ibadah:['fard','wajib','sunnah','nafl','quran','dhikr'],fast:['fast'],body:['body'],mind:['mind'],dunya:['dunya'],mine:['custom'],ach:['ach']};
+function vQuests(C){
+  const d=today();
+  let h=`<h1 class="h1 grad">${t('tabQ')}</h1><div class="seg">${Object.keys(SEGS).map(k=>`<button class="pill ${seg===k?'on':''}" data-a="seg" data-v="${k}">${t('s_'+k)}</button>`).join('')}</div>`;
+  for(const g of SEGS[seg]){
+    if(g==='fast'){h+=card(t('g_fast'),esc(hijLabel(d)),fastRows(d));continue}
+    if(g==='ach'){h+=card(t('g_ach'),'',`<p class="mut sm" style="margin:6px 0 2px">${t('achNote')}</p>`+Object.keys(ACH).map(id=>{const n=S.ach.filter(a=>a.id===id).length;return `<button class="row" data-a="ach" data-id="${id}"><span class="lb"><span>${L3(NM[id])}</span>${n?`<em>× ${n}</em>`:''}</span><span class="pt">+${fmt(ACH[id])}</span></button>`}).join('')+(S.ach.length?`<button class="btn ghost" data-a="achundo">${t('undo')}: ${L3(NM[S.ach[S.ach.length-1].id])}</button>`:''));continue}
+    if(g==='custom'){h+=card(t('g_custom'),'',(S.custom.length?S.custom.map(c=>rowFor(byId(c.id),d)+`<div class="pills" style="justify-content:flex-end;margin-top:6px"><button class="chip ${c.daily?'sel':''}" data-a="cdaily" data-id="${c.id}">${t('inDaily')}</button><button class="chip" data-a="cdel" data-id="${c.id}">${t('del')}</button></div>`).join(''):`<p class="mut sm" style="margin:6px 0 0">${t('noCustom')}</p>`)+newQuestForm());continue}
+    const its=catalogue().filter(it=>it.g===g&&visible(it));
+    if(!its.length)continue;
+    let title=t('g_'+g),small='';
+    if(g==='sunnah'){title=S.madhab==='jafari'?t('g_sunnahJ'):t('g_sunnah');small=L3(MZ[S.madhab])}
+    if(g==='fard'){const n=FARD.filter(f=>getDay(d).done[f]).length;small=`${n} / 5`}
+    h+=card(title,small,its.map(it=>rowFor(it,d)).join(''));
+  }
+  return h;
+}
+function newQuestForm(){
+  return `<form id="qf" style="margin-top:14px"><div class="h2" style="font-size:15px">${t('newQ')}</div>
+  <label class="fld">${t('qName')}<input id="qn" maxlength="60" required></label>
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"><label class="fld">${t('qStat')}<select id="qs">${['iman','body','mind','dunya'].map(k=>`<option value="${k}">${t(k)}</option>`).join('')}</select></label>
+  <label class="fld">${t('qDiff')}<select id="qd"><option value="3">${t('d1')}</option><option value="8" selected>${t('d2')}</option><option value="15">${t('d3')}</option><option value="30">${t('d4')}</option></select></label></div>
+  <button class="btn" type="submit">${t('addBtn')}</button></form>`;
+}
+function vRanks(C){
+  const nx=RANKS[S.rank+1];
+  let h=`<h1 class="h1 grad">${t('tabR')}</h1>`;
+  if(nx){const left=Math.max(0,nx.days-C.daysIn);
+    h+=`<section class="hero"><div class="htop">${ring(S.rank+1,C.xp/nx.x,96)}<div><div class="mut" style="font-size:14px">${t('nextRank')}</div><div class="lv" style="font-size:24px">${nx.l} · ${t('r'+(S.rank+1))}</div><div class="mut sm">${fmt(Math.max(0,nx.x-C.xp))} ${t('pts')}${left?' · '+t('daysLeft',left):''}</div></div></div>${canPromote(C)?`<button class="btn" data-a="exam">${t('exam')}</button>`:''}</section>`}
+  else h+=`<section class="hero"><div class="htop">${ring(5,1,96)}<div><div class="lv">S · ${t('r5')}</div></div></div></section>`;
+  let lad='';
+  const LOCK='<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 11V8a4 4 0 018 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
+  for(let i=RANKS.length-1;i>=0;i--){const R=RANKS[i],st=i<S.rank?'ok':i===S.rank?'cur':i===S.rank+1?'next':'lock';
+    lad+=`<div class="rung"><span class="rl" style="color:${R.c};${st==='cur'?`text-shadow:0 0 14px ${R.c};font-weight:400`:''}${st==='lock'?';opacity:.55':''}">${R.l}</span><span style="flex:1"><span style="display:block;font-size:15px;font-weight:${st==='cur'?600:400}">${t('r'+i)}${st==='cur'?' · '+t('youAre'):''}</span><span class="mut sm">${i?`${t('minTime')} ${t(R.tm)} · ${fmt(R.x)} ${t('pts')}`:t('start')}</span></span><span class="sm" style="color:${st==='ok'?'var(--acc)':'var(--mut)'}">${st==='ok'?'✓':st==='lock'?LOCK:''}</span></div>`}
+  h+=`<section class="card" style="padding:6px 16px">${lad}</section>`;
+  if(nx)h+=card(`${t('rank')} ${nx.l}`,t('r'+(S.rank+1)),reqList(nx,C));
+  const ti=[];
+  if(C.hajj)ti.push('t_hajj');if(C.umrah)ti.push('t_umrah');if(C.khatm)ti.push('t_khatm');if(C.tah>=40)ti.push('t_tah');if(S.bestNoMiss>=30)ti.push('t_salah');if(S.bestStreak>=66)ti.push('t_streak');if(C.wi&&C.wi.reached)ti.push('t_weight');
+  h+=card(t('titles'),'',ti.length?`<div class="pills" style="margin-top:10px">${ti.map(k=>`<span class="pill on">${t(k)}</span>`).join('')}</div>`:`<p class="mut sm" style="margin:6px 0 0">${t('noTitles')}</p>`);
+  h+=card(t('rating'),'',`<p class="mut sm" style="margin:6px 0 0">${t('ratingSoon')}</p>`);
+  return h;
+}
+function vProfile(C){
+  const w=S.w,wi=C.wi;
+  let h=`<header style="display:flex;align-items:center;gap:14px"><div class="av" style="width:64px;height:64px;font-size:26px">${initial()}</div><div><h1 class="h1 grad" style="font-size:28px">${esc(S.name||'—')}</h1><div class="mut" style="font-size:14px">${L3(MZ[S.madhab])} · ${t('rank')} ${RANKS[S.rank].l}</div></div></header>`;
+  h+=`<section class="card" style="padding:6px 16px">
+  <div class="set"><span>${t('name')}</span><input id="pn" value="${esc(S.name)}" maxlength="40" aria-label="${t('name')}"></div>
+  <div class="set" style="flex-wrap:wrap;padding:8px 0"><span>${t('lang')}</span><span class="pills">${[['ru','RU'],['az','AZ'],['en','EN']].map(x=>`<button class="chip ${S.lang===x[0]?'sel':''}" data-a="lang" data-v="${x[0]}">${x[1]}</button>`).join('')}</span></div>
+  <div class="set"><span>${t('madhab')}</span><select id="pm" aria-label="${t('madhab')}">${Object.keys(MZ).map(k=>`<option value="${k}" ${S.madhab===k?'selected':''}>${L3(MZ[k])}</option>`).join('')}</select></div>
+  <div class="set"><span>${t('prayMode')}</span><select id="pp" aria-label="${t('prayMode')}">${['all','some','none'].map(k=>`<option value="${k}" ${S.pray===k?'selected':''}>${t('p_'+k)}</option>`).join('')}</select></div>
+  <div class="set" style="flex-wrap:wrap;padding:8px 0"><span>${t('gender')}</span><span class="pills"><button class="chip ${S.gender==='m'?'sel':''}" data-a="gender" data-v="m">${t('male')}</button><button class="chip ${S.gender==='f'?'sel':''}" data-a="gender" data-v="f">${t('female')}</button></span></div>
+  <div class="set" style="flex-wrap:wrap;padding:8px 0"><span>${t('hOff')}<span class="mut sm" style="display:block">${t('hOffNote')}</span></span><span class="pills">${[-1,0,1].map(n=>`<button class="chip ${(S.hOff||0)===n?'sel':''}" data-a="hoff" data-v="${n}">${n>0?'+':''}${n}</button>`).join('')}</span></div>
+  </section>`;
+  let wb='';
+  if(w&&wi){
+    const dl=(wi.loss?-1:1)*wi.prog;
+    wb+=`<div style="display:flex;align-items:baseline;gap:8px;margin-top:8px;flex-wrap:wrap"><span style="font-size:30px;font-weight:600;letter-spacing:-.03em">${dl>0?'+':dl<0?'−':''}${Math.abs(dl).toFixed(1).replace('.',',')} ${t('kg')}</span><span class="mut" style="font-size:14px">${w.start} → ${wi.cur} → ${w.goal} ${t('kg')}</span></div>
+    <div class="bar" style="margin-top:10px"><i style="width:${wi.total?Math.min(100,wi.prog/wi.total*100):0}%"></i></div>
+    <div class="mut sm" style="margin-top:6px">${t('earned')} ${fmt(wi.pts)} ${t('pts')}</div>
+    ${wi.fast?`<p class="sm" style="color:var(--red);margin:8px 0 0">${t('wFast')}</p>`:''}
+    <form id="wl" style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end"><label class="fld">${t('curW')}<input id="wlv" type="number" step="0.1" inputmode="decimal" required></label><button class="btn" style="width:auto;padding:0 22px;min-height:48px" type="submit">${t('logW')}</button></form>
+    <div class="h2" style="font-size:15px;margin-top:16px">${t('newGoal')}</div>`;
+  }
+  wb+=`<form id="wf"><div class="grid3"><label class="fld">${t('height')}<input id="wh" type="number" inputmode="decimal" value="${w?w.h:''}" required></label><label class="fld">${t('curW')}<input id="wc" type="number" step="0.1" inputmode="decimal" value="${wi?wi.cur:''}" required></label><label class="fld">${t('goalW')}<input id="wg" type="number" step="0.1" inputmode="decimal" required></label></div>
+  <p class="sm" id="werr" style="color:var(--red);margin:6px 0 0"></p><button class="btn" type="submit">${t('setGoal')}</button></form><p class="mut sm" style="margin:10px 0 0">${t('wRule')}</p>`;
+  h+=card(t('weight'),wi?`+${fmt(wi.pts)}`:'',wb);
+  const canTg=tg&&typeof tg.addToHomeScreen==='function';
+  h+=card(t('home'),'',`${canTg?`<button class="btn" data-a="tghome">${t('homeBtn')}</button>`:''}<p class="mut sm" style="margin:8px 0 0">${t('homeTxt')}</p>`);
+  h+=card(t('about'),'',`<ul class="src">
+  <li>Lally et al., 2010: привычка закрепляется за 18–254 дня, в среднем 66; один пропуск почти не мешает → ранги растянуты на год, есть заморозки.</li>
+  <li>Gollwitzer &amp; Sheeran, 2006: план «если–то» повышает выполнение целей → фиксированное задание дня.</li>
+  <li>Kahneman &amp; Tversky, 1979: потеря ощущается сильнее выигрыша → штраф за пропуск фарда.</li>
+  <li>NHS: безопасное похудение 0,5–1 кг в неделю; ВОЗ: здоровый ИМТ 18,5–24,9 → лимиты цели по весу.</li>
+  <li>Watson et al., 2015: взрослым нужно 7+ часов сна. Paluch et al., 2022: польза шагов растёт примерно до 6–10 тыс. в день.</li>
+  <li>Бухари 6502 (хадис кудси): раб приближается фардом, затем нафилем → фард обязателен, нафиль даёт рост.</li>
+  <li>Бухари 5063: «Я и молюсь, и сплю, и пощусь, и не пощусь» → лимиты без перегибов. Муслим 1162: достоинство поста Арафа и Ашуры.</li></ul>
+  <p class="mut sm">${t('discl')}</p><p class="mut sm">${t('local')}</p><button class="btn red" data-a="reset">${t('reset')}</button>`);
+  return h;
+}
+
+/* ---------------- onboarding ---------------- */
+function renderOb(){
+  const ob=$('#ob');ob.hidden=false;
+  rid=0;
+  const steps=obStep>0&&obStep<4?`<div class="steps">${[1,2,3].map(i=>`<i class="${i<=obStep?'on':''}"></i>`).join('')}</div>`:'';
+  let body='',btn='';
+  if(obStep===0){
+    body=`<div style="margin-top:auto"></div><h1 class="big grad" style="white-space:pre-line">${t('ob0t')}</h1><p class="mut" style="font-size:16px;margin:12px 0 0">${t('ob0s')}</p>
+    <div class="pills" style="margin-top:18px">${[['ru','Русский'],['az','Azərbaycan'],['en','English']].map(x=>`<button class="pill ${S.lang===x[0]?'on':''}" data-a="oblang" data-v="${x[0]}">${x[1]}</button>`).join('')}</div>`;
+    btn=t('begin');
+  } else if(obStep===1){
+    body=`<div style="margin-top:72px"></div><h1 class="h1 grad">${t('ob1t')}</h1>
+    <label class="fld" style="margin-top:18px">${t('name')}<input id="obn" value="${esc(S.name)}" maxlength="40" autocomplete="given-name"></label>
+    <div class="pills" style="margin-top:14px"><button class="pill ${S.gender==='m'?'on':''}" data-a="obg" data-v="m">${t('male')}</button><button class="pill ${S.gender==='f'?'on':''}" data-a="obg" data-v="f">${t('female')}</button></div>`;
+    btn=t('next');
+  } else if(obStep===2){
+    body=`<div style="margin-top:72px"></div><h1 class="h1 grad">${t('ob2t')}</h1><p class="mut" style="margin:8px 0 6px">${t('ob2s')}</p>
+    ${['all','some','none'].map(k=>`<button class="row ${S.pray===k?'on':''}" data-a="obp" data-v="${k}"><span class="lb"><span>${t('p_'+k)}</span>${k!=='all'&&S.pray===k?`<em>${t(k==='some'?'p_someN':'p_noneN')}</em>`:''}</span><span class="ck">${CK}</span></button>`).join('')}`;
+    btn=t('next');
+  } else if(obStep===3){
+    body=`<div style="margin-top:72px"></div><h1 class="h1 grad">${t('ob3t')}</h1><p class="mut" style="margin:8px 0 6px">${t('ob3s')}</p>
+    ${Object.keys(MZ).map(k=>`<button class="row ${S.madhab===k?'on':''}" data-a="obm" data-v="${k}"><span class="lb"><span>${L3(MZ[k])}</span></span><span class="ck">${CK}</span></button>`).join('')}`;
+    btn=t('next');
+  } else {
+    body=`<div style="margin-top:auto;display:flex;justify-content:center">${ring(0,.03,170)}</div><h1 class="big grad" style="white-space:pre-line;margin-top:22px;text-align:center">${t('ob4t')}</h1><p class="mut" style="font-size:16px;margin:12px 0 0;text-align:center">${t('ob4s')}</p>`;
+    btn=t('accept');
+  }
+  ob.innerHTML=`<div class="glow"></div><div class="in"><div style="display:flex;justify-content:space-between;align-items:center;min-height:38px"><span class="brand">DARAJA</span>${obStep>0&&obStep<4?`<button class="chip" data-a="obback">${t('back')}</button>`:''}</div>${steps}${body}<div style="margin-top:auto;padding-top:24px"><button class="btn" data-a="obnext">${btn}</button></div></div>`;
+}
+
+/* ---------------- render ---------------- */
+let lastLv=null;
+const IC={home:'<path d="M4 11l8-6.5 8 6.5V20h-5.5v-5h-5v5H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+quests:'<path d="M9 6h11M9 12h11M9 18h11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="4.5" cy="6" r="1.3" fill="currentColor"/><circle cx="4.5" cy="12" r="1.3" fill="currentColor"/><circle cx="4.5" cy="18" r="1.3" fill="currentColor"/>',
+ranks:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+profile:'<circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="1.8"/>'};
+const LAB={home:'tabHome',quests:'tabQ',ranks:'tabR',profile:'tabP'};
+function render(){
+  document.documentElement.lang=S.lang;
+  if(!S.onboarded){renderOb();$('#tabs').hidden=true;save();return}
+  $('#ob').hidden=true;$('#ob').innerHTML='';$('#tabs').hidden=false;
+  rid=0;
+  const C=calc(),lv=lvlOf(C.xp);
+  if(lastLv!==null&&lv>lastLv)toast(`${t('lvUp')} · ${t('level')} ${lv}`);
+  lastLv=lv;
+  $('#view').innerHTML=tab==='home'?vHome(C):tab==='quests'?vQuests(C):tab==='ranks'?vRanks(C):vProfile(C);
+  $('#tabs').innerHTML=Object.keys(IC).map(k=>`<button class="tb ${tab===k?'on':''}" data-a="tab" data-v="${k}" aria-label="${t(LAB[k])}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>${tab===k?t(LAB[k]):''}</button>`).join('');
+  save();
+}
+function toast(msg){const el=document.createElement('div');el.textContent=msg;$('#toast').appendChild(el);setTimeout(()=>el.remove(),2600)}
+function sheet(html){const w=$('#sheetW');w.innerHTML=`<div class="sh" role="dialog"><div class="grab"></div>${html}</div>`;w.hidden=false}
+const closeSheet=()=>{const w=$('#sheetW');w.hidden=true;w.innerHTML=''};
+const haptic=(k='light')=>{try{tg&&tg.HapticFeedback&&tg.HapticFeedback.impactOccurred(k)}catch(e){}};
+function showYesterday(){
+  const d=pendingY,day=getDay(d);
+  const ids=activeFard(d).concat(S.madhab==='hanafi'&&S.rank>=1?['witr']:[]).filter(id=>!day.done[id]);
+  const fi=fastInfo(d);if(fi.k==='ramadan'&&!day.done.fast&&!day.done.fastEx)ids.push('fast');
+  if(!ids.length){finalizeDay(d);pendingY=null;render();return}
+  sheet(`<div class="hd"><h2 class="h2" style="font-size:22px">${t('yTitle')}</h2><small>${esc(pd(d).toLocaleDateString(S.lang))}</small></div><p class="mut sm" style="margin:6px 0 4px">${t('yTxt')}</p>
+  ${ids.map(id=>`<button class="row" data-a="ytg" data-id="${id}"><span class="ck">${CK}</span><span class="lb"><span>${id==='fast'?t('f_ramadan'):nm(id)}</span></span></button>`).join('')}
+  <button class="btn" data-a="yok">${t('confirm')}</button>`);
+}
+
+/* ---------------- events ---------------- */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;
+  const a=b.dataset.a,id=b.dataset.id,v=b.dataset.v,d=today();
+  if(a==='tab'){tab=v;render();scrollTo(0,0);return}
+  if(a==='seg'){seg=v;render();return}
+  if(a==='tg'){const day=getDay(d);day.done[id]=!day.done[id];if(!day.done[id])delete day.done[id];haptic();render();return}
+  if(a==='inc'||a==='dec'){const it=byId(id),day=getDay(d);let n=(+day.done[id]||0)+(a==='inc'?1:-1);n=Math.max(0,Math.min(it.max,n));if(n)day.done[id]=n;else delete day.done[id];haptic();render();return}
+  if(a==='tier'){const day=getDay(d),n=+v;if(day.done[id]===n)delete day.done[id];else day.done[id]=n;haptic();render();return}
+  if(a==='qada'){const q=S.qada.splice(+b.dataset.i,1)[0];if(q)S.qadaPts=(S.qadaPts||0)+(q.k==='fast'?5:1);haptic();render();return}
+  if(a==='penist'){S.penIst=Math.max(0,S.penIst-100);haptic();render();return}
+  if(a==='ach'){
+    if(ACH[id]>=500){sheet(`<h2 class="h2" style="font-size:22px">${L3(NM[id])} · +${fmt(ACH[id])}</h2><p class="mut">${t('achConfirm')}</p><button class="btn" data-a="achok" data-id="${id}">${t('yes')}</button><button class="btn ghost" data-a="close">${t('cancel')}</button>`);return}
+    S.ach.push({id,d});toast(`+${ACH[id]} · ${L3(NM[id])}`);render();return}
+  if(a==='achok'){S.ach.push({id,d});closeSheet();haptic('heavy');toast(`+${fmt(ACH[id])} · ${L3(NM[id])}`);render();return}
+  if(a==='achundo'){S.ach.pop();render();return}
+  if(a==='close'){closeSheet();return}
+  if(a==='cdaily'){const c=S.custom.find(x=>x.id===id);if(c)c.daily=!c.daily;render();return}
+  if(a==='cdel'){S.custom=S.custom.filter(x=>x.id!==id);render();return}
+  if(a==='lang'){S.lang=v;render();return}
+  if(a==='gender'){S.gender=v;render();return}
+  if(a==='hoff'){S.hOff=+v;render();return}
+  if(a==='tghome'){try{tg.addToHomeScreen()}catch(err){}return}
+  if(a==='reset'){sheet(`<h2 class="h2" style="font-size:22px;color:var(--red)">${t('reset')}</h2><p class="mut">${t('resetQ')}</p><button class="btn red" data-a="resetok">${t('reset')}</button><button class="btn ghost" data-a="close">${t('cancel')}</button>`);return}
+  if(a==='resetok'){const lang=S.lang;S=fresh();S.lang=lang;CAT=null;closeSheet();lastLv=null;obStep=0;tab='home';render();return}
+  if(a==='exam'){const C=calc();if(!canPromote(C))return;const from=RANKS[S.rank].l;S.rank++;const R=RANKS[S.rank];haptic('heavy');render();
+    sheet(`<div style="display:flex;justify-content:center;margin-top:6px">${ring(S.rank,1,150)}</div><h2 class="big grad" style="text-align:center;font-size:36px;margin-top:12px">${t('rankUp')}</h2><p class="mut" style="text-align:center;font-size:17px">${from} → ${R.l} · ${t('r'+S.rank)}</p><button class="btn" data-a="close">${t('accept')}</button>`);return}
+  if(a==='ytg'){b.classList.toggle('on');return}
+  if(a==='yok'){const extra={};document.querySelectorAll('#sheetW .row.on').forEach(x=>extra[x.dataset.id]=true);finalizeDay(pendingY,extra);pendingY=null;closeSheet();render();return}
+  if(a==='oblang'){S.lang=v;renderOb();return}
+  if(a==='obg'){S.name=($('#obn')||{}).value||S.name;S.gender=v;renderOb();return}
+  if(a==='obp'){S.pray=v;renderOb();return}
+  if(a==='obm'){S.madhab=v;CAT=null;renderOb();return}
+  if(a==='obback'){if(obStep===1)S.name=($('#obn')||{}).value||S.name;obStep=Math.max(0,obStep-1);renderOb();return}
+  if(a==='obnext'){
+    if(obStep===1){const n=($('#obn').value||'').trim();if(!n){$('#obn').focus();return}S.name=n}
+    if(obStep<4){obStep++;haptic();renderOb();$('#ob').scrollTo(0,0);return}
+    S.onboarded=true;S.created=today();S.prayStart=today();S.lastFinal=null;haptic('heavy');render();return}
+});
+document.addEventListener('change',e=>{
+  if(e.target.id==='pn'){S.name=e.target.value.trim();render()}
+  if(e.target.id==='pm'){S.madhab=e.target.value;CAT=null;render()}
+  if(e.target.id==='pp'){S.pray=e.target.value;S.prayStart=today();render()}
+});
+document.addEventListener('submit',e=>{
+  e.preventDefault();const f=e.target;
+  if(f.id==='qf'){const n=$('#qn').value.trim();if(!n)return;S.custom.push({id:'c_'+Date.now().toString(36),name:n,s:$('#qs').value,p:+$('#qd').value,daily:false});CAT=null;render();return}
+  if(f.id==='wl'){const x=parseFloat($('#wlv').value);if(!(x>25&&x<350))return;const L=S.w.log;if(L.length&&L[L.length-1][0]===today())L[L.length-1][1]=x;else L.push([today(),x]);render();return}
+  if(f.id==='wf'){
+    const h=parseFloat($('#wh').value),c=parseFloat($('#wc').value),g=parseFloat($('#wg').value),err=$('#werr');
+    if(!(h>100&&h<250&&c>25&&c<350&&g>25&&g<350&&g!==c)){err.textContent=t('wBad');return}
+    const bmi=g/((h/100)**2);
+    if(g<c&&bmi<18.5){err.textContent=t('wLow');return}
+    if(g>c&&bmi>25){err.textContent=t('wHigh');return}
+    const banked=S.w?(S.w.banked||0)+(S.w.max||0)*100:0;
+    S.w={h,start:c,goal:g,sd:today(),log:[[today(),c]],max:0,banked};render();return}
+});
+$('#sheetW').addEventListener('click',e=>{if(e.target.id==='sheetW'&&!pendingY)closeSheet()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!pendingY&&S.onboarded){const before=S.lastFinal;catchUp();if(S.lastFinal!==before||pendingY){render();if(pendingY)showYesterday()}}});
+
+/* ---------------- boot ---------------- */
+if(tg){try{tg.ready();tg.expand();const th=()=>{document.documentElement.dataset.theme=tg.colorScheme==='light'?'light':'dark'};th();tg.onEvent&&tg.onEvent('themeChanged',th);tg.setHeaderColor&&tg.setHeaderColor(tg.colorScheme==='light'?'#EDF3FC':'#173A70');tg.setBackgroundColor&&tg.setBackgroundColor(tg.colorScheme==='light'?'#EDF3FC':'#0D2347')}catch(e){}}
+catchUp();
+render();
+if(pendingY)showYesterday();
+if(!tg&&'serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+}
+</script>
+</body>
+</html>

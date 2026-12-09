@@ -49,9 +49,22 @@
 --shBg:rgba(255,255,255,.82);--shInk:#0B1530;--shMut:#56627F;--shRow:#FFFFFF;--shBd:rgba(20,60,140,.08);--shCk:rgba(11,21,48,.24);--shAcc:#2F6BFF;--shTrack:rgba(20,60,140,.10);
 --inBg:#FFFFFF;--shadow:0 12px 32px rgba(30,70,150,.10);--sheetBg:rgba(255,255,255,.97);--base:#EDF3FC;
 --rgT1:#16356E;--rgT2:#2F6BFF;--rgA1:#8DBBFF;--rgTrack:rgba(20,60,140,.13)}}
+
+/* ---- glass style ---- */
+:root[data-style=glass]{--bgimg:radial-gradient(60% 40% at 5% 5%,rgba(61,123,255,.95),transparent 70%),radial-gradient(55% 35% at 100% 35%,rgba(138,92,255,.8),transparent 70%),radial-gradient(60% 40% at 10% 75%,rgba(34,211,238,.55),transparent 70%),radial-gradient(55% 35% at 95% 100%,rgba(61,123,255,.7),transparent 70%),linear-gradient(180deg,#0E2450,#060F26);
+--card:rgba(255,255,255,.08);--card2:rgba(255,255,255,.07);--bd:rgba(255,255,255,.20);--heroBg:rgba(255,255,255,.10);--tab:rgba(255,255,255,.10);
+--shBg:rgba(255,255,255,.10);--shInk:#F2F6FF;--shMut:rgba(220,232,255,.72);--shRow:rgba(255,255,255,.07);--shBd:rgba(255,255,255,.18);--shCk:rgba(255,255,255,.42);--shAcc:#8CC0FF;--shTrack:rgba(255,255,255,.16);--sheetBg:rgba(20,40,84,.55);--base:#060F26}
+:root[data-style=glass][data-theme=light]{--bgimg:radial-gradient(60% 40% at 5% 5%,rgba(91,155,255,.8),transparent 70%),radial-gradient(55% 35% at 100% 35%,rgba(170,140,255,.7),transparent 70%),radial-gradient(60% 40% at 10% 75%,rgba(80,220,240,.55),transparent 70%),radial-gradient(55% 35% at 95% 100%,rgba(91,155,255,.6),transparent 70%),linear-gradient(180deg,#F2F6FF,#E3ECFB);
+--card:rgba(255,255,255,.42);--card2:rgba(255,255,255,.50);--bd:rgba(255,255,255,.75);--heroBg:linear-gradient(160deg,rgba(22,53,110,.82),rgba(8,22,49,.82));--tab:rgba(255,255,255,.50);
+--shBg:rgba(255,255,255,.42);--shInk:#0B1530;--shMut:#56627F;--shRow:rgba(255,255,255,.55);--shBd:rgba(255,255,255,.8);--shCk:rgba(11,21,48,.28);--shAcc:#2F6BFF;--shTrack:rgba(20,60,140,.10);--sheetBg:rgba(255,255,255,.60);--base:#E3ECFB}
+:root[data-style=glass] .card,:root[data-style=glass] .hero,:root[data-style=glass] .tabbar,:root[data-style=glass] #sheetW .sh{-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(255,255,255,.06),0 18px 40px rgba(0,0,0,.20)}
+:root[data-style=glass] .row{-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+:root[data-style=glass] .sheet .chip,:root[data-style=glass] .sheet .cnt button{background:rgba(255,255,255,.12);color:var(--shInk)}
+:root[data-style=glass][data-theme=light] .sheet .chip{background:rgba(255,255,255,.6)}
+:root[data-style=glass]:not([data-theme=light]) .tb.on{background:rgba(255,255,255,.92);color:#0D2347}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;color:var(--ink);font:16px/1.45 Inter,-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;-webkit-tap-highlight-color:transparent;background:var(--base)}
+body{margin:0;color:var(--ink);font:16px/1.45 Inter,-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;-webkit-tap-highlight-color:transparent;background:transparent}
 html{background:var(--base)}
 #bg{position:fixed;top:0;left:0;right:0;bottom:-160px;z-index:-1;background:var(--bgimg)}
 button,input,select{font:inherit;color:inherit}
@@ -226,7 +239,7 @@ rating:['Рейтинг недели','Həftənin reytinqi','Weekly rating'],rat
 titles:['Титулы','Titullar','Titles'],noTitles:['Первый титул: 30 дней без пропуска фарда.','İlk titul: 30 gün fərzi buraxmadan.','First title: 30 days without missing fard.'],
 t_hajj:['Хаджи','Hacı','Hajji'],t_umrah:['Совершивший умру','Ümrə edən','Umrah pilgrim'],t_khatm:['Читающий Коран','Quran oxuyan','Reader of the Quran'],t_tah:['Стоящий ночью','Gecə ibadətçisi','Night worshipper'],
 t_salah:['Хранитель намаза','Namazın keşikçisi','Guardian of prayer'],t_streak:['Несгибаемый','Sarsılmaz','Unbreakable'],t_weight:['Победивший себя','Özünə qalib gələn','Self-conqueror'],
-name:['Имя','Ad','Name'],obHt:['Выбери свои привычки','Vərdişlərini seç','Choose your habits'],obHs:['Фард-намазы уже в задании дня — они обязательны. Добавь минимум 3 своих привычки.','Fərz namazlar artıq günün tapşırığındadır — onlar məcburidir. Ən azı 3 öz vərdişini əlavə et.','Fard prayers are already in your daily quest, they are required. Add at least 3 habits of your own.'],
+name:['Имя','Ad','Name'],thm:['Тема','Mövzu','Theme'],th_auto:['Авто','Avto','Auto'],th_light:['Светлая','İşıqlı','Light'],th_dark:['Тёмная','Qaranlıq','Dark'],sty:['Стиль','Üslub','Style'],sy_std:['Стандарт','Standart','Standard'],sy_glass:['Стекло','Şüşə','Glass'],obHt:['Выбери свои привычки','Vərdişlərini seç','Choose your habits'],obHs:['Фард-намазы уже в задании дня — они обязательны. Добавь минимум 3 своих привычки.','Fərz namazlar artıq günün tapşırığındadır — onlar məcburidir. Ən azı 3 öz vərdişini əlavə et.','Fard prayers are already in your daily quest, they are required. Add at least 3 habits of your own.'],
 hLock:['Выбранные привычки нельзя убрать 7 дней. Добавлять новые можно всегда.','Seçdiyin vərdişləri 7 gün ərzində çıxarmaq olmaz. Yenilərini istənilən vaxt əlavə edə bilərsən.','You can\'t remove chosen habits for 7 days. You can add new ones any time.'],
 hLockNow:['Убрать привычки можно с {d}. Добавлять новые можно сейчас.','Vərdişləri {d} tarixindən çıxarmaq olar. Yenilərini indi əlavə edə bilərsən.','You can remove habits from {d}. You can add new ones now.'],
 hFixed:['до конца недели','həftənin sonuna qədər','until the week ends'],hSel:['Выбрано: {n}','Seçilib: {n}','Selected: {n}'],hMin:['минимум {n}','minimum {n}','at least {n}'],hNeed:['Выбери минимум {n}','Ən azı {n} seç','Choose at least {n}'],
@@ -689,6 +702,10 @@ function vProfile(C){
   h+=S.gender==='m'?card(t('avatar'),'',`<div style="display:flex;gap:8px;flex-wrap:wrap"><label class="chip" style="display:inline-flex;align-items:center;cursor:pointer">${t('upPhoto')}<input id="ph" type="file" accept="image/*" hidden></label>${S.photo?`<button class="chip" data-a="delphoto">${t('delPhoto')}</button>`:''}</div>`)
    :card(t('avaF'),t('avaNote'),`<div class="avs">${AVA.slice(0,avMore?30:10).map((_,i)=>`<div><button class="${S.ava===i?'sel':''}" data-a="ava" data-v="${i}" aria-label="${L3(AVN[i])}">${avSvg(i)}</button><small>${L3(AVN[i])}</small></div>`).join('')}</div><button class="chip" style="margin-top:12px;margin-right:6px" data-a="avmore">${avMore?'▲ '+t('avLess'):'▼ '+t('avMore')}</button>${S.ava!=null?`<button class="chip" style="margin-top:12px" data-a="ava" data-v="-1">${t('noAva')}</button>`:''}`);
   h+=`<section class="card" style="padding:6px 16px">
+  <div class="set" style="flex-wrap:wrap;padding:8px 0;border-top:0"><span>${t('thm')}</span><span class="pills">${['auto','light','dark'].map(k=>`<button class="chip ${(S.theme||'auto')===k?'sel':''}" data-a="theme" data-v="${k}">${t('th_'+k)}</button>`).join('')}</span></div>
+  <div class="set" style="flex-wrap:wrap;padding:8px 0"><span>${t('sty')}</span><span class="pills">${['std','glass'].map(k=>`<button class="chip ${(S.style||'std')===k?'sel':''}" data-a="style" data-v="${k}">${t('sy_'+k)}</button>`).join('')}</span></div>
+  </section>`;
+  h+=`<section class="card" style="padding:6px 16px">
   <div class="set"><span>${t('name')}</span><input id="pn" value="${esc(S.name)}" maxlength="40" aria-label="${t('name')}"></div>
   <div class="set" style="flex-wrap:wrap;padding:8px 0"><span>${t('lang')}</span><span class="pills">${[['az','AZ'],['ru','RU'],['en','EN']].map(x=>`<button class="chip ${S.lang===x[0]?'sel':''}" data-a="lang" data-v="${x[0]}">${x[1]}</button>`).join('')}</span></div>
   <div class="set"><span>${t('madhab')}</span><select id="pm" aria-label="${t('madhab')}">${Object.keys(MZ).map(k=>`<option value="${k}" ${S.madhab===k?'selected':''}>${L3(MZ[k])}</option>`).join('')}</select></div>
@@ -821,12 +838,14 @@ document.addEventListener('click',e=>{
   if(a==='gender'){S.gender=v;if(v==='f')delete S.photo;render();return}
   if(a==='ava'){S.ava=+v<0?null:+v;haptic();render();return}
   if(a==='cropok'){if(CR)cropSave();return}
+  if(a==='theme'){S.theme=v;applyTheme();render();return}
+  if(a==='style'){S.style=v;applyTheme();render();return}
   if(a==='avmore'){avMore=!avMore;render();return}
   if(a==='delphoto'){delete S.photo;render();return}
   if(a==='hoff'){S.hOff=+v;render();return}
   if(a==='tghome'){try{tg.addToHomeScreen()}catch(err){}return}
   if(a==='reset'){sheet(`<h2 class="h2" style="font-size:22px;color:var(--red)">${t('reset')}</h2><p class="mut">${t('resetQ')}</p><button class="btn red" data-a="resetok">${t('reset')}</button><button class="btn ghost" data-a="close">${t('cancel')}</button>`);return}
-  if(a==='resetok'){const lang=S.lang;S=fresh();S.lang=lang;CAT=null;closeSheet();lastLv=null;obStep=0;tab='home';render();return}
+  if(a==='resetok'){const lang=S.lang,th=S.theme,sy=S.style;S=fresh();S.lang=lang;S.theme=th;S.style=sy;CAT=null;closeSheet();lastLv=null;obStep=0;tab='home';render();return}
   if(a==='exam'){const C=calc();if(!canPromote(C))return;const from=RANKS[S.rank].l;S.rank++;const R=RANKS[S.rank];haptic('heavy');render();
     sheet(`<div style="display:flex;justify-content:center;margin-top:6px">${ring(S.rank,1,150)}</div><h2 class="big grad" style="text-align:center;font-size:36px;margin-top:12px">${t('rankUp')}</h2><p class="mut" style="text-align:center;font-size:17px">${from} → ${R.l} · ${t('r'+S.rank)}</p><button class="btn" data-a="close">${t('accept')}</button>`);return}
   if(a==='ytg'){b.classList.toggle('on');return}
@@ -865,7 +884,17 @@ $('#sheetW').addEventListener('click',e=>{if(e.target.id==='sheetW'&&!pendingY)c
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!pendingY&&S.onboarded){const before=S.lastFinal;catchUp();if(S.lastFinal!==before||pendingY){render();if(pendingY)showYesterday()}}});
 
 /* ---------------- boot ---------------- */
-if(tg){try{tg.ready();tg.expand();const th=()=>{document.documentElement.dataset.theme=tg.colorScheme==='light'?'light':'dark'};th();tg.onEvent&&tg.onEvent('themeChanged',th);tg.setHeaderColor&&tg.setHeaderColor(tg.colorScheme==='light'?'#EDF3FC':'#173A70');tg.setBackgroundColor&&tg.setBackgroundColor(tg.colorScheme==='light'?'#EDF3FC':'#0D2347')}catch(e){}}
+const MQ=window.matchMedia?matchMedia('(prefers-color-scheme: light)'):null;
+function applyTheme(){
+  const m=S.theme||'auto',r=m!=='auto'?m:tg?(tg.colorScheme==='light'?'light':'dark'):(MQ&&MQ.matches?'light':'dark');
+  const de=document.documentElement;de.dataset.theme=r;de.dataset.style=S.style==='glass'?'glass':'std';
+  const base=getComputedStyle(de).getPropertyValue('--base').trim()||'#0D2347';
+  const mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=base;
+  if(tg){try{tg.setHeaderColor&&tg.setHeaderColor(base);tg.setBackgroundColor&&tg.setBackgroundColor(base)}catch(e){}}
+}
+if(MQ&&MQ.addEventListener)MQ.addEventListener('change',()=>{if((S.theme||'auto')==='auto')applyTheme()});
+if(tg){try{tg.ready();tg.expand();tg.onEvent&&tg.onEvent('themeChanged',()=>{if((S.theme||'auto')==='auto')applyTheme()})}catch(e){}}
+applyTheme();
 catchUp();
 render();
 if(pendingY)showYesterday();

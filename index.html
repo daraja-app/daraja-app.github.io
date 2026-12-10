@@ -744,7 +744,6 @@ function vRanks(C){
   const ti=[];
   if(C.hajj)ti.push('t_hajj');if(C.umrah)ti.push('t_umrah');if(C.khatm)ti.push('t_khatm');if(C.tah>=40)ti.push('t_tah');if(S.bestNoMiss>=30)ti.push('t_salah');if(S.bestStreak>=66)ti.push('t_streak');if(C.wi&&C.wi.reached)ti.push('t_weight');
   h+=card(t('titles'),'',ti.length?`<div class="pills" style="margin-top:10px">${ti.map(k=>`<span class="pill on">${t(k)}</span>`).join('')}</div>`:`<p class="mut sm" style="margin:6px 0 0">${t('noTitles')}</p>`);
-  h+=card(t('rating'),'',`<p class="mut sm" style="margin:6px 0 0">${t('ratingSoon')}</p>`);
   return h;
 }
 function vProfile(C){

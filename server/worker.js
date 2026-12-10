@@ -141,6 +141,8 @@ const TX = {
   rjs: ['3 aktiv gündən sonra +{p} xal alacaqsınız', 'Через 3 активных дня вы получите +{p} очков', 'You get +{p} points after their 3 active days'],
   ra: ['+{p} xal: {n} aktivdir', '+{p} очков: {n} держится', '+{p} points: {n} is active'],
   ras: ['Dəvət sayılır. Daha çox dost çağırın', 'Приглашение засчитано. Зовите ещё', 'Invite counted. Invite more'],
+  fbr: ['DARAJA rəyinizə cavab verdi', 'DARAJA ответил на ваш отзыв', 'DARAJA replied to your feedback'],
+  fbn: ['Yeni rəy: {n}', 'Новый отзыв: {n}', 'New feedback: {n}'],
   test: ['Bildirişlər işləyir ✓', 'Уведомления работают ✓', 'Notifications work ✓'],
 };
 const tx = (u, k, v = {}) => { const a = TX[k], i = { az: 0, ru: 1, en: 2 }[u.lang] ?? 0; return (a[i] || a[1]).replace(/\{(\w)\}/g, (_, x) => v[x] ?? '') };
@@ -226,7 +228,10 @@ async function sync(req, env, u) {
   await env.DB.batch(st);
   await refCheck(env, u);
   const me = await env.DB.prepare('SELECT code,total,phv FROM users WHERE id=?').bind(u.id).first();
-  return J({ code: me.code, all: me.total, week: await weekScore(env, u.id), req: await pendingIn(env, u.id), ph: me.phv, inv: await invStats(env, u.id), adm: isAdm(env, me) ? 1 : 0 });
+  const adm = isAdm(env, me);
+  const fbr = (await env.DB.prepare('SELECT COALESCE(MAX(rts),0) m FROM fb WHERE uid=?').bind(u.id).first()).m;
+  const fbn = adm ? (await env.DB.prepare('SELECT COUNT(*) c FROM fb WHERE done=0').first()).c : 0;
+  return J({ fbr, fbn, code: me.code, all: me.total, week: await weekScore(env, u.id), req: await pendingIn(env, u.id), ph: me.phv, inv: await invStats(env, u.id), adm: adm ? 1 : 0 });
 }
 
 async function top(url, env, u) {
@@ -438,6 +443,44 @@ async function gclaim(req, env) {
   return J({ linked: 1, email: g.email });
 }
 
+// ---------- feedback ----------
+const admCodes = env => String(env.ADMINS || '').split(',').map(x => x.trim()).filter(Boolean);
+async function fbPost(req, env, u) {
+  const b = await req.json().catch(() => ({}));
+  const txt = String(b.txt || '').replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, '').trim().slice(0, 2000);
+  if (txt.length < 2) return E('short');
+  const n = (await env.DB.prepare('SELECT COUNT(*) c FROM fb WHERE uid=? AND ts>?').bind(u.id, now() - 864e5).first()).c;
+  if (n >= 10) return E('limit', 429);
+  await env.DB.prepare('INSERT INTO fb(uid,txt,meta,ts) VALUES(?,?,?,?)').bind(u.id, txt, clean(b.meta, 200), now()).run();
+  const codes = admCodes(env);
+  if (codes.length) {
+    const adm = (await env.DB.prepare(`SELECT * FROM users WHERE code IN (${codes.map(() => '?').join(',')}) AND n_on=1`).bind(...codes).all()).results;
+    for (const a of adm) if (a.id !== u.id) await notify(env, a, { title: tx(a, 'fbn', { n: u.name || u.code }), body: txt.slice(0, 120), tag: 'fb', url: '/?fb=adm' });
+  }
+  return J({ ok: 1 });
+}
+async function fbMine(env, u) {
+  const r = (await env.DB.prepare('SELECT id,txt,ts,reply,rts FROM fb WHERE uid=? ORDER BY id DESC LIMIT 30').bind(u.id).all()).results;
+  return J({ list: r });
+}
+async function fbAdm(req, env) {
+  if (req.method === 'POST') {
+    const b = await req.json().catch(() => ({}));
+    const id = parseInt(b.id) || 0, rep = String(b.reply || '').trim().slice(0, 2000);
+    const f = await env.DB.prepare('SELECT uid FROM fb WHERE id=?').bind(id).first();
+    if (!f) return E('nf', 404);
+    if (b.done !== undefined) await env.DB.prepare('UPDATE fb SET done=? WHERE id=?').bind(b.done ? 1 : 0, id).run();
+    if (rep) {
+      await env.DB.prepare('UPDATE fb SET reply=?,rts=?,done=1 WHERE id=?').bind(rep, now(), id).run();
+      const to = await env.DB.prepare('SELECT * FROM users WHERE id=?').bind(f.uid).first();
+      if (to && to.n_on) await notify(env, to, { title: tx(to, 'fbr'), body: rep.slice(0, 120), tag: 'fbr', url: '/?fb=1' });
+    }
+    return J({ ok: 1 });
+  }
+  const r = (await env.DB.prepare('SELECT f.id,f.txt,f.meta,f.ts,f.reply,f.rts,f.done,u.name,u.code,u.rank,u.tier,u.lang,u.src,u.streak FROM fb f LEFT JOIN users u ON u.id=f.uid ORDER BY f.done ASC, f.id DESC LIMIT 150').all()).results;
+  return J({ list: r });
+}
+
 const isAdm = (env, u) => String(env.ADMINS || '').split(',').map(x => x.trim()).filter(Boolean).includes(u.code);
 async function stats(env) {
   const D = env.DB, t = now(), td = dk(t, 240), from = addD(td, -29);
@@ -481,6 +524,8 @@ export default {
       if (p === '/fans' && req.method === 'POST') return fans(req, env, u);
       if (p === '/backup') return req.method === 'POST' ? backupPut(req, env, u) : backupGet(env, u);
       if (p === '/rcode' && req.method === 'POST') return rcode(env, u);
+      if (p === '/fb') return req.method === 'POST' ? fbPost(req, env, u) : fbMine(env, u);
+      if (p === '/fbadm') return isAdm(env, u) ? fbAdm(req, env) : E('nf', 404);
       if (p === '/stats') return isAdm(env, u) ? stats(env) : E('nf', 404);
       if (p === '/prefs' && req.method === 'POST') return prefs(req, env, u);
       return E('nf', 404);

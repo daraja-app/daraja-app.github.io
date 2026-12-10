@@ -204,6 +204,10 @@ button{cursor:pointer;-webkit-user-select:none;user-select:none}
 .dt summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px}.dt summary::-webkit-details-marker{display:none}
 .dt summary::after{content:'▾';color:var(--mut)}.dt[open] summary::after{content:'▴'}
 .rccode{margin:14px 0 4px;padding:16px;border-radius:18px;background:var(--inBg);border:1px dashed var(--bd);text-align:center;font:600 24px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;-webkit-user-select:all;user-select:all}
+.fbx{width:100%;margin-top:12px;min-height:120px;padding:12px 14px;border-radius:14px;border:1px solid var(--bd);background:var(--inBg);color:inherit;font:16px/1.4 -apple-system,system-ui,sans-serif;resize:vertical}
+.fbi{margin-top:10px;padding:12px 14px;border-radius:16px;background:var(--card2);border:1px solid var(--bd);font-size:15px;line-height:1.4;overflow-wrap:anywhere}.fbi.dn{opacity:.6}
+.fbr{margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--inBg);border-left:3px solid var(--acc)}.fbr b{font-size:13px;color:var(--acc)}
+.fbok{margin:14px 0;padding:16px;border-radius:16px;background:var(--inBg);text-align:center;font-weight:600}
 .gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:50px;padding:0 16px;border-radius:14px;border:1px solid #dadce0;background:#fff;color:#1f1f1f;font:600 16px -apple-system,system-ui,sans-serif;cursor:pointer}.gbtn:active{opacity:.8}.gbtn svg{flex:none}
 .rcin{width:100%;margin-top:12px;min-height:52px;padding:0 14px;border-radius:14px;border:1px solid var(--bd);background:var(--inBg);color:inherit;font:600 18px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.05em;text-transform:uppercase}
 @keyframes tick{0%{transform:scale(.8)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
@@ -833,7 +837,7 @@ function vProfile(C){
   if(!isSA()&&(canTg||!tg))h+=card(t('home'),'',`${canTg?`<button class="btn" data-a="tghome">${t('homeBtn')}</button>`:''}<p class="mut sm" style="margin:8px 0 0">${t('homeTxt')}</p>`);
   h+=vNtf();
   h+=vBackup();
-  if(S.adm)h+=`<section class="card"><button class="btn ghost" style="margin:0" data-a="stats">📊 ${t('stT')}</button></section>`;
+  if(S.adm)h+=`<section class="card"><button class="btn ghost" style="margin:0" data-a="stats">📊 ${t('stT')}</button><button class="btn ghost" style="margin:10px 0 0" data-a="fbadm">💬 ${t('faT')}${S.fbn?` <span class="bdg" style="position:static;margin-left:6px">${S.fbn}</span>`:''}</button></section>`;
   h+=`<section class="card" style="padding:6px 16px"><div class="h2" style="font-size:17px;margin:10px 0 2px">${t('setT')}</div>
   <div class="set"><span>${t('name')}</span><input id="pn" value="${esc(S.name)}" maxlength="40" aria-label="${t('name')}"></div>
   <div class="set" style="flex-wrap:wrap;padding:8px 0"><span>${t('lang')}</span><span class="pills">${[['az','AZ'],['ru','RU'],['en','EN']].map(x=>`<button class="chip ${S.lang===x[0]?'sel':''}" data-a="lang" data-v="${x[0]}">${x[1]}</button>`).join('')}</span></div>
@@ -861,6 +865,7 @@ function vProfile(C){
   wb+=`<form id="wf"><div class="grid3"><label class="fld">${t('height')}<input id="wh" type="number" inputmode="decimal" value="${w?w.h:''}" required></label><label class="fld">${t('curW')}<input id="wc" type="number" step="0.1" inputmode="decimal" value="${wi?wi.cur:''}" required></label><label class="fld">${t('goalW')}<input id="wg" type="number" step="0.1" inputmode="decimal" required></label></div>
   <p class="sm" id="werr" style="color:var(--red);margin:6px 0 0"></p><button class="btn" type="submit">${t('setGoal')}</button></form><p class="mut sm" style="margin:10px 0 0">${t('wRule')}</p>`;
   h+=`<details class="card dt" ${w?'open':''}><summary><span class="h2">${t('weight')}</span>${wi?`<small class="mut">+${fmt(wi.pts)}</small>`:''}</summary>${wb}</details>`;
+  h+=vFb();
   h+=card(t('faqT'),'',faqList()+`<p class="mut sm" style="margin:12px 0 0">${t('discl')}</p>`);
   h+=`<p class="mut sm" style="margin:16px 4px 0">${t('local')}</p><button class="btn ghost" style="color:var(--red)" data-a="reset">${t('reset')}</button>`;
   return h;
@@ -995,7 +1000,7 @@ function showYesterday(){
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;
   const a=b.dataset.a,id=b.dataset.id,v=b.dataset.v,d=today();
-  if(netClick(a,v,b)||titleClick(a,v)||missClick(a,v,b)||zkClick(a,v)||helpClick(a)||bkClick(a)||gClick(a,v))return;
+  if(netClick(a,v,b)||titleClick(a,v)||missClick(a,v,b)||zkClick(a,v)||helpClick(a)||bkClick(a)||gClick(a,v)||fbClick(a,v))return;
   if(a==='tab'){tab=v;render();scrollTo(0,0);return}
   if(a==='seg'){seg=v;render();return}
   if(a==='tg'){const day=getDay(d);day.done[id]=!day.done[id];if(!day.done[id])delete day.done[id];haptic();sfx(day.done[id]?'tick':'untick');render();return}
@@ -1166,7 +1171,7 @@ async function syncNow(){
   lastSent=sig;S.synced=1;S.phK=phK;delete S.rst;if(j.code)S.code=j.code;
   if(j.inv){S.inv=j.inv;if((S.bonus||0)!==j.inv.bonus){S.bonus=j.inv.bonus;save();if(S.onboarded&&$('#sheetW').hidden)render()}}
   if(j.req!==NET.req){NET.req=j.req||0;updBadge()}
-  if((S.adm||0)!==(j.adm||0)){S.adm=j.adm||0;save();if(tab==='profile'&&$('#sheetW').hidden)render()}
+  if((S.adm||0)!==(j.adm||0)||(S.fbr||0)!==(j.fbr||0)||(S.fbn||0)!==(j.fbn||0)){S.adm=j.adm||0;S.fbr=j.fbr||0;S.fbn=j.fbn||0;save();if(tab==='profile'&&$('#sheetW').hidden)render()}
   save();
 }
 function syncSoon(){clearTimeout(syncT);syncT=setTimeout(()=>syncNow().catch(()=>{}),1500)}
@@ -1750,7 +1755,7 @@ rsOb:['Уже пользовались DARAJA? Восстановить прог
 rcNudgeT:['Сохраните код восстановления','Bərpa kodunu saxla','Save your recovery code'],rcNudgeS:['Если смените телефон, по нему вернётся весь прогресс.','Telefonu dəyişsən, bütün irəliləyiş onunla qayıdacaq.','If you change phones, it brings all your progress back.'],
 });
 let bkLast='',bkT=null;
-function bkData(){const o=Object.assign({},S);for(const k of ['acc','synced','phK','rst','adm','bkTs','gtk'])delete o[k];return JSON.stringify(o)}
+function bkData(){const o=Object.assign({},S);for(const k of ['acc','synced','phK','rst','adm','bkTs','gtk','fbn'])delete o[k];return JSON.stringify(o)}
 async function backupNow(){
   if(!S.onboarded)return;
   const d=bkData();if(d===bkLast)return;
@@ -1810,6 +1815,76 @@ function bkClick(a){
 }
 document.addEventListener('submit',e=>{if(e.target.id==='rsf'){e.preventDefault();doRestore()}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)backupNow().catch(()=>{})});
+
+/* ---------------- feedback ---------------- */
+Object.assign(T,{
+fbT:['Отзыв и идеи','Rəy və təkliflər','Feedback & ideas'],
+fbS:['Нашли ошибку, что-то неудобно или есть идея? Напишите — мы читаем каждое сообщение.','Səhv tapdın, nəsə narahatdır və ya ideyan var? Yaz — hər mesajı oxuyuruq.','Found a bug, something awkward, or have an idea? Write to us — we read every message.'],
+fbBtn:['Написать отзыв','Rəy yaz','Write feedback'],fbMy:['Мои сообщения','Mesajlarım','My messages'],
+fbPh:['Ваше сообщение…','Mesajın…','Your message…'],fbSend:['Отправить','Göndər','Send'],
+fbOk:['Спасибо! Мы прочитаем и обязательно учтём 🤍','Təşəkkürlər! Oxuyacağıq və mütləq nəzərə alacağıq 🤍','Thank you! We’ll read it and take it into account 🤍'],
+fbLim:['Слишком много сообщений сегодня. Попробуйте завтра.','Bu gün çox mesaj göndərilib. Sabah yenə yaz.','Too many messages today. Please try tomorrow.'],
+fbNew:['Новый ответ','Yeni cavab','New reply'],fbAns:['Ответ DARAJA','DARAJA cavabı','DARAJA reply'],fbWait:['Ждёт ответа','Cavab gözləyir','Awaiting reply'],
+faT:['Отзывы','Rəylər','Feedback'],faRe:['Ответить','Cavab ver','Reply'],faDone:['Готово','Hazır','Done'],faOpen:['Вернуть','Geri qaytar','Reopen'],faNone:['Отзывов пока нет','Hələ rəy yoxdur','No feedback yet'],faRePh:['Ваш ответ — человек увидит его в приложении','Cavabın — istifadəçi onu tətbiqdə görəcək','Your reply — they’ll see it in the app'],
+});
+function fbMeta(){const ua=navigator.userAgent,os=/iPhone|iPad/.test(ua)?'iOS '+((ua.match(/OS (\d+)_/)||[])[1]||''):/Android/.test(ua)?'Android '+((ua.match(/Android (\d+)/)||[])[1]||''):'other';
+  return [S.lang,os,tg?'tg':isSA()?'app':'web',rlab(),S.pray||'',(S.streak||0)+'d'].join(' · ')}
+function vFb(){
+  const nw=(S.fbr||0)>(S.fbSeen||0);
+  return card(t('fbT'),'',`<p class="mut sm" style="margin:0">${t('fbS')}</p><div class="pills" style="margin-top:10px"><button class="chip zchip" data-a="fbopen">💬 ${t('fbBtn')}</button>${S.fbr||S.fbAny?`<button class="chip" data-a="fbopen" data-v="list">${t('fbMy')}${nw?` <span class="bdg" style="position:static;margin-left:6px">${t('fbNew')}</span>`:''}</button>`:''}</div>`);
+}
+const fbDt=ts=>{try{return new Date(ts).toLocaleString(S.lang,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}catch(e){return ''}};
+const fbTx=x=>esc(x||'').replace(/\n/g,'<br>');
+function fbItem(f){return `<div class="fbi"><div class="mut" style="font-size:12px">${esc(fbDt(f.ts))}</div><div>${fbTx(f.txt)}</div>${f.reply?`<div class="fbr"><b>${t('fbAns')}</b><div>${fbTx(f.reply)}</div></div>`:`<div class="mut" style="font-size:12px;margin-top:4px">⏳ ${t('fbWait')}</div>`}</div>`}
+async function openFb(listOnly){
+  sheet(`<h2 class="h2" style="font-size:22px">${t('fbT')}</h2>${listOnly?'':`<p class="mut sm" style="margin:6px 0 0">${t('fbS')}</p><form id="fbf"><textarea id="fbx" class="fbx" maxlength="2000" rows="5" placeholder="${t('fbPh')}" aria-label="${t('fbPh')}"></textarea><p class="sm" id="fberr" style="color:var(--red);margin:4px 0 0"></p><button class="btn" type="submit">${t('fbSend')}</button></form>`}<div id="fbl"></div><button class="btn ghost" data-a="close">${t('cancel')}</button>`);
+  if(!listOnly)setTimeout(()=>{const x=$('#fbx');if(x)x.focus()},300);
+  fbLoad();
+}
+async function fbLoad(){
+  let j;try{j=await api('/fb')}catch(e){return}
+  const l=$('#fbl');if(!l)return;
+  S.fbSeen=S.fbr||0;if(j.list.length)S.fbAny=1;save();
+  l.innerHTML=j.list.length?`<p class="mut sm" style="margin:16px 0 6px">${t('fbMy')}</p>${j.list.map(fbItem).join('')}`:'';
+  if(tab==='profile')render();
+}
+async function fbSend(){
+  const x=$('#fbx'),err=$('#fberr'),btn=$('#fbf button[type=submit]'),v=(x&&x.value||'').trim();
+  if(v.length<2){if(x)x.focus();return}
+  if(btn)btn.disabled=true;if(err)err.textContent='';
+  try{await api('/fb',{txt:v,meta:fbMeta()})}
+  catch(e){if(err)err.textContent=t(e.code==='limit'?'fbLim':'rkErr');if(btn)btn.disabled=false;return}
+  S.fbAny=1;save();
+  const f=$('#fbf');if(f)f.outerHTML=`<div class="fbok">✓ ${t('fbOk')}</div>`;
+  haptic('heavy');sfx('done');fbLoad();
+}
+let FA=null;
+async function openFbAdm(){
+  sheet(`<h2 class="h2" style="font-size:22px;text-align:center">${t('faT')}</h2><div id="fab"><p class="mut" style="text-align:center">${t('rkLoad')}</p></div><button class="btn ghost" data-a="close">${t('cancel')}</button>`);
+  try{FA=(await api('/fbadm')).list}catch(e){const b=$('#fab');if(b)b.innerHTML=`<p class="mut" style="text-align:center">${t('rkErr')}</p>`;return}
+  drawFbAdm();
+}
+function drawFbAdm(){
+  const b=$('#fab');if(!b)return;
+  b.innerHTML=FA.length?FA.map(f=>`<div class="fbi ${f.done?'dn':''}"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(f.name||'—')} <span class="mut" style="font-weight:500">${esc(f.code||'')}</span></b><span class="mut" style="font-size:12px;white-space:nowrap">${esc(fbDt(f.ts))}</span></div>
+   <div class="mut" style="font-size:12px;margin:2px 0 6px">${esc(f.meta||'')}</div><div>${fbTx(f.txt)}</div>
+   ${f.reply?`<div class="fbr"><b>${t('fbAns')}</b><div>${fbTx(f.reply)}</div></div>`:''}
+   <textarea class="fbx" id="far${f.id}" rows="2" placeholder="${t('faRePh')}" style="min-height:64px"></textarea>
+   <div class="pills" style="margin-top:8px"><button class="chip zchip" data-a="fare" data-v="${f.id}">${t('faRe')}</button><button class="chip" data-a="fadone" data-v="${f.id}">${f.done?t('faOpen'):'✓ '+t('faDone')}</button></div></div>`).join(''):`<p class="mut" style="text-align:center">${t('faNone')}</p>`;
+}
+async function fbAdmAct(id,body){
+  id=+id;try{await api('/fbadm',Object.assign({id},body))}catch(e){toast(t('rkErr'));return}
+  const f=FA.find(x=>x.id===id);if(f){if(body.reply){f.reply=body.reply;f.done=1}if(body.done!==undefined)f.done=body.done}
+  S.fbn=FA.filter(x=>!x.done).length;save();haptic();drawFbAdm();
+}
+function fbClick(a,v){
+  if(a==='fbopen'){openFb(v==='list');return true}
+  if(a==='fbadm'){openFbAdm();return true}
+  if(a==='fare'){const x=$('#far'+v),r=(x&&x.value||'').trim();if(r)fbAdmAct(v,{reply:r});else if(x)x.focus();return true}
+  if(a==='fadone'){const f=FA&&FA.find(x=>x.id===+v);fbAdmAct(v,{done:f&&f.done?0:1});return true}
+  return false;
+}
+document.addEventListener('submit',e=>{if(e.target.id==='fbf'){e.preventDefault();fbSend()}});
 
 /* ---------------- Sign in with Google ---------------- */
 Object.assign(T,{
@@ -1883,6 +1958,7 @@ catchUp();
  if(q.has('tab'))try{history.replaceState(null,'',location.pathname+(q.has('i')&&!(S.acc&&S.acc.ok)?'?i='+encodeURIComponent(q.get('i')):''))}catch(e){}}
 render();
 gBoot();
+{const f=new URLSearchParams(location.search).get('fb');if(f&&S.onboarded){try{history.replaceState(null,'',location.pathname)}catch(e){}tab='profile';render();if(f==='adm'&&S.adm)openFbAdm();else openFb(true)}}
 pushRefresh();
 if(pendingY)showYesterday();
 if(!tg&&'serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!rl&&navigator.serviceWorker.controller){rl=true;location.reload()}})}catch(e){}}

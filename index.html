@@ -340,9 +340,9 @@ unBtn:['Отменить','Geri qaytar','Undo'],unDone:['Отменено','Geri
 msT:['МашаАллах, новый рубеж!','MaşaAllah, yeni mərhələ!','MashaAllah, a new milestone!'],msS:['Ты стабильно идёшь вперёд. Продолжай — главное постоянство, а не скорость.','Ardıcıl irəliləyirsən. Davam et — əsas olan sürət yox, davamlılıqdır.','You are moving forward steadily. Keep going — consistency matters more than speed.'],
 msNote:['Помни: очки — это лишь игра для мотивации и дружеского соревнования. Они не измеряют ценность дел перед Аллахом: одно дело не «лучше» другого из‑за количества очков. Награду знает только Аллах, и главное — искреннее намерение.','Unutma: xallar yalnız motivasiya və dostcasına yarış üçün oyundur. Onlar əməllərin Allah yanında dəyərini ölçmür: bir əməl xalı çox olduğu üçün digərindən «üstün» deyil. Mükafatı yalnız Allah bilir, əsas olan səmimi niyyətdir.','Remember: points are only a game for motivation and friendly competition. They do not measure the worth of deeds before Allah — a deed is not “better” because it gives more points. Only Allah knows the reward; what matters is a sincere intention.'],
 msGo:['Продолжить путь','Yola davam et','Keep going'],
-zcT:['Азкары на каждый день','Hər gün üçün zikrlər','Adhkar for every day'],zcS:['Только из достоверных хадисов: арабский текст, чтение, перевод и хадис с источником.','Yalnız səhih hədislərdən: ərəb mətni, oxunuşu, tərcüməsi və mənbəli hədis.','Only from authentic hadith: Arabic text, reading, translation and the hadith with its source.'],
+zcT:['Азкары на каждый день','Hər gün üçün zikrlər','Adhkar for every day'],zcS:['Только из достоверных хадисов: арабский текст, чтение, перевод и хадис с источником. «После намаза» отмечает задание «Тасбих», истигфар ×100 — задание «Истигфар»; за полностью прочитанный раздел «Сон», «Еда», «Трудности» или «Каждый день» — +3 раз в день.','Yalnız səhih hədislərdən: ərəb mətni, oxunuşu, tərcüməsi və mənbəli hədis. «Namazdan sonra» «Təsbeh» tapşırığını, 100 istiğfar «İstiğfar» tapşırığını qeyd edir; «Yuxu», «Yemək», «Çətinlik» və ya «Hər gün» bölməsi tam oxunanda gündə bir dəfə +3.','Only from authentic hadith: Arabic text, reading, translation and the hadith with its source. “After prayer” ticks the Tasbih task, istighfar ×100 ticks Istighfar; a fully read “Sleep”, “Eating”, “Hardship” or “Every day” section gives +3 once a day.'],
 zc_sl:['После намаза','Namazdan sonra','After prayer'],zc_sp:['Сон и пробуждение','Yuxu və oyanış','Sleep and waking'],zc_hm:['Дом, мечеть, туалет','Ev, məscid, ayaqyolu','Home, mosque, toilet'],zc_ea:['Еда','Yemək','Eating'],zc_hd:['Трудности и тревога','Çətinlik və narahatlıq','Hardship and anxiety'],zc_dy:['Каждый день','Hər gün','Every day'],
-zcN:['азкаров: {n}','{n} zikr','{n} adhkar'],zHad:['Хадис:','Hədis:','Hadith:'],zTimes:['Сколько раз','Neçə dəfə','Times'],zcDone:['Все азкары раздела прочитаны — МашаАллах!','Bölmənin bütün zikrləri oxundu — MaşaAllah!','All adhkar in this section done — MashaAllah!'],
+zcN:['азкаров: {n}','{n} zikr','{n} adhkar'],zHad:['Хадис:','Hədis:','Hadith:'],zTimes:['Сколько раз','Neçə dəfə','Times'],zcDone:['Все азкары раздела прочитаны — МашаАллах!','Bölmənin bütün zikrləri oxundu — MaşaAllah!','All adhkar in this section done — MashaAllah!'],zcBon:['Раздел азкаров','Zikr bölməsi','Adhkar section'],
 phOk:['Фото проверено и видно другим','Foto yoxlanılıb və başqalarına görünür','Photo approved and visible to others'],phWait:['Фото на проверке — пока другие видят букву вместо фото','Foto yoxlanılır — hələlik başqaları foto əvəzinə hərf görür','Photo under review — others see a letter for now'],
 phRules:['Фото увидят другие только после проверки. Подходит фото, где видно тебя. Нельзя: 18+, чужие люди, оскорбительное.','Fotonu başqaları yalnız yoxlamadan sonra görəcək. Səni göstərən foto uyğundur. Olmaz: 18+, başqa insanlar, təhqiramiz şeylər.','Others will see your photo only after review. Use a photo of yourself. Not allowed: 18+, other people, anything offensive.'],
 phOwnT:['Своё фото — только для тебя','Öz fotoun — yalnız sənin üçün','Your own photo — just for you'],phOwnS:['Его видишь только ты. В рейтинге и у друзей всегда показывается аватар выше.','Onu yalnız sən görürsən. Reytinqdə və dostlarda həmişə yuxarıdakı avatar görünür.','Only you can see it. In rankings and to friends your avatar above is always shown.'],
@@ -611,6 +611,7 @@ function dayEarn(d){
   const day=S.days[d],m=day.mult||1,st={iman:0,body:0,mind:0,dunya:0};let pts=0;
   for(const it of catalogue()){const r=rawPts(it,day.done[it.id]);if(r>0){const v=Math.round(r*m);pts+=v;st[it.s]=(st[it.s]||0)+v}}
   if(day.done.fast){const fi=fastInfo(d);if(fi.p>0){const v=Math.round(fi.p*m);pts+=v;st.iman+=v}}
+  if(day.zb){const v=Math.round(3*Object.keys(day.zb).length*m);pts+=v;st.iman+=v}
   pts+=day.pen||0;
   return {pts,st};
 }
@@ -1851,14 +1852,27 @@ function zComplete(k,quiet){
   if(!day.done[id]){day.done[id]=true;haptic('heavy');if(!quiet)toast(t('zDoneT'))}
   save();
 }
+/* library → existing tasks (no double points) and +3 per fully read section once a day */
+const ZBON=['sp','ea','hd','dy'];
+function zLink(k,z){
+  const day=getDay(today());let m='';
+  if(z.id==='dy_ist'){const st=zState().t,c=(st.istighfar||0)+z.n;st.istighfar=c;const it=byId('istighfar');let best=0;for(const x of it.tiers)if(c>=x[0])best=x[0];if(best&&(+day.done.istighfar||0)<best){day.done.istighfar=best;m=nm('istighfar')+' · '+fmt(best)+' ✓'}}
+  if(k==='sl'&&zDone(k)===zkList(k).length&&!day.done.tsb33){day.done.tsb33=true;m=nm('tsb33').replace(/ \(.*\)$/,'')+' +4'}
+  if(m){save();if(zDone(k)<zkList(k).length)toast('✓ '+m)}
+  return m;
+}
+function zSec(k){
+  if(!ZBON.includes(k))return '';const day=getDay(today());day.zb=day.zb||{};
+  if(day.zb[k])return '';day.zb[k]=1;save();return '+3';
+}
 function zTap(){
   if(!ZV)return;
   const {k,i}=ZV,L=zkList(k),z=L[i],st=zSt(k),c=st[z.id]||0;
   if(c>=z.n){if(i<L.length-1){ZV.i++;drawZk()}return}
   st[z.id]=c+1;save();
   const el=$('#zc');if(el){el.textContent=c+1;const p=el.parentNode;p.classList.remove('pop');void p.offsetWidth;p.classList.add('pop')}
-  if(c+1>=z.n){haptic('medium');
-    if(zDone(k)===L.length){if(k==='m'||k==='e')zComplete(k);else{toast(t('zcDone'));sfx('done')}setTimeout(()=>{drawZk();render()},250);return}
+  if(c+1>=z.n){haptic('medium');const lk=zLink(k,z);
+    if(zDone(k)===L.length){if(k==='m'||k==='e')zComplete(k);else{const b=zSec(k);toast(t('zcDone')+(b||lk?' '+[lk,b].filter(Boolean).join(' · '):''));sfx('done')}setTimeout(()=>{drawZk();render()},250);return}
     setTimeout(()=>{if(!ZV||ZV.i!==i)return;const nx=L.findIndex((y,j)=>j>i&&(st[y.id]||0)<y.n);ZV.i=nx>=0?nx:L.findIndex(y=>(st[y.id]||0)<y.n);if(ZV.i<0)ZV.i=i;drawZk()},420)}
   else haptic();
 }
@@ -2044,6 +2058,7 @@ function mergeLocal(o){
     if(!b){S.days[d]=a;continue}
     for(const k in (a.done||{})){const x=a.done[k],y=b.done[k];if(!y)b.done[k]=x;else if(typeof x==='number'&&typeof y==='number')b.done[k]=Math.max(x,y)}
     b.mult=Math.max(b.mult||1,a.mult||1);if(a.pen!=null&&b.pen!=null)b.pen=Math.max(a.pen,b.pen);
+    if(a.zb)b.zb=Object.assign({},a.zb,b.zb);
   }
   const seen=new Set((S.ach||[]).map(x=>x.id+'|'+x.d));(o.ach||[]).forEach(x=>{if(!seen.has(x.id+'|'+x.d))(S.ach=S.ach||[]).push(x)});
   S.qadaPts=Math.max(S.qadaPts||0,0)+(o.qadaPts||0);

@@ -683,7 +683,7 @@ function vHome(C){
   const dt=new Date();
   let h=`<header style="display:flex;justify-content:space-between;align-items:center;gap:12px">
   <div><div class="mut" style="font-size:15px">${t('salam')}</div><h1 class="h1 grad" style="font-size:30px">${esc(S.name||'—')}</h1></div><button class="av" data-a="tab" data-v="profile" aria-label="${t('tabP')}">${avatar()}</button></header>
-  <div class="mut sm" style="margin-top:4px">${esc(dt.toLocaleDateString(S.lang,{weekday:'long',day:'numeric',month:'long'}))} · ${esc(hijLabel(d))}</div>
+  <div class="mut sm" style="margin-top:4px">${esc(dt.toLocaleDateString(S.lang,{weekday:'long',day:'numeric',month:'long'}))} · ${esc(hijLabel(d))}</div>${canAsk()&&!S.nSkip?`<section class="card" style="display:flex;align-items:center;gap:12px"><div style="flex:1"><b>${t('nAskT')}</b><div class="mut sm" style="margin-top:2px">${t('nAskS')}</div><button class="btn" style="min-height:44px;font-size:15px;margin-top:10px" data-a="ntfask">${t('ntfOn')}</button></div><button class="chip" style="align-self:flex-start" data-a="ntfskip" aria-label="${t('cancel')}">✕</button></section>`:''}
   <section class="hero"><div class="htop">${ring(S.rank,(C.xp-a)/(b-a),118)}<div><div class="mut" style="font-size:14px">${t('rank')} ${R.l} · ${t('r'+S.rank)}</div><div class="lv">${t('level')} ${lv}</div><div class="mut sm">${fmt(b-C.xp)} ${t('pts')} ${t('toLv')} ${lv+1}</div></div></div>
   <div class="trio"><span class="pill">${t('streakP')} <b>${S.streak}</b></span><span class="pill">${t('bonusP')} <b>×${String(curMult()).replace('.',',')}</b></span><span class="pill">${t('frzP')} <b>${S.freezes}</b></span></div></section>`;
   if(penaltyActive()){
@@ -916,7 +916,7 @@ document.addEventListener('click',e=>{
     if(obStep===1){const n=($('#obn').value||'').trim();if(!n){$('#obn').focus();return}S.name=n}
     if(obStep===4&&(S.habits||[]).length<3){toast(t('hNeed',3));return}
     if(obStep<5){obStep++;haptic();renderOb();$('#ob').scrollTo(0,0);return}
-    S.onboarded=true;S.created=today();S.prayStart=today();S.lastFinal=null;S.hSet=today();OBH=null;haptic('heavy');render();return}
+    S.onboarded=true;S.created=today();S.prayStart=today();S.lastFinal=null;S.hSet=today();OBH=null;haptic('heavy');render();if(canAsk())pushOn();return}
 });
 document.addEventListener('change',e=>{
   if(e.target.id==='ph'&&e.target.files&&e.target.files[0]){photoIn(e.target.files[0])}
@@ -972,7 +972,7 @@ e_notfound:['Код не найден','Kod tapılmadı','Code not found'],e_sel
 e_sent:['Заявка уже отправлена','Sorğu artıq göndərilib','Request already sent'],e_limit:['Слишком много заявок','Həddən çox sorğu','Too many requests'],e_net:['Нет связи с сервером','Serverlə əlaqə yoxdur','No connection to the server'],
 reqSent:['Заявка отправлена','Sorğu göndərildi','Request sent'],nowFr:['Теперь вы друзья','İndi dostsunuz','You are friends now'],delFr:['Удалить из друзей','Dostlardan sil','Remove friend'],
 weekP:['Неделя','Həftə','Week'],
-ntf:['Уведомления','Bildirişlər','Notifications'],ntfOn:['Включить уведомления','Bildirişləri aç','Turn on notifications'],ntfFr:['Заявки в друзья','Dostluq sorğuları','Friend requests'],
+ntf:['Уведомления','Bildirişlər','Notifications'],ntfOn:['Включить уведомления','Bildirişləri aç','Turn on notifications'],nAskT:['Не пропускайте свой день','Gününüzü buraxmayın','Don’t miss your day'],nAskS:['Напомним в 21:00, если задания не закрыты, и сообщим о заявках друзей. Выключить можно в профиле.','Tapşırıqlar bağlanmayıbsa 21:00-da xatırladacağıq və dost sorğuları barədə xəbər verəcəyik. Profildə söndürmək olar.','We will remind you at 21:00 if tasks are open and tell you about friend requests. You can turn it off in Profile.'],ntfFr:['Заявки в друзья','Dostluq sorğuları','Friend requests'],
 ntfRem:['Напоминание о заданиях','Tapşırıq xatırlatması','Task reminder'],ntfRemN:['если день ещё не закрыт','gün hələ bağlanmayıbsa','if the day is not closed yet'],
 ntfMorn:['Утреннее напоминание','Səhər xatırlatması','Morning reminder'],ntfWk:['Итоги недели (воскр. 20:00)','Həftənin yekunu (bazar 20:00)','Weekly results (Sun 20:00)'],
 ntfTest:['Проверить','Yoxla','Send a test'],ntfOk:['Уведомления включены','Bildirişlər açıldı','Notifications are on'],
@@ -1121,6 +1121,7 @@ const pushOK=()=>!tg&&'serviceWorker' in navigator&&'PushManager' in window&&'No
 const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent);
 const isSA=()=>(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
 const nP=()=>S.n||(S.n={on:0,fr:1,rem:'21:00',morn:'',wk:1});
+const canAsk=()=>{try{return pushOK()&&(!isIOS||isSA())&&Notification.permission==='default'}catch(e){return false}};
 const u8=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
 async function pushOn(){
   let perm;
@@ -1172,6 +1173,8 @@ function netClick(a,v,b){
   if(a==='fcancel'){fAct(v,'cancel');return true}
   if(a==='fdel'){fAct(v,'del');return true}
   if(a==='fsheet'){fSheet(v);return true}
+  if(a==='ntfask'){pushOn();return true}
+  if(a==='ntfskip'){S.nSkip=1;save();render();return true}
   if(a==='ntf'){if(nP().on&&Notification.permission==='granted')pushOff();else pushOn();return true}
   if(a==='nsw'){const n=nP();n[v]=n[v]?0:1;save();render();prefsSoon();return true}
   if(a==='ntm'){const n=nP();n[v]=n[v]?'':(v==='rem'?'21:00':'06:30');save();render();prefsSoon();return true}

@@ -188,6 +188,7 @@ button{cursor:pointer;-webkit-user-select:none;user-select:none}
 .tt b{font-size:14px;line-height:1.25}.tt small{font-size:12px;color:var(--mut);line-height:1.3}
 .tt.on{border-color:color-mix(in srgb,var(--tc) 65%,transparent);background:linear-gradient(150deg,color-mix(in srgb,var(--tc) 22%,transparent),transparent 70%),var(--card2)}
 .tt:not(.on){color:var(--mut)}.tt:not(.on) b{color:var(--ink);opacity:.75}
+.tprog,.tdone{font-size:12px;font-weight:600;margin-top:2px}.tdone{color:var(--tc)}.tprog{color:var(--ink);opacity:.7}
 .tbar{display:block;width:100%;height:4px;border-radius:2px;background:var(--track);margin-top:4px;overflow:hidden}.tbar i{display:block;height:100%;background:var(--tc);border-radius:2px}
 .shprev{width:78%;margin:14px auto 0;aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:#0D2347;display:grid;place-items:center;box-shadow:0 12px 30px rgba(0,0,0,.25)}
 .shprev img{width:100%;height:100%;object-fit:cover;display:block}
@@ -1246,12 +1247,12 @@ t_n7:['Неделя намаза','Namaz həftəsi','Week of prayer'],t_n100:['�
 t_t10:['Пробуждённый','Oyanmış','Awakened'],t_q30:['Друг Корана','Quranın dostu','Friend of the Quran'],
 t_i1:['Проводник','Bələdçi','Guide'],t_i3:['Зовущий к благу','Xeyrə çağıran','Caller to good'],t_i5:['Вдохновитель','İlham verən','Inspirer'],
 t_i10:['Лидер','Lider','Leader'],t_i25:['Наставник','Mürşid','Mentor'],t_i50:['Посол DARAJA','DARAJA səfiri','DARAJA Ambassador'],
-td_d1:['Первый полностью закрытый день','İlk tam bağlanmış gün','Your first fully completed day'],
-td_disc:['{n} дней подряд — все задания дня','{n} gün ardıcıl — günün bütün tapşırıqları','{n} days in a row, every daily task'],
-td_salah:['{n} дней без пропуска фарда','{n} gün fərzi buraxmadan','{n} days without missing a fard prayer'],
-td_night:['Тахаджуд {n} раз','Təhəccüd {n} dəfə','Tahajjud {n} times'],
-td_quran:['Коран {n} дней','Quran {n} gün','Quran on {n} days'],td_khatm:['Полный хатм Корана','Quranın tam xətmi','A full khatm of the Quran'],
-td_inv:['Приглашённых друзей, которые держатся 3+ дня: {n}','3+ gün davam edən dəvət olunmuş dostlar: {n}','Invited friends who kept going 3+ days: {n}'],
+td_d1:['Закрыть первый день: выполнить все задания дня','İlk günü bağla: günün bütün tapşırıqları','Close your first day: every daily task done'],
+td_disc:['{n} дней подряд выполнять все задания дня','{n} gün ardıcıl günün bütün tapşırıqlarını et','Do every daily task {n} days in a row'],
+td_salah:['{n} дней подряд не пропускать ни одного фард-намаза','{n} gün ardıcıl heç bir fərz namazı buraxma','Miss no fard prayer {n} days in a row'],
+td_night:['Совершить ночной намаз (тахаджуд) {n} раз','Gecə namazını (təhəccüd) {n} dəfə qıl','Pray the night prayer (tahajjud) {n} times'],
+td_quran:['Читать Коран {n} дней (не обязательно подряд)','{n} gün Quran oxu (ardıcıl olmaya bilər)','Read the Quran on {n} days (not necessarily in a row)'],td_khatm:['Прочитать весь Коран от начала до конца','Quranı əvvəldən sona qədər oxu','Read the whole Quran from start to end'],
+td_inv:['Пригласить друзей: {n}, и чтобы каждый продержался 3 дня','{n} dost dəvət et və hər biri 3 gün davam etsin','Invite {n} friends who each keep going 3 days'],tGot:['получен','alınıb','earned'],
 td_umrah:['Совершена умра','Ümrə edilib','Umrah performed'],td_hajj:['Совершён хадж','Həcc edilib','Hajj performed'],td_weight:['Цель по весу достигнута','Çəki hədəfinə çatılıb','Weight goal reached'],
 shNewT:['Новый титул','Yeni titul','New title'],shNewR:['Новый ранг','Yeni rütbə','New rank'],shProg:['Мой путь','Mənim yolum','My path'],shInv:['Приглашение','Dəvət','Invitation'],
 shRankS:['Поднимаюсь от E до S','E-dən S-ə yüksəlirəm','Rising from E to S'],
@@ -1283,7 +1284,7 @@ function medal(g,on,sz){const id='md'+(rid++),c=TG_C[g];
   return `<svg viewBox="0 0 48 48" width="${sz||40}" height="${sz||40}" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/><stop offset="1" stop-color="${c}"/></linearGradient></defs><path d="M24 3l17 9.8v19.6L24 42 7 32.4V12.8z" fill="${on?`url(#${id})`:'currentColor'}" opacity="${on?1:.18}"/><path d="M24 3l17 9.8v19.6L24 42 7 32.4V12.8z" fill="none" stroke="${on?'rgba(255,255,255,.7)':'currentColor'}" stroke-opacity="${on?1:.35}" stroke-width="1.2"/><path d="M24 14.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L24 29.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z" fill="${on?'#fff':'currentColor'}" opacity="${on?.95:.4}"/></svg>`}
 function vTitles(C){
   const L=titlesState(C).filter(x=>x.on||x.g!=='spec'),k=L.filter(x=>x.on).length;
-  return card(`${t('titles')} · ${k}/${L.length}`,'',`<div class="tgrid">${L.map(x=>`<button class="tt ${x.on?'on':''}" ${x.on?`data-a="tshare" data-v="${x.id}"`:''} style="--tc:${TG_C[x.g]}">${medal(x.g,x.on)}<b>${t(x.id)}</b><small>${x.on?tdesc(x):`${fmt(Math.min(x.v,x.n))} / ${fmt(x.n)}`}</small>${x.on?'':`<i class="tbar"><i style="width:${Math.min(100,x.v/x.n*100)}%"></i></i>`}</button>`).join('')}</div>`);
+  return card(`${t('titles')} · ${k}/${L.length}`,'',`<div class="tgrid">${L.map(x=>`<button class="tt ${x.on?'on':''}" ${x.on?`data-a="tshare" data-v="${x.id}"`:''} style="--tc:${TG_C[x.g]}">${medal(x.g,x.on)}<b>${t(x.id)}</b><small>${tdesc(x)}</small>${x.on?`<span class="tdone">✓ ${t('tGot')}</span>`:`<span class="tprog">${fmt(Math.min(x.v,x.n))} / ${fmt(x.n)}</span><i class="tbar"><i style="width:${Math.min(100,x.v/x.n*100)}%"></i></i>`}</button>`).join('')}</div>`);
 }
 function checkTitles(C){
   const on=titlesState(C).filter(x=>x.on).map(x=>x.id);

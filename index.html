@@ -291,6 +291,8 @@ button{cursor:pointer;-webkit-user-select:none;user-select:none}
 .sw.on{background:#34C759}.sw.on::after{left:22px}
 .tm{min-height:36px;padding:4px 8px;border:1px solid var(--bd);border-radius:10px;background:var(--inBg);color:var(--ink);font-size:15px}
 
+.row em.ptnow{color:#E0832F;font-weight:600}.row em.ptnx{color:var(--acc);font-weight:600}.row.ptcur:not(.on){box-shadow:inset 0 0 0 2px #F5A35B}
+.ptlist{display:flex;flex-direction:column;gap:6px;padding:4px 0 8px}.ptopt{display:flex;align-items:center;gap:10px;text-align:left;width:100%;padding:10px 12px;border-radius:14px;border:0;background:rgba(127,150,200,.10);color:inherit;font:inherit;cursor:pointer}.ptopt span{flex:1;min-width:0}.ptopt b{display:block;font-size:15px;font-weight:600}.ptopt small{display:block;font-size:12.5px;color:var(--mut);margin-top:1px}.ptopt i{width:20px;height:20px;border-radius:50%;flex:none;border:2px solid rgba(127,150,200,.45)}.ptopt.on{box-shadow:inset 0 0 0 1.5px var(--acc)}.ptopt.on i{border:0;background:var(--acc);box-shadow:inset 0 0 0 5px #fff}
 .msec{display:block;font-style:normal;font-size:10.5px;color:var(--mut);margin-top:2px;line-height:1.2}
 .mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 6px;margin-top:14px}
 .med{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
@@ -394,7 +396,14 @@ mdHint:['Нажми на медаль 3 раза — замок откроетс
 mdMore:['ещё {n}','daha {n}','{n} more'],mdAuto:['Эта медаль откроется сама','Bu medal özü açılacaq','This medal unlocks by itself'],mdHave:['Уже открыто','Artıq açılıb','Already unlocked'],
 mdYear:['В этом году уже отмечено','Bu il artıq qeyd olunub','Already marked this year'],mdGap:['Можно отмечать раз в 30 дней','30 gündə bir dəfə qeyd etmək olar','Can be marked once every 30 days'],
 mdNew:['Новая медаль','Yeni medal','New medal'],mdBack:['Замок возвращён','Kilid geri qaytarıldı','Lock restored'],mdNoPts:['без очков','xalsız','no points'],
-mdCnt:['Медалей: {n}','Medal: {n}','Medals: {n}'],shNy:['Делись как приглашением к благу, а не ради похвалы. «Кто указал на благо, получит награду, как совершивший его» (Муслим № 1893).','Xeyrə dəvət kimi paylaş, tərif üçün yox. «Kim xeyrə yol göstərsə, onu edən kimi savab alar» (Müslim № 1893).','Share it as an invitation to good, not for praise. “Whoever guides to good gets a reward like the one who does it” (Muslim 1893).'],nyT:['Обнови намерение','Niyyətini təzələ','Renew your intention'],nyH:['«Поистине, дела оцениваются только по намерениям, и каждому человеку — лишь то, что он намеревался».','«Əməllər yalnız niyyətlərə görədir və hər kəsə yalnız niyyət etdiyi şey çatar».','“Actions are judged only by intentions, and everyone gets only what they intended.”'],nySrc:['аль-Бухари № 1, Муслим № 1907','əl-Buxari № 1, Müslim № 1907','al-Bukhari 1, Muslim 1907'],nyS:['Очки и рейтинг — лишь инструмент дисциплины, а не мера награды от Аллаха. Делай ради Него, а не ради места в рейтинге.','Xallar və reytinq yalnız intizam alətidir, Allahın mükafatının ölçüsü deyil. Onun rizası üçün et, reytinqdə yer üçün yox.','Points and the ranking are only a tool for discipline, not a measure of reward from Allah. Do it for His sake, not for a place in the ranking.'],nyBtn:['Иншаллах, ради Аллаха','İnşallah, Allah rizası üçün','In sha Allah, for Allah’s sake'],mdSec:['видно только вам','yalnız sizə görünür','only you see it'],mdHid:['Человек скрыл, какие именно','Hansılar olduğunu gizlədib','They chose to hide which ones'],mdNone:['Пока нет медалей','Hələ medal yoxdur','No medals yet'],
+mdCnt:['Медалей: {n}','Medal: {n}','Medals: {n}'],shNy:['Делись как приглашением к благу, а не ради похвалы. «Кто указал на благо, получит награду, как совершивший его» (Муслим № 1893).','Xeyrə dəvət kimi paylaş, tərif üçün yox. «Kim xeyrə yol göstərsə, onu edən kimi savab alar» (Müslim № 1893).','Share it as an invitation to good, not for praise. “Whoever guides to good gets a reward like the one who does it” (Muslim 1893).'],nyT:['Обнови намерение','Niyyətini təzələ','Renew your intention'],nyH:['«Поистине, дела оцениваются только по намерениям, и каждому человеку — лишь то, что он намеревался».','«Əməllər yalnız niyyətlərə görədir və hər kəsə yalnız niyyət etdiyi şey çatar».','“Actions are judged only by intentions, and everyone gets only what they intended.”'],nySrc:['аль-Бухари № 1, Муслим № 1907','əl-Buxari № 1, Müslim № 1907','al-Bukhari 1, Muslim 1907'],nyS:['Очки и рейтинг — лишь инструмент дисциплины, а не мера награды от Аллаха. Делай ради Него, а не ради места в рейтинге.','Xallar və reytinq yalnız intizam alətidir, Allahın mükafatının ölçüsü deyil. Onun rizası üçün et, reytinqdə yer üçün yox.','Points and the ranking are only a tool for discipline, not a measure of reward from Allah. Do it for His sake, not for a place in the ranking.'],nyBtn:['Иншаллах, ради Аллаха','İnşallah, Allah rizası üçün','In sha Allah, for Allah’s sake'],ptInH:['через {h}:{m}','{h}:{m} sonra','in {h}:{m}'],ptInM:['через {m} мин','{m} dəq sonra','in {m} min'],ptNow:['сейчас · до {t}','indi · {t}-dək','now · until {t}'],ptAfterIsha:['после Иши','İşadan sonra','after Isha'],
+ptGeoErr:['Не удалось определить место. Выберите город.','Yeri müəyyən etmək olmadı. Şəhəri seçin.','Could not get your location. Choose a city.'],ptGeoWait:['Определяем место…','Yer müəyyən edilir…','Getting your location…'],ptGeoBtn:['По геолокации','Geolokasiya ilə','Use my location'],
+ptCity:['Выбрать город','Şəhər seç','Choose a city'],ptAz:['Азербайджан','Azərbaycan','Azerbaijan'],ptWorld:['Другие города','Digər şəhərlər','Other cities'],
+ptAskT:['Время намаза для вашего места','Yerinizə görə namaz vaxtları','Prayer times for where you are'],ptAskS:['Разрешите геолокацию — время каждого намаза появится в заданиях дня. Местоположение остаётся на телефоне.','Geolokasiyaya icazə verin — hər namazın vaxtı günün tapşırıqlarında görünəcək. Yeriniz telefonda qalır.','Allow location and each prayer time appears in today’s tasks. Your location stays on the phone.'],
+ptPlace:['Место','Yer','Location'],ptNone:['не выбрано','seçilməyib','not set'],ptMethT:['Время намаза','Namaz vaxtları','Prayer times'],ptDef:['по умолчанию','standart','default'],
+ptm_dyn:['Диянет','Diyanət','Diyanet'],ptm_qmi:['Управление мусульман Кавказа','Qafqaz Müsəlmanları İdarəsi','Caucasus Muslims Board'],ptm_mwl:['Всемирная исламская лига','Dünya İslam Liqası','Muslim World League'],ptm_uaq:['Умм аль-Кура (Мекка)','Ümmül-Qura (Məkkə)','Umm al-Qura (Makkah)'],
+ptd_dyn:['Турция · для суннитов','Türkiyə · sünnilər üçün','Turkey · for Sunnis'],ptd_qmi:['официальное расписание Азербайджана · для шиитов','Azərbaycanın rəsmi cədvəli · şiələr üçün','Azerbaijan’s official timetable · for Shia'],ptd_mwl:['самый распространённый в мире','dünyada ən geniş yayılmış','the most widely used'],ptd_uaq:['Саудовская Аравия и Залив','Səudiyyə Ərəbistanı və Körfəz','Saudi Arabia and the Gulf'],
+ptAsr2:['Аср — по ханафитскому мазхабу (позже). Время считается на телефоне, без интернета.','Əsr — Hənəfi məzhəbinə görə (gec). Vaxt telefonda, internetsiz hesablanır.','Asr follows the Hanafi school (later). Times are calculated on the phone, offline.'],ptAsr1:['Аср — по вашему мазхабу (раньше). Время считается на телефоне, без интернета.','Əsr — məzhəbinizə görə (tez). Vaxt telefonda, internetsiz hesablanır.','Asr follows your school (earlier). Times are calculated on the phone, offline.'],ptAsrQ:['Время — как в официальном расписании Управления мусульман Кавказа. Считается на телефоне, без интернета.','Vaxtlar Qafqaz Müsəlmanları İdarəsinin rəsmi cədvəlindəki kimidir. Telefonda, internetsiz hesablanır.','Times match the official Caucasus Muslims Board timetable. Calculated on the phone, offline.'],mdSec:['видно только вам','yalnız sizə görünür','only you see it'],mdHid:['Человек скрыл, какие именно','Hansılar olduğunu gizlədib','They chose to hide which ones'],mdNone:['Пока нет медалей','Hələ medal yoxdur','No medals yet'],
 mdSz:['Какую суру выучил?','Hansı surəni əzbərlədin?','Which surah did you learn?'],
 frAdd:['👋 Добавить в друзья','👋 Dostlara əlavə et','👋 Add friend'],frSent:['Заявка отправлена','Sorğu göndərildi','Request sent'],frAcc:['Принять заявку в друзья','Dostluq sorğusunu qəbul et','Accept friend request'],frAcc2:['Вы теперь друзья','Artıq dostsunuz','You are friends now'],
 ndBtn:['🤝 Напомнить о заданиях','🤝 Tapşırıqları xatırlat','🤝 Nudge about today’s tasks'],ndOk:['Напоминание отправлено','Xatırlatma göndərildi','Reminder sent'],ndDone:['Сегодня уже напомнили','Bu gün artıq xatırladılıb','Already reminded today'],
@@ -621,6 +630,79 @@ const RANKS=[
 {l:'A',x:30000,days:180,c:'#B6A2FF',tm:'tm4',req:[['nomiss',150],['khatm',1]]},
 {l:'S',x:60000,days:365,c:'#F5C86B',tm:'tm5',req:[['nomiss',300],['tah',60],['streak',100]]}];
 
+
+/* ---------------- prayer times (computed on the phone; location never leaves it) ---------------- */
+const PTM={dyn:{fajr:18,isha:17,off:{sunrise:-7,dhuhr:5,asr:4,maghrib:7}},qmi:{fajr:16,mag:3.5,isha:15,asr:2},mwl:{fajr:18,isha:17},uaq:{fajr:18.5,ishaMin:90}};
+const PTK=['dyn','qmi','mwl','uaq'];
+const ptMeth=()=>PTM[S.ptM]?S.ptM:S.madhab==='jafari'?'qmi':'dyn';
+function ptCalc(d,P){
+  P=P||S.pt;if(!P)return null;
+  const R=Math.PI/180,sn=x=>Math.sin(x*R),cs=x=>Math.cos(x*R),tn=x=>Math.tan(x*R),as=x=>Math.asin(x)/R,ac=x=>Math.acos(x)/R,fx=(a,b)=>{a=a-b*Math.floor(a/b);return a<0?a+b:a};
+  const mk=ptMeth(),o=Object.assign({},PTM[mk]);
+  if(!o.asr)o.asr=S.madhab==='hanafi'?2:1;
+  if(mk==='uaq'){const h=hij(d);if(h&&h.m===9)o.ishaMin=120}
+  const [y0,m0,dd]=d.split('-').map(Number);let y=y0,m=m0;if(m<=2){y--;m+=12}
+  const A=Math.floor(y/100),jd0=Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+dd+2-A+Math.floor(A/4)-1524.5-P.lng/360;
+  const sp=t=>{const D=jd0+t-2451545,g=fx(357.529+0.98560028*D,360),q=fx(280.459+0.98564736*D,360),L=fx(q+1.915*sn(g)+0.02*sn(2*g),360),e=23.439-0.00000036*D;
+    const ra=Math.atan2(cs(e)*sn(L),cs(L))/R/15;return {dc:as(sn(e)*sn(L)),eq:q/15-fx(ra,24)}};
+  const mid=t=>fx(12-sp(t).eq,24);
+  const ang=(a,t,ccw)=>{const p=sp(t),v=(-sn(a)-sn(p.dc)*sn(P.lat))/(cs(p.dc)*cs(P.lat));if(v<-1||v>1)return NaN;const T=ac(v)/15;return mid(t)+(ccw?-T:T)};
+  const asr=(f,t)=>{const p=sp(t);return ang(-Math.atan(1/(f+tn(Math.abs(P.lat-p.dc))))/R,t)};
+  let t={fajr:5,sunrise:6,dhuhr:12,asr:13,sunset:18,maghrib:18,isha:18};
+  for(let i=0;i<2;i++){const q={};for(const k in t)q[k]=(isNaN(t[k])?12:t[k])/24;
+    t={fajr:ang(o.fajr,q.fajr,true),sunrise:ang(0.833,q.sunrise,true),dhuhr:mid(q.dhuhr),asr:asr(o.asr,q.asr),sunset:ang(0.833,q.sunset),maghrib:o.mag?ang(o.mag,q.maghrib):0,isha:o.ishaMin?0:ang(o.isha,q.isha)}}
+  if(!o.mag)t.maghrib=t.sunset;
+  const night=24-(t.sunset-t.sunrise);
+  if(isNaN(t.fajr)||t.sunrise-t.fajr>night*o.fajr/60)t.fajr=t.sunrise-night*o.fajr/60;
+  if(o.ishaMin)t.isha=t.maghrib+o.ishaMin/60;else if(isNaN(t.isha)||t.isha-t.sunset>night*o.isha/60)t.isha=t.sunset+night*o.isha/60;
+  const tz=-pd(d).getTimezoneOffset()/60,adj=tz-P.lng/15,off=o.off||{},out={};
+  for(const k in t)out[k]=Math.round((t[k]+adj)*60+(off[k]||0));
+  return out; // minutes from local midnight
+}
+const ptHM=m=>{m=((m%1440)+1440)%1440;return pad(Math.floor(m/60))+':'+pad(m%60)};
+const ptIn=m=>{const h=Math.floor(m/60),mm=m%60;return h?t('ptInH').replace('{h}',h).replace('{m}',pad(mm)):t('ptInM').replace('{m}',mm)};
+// state of a fard row today: {txt, cls}
+function ptRow(id,d){
+  if(!S.pt||d!==today()||S.pray==='off')return null;
+  const P=ptCalc(d);if(!P)return null;
+  const now=new Date(),nm=now.getHours()*60+now.getMinutes();
+  const end={fajr:P.sunrise,dhuhr:P.asr,asr:P.maghrib,maghrib:P.isha,isha:1440+(ptCalc(addD(d,1))||P).fajr};
+  if(id==='witr')return {txt:t('ptAfterIsha')};
+  if(!(id in end))return null;
+  const st=P[id],done=!!getDay(d).done[id]||(id==='dhuhr'&&getDay(d).done.jumua);
+  if(!done&&nm>=st&&nm<end[id])return {txt:t('ptNow').replace('{t}',ptHM(end[id])),cls:'ptnow'};
+  const nx=['fajr','dhuhr','asr','maghrib','isha'].find(k=>P[k]>nm);
+  if(!done&&id===nx)return {txt:ptHM(st)+' · '+ptIn(st-nm),cls:'ptnx'};
+  return {txt:ptHM(st)};
+}
+const CITY=[['baku','Баку','Bakı','Baku',40.4093,49.8671],['sumq','Сумгаит','Sumqayıt','Sumgait',40.5897,49.6686],['gnc','Гянджа','Gəncə','Ganja',40.6828,46.3606],['ming','Мингечевир','Mingəçevir','Mingachevir',40.7703,47.0489],['shirv','Ширван','Şirvan','Shirvan',39.9317,48.9203],['nax','Нахчыван','Naxçıvan','Nakhchivan',39.2089,45.4122],['lnk','Ленкорань','Lənkəran','Lankaran',38.7543,48.8506],['shk','Шеки','Şəki','Shaki',41.1919,47.1706],['quba','Губа','Quba','Guba',41.3611,48.5134],['shm','Шамахы','Şamaxı','Shamakhi',40.6303,48.6414],['qbl','Габала','Qəbələ','Gabala',40.9814,47.8458],['zaq','Закатала','Zaqatala','Zaqatala',41.6296,46.6433],['brd','Барда','Bərdə','Barda',40.3747,47.1265],['yev','Евлах','Yevlax','Yevlakh',40.6172,47.15],['xac','Хачмаз','Xaçmaz','Khachmaz',41.4635,48.8056],['msl','Масаллы','Masallı','Masally',39.0343,48.6655],['sly','Сальяны','Salyan','Salyan',39.5962,48.9792],['jlb','Джалилабад','Cəlilabad','Jalilabad',39.2094,48.4919],['goy','Гёйчай','Göyçay','Goychay',40.6531,47.7406],['qzx','Газах','Qazax','Gazakh',41.0933,45.3661],['tvz','Товуз','Tovuz','Tovuz',40.9922,45.6283],['ast','Астара','Astara','Astara',38.4561,48.875],['sbr','Сабирабад','Sabirabad','Sabirabad',40.0129,48.4789],['imi','Имишли','İmişli','Imishli',39.8697,48.06],['shu','Шуша','Şuşa','Shusha',39.7579,46.7486],['xnk','Ханкенди','Xankəndi','Khankendi',39.8153,46.7519],['agd','Агдам','Ağdam','Aghdam',39.9911,46.9306],['fzl','Физули','Füzuli','Fuzuli',39.6003,47.1453],
+ ['tbs','Тбилиси','Tbilisi','Tbilisi',41.7151,44.8271],['drb','Дербент','Dərbənd','Derbent',42.0578,48.2906],['mkh','Махачкала','Mahaçqala','Makhachkala',42.9849,47.5047],['msk','Москва','Moskva','Moscow',55.7558,37.6173],['spb','Санкт-Петербург','Sankt-Peterburq','Saint Petersburg',59.9343,30.3351],['kzn','Казань','Kazan','Kazan',55.7963,49.1088],['ist','Стамбул','İstanbul','Istanbul',41.0082,28.9784],['ank','Анкара','Ankara','Ankara',39.9334,32.8597],['teh','Тегеран','Tehran','Tehran',35.6892,51.389],['tsh','Ташкент','Daşkənd','Tashkent',41.2995,69.2401],['alm','Алматы','Almatı','Almaty',43.2389,76.8897],['dxb','Дубай','Dubay','Dubai',25.2048,55.2708],['mkk','Мекка','Məkkə','Makkah',21.4225,39.8262],['mdn','Медина','Mədinə','Madinah',24.4672,39.6111],['ber','Берлин','Berlin','Berlin',52.52,13.405],['lon','Лондон','London','London',51.5074,-0.1278],['nyc','Нью-Йорк','Nyu-York','New York',40.7128,-74.006]];
+const cityNm=c=>c[1+li()];
+function ptPlace(){const P=S.pt;if(!P)return '';if(P.c){const c=CITY.find(x=>x[0]===P.c);if(c)return cityNm(c)}return P.n||(P.lat.toFixed(2)+', '+P.lng.toFixed(2))}
+function ptGeo(){
+  if(!navigator.geolocation){toast(t('ptGeoErr'));ptCities();return}
+  toast(t('ptGeoWait'));
+  navigator.geolocation.getCurrentPosition(pos=>{
+    const lat=Math.round(pos.coords.latitude*100)/100,lng=Math.round(pos.coords.longitude*100)/100;
+    let best=null,bd=1e9;for(const c of CITY){const dd=Math.hypot(c[4]-lat,(c[5]-lng)*Math.cos(lat*Math.PI/180));if(dd<bd){bd=dd;best=c}}
+    S.pt={lat,lng,g:1};if(best&&bd<0.3)S.pt.c=best[0];save();closeSheet();haptic('medium');toast('📍 '+ptPlace());render();
+  },()=>{toast(t('ptGeoErr'));ptCities()},{enableHighAccuracy:false,timeout:15000,maximumAge:6*3600e3});
+}
+function ptCities(){
+  sheet(`<h2 class="h2" style="font-size:22px">${t('ptCity')}</h2><button class="row" data-a="ptgeo"><span class="lb"><span>📍 ${t('ptGeoBtn')}</span></span></button><div class="mut sm" style="margin:12px 2px 4px;text-transform:uppercase;letter-spacing:.06em;font-weight:600">${t('ptAz')}</div>${CITY.slice(0,28).map(c=>`<button class="row ${S.pt&&S.pt.c===c[0]&&!S.pt.g?'sel':''}" data-a="ptcity" data-v="${c[0]}"><span class="lb"><span>${cityNm(c)}</span></span></button>`).join('')}<div class="mut sm" style="margin:12px 2px 4px;text-transform:uppercase;letter-spacing:.06em;font-weight:600">${t('ptWorld')}</div>${CITY.slice(28).map(c=>`<button class="row" data-a="ptcity" data-v="${c[0]}"><span class="lb"><span>${cityNm(c)}</span></span></button>`).join('')}<button class="btn ghost" data-a="close">${t('cancel')}</button>`);
+}
+function vPtAsk(){
+  if(S.pt||S.ptOff||S.pray==='off'||isHayd())return '';
+  return `<section class="card ptask"><div style="display:flex;gap:12px;align-items:flex-start"><span style="font-size:26px">📍</span><div style="flex:1"><b>${t('ptAskT')}</b><div class="mut sm" style="margin-top:4px">${t('ptAskS')}</div></div><button class="zx" data-a="ptoff" aria-label="✕">✕</button></div><div class="pills" style="margin-top:12px"><button class="chip sel" data-a="ptgeo">📍 ${t('ptGeoBtn')}</button><button class="chip" data-a="ptcities">${t('ptCity')}</button></div></section>`;
+}
+let ptOpen=false;
+function vPtSet(){
+  if(S.pray==='off')return '';
+  const mk=ptMeth(),asrN=mk==='qmi'?t('ptAsrQ'):S.madhab==='hanafi'?t('ptAsr2'):t('ptAsr1');
+  return `<div class="set" data-a="ptcities" role="button" style="cursor:pointer"><span>${t('ptPlace')}</span><span class="mut">${S.pt?esc(ptPlace())+(S.pt.g?' · 📍':''):t('ptNone')} ›</span></div>
+  <div class="set" data-a="ptm" role="button" style="cursor:pointer"><span>${t('ptMethT')}</span><span class="mut">${t('ptm_'+mk)} ${ptOpen?'▴':'▾'}</span></div>
+  ${ptOpen?`<div class="ptlist">${PTK.map(k=>`<button class="ptopt ${k===mk?'on':''}" data-a="ptset" data-v="${k}"><span><b>${t('ptm_'+k)}</b><small>${t('ptd_'+k)}${(S.madhab==='jafari'?'qmi':'dyn')===k?' · '+t('ptDef'):''}</small></span><i></i></button>`).join('')}<p class="mut sm" style="margin:6px 2px 4px">${asrN}</p></div>`:''}`;
+}
 /* ---------------- hijri & fasting ---------------- */
 let HF=null;try{HF=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric'})}catch(e){}
 const hcache={};
@@ -851,10 +933,12 @@ function rowFor(it,d){
   const penOn=act&&it.pen&&!(it.id==='witr'&&!witrReq(d));
   let note=it.note?L3(NOTE[it.note]):'';
   if(!act)note=t('notActive');
-  const em=note?`<em>${note}</em>`:'';
+  const pr=act&&(FARD.includes(it.id)||it.id==='witr'||it.id==='jumua')?ptRow(it.id==='jumua'?'dhuhr':it.id,d):null;
+  if(pr)note=pr.txt+(note&&it.id==='witr'?' · '+note:'');
+  const em=note?`<em${pr&&pr.cls?` class="${pr.cls}"`:''}>${note}</em>`:'';
   if(it.t==='count')return `<div class="row ${v?'on':''}"><span class="lb"><span>${nm(it.id)}</span>${em}</span><span class="cnt"><button data-a="dec" data-id="${it.id}" aria-label="−">−</button><b>${+v||0}</b><button data-a="inc" data-id="${it.id}" aria-label="+">+</button></span></div>`;
   if(it.t==='tier')return `<div class="row ${v?'on':''}" style="flex-wrap:wrap"><span class="lb" style="flex:1 1 auto;min-width:0"><span>${nm(it.id)}</span></span>${TSB[it.id]?`<button class="chip zchip" data-a="tsb" data-v="${it.id}">${t('zCnt')}</button><span style="flex-basis:100%;height:0"></span>`:''}<span class="pills">${it.tiers.map(x=>`<button class="chip ${v===x[0]?'sel':''}" data-a="tier" data-id="${it.id}" data-v="${x[0]}">${fmt(x[0])} · +${x[1]}</button>`).join('')}</span></div>`;
-  const bt=`<button class="row ${v?'on':''}" data-a="tg" data-id="${it.id}" aria-pressed="${!!v}"><span class="ck">${CK}</span><span class="lb"><span>${nm(it.id)}</span>${em}</span><span class="pt">+${it.p}</span></button>`;
+  const bt=`<button class="row ${v?'on':''}${pr&&pr.cls==='ptnow'?' ptcur':''}" data-a="tg" data-id="${it.id}" aria-pressed="${!!v}"><span class="ck">${CK}</span><span class="lb"><span>${nm(it.id)}</span>${em}</span><span class="pt">+${it.p}</span></button>`;
   if((it.id==='adh_m'||it.id==='adh_e')&&d===today()){const k=it.id==='adh_m'?'m':'e',n=zDone(k);return `<div class="zrow">${bt}<button class="zplay" data-a="zk" data-v="${k}" aria-label="${t('zOpen')}"><span>▶</span>${n&&!v?`<small>${n}/${zkList(k).length}</small>`:''}</button></div>`}
   return bt;
 }
@@ -978,10 +1062,11 @@ function vHome(C){
   <div class="mut sm" style="margin-top:4px">${esc(dF(dt,'wdm'))} · ${esc(hijLabel(d))}${(()=>{const h=hij(d);return h&&h.m===9?`<span class="rmd">🌙 ${t('rmd').replace('{n}',h.d)}</span>`:''})()}</div>${canAsk()&&!S.nSkip?`<section class="card" style="display:flex;align-items:center;gap:12px"><div style="flex:1"><b>${t('nAskT')}</b><div class="mut sm" style="margin-top:2px">${t('nAskS')}</div><button class="btn" style="min-height:44px;font-size:15px;margin-top:10px" data-a="ntfask">${t('ntfOn')}</button></div><button class="chip" style="align-self:flex-start" data-a="ntfskip" aria-label="${t('cancel')}">✕</button></section>`:''}
   <section class="hero"><div class="htop">${ring(S.rank,(C.xp-a)/(b-a),118,S.tier||0)}<div><div class="mut" style="font-size:14px">${t('rank')} ${rlab()} · ${t('r'+S.rank)}</div><div class="lv">${t('level')} ${lv}</div><div class="mut sm">${fmt(b-C.xp)} ${t('pts')} ${t('toLv')} ${lv+1}</div></div></div>
   <div class="trio"><span class="pill">${t('streakP')} <b>${S.streak}</b></span><span class="pill">${t('bonusP')} <b>×${String(curMult()).replace('.',',')}</b></span><span class="pill">${t('frzP')} <b>${S.freezes}</b></span></div></section>`;
+  let qh='';
   if(penaltyActive()){
     let body='';
     S.qada.forEach((q,i)=>{body+=`<div class="row"><span class="lb"><span>${t('qadaW')}: ${q.k==='fast'?t('fastW'):nm(q.k)}</span><em>${esc(dF(pd(q.d),'num'))}</em></span><button class="chip" data-a="qada" data-i="${i}">${t('qadaBtn')}</button></div>`});
-    h+=card(t('pen'),String(S.qada.length),body+`<p class="mut sm" style="margin:10px 2px 0">${t('penNote')}</p>`);
+    qh=card(t('pen'),String(S.qada.length),body+`<p class="mut sm" style="margin:10px 2px 0">${t('penNote')}</p>`);
   }
   const ids=dailyIds(S.rank,d).map(byId).filter(x=>x&&visible(x));
   const dn=ids.filter(it=>satisfied(it,day.done[it.id])).length,all=dn===ids.length;
@@ -989,10 +1074,11 @@ function vHome(C){
   if(activeFard(d).length)foot+=' '+t('penFoot');
   if(S.pray!=='all'&&S.pray!=='off'&&activeFard(d).length<5){const left=7-(diffD(S.prayStart,d)%7);foot+=' '+t('newPrayer',left)}
   if(isHayd(d)){const n=diffD(S.hayd||d,d)+1;h+=`<section class="card hyd"><div style="display:flex;gap:12px;align-items:flex-start"><span style="font-size:28px">🌙</span><div style="flex:1"><b>${t('hydHome')}</b><div class="mut sm" style="margin-top:4px">${t('hydHomeS')}</div>${n>15?`<div class="sm" style="margin-top:6px;color:var(--red)">${t('hydLong',n)}</div>`:`<div class="mut sm" style="margin-top:6px">${t('hydDay',n)}</div>`}<button class="chip" style="margin-top:10px" data-a="hayd">${t('hydEnd')}</button></div></div></section>`}
-  h+=vLantern(d)+vFriHome(d)+vIntro()+vRcNudge()+vOffCard()+vZkHome();
   const need=HMIN[S.rank]-(S.habits||[]).length;
   if(need>0)h+=card(t('hMore',need),'',`<button class="btn" data-a="habits">${t('myH')}</button>`,'pen');
+  h+=vPtAsk()+vFriHome(d);
   h+=card(t('daily'),`${dn} / ${ids.length}`,`<div class="bar" style="margin-top:10px"><i style="width:${dn/ids.length*100}%"></i></div>${ids.map(it=>rowFor(it,d)).join('')}<p class="mut sm" style="margin:10px 2px 0">${foot}</p><p class="hon">🤍 ${t('honFoot')}</p><button class="chip" style="margin-top:10px" data-a="habits">${t('myH')} · ${t('hEdit')}</button>`,'sheet');
+  h+=qh+vLantern(d)+vIntro()+vRcNudge()+vOffCard()+vZkHome();
   h+=qtHome();
   const ns=nextStep();
   if(ns&&ns.main&&canPromote(C))h+=card(`${t('nextRank')}: ${rlab(ns.rank,ns.tier)}`,t('r'+ns.rank),reqList(ns.R,C)+`<button class="btn" data-a="exam">${t('exam')}</button>`);
@@ -1081,7 +1167,7 @@ function vProfile(C){
   </section>`;
   h+=`<section class="card" style="padding:6px 16px"><div class="h2" style="font-size:17px;margin:10px 0 2px">${t('prayT')}</div>
   <div class="set"><span>${t('prayMode')}</span><select id="pp" aria-label="${t('prayMode')}">${['all','some','off'].concat(S.pray==='none'?['none']:[]).map(k=>`<option value="${k}" ${S.pray===k?'selected':''}>${t('ps_'+k)}</option>`).join('')}</select></div>
-  ${S.pray==='off'?'':`<div class="set"><span>${t('madhab')}</span><select id="pm" aria-label="${t('madhab')}">${Object.keys(MZ).map(k=>`<option value="${k}" ${S.madhab===k?'selected':''}>${L3(MZ[k])}</option>`).join('')}</select></div>`}
+  ${S.pray==='off'?'':`<div class="set"><span>${t('madhab')}</span><select id="pm" aria-label="${t('madhab')}">${Object.keys(MZ).map(k=>`<option value="${k}" ${S.madhab===k?'selected':''}>${L3(MZ[k])}</option>`).join('')}</select></div>`}${vPtSet()}
   <div class="set" style="flex-wrap:wrap;padding:8px 0"><span>${t('gender')}</span><span class="pills"><button class="chip ${S.gender==='m'?'sel':''}" data-a="gender" data-v="m">${t('male')}</button><button class="chip ${S.gender==='f'?'sel':''}" data-a="gender" data-v="f">${t('female')}</button></span></div>${S.gender==='f'?`<div class="set" style="padding:8px 0"><span>🌙 ${t('hydT')}<span class="mut sm" style="display:block">${t('hydS')}</span></span>${swB(!!S.hayd,'hayd')}</div>`:''}
   <div class="set" style="flex-wrap:wrap;padding:8px 0"><span>${t('hOff')}<span class="mut sm" style="display:block">${t('hOffNote')}</span></span><span class="pills">${[-1,0,1].map(n=>`<button class="chip ${(S.hOff||0)===n?'sel':''}" data-a="hoff" data-v="${n}">${n>0?'+':''}${n}</button>`).join('')}</span></div>
   </section>`;
@@ -2022,6 +2108,12 @@ function zkClick(a,v){
   if(a==='tt'){tsbTap(1);return true}
   if(a==='tminus'){tsbTap(-1);return true}
   if(a==='offhide'){S.offHide=today();save();render();return true}
+  if(a==='ptgeo'){ptGeo();return true}
+  if(a==='ptcities'){ptCities();return true}
+  if(a==='ptcity'){const c=CITY.find(x=>x[0]===v);if(c){S.pt={lat:c[4],lng:c[5],c:c[0]};save();closeSheet();haptic();toast('📍 '+cityNm(c));render()}return true}
+  if(a==='ptoff'){S.ptOff=1;save();render();return true}
+  if(a==='ptm'){ptOpen=!ptOpen;haptic();render();return true}
+  if(a==='ptset'){S.ptM=v;ptOpen=false;save();haptic();render();return true}
   if(a==='offstart'){S.pray='none';S.prayStart=today();save();haptic('heavy');render();toast(t('offStarted'));return true}
   return false;
 }
@@ -2233,6 +2325,7 @@ function helpClick(a){
 let tAllOpen=false;
 /* new day while the app stays open */
 let dayNow=null;
+setInterval(()=>{if(S.pt&&tab==='home'&&!document.hidden&&$('#sheetW').hidden&&S.onboarded)render()},60000);
 setInterval(()=>{const d=today();if(dayNow===null){dayNow=d;return}if(d!==dayNow&&S.onboarded&&!document.hidden&&$('#sheetW').hidden){dayNow=d;catchUp();render();if(pendingY)showYesterday()}},60000);
 
 /* ---------------- autosave to server + recovery code ---------------- */

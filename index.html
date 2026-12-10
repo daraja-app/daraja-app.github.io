@@ -208,6 +208,7 @@ button{cursor:pointer;-webkit-user-select:none;user-select:none}
 .dt summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px}.dt summary::-webkit-details-marker{display:none}
 .dt summary::after{content:'▾';color:var(--mut)}.dt[open] summary::after{content:'▴'}
 .rccode{margin:14px 0 4px;padding:16px;border-radius:18px;background:var(--inBg);border:1px dashed var(--bd);text-align:center;font:600 24px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;-webkit-user-select:all;user-select:all}
+.pai{display:flex;gap:12px;align-items:flex-start;margin-top:12px;padding:12px;border-radius:16px;background:var(--card2);border:1px solid var(--bd)}.pai img{width:84px;height:84px;border-radius:14px;object-fit:cover;flex:none}
 .fbx{width:100%;margin-top:12px;min-height:120px;padding:12px 14px;border-radius:14px;border:1px solid var(--bd);background:var(--inBg);color:inherit;font:16px/1.4 -apple-system,system-ui,sans-serif;resize:vertical}
 .fbi{margin-top:10px;padding:12px 14px;border-radius:16px;background:var(--card2);border:1px solid var(--bd);font-size:15px;line-height:1.4;overflow-wrap:anywhere}.fbi.dn{opacity:.6}
 .fbr{margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--inBg);border-left:3px solid var(--acc)}.fbr b{font-size:13px;color:var(--acc)}
@@ -342,6 +343,13 @@ msGo:['Продолжить путь','Yola davam et','Keep going'],
 zcT:['Азкары на каждый день','Hər gün üçün zikrlər','Adhkar for every day'],zcS:['Только из достоверных хадисов: арабский текст, чтение, перевод и хадис с источником.','Yalnız səhih hədislərdən: ərəb mətni, oxunuşu, tərcüməsi və mənbəli hədis.','Only from authentic hadith: Arabic text, reading, translation and the hadith with its source.'],
 zc_sl:['После намаза','Namazdan sonra','After prayer'],zc_sp:['Сон и пробуждение','Yuxu və oyanış','Sleep and waking'],zc_hm:['Дом, мечеть, туалет','Ev, məscid, ayaqyolu','Home, mosque, toilet'],zc_ea:['Еда','Yemək','Eating'],zc_hd:['Трудности и тревога','Çətinlik və narahatlıq','Hardship and anxiety'],zc_dy:['Каждый день','Hər gün','Every day'],
 zcN:['азкаров: {n}','{n} zikr','{n} adhkar'],zHad:['Хадис:','Hədis:','Hadith:'],zTimes:['Сколько раз','Neçə dəfə','Times'],zcDone:['Все азкары раздела прочитаны — МашаАллах!','Bölmənin bütün zikrləri oxundu — MaşaAllah!','All adhkar in this section done — MashaAllah!'],
+phOk:['Фото проверено и видно другим','Foto yoxlanılıb və başqalarına görünür','Photo approved and visible to others'],phWait:['Фото на проверке — пока другие видят букву вместо фото','Foto yoxlanılır — hələlik başqaları foto əvəzinə hərf görür','Photo under review — others see a letter for now'],
+phRules:['Фото увидят другие только после проверки. Подходит фото, где видно тебя. Нельзя: 18+, чужие люди, оскорбительное.','Fotonu başqaları yalnız yoxlamadan sonra görəcək. Səni göstərən foto uyğundur. Olmaz: 18+, başqa insanlar, təhqiramiz şeylər.','Others will see your photo only after review. Use a photo of yourself. Not allowed: 18+, other people, anything offensive.'],
+phOwnT:['Своё фото — только для тебя','Öz fotoun — yalnız sənin üçün','Your own photo — just for you'],phOwnS:['Его видишь только ты. В рейтинге и у друзей всегда показывается аватар выше.','Onu yalnız sən görürsən. Reytinqdə və dostlarda həmişə yuxarıdakı avatar görünür.','Only you can see it. In rankings and to friends your avatar above is always shown.'],
+phRej:['Фото не прошло проверку. Выбери другое.','Foto yoxlamadan keçmədi. Başqasını seç.','Your photo was not approved. Please choose another.'],
+phRep:['Пожаловаться на фото','Fotoya şikayət et','Report photo'],phRepQ:['Фото неприличное, 18+ или не соответствует нормам? После жалобы оно скроется, пока админ не проверит.','Foto ədəbsizdir, 18+ və ya qaydalara uyğun deyil? Şikayətdən sonra admin yoxlayana qədər gizlənəcək.','Is the photo indecent, 18+ or inappropriate? After a report it is hidden until an admin checks it.'],phRepGo:['Пожаловаться','Şikayət et','Report'],phRepOk:['Спасибо. Фото скрыто до проверки.','Təşəkkürlər. Foto yoxlanılana qədər gizləndi.','Thank you. The photo is hidden until reviewed.'],
+paT:['Фото на проверку','Yoxlanılacaq fotolar','Photos to review'],paS:['Одобри фото, если на нём сам человек и нет ничего неприличного. Если это женщина под мужским профилем, 18+ или чужое фото — отклони.','Fotoda insanın özü varsa və ədəbsiz heç nə yoxdursa, təsdiqlə. Kişi profilində qadın, 18+ və ya başqasının fotosudursa — rədd et.','Approve if the photo shows the person and nothing indecent. Reject if it is a woman under a male profile, 18+ or someone else’s photo.'],
+paOk:['Одобрить','Təsdiqlə','Approve'],paNo:['Отклонить','Rədd et','Reject'],paRep:['Жалоб','Şikayət','Reports'],paNone:['Новых фото нет','Yeni foto yoxdur','No photos to review'],paOkT:['Фото одобрено','Foto təsdiqləndi','Photo approved'],paNoT:['Фото удалено, человеку придёт уведомление','Foto silindi, istifadəçiyə bildiriş gedəcək','Photo removed, the user will be notified'],
 honFoot:['Отмечай только то, что действительно сделал. Очки здесь — не для других: ты отвечаешь перед Аллахом, а DARAJA существует, чтобы ты стал лучше.','Yalnız həqiqətən etdiyini qeyd et. Xallar başqaları üçün deyil: Allah qarşısında cavab verəcəksən, DARAJA isə daha yaxşı olmağın üçündür.','Mark only what you truly did. Points are not for others: you answer to Allah, and DARAJA exists to help you become better.'],
 honT:['Все задания дня выполнены','Günün bütün tapşırıqları tamamlandı','All of today\'s tasks are done'],
 honQ:['МашаАллах! Всё отмечено честно? Обмануть приложение легко, но Аллах видит каждое дело. Если что-то не сделал — просто сними галочку.','MaşaAllah! Hər şey dürüst qeyd olunub? Tətbiqi aldatmaq asandır, amma Allah hər əməli görür. Nəyisə etməmisənsə — sadəcə işarəni götür.','MashaAllah! Was everything marked honestly? Fooling an app is easy, but Allah sees every deed. If you skipped something, just untick it.'],
@@ -354,7 +362,10 @@ pen:['Штрафное задание','Cəza tapşırığı','Penalty quest'],p
 qadaBtn:['Возместил','Qəza etdim','Made up'],istPen:['100 истигфаров','100 istiğfar','100 × istighfar'],done:['Готово','Hazır','Done'],qadaW:['Каза','Qəza','Qada'],fastW:['пост','oruc','fast'],
 stats:['Характеристики','Xüsusiyyətlər','Stats'],iman:['Иман','İman','Iman'],body:['Тело','Bədən','Body'],mind:['Разум','Ağıl','Mind'],disc:['Дисциплина','İntizam','Discipline'],dunya:['Дунья','Dünya','Dunya'],
 nextRank:['Следующий ранг','Növbəti rütbə','Next rank'],exam:['Пройти экзамен на ранг','Rütbə imtahanından keç','Take the rank exam'],missPen:['пропуск −','buraxsan −','miss −'],
-s_ibadah:['Ибадат','İbadət','Worship'],u_namaz:['Намаз','Namaz','Salah'],u_quran:['Коран','Quran','Quran'],u_zikr:['Зикр','Zikr','Dhikr'],u_fast:['Пост','Oruc','Fasting'],u_good:['Садака','Sədəqə','Sadaqa'],u_ilm:['Уроки','Dərslər','Lessons'],s_fast:['Пост','Oruc','Fasting'],s_body:['Тело','Bədən','Body'],s_mind:['Разум','Ağıl','Mind'],s_dunya:['Дунья','Dünya','Dunya'],s_mine:['Мои','Mənim','Mine'],s_ach:['Достижения','Nailiyyətlər','Achievements'],
+s_ibadah:['Ибадат','İbadət','Worship'],s_hobby:['Хобби','Hobbi','Hobbies'],g_hobby:['Хобби','Hobbi','Hobbies'],
+hs_art:['Творчество','Yaradıcılıq','Crafts'],hs_sport:['Спорт','İdman','Sport'],hs_home:['Дом и сад','Ev və bağ','Home'],hs_skill:['Навыки','Bacarıqlar','Skills'],hs_care:['Животные','Heyvanlar','Animals'],
+hc_art:['Руки и творчество','Əl işi və yaradıcılıq','Crafts and art'],hc_sport:['Спорт и природа','İdman və təbiət','Sport and nature'],hc_home:['Дом и сад','Ev və bağ','Home and garden'],hc_skill:['Ум и навыки','Ağıl və bacarıqlar','Mind and skills'],hc_care:['Забота о животных','Heyvanlara qayğı','Caring for animals'],
+hobNote:['Хобби — для отдыха и пользы. Засчитывается занятие от 30 минут, раз в день: +3, за сложное +5. Очки скромнее, чем за ибадат, — так и задумано.','Hobbi – istirahət və fayda üçündür. Gündə bir dəfə, ən azı 30 dəqiqəlik məşğuliyyət sayılır: +3, çətin olana +5. Xallar ibadətdən azdır – bu, qəsdəndir.','Hobbies are for rest and benefit. One session of 30+ minutes a day counts: +3, or +5 for a demanding one. Fewer points than worship — on purpose.'],u_namaz:['Намаз','Namaz','Salah'],u_quran:['Коран','Quran','Quran'],u_zikr:['Зикр','Zikr','Dhikr'],u_fast:['Пост','Oruc','Fasting'],u_good:['Садака','Sədəqə','Sadaqa'],u_ilm:['Уроки','Dərslər','Lessons'],s_fast:['Пост','Oruc','Fasting'],s_body:['Тело','Bədən','Body'],s_mind:['Разум','Ağıl','Mind'],s_dunya:['Дунья','Dünya','Dunya'],s_mine:['Мои','Mənim','Mine'],s_ach:['Достижения','Nailiyyətlər','Achievements'],
 g_fard:['Фард-намазы','Fərz namazlar','Fard prayers'],g_wajib:['Ваджиб','Vacib','Wajib'],g_sunnah:['Сунна-намазы','Sünnə namazlar','Sunnah prayers'],g_sunnahJ:['Нафилы','Nafilələr','Nafila prayers'],
 g_nafl:['Нафиль','Nafilə','Nafl'],g_quran:['Коран','Quran','Quran'],g_dhikr:['Зикр и дуа','Zikr və dua','Dhikr and dua'],g_ilm:['Уроки и знания','Dərslər və elm','Lessons and knowledge'],g_good:['Садака и добрые дела','Sədəqə və xeyirli işlər','Sadaqa and good deeds'],g_qada:['Каза-намазы','Qəza namazları','Qada prayers'],g_fast:['Пост сегодня','Bu günün orucu','Today\'s fast'],
 g_body:['Тело','Bədən','Body'],g_mind:['Разум','Ağıl','Mind'],g_dunya:['Работа и цели','İş və məqsədlər','Work and goals'],g_custom:['Мои задания','Mənim tapşırıqlarım','My quests'],
@@ -426,6 +437,11 @@ j_maghrib:['Нафила Магриба (4 ракаата)','Şam nafiləsi (4 r
 duha:['Духа','Zühə (Duha)','Duha'],tahajjud:['Тахаджуд','Təhəccüd','Tahajjud'],quran:['Чтение Корана','Quran oxumaq','Reading the Quran'],
 adh_m:['Утренние азкары','Səhər zikrləri','Morning adhkar'],adh_e:['Вечерние азкары','Axşam zikrləri','Evening adhkar'],istighfar:['Истигфар','İstiğfar','Istighfar'],hamd:['Альхамдулиллях','Əlhəmdulillah','Alhamdulillah'],
 salawat:['Салават 100 раз','100 salavat','100 × salawat'],ilm:['Изучение религии, 20 мин','Dini elm, 20 dəq','Religious study, 20 min'],
+h_sew:['Шитьё','Tikiş','Sewing'],h_knit:['Вязание','Toxuculuq','Knitting'],h_embr:['Вышивка','Tikmə (naxış)','Embroidery'],h_callig:['Каллиграфия','Xəttatlıq','Calligraphy'],h_draw:['Рисование: орнаменты и пейзажи','Rəsm: naxışlar və mənzərələr','Drawing: patterns and landscapes'],h_photo:['Фотография природы','Təbiət fotoqrafiyası','Nature photography'],h_pottery:['Гончарное дело','Dulusçuluq','Pottery'],
+h_archery:['Стрельба из лука','Oxatma','Archery'],h_riding:['Верховая езда','Atçılıq','Horse riding'],h_swim:['Плавание','Üzgüçülük','Swimming'],h_run:['Бег','Qaçış','Running'],h_hike:['Поход на природу','Təbiətə yürüş','Hiking'],h_bike:['Велосипед','Velosiped','Cycling'],h_wrestle:['Борьба / единоборства','Güləş / döyüş idmanı','Wrestling / martial arts'],h_football:['Футбол с друзьями','Dostlarla futbol','Football with friends'],
+h_cook:['Кулинария','Kulinariya','Cooking'],h_bake:['Выпечка','Şirniyyat bişirmək','Baking'],h_garden:['Растения и сад','Bitkilər və bağ','Plants and garden'],h_wood:['Столярное дело','Dülgərlik','Woodworking'],h_diy:['Ремонт своими руками','Öz əlinlə təmir','DIY repairs'],
+h_chess:['Шахматы','Şahmat','Chess'],h_lang:['Иностранный язык','Xarici dil','Foreign language'],h_code:['Программирование','Proqramlaşdırma','Programming'],h_robot:['Конструирование и робототехника','Konstruksiya və robototexnika','Engineering and robotics'],
+h_pets:['Уход за животными','Heyvanlara qulluq','Caring for animals'],h_shelter:['Помощь в приюте для животных','Heyvan sığınacağına kömək','Helping at an animal shelter'],
 q_hifz:['Выучить новые аяты наизусть','Yeni ayələr əzbərləmək','Memorise new ayat'],q_listen:['Слушать Коран 15 мин','15 dəq Quran dinləmək','Listen to the Quran, 15 min'],
 tsb33:['Тасбих после намаза (33·33·34)','Namazdan sonra təsbeh (33·33·34)','Tasbih after prayer (33·33·34)'],dua:['Личное дуа','Şəxsi dua','Personal dua'],
 l_aqida:['Урок по акыде','Əqidə dərsi','Aqidah lesson'],l_fiqh:['Урок по фикху','Fiqh dərsi','Fiqh lesson'],l_hadith:['Урок по хадисам','Hədis dərsi','Hadith lesson'],l_tafsir:['Урок тафсира','Təfsir dərsi','Tafsir lesson'],l_sira:['Урок по сире (жизнь Пророка ﷺ)','Siyər dərsi (Peyğəmbərin ﷺ həyatı)','Seerah lesson (life of the Prophet ﷺ)'],l_arabic:['Урок арабского','Ərəb dili dərsi','Arabic lesson'],
@@ -437,7 +453,7 @@ deep:['Глубокая работа или учёба, 2 ч','Dərin iş və ya
 hajj:['Хадж','Həcc','Hajj'],umrah:['Умра','Ümrə','Umrah'],khatm:['Хатм Корана','Quranı xətm','Completed the Quran'],
 surah_s:['Выучил короткую суру (до 10 аятов)','Qısa surə əzbərlədim (10 ayəyədək)','Memorized a short surah (up to 10 ayahs)'],surah_m:['Выучил суру средней длины','Orta surə əzbərlədim','Memorized a medium surah'],surah_l:['Выучил длинную суру (100+ аятов)','Uzun surə əzbərlədim (100+ ayə)','Memorized a long surah (100+ ayahs)'],
 };
-const NOTE={q_hifz:['хоть один аят — с повторением','bir ayə də olsa — təkrarla','even one ayah — with revision'],les:['15+ минут: книга, урок или лекция','15+ dəqiqə: kitab, dərs və ya mühazirə','15+ min: a book, class or lecture'],tongue:['следи за словами весь день','bütün gün sözlərinə diqqət et','watch your words all day'],cold:['не при болезнях сердца','ürək xəstəliyində yox','not with heart conditions'],quran:['любой объём: страница или 5 минут — главное постоянство','istənilən həcm: bir səhifə və ya 5 dəqiqə — əsas olan davamlılıqdır','any amount, a page or 5 minutes: consistency is what counts'],jamaat:['+3 за каждый, до 5','hər biri +3, 5-ə qədər','+3 each, up to 5'],
+const NOTE={hHard:['сложное хобби','çətin hobbi','demanding hobby'],q_hifz:['хоть один аят — с повторением','bir ayə də olsa — təkrarla','even one ayah — with revision'],les:['15+ минут: книга, урок или лекция','15+ dəqiqə: kitab, dərs və ya mühazirə','15+ min: a book, class or lecture'],tongue:['следи за словами весь день','bütün gün sözlərinə diqqət et','watch your words all day'],cold:['не при болезнях сердца','ürək xəstəliyində yox','not with heart conditions'],quran:['любой объём: страница или 5 минут — главное постоянство','istənilən həcm: bir səhifə və ya 5 dəqiqə — əsas olan davamlılıqdır','any amount, a page or 5 minutes: consistency is what counts'],jamaat:['+3 за каждый, до 5','hər biri +3, 5-ə qədər','+3 each, up to 5'],
 witrH:['ваджиб в ханафитском мазхабе','Hənəfi məzhəbində vacib','wajib in the Hanafi school'],witrS:['сунна муаккада','müəkkəd sünnə','sunnah mu\'akkadah'],sasr:['желательная сунна','müstəhəb sünnə','optional sunnah']};
 
 /* ---------------- state ---------------- */
@@ -467,7 +483,9 @@ const COMMON=[
 {id:'water',g:'body',s:'body',p:2},{id:'sleep',g:'body',s:'body',p:5},{id:'early',g:'body',s:'body',p:3},{id:'steps',g:'body',s:'body',t:'tier',tiers:[[8000,3],[12000,6]]},
 {id:'workout',g:'body',s:'body',t:'tier',tiers:[[30,10],[60,15]]},{id:'cold',g:'body',s:'body',p:5,note:'cold'},{id:'nosugar',g:'body',s:'body',p:5},
 {id:'read',g:'mind',s:'mind',p:8},{id:'noshorts',g:'mind',s:'mind',p:10},
-{id:'deep',g:'dunya',s:'dunya',p:15},{id:'skill',g:'dunya',s:'dunya',p:10},{id:'budget',g:'dunya',s:'dunya',p:3}];
+{id:'deep',g:'dunya',s:'dunya',p:15},
+{id:'h_sew',g:'hobby',hc:'art',s:'mind',p:3},{id:'h_knit',g:'hobby',hc:'art',s:'mind',p:3},{id:'h_embr',g:'hobby',hc:'art',s:'mind',p:3},{id:'h_callig',g:'hobby',hc:'art',s:'mind',p:5,note:'hHard'},{id:'h_draw',g:'hobby',hc:'art',s:'mind',p:3},{id:'h_photo',g:'hobby',hc:'art',s:'mind',p:3},{id:'h_pottery',g:'hobby',hc:'art',s:'mind',p:3},{id:'h_archery',g:'hobby',hc:'sport',s:'body',p:5,note:'hHard'},{id:'h_riding',g:'hobby',hc:'sport',s:'body',p:5,note:'hHard'},{id:'h_swim',g:'hobby',hc:'sport',s:'body',p:3},{id:'h_run',g:'hobby',hc:'sport',s:'body',p:3},{id:'h_hike',g:'hobby',hc:'sport',s:'body',p:3},{id:'h_bike',g:'hobby',hc:'sport',s:'body',p:3},{id:'h_wrestle',g:'hobby',hc:'sport',s:'body',p:5,note:'hHard'},{id:'h_football',g:'hobby',hc:'sport',s:'body',p:3},{id:'h_cook',g:'hobby',hc:'home',s:'dunya',p:3},{id:'h_bake',g:'hobby',hc:'home',s:'dunya',p:3},{id:'h_garden',g:'hobby',hc:'home',s:'dunya',p:3},{id:'h_wood',g:'hobby',hc:'home',s:'dunya',p:5,note:'hHard'},{id:'h_diy',g:'hobby',hc:'home',s:'dunya',p:3},{id:'h_chess',g:'hobby',hc:'skill',s:'mind',p:3},{id:'h_lang',g:'hobby',hc:'skill',s:'mind',p:5,note:'hHard'},{id:'h_code',g:'hobby',hc:'skill',s:'mind',p:5,note:'hHard'},{id:'h_robot',g:'hobby',hc:'skill',s:'mind',p:5,note:'hHard'},{id:'h_pets',g:'hobby',hc:'care',s:'iman',p:3},{id:'h_shelter',g:'hobby',hc:'care',s:'iman',p:5,note:'hHard'},
+{id:'skill',g:'dunya',s:'dunya',p:10},{id:'budget',g:'dunya',s:'dunya',p:3}];
 let CAT=null,CATK='';
 function catalogue(){
   const key=S.madhab+'|'+S.custom.map(c=>c.id+c.p+c.s).join();
@@ -499,7 +517,7 @@ function dailyIds(rank,d){
   d=d||today();
   const hd=isHayd(d);return activeFard(d).concat(witrReq(d)?['witr']:[],(S.habits||[]).filter(id=>{const it=byId(id);return it&&!(id==='witr'&&witrReq(d))&&!(hd&&PRG.includes(it.g))}));
 }
-function hPool(){return catalogue().filter(it=>!(S.pray==='off'&&(it.g==='sunnah'||it.g==='nafl'))&&['sunnah','nafl','quran','dhikr','ilm','good','body','mind','dunya','custom'].includes(it.g)&&visible(it))}
+function hPool(){return catalogue().filter(it=>!(S.pray==='off'&&(it.g==='sunnah'||it.g==='nafl'))&&['sunnah','nafl','quran','dhikr','ilm','good','body','mind','dunya','hobby','custom'].includes(it.g)&&visible(it))}
 const hLocked=()=>!!S.hSet&&diffD(S.hSet,today())<7;
 const hUnlockDate=()=>{const x=pd(S.hSet);x.setDate(x.getDate()+7);return dF(x,'dm')};
 const ptsOf=it=>it.t==='tier'?it.tiers.map(x=>x[1]).join('/'):it.t==='count'?it.p+'×':it.p;
@@ -852,7 +870,7 @@ const AVN=[["Хиджаб", "Hicab", "Hijab"], ["Брошь", "Broş", "Brooch"]
 let avid=0;
 function avSvg(i){const id='av'+(avid++);return `<svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true">${AVA[i]().replace(/avg/g,id)}</svg>`}
 function avatar(){
-  if(S.gender==='m'&&S.photo)return `<img src="${S.photo}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`;
+  if(S.photo)return `<img src="${S.photo}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`;
   if(S.gender==='f'&&S.ava!=null&&AVA[S.ava])return avSvg(S.ava);
   return initial();
 }
@@ -918,7 +936,8 @@ function vHome(C){
   return h;
 }
 const SUBS={namaz:['fard','wajib','sunnah','nafl','qada'],quran:['quran'],zikr:['dhikr','zlib'],fast:['fast','qadaF'],good:['good'],ilm:['ilm']};let sub='namaz';
-const SEGS={ibadah:[],body:['body'],mind:['mind'],dunya:['dunya'],mine:['custom'],ach:['ach']};
+const HSUBS=['art','sport','home','skill','care'];let hsub='art';
+const SEGS={ibadah:[],hobby:[],body:['body'],mind:['mind'],dunya:['dunya'],mine:['custom'],ach:['ach']};
 function vQuests(C){
   const d=today();
   if(!SEGS[seg])seg='ibadah';
@@ -926,6 +945,13 @@ function vQuests(C){
   if(seg==='ibadah')h+=`<div class="sub">${Object.keys(SUBS).map(k=>`<button class="chip ${sub===k?'sel':''}" data-a="sub" data-v="${k}">${t('u_'+k)}</button>`).join('')}</div>`;
   const hd=isHayd(d);
   if(hd&&seg==='ibadah'&&(sub==='namaz'||sub==='fast'))h+=`<section class="card hyd"><b>🌙 ${t('hydHome')}</b><div class="mut sm" style="margin-top:4px">${t('hydHomeS')}</div></section>`;
+  if(seg==='hobby'){
+    h+=`<div class="sub">${HSUBS.map(k=>`<button class="chip ${hsub===k?'sel':''}" data-a="hsub" data-v="${k}">${t('hs_'+k)}</button>`).join('')}</div>`;
+    h+=`<p class="hon" style="margin:12px 2px 0">🎯 ${t('hobNote')}</p>`;
+    const its=catalogue().filter(it=>it.g==='hobby'&&it.hc===hsub);
+    h+=card(t('hc_'+hsub),'',its.map(it=>rowFor(it,d)).join('')+`<button class="chip" style="margin-top:10px" data-a="habits">${t('myH')} · ${t('hEdit')}</button>`);
+    return h;
+  }
   for(const g of (seg==='ibadah'?SUBS[sub]:SEGS[seg])){
     if(g==='qada'){h+=qtCard('p');continue}
     if(g==='zlib'){h+=zLibCard();continue}
@@ -971,13 +997,16 @@ function vRanks(C){
 function vProfile(C){
   const w=S.w,wi=C.wi;
   let h=`<header style="display:flex;align-items:center;gap:14px"><div class="av" style="width:64px;height:64px;font-size:26px">${avatar()}</div><div><h1 class="h1 grad" style="font-size:28px">${esc(S.name||'—')}</h1><div class="mut" style="font-size:14px">${L3(MZ[S.madhab])} · ${t('rank')} ${rlab()}</div></div></header>`;
-  h+=S.gender==='m'?card(t('avatar'),'',`<div style="display:flex;gap:8px;flex-wrap:wrap"><label class="chip" style="display:inline-flex;align-items:center;cursor:pointer">${t('upPhoto')}<input id="ph" type="file" accept="image/*" hidden></label>${S.photo?`<button class="chip" data-a="delphoto">${t('delPhoto')}</button>`:''}</div>`)
-   :card(t('avaF'),t('avaNote'),`<div class="avs">${AVA.slice(0,avMore?30:10).map((_,i)=>`<div><button class="${S.ava===i?'sel':''}" data-a="ava" data-v="${i}" aria-label="${L3(AVN[i])}">${avSvg(i)}</button><small>${L3(AVN[i])}</small></div>`).join('')}</div><button class="chip" style="margin-top:12px;margin-right:6px" data-a="avmore">${avMore?'▲ '+t('avLess'):'▼ '+t('avMore')}</button>${S.ava!=null?`<button class="chip" style="margin-top:12px" data-a="ava" data-v="-1">${t('noAva')}</button>`:''}`);
+  const phBtns=`<div style="display:flex;gap:8px;flex-wrap:wrap"><label class="chip" style="display:inline-flex;align-items:center;cursor:pointer">${t('upPhoto')}<input id="ph" type="file" accept="image/*" hidden></label>${S.photo?`<button class="chip" data-a="delphoto">${t('delPhoto')}</button>`:''}</div>`;
+  const phSt=S.gender==='m'&&S.photo?`<p class="sm" style="margin:10px 0 0;color:${S.phs==='ok'?'var(--acc)':'var(--mut)'}">${S.phs==='ok'?'✓ '+t('phOk'):'⏳ '+t('phWait')}</p>`:'';
+  h+=S.gender==='m'?card(t('avatar'),'',phBtns+phSt+`<p class="mut sm" style="margin:10px 0 0">${t('phRules')}</p>`)
+   :card(t('avaF'),t('avaNote'),`<div class="avs">${AVA.slice(0,avMore?30:10).map((_,i)=>`<div><button class="${S.ava===i?'sel':''}" data-a="ava" data-v="${i}" aria-label="${L3(AVN[i])}">${avSvg(i)}</button><small>${L3(AVN[i])}</small></div>`).join('')}</div><button class="chip" style="margin-top:12px;margin-right:6px" data-a="avmore">${avMore?'▲ '+t('avLess'):'▼ '+t('avMore')}</button>${S.ava!=null?`<button class="chip" style="margin-top:12px" data-a="ava" data-v="-1">${t('noAva')}</button>`:''}
+   <div class="h2" style="font-size:15px;margin:16px 0 4px">${t('phOwnT')}</div><p class="mut sm" style="margin:0 0 10px">🔒 ${t('phOwnS')}</p>${phBtns}`);
   const canTg=tg&&typeof tg.addToHomeScreen==='function';
   if(!isSA()&&(canTg||!tg))h+=card(t('home'),'',`${canTg?`<button class="btn" data-a="tghome">${t('homeBtn')}</button>`:''}<p class="mut sm" style="margin:8px 0 0">${t('homeTxt')}</p>`);
   h+=vNtf();
   h+=vBackup();
-  if(S.adm)h+=`<section class="card"><button class="btn ghost" style="margin:0" data-a="stats">📊 ${t('stT')}</button><button class="btn ghost" style="margin:10px 0 0" data-a="fbadm">💬 ${t('faT')}${S.fbn?` <span class="bdg" style="position:static;margin-left:6px">${S.fbn}</span>`:''}</button></section>`;
+  if(S.adm)h+=`<section class="card"><button class="btn ghost" style="margin:0" data-a="stats">📊 ${t('stT')}</button><button class="btn ghost" style="margin:10px 0 0" data-a="fbadm">💬 ${t('faT')}${S.fbn?` <span class="bdg" style="position:static;margin-left:6px">${S.fbn}</span>`:''}</button><button class="btn ghost" style="margin:10px 0 0" data-a="phadm">📷 ${t('paT')}${S.phn?` <span class="bdg" style="position:static;margin-left:6px">${S.phn}</span>`:''}</button></section>`;
   h+=`<section class="card" style="padding:6px 16px"><div class="h2" style="font-size:17px;margin:10px 0 2px">${t('setT')}</div>
   <div class="set"><span>${t('name')}</span><input id="pn" value="${esc(S.name)}" maxlength="24" aria-label="${t('name')}"></div>
   <div class="set" style="flex-wrap:wrap;padding:8px 0"><span>${t('lang')}</span><span class="pills">${[['az','AZ'],['ru','RU'],['en','EN']].map(x=>`<button class="chip ${S.lang===x[0]?'sel':''}" data-a="lang" data-v="${x[0]}">${x[1]}</button>`).join('')}</span></div>
@@ -1172,6 +1201,7 @@ document.addEventListener('click',e=>{
   if(a==='tab'){tab=v;render();scrollTo(0,0);return}
   if(a==='seg'){seg=v;render();return}
   if(a==='sub'){sub=v;render();return}
+  if(a==='hsub'){hsub=v;render();return}
   if(a==='tg'){const day=getDay(d);day.done[id]=!day.done[id];if(!day.done[id])delete day.done[id];haptic();sfx(day.done[id]?'tick':'untick');render();return}
   if(a==='inc'||a==='dec'){const it=byId(id),day=getDay(d);let n=(+day.done[id]||0)+(a==='inc'?1:-1);n=Math.max(0,Math.min(it.max,n));if(n)day.done[id]=n;else delete day.done[id];haptic();sfx(a==='inc'?'tick':'untick');render();return}
   if(a==='tier'){const day=getDay(d),n=+v;if(day.done[id]===n)delete day.done[id];else day.done[id]=n;haptic();sfx(day.done[id]?'tick':'untick');render();return}
@@ -1190,7 +1220,7 @@ document.addEventListener('click',e=>{
   if(a==='cdaily'){const c=S.custom.find(x=>x.id===id);if(c)c.daily=!c.daily;render();return}
   if(a==='cdel'){const sn=JSON.stringify(S),c=S.custom.find(x=>x.id===id);S.custom=S.custom.filter(x=>x.id!==id);render();undoToast(`${t('del')}: ${c?c.name:''}`,sn);return}
   if(a==='lang'){S.lang=v;render();return}
-  if(a==='gender'){S.gender=v;if(v==='f')delete S.photo;else S.hayd=null;render();return}
+  if(a==='gender'){S.gender=v;if(v!=='f')S.hayd=null;render();return}
   if(a==='ava'){S.ava=+v<0?null:+v;haptic();render();return}
   if(a==='cropok'){if(CR)cropSave();return}
   if(a==='hayd'){const dy=getDay(today());if(S.hayd){S.hayd=null;dy.hayd=0;dy.hEnd=1;toast(t('hydOffT'))}else{S.hayd=today();dy.hayd=1;delete dy.hEnd;toast(t('hydOnT'))}haptic();save();render();return}
@@ -1210,7 +1240,7 @@ document.addEventListener('click',e=>{
   if(a==='ytg'){b.classList.toggle('on');return}
   if(a==='yok'){const sn=JSON.stringify(S),extra={};document.querySelectorAll('#sheetW .row.on').forEach(x=>extra[x.dataset.id]=true);finalizeDay(pendingY,extra,true);closeSheet();nextPend();if(!pendingY)undoToast(t('unAns'),sn,reAsk);return}
   if(a==='oblang'){S.lang=v;renderOb();return}
-  if(a==='obg'){S.name=($('#obn')||{}).value||S.name;S.gender=v;if(v==='f')delete S.photo;renderOb();return}
+  if(a==='obg'){S.name=($('#obn')||{}).value||S.name;S.gender=v;renderOb();return}
   if(a==='obp'){S.pray=v;renderOb();return}
   if(a==='obm'){S.madhab=v;CAT=null;renderOb();return}
   if(a==='obback'){if(obStep===1)S.name=($('#obn')||{}).value||S.name;obStep=Math.max(0,obStep-1);if(obStep===3&&S.pray==='off')obStep=2;renderOb();return}
@@ -1339,10 +1369,11 @@ async function syncNow(){
   if(full&&S.rst)body.reset=1;
   if(tg&&tg.initData)body.tg=tg.initData;
   const j=await api('/sync',body);
-  lastSent=sig;S.synced=1;S.phK=phK;delete S.rst;if(j.code)S.code=j.code;
+  lastSent=sig;S.synced=1;if(S.phK!==phK)S.phs=phK?'wait':'no';S.phK=phK;delete S.rst;if(j.code)S.code=j.code;
   if(j.inv){S.inv=j.inv;if((S.bonus||0)!==j.inv.bonus){S.bonus=j.inv.bonus;save();if(S.onboarded&&$('#sheetW').hidden)render()}}
   if(j.req!==NET.req){NET.req=j.req||0;updBadge()}
-  if((S.adm||0)!==(j.adm||0)||(S.fbr||0)!==(j.fbr||0)||(S.fbn||0)!==(j.fbn||0)){S.adm=j.adm||0;S.fbr=j.fbr||0;S.fbn=j.fbn||0;save();if(tab==='profile'&&$('#sheetW').hidden)render()}
+  if(j.phs&&S.gender==='m'){if(j.phs==='no'&&S.photo&&S.phK&&phK===S.phK){delete S.photo;S.phK='';lastSent='';toast(t('phRej'))}if(S.phs!==j.phs){S.phs=j.phs;save();if(tab==='profile'&&$('#sheetW').hidden)render()}}
+  if((S.adm||0)!==(j.adm||0)||(S.fbr||0)!==(j.fbr||0)||(S.fbn||0)!==(j.fbn||0)||(S.phn||0)!==(j.phn||0)){S.adm=j.adm||0;S.fbr=j.fbr||0;S.fbn=j.fbn||0;S.phn=j.phn||0;save();if(tab==='profile'&&$('#sheetW').hidden)render()}
   save();
 }
 function syncSoon(){clearTimeout(syncT);syncT=setTimeout(()=>syncNow().catch(()=>{}),1500)}
@@ -1385,9 +1416,10 @@ function vTop(){
   if(topSeg==='fr')return h+vFriends(D);
   const L=D.list,me=D.me,mine=x=>x.p===D.mypid;
   if(!L.length)h+=`<section class="card" style="text-align:center"><p class="mut" style="margin:6px 0">${t('rkEmpty')}</p></section>`;
-  const pod=(x,pl)=>x?`<div class="pd p${pl} ${mine(x)?'mine':''}">${pl===1?CROWN:''}<b class="n">${pl}</b><span class="av">${mine(x)?avatar():avFor(x)}</span><b class="pn">${esc(x.n||'—')}</b><span class="ps">${rl(x.r,x.t)} · ${fmt(x.s)}</span></div>`:'<div class="pd"></div>';
+  const tp=x=>x.ph&&!mine(x)?` data-a="tph" data-v="${esc(x.p)}" role="button" style="cursor:pointer"`:'';
+  const pod=(x,pl)=>x?`<div class="pd p${pl} ${mine(x)?'mine':''}"${tp(x)}>${pl===1?CROWN:''}<b class="n">${pl}</b><span class="av">${mine(x)?avatar():avFor(x)}</span><b class="pn">${esc(x.n||'—')}</b><span class="ps">${rl(x.r,x.t)} · ${fmt(x.s)}</span></div>`:'<div class="pd"></div>';
   if(L.length)h+=`<div class="pod">${pod(L[1],2)}${pod(L[0],1)}${pod(L[2],3)}</div>`;
-  h+=`<div class="lb">${L.slice(3).map((x,i)=>`<div class="lr ${i+4<=10?'sap':''} ${mine(x)?'mine':''}"><b class="k">${i+4}</b><span class="av">${mine(x)?avatar():avFor(x)}</span><span class="nm">${esc(x.n||'—')} <i class="rk">${rl(x.r,x.t)}</i></span><b class="pt">${fmt(x.s)}</b></div>`).join('')}</div>`;
+  h+=`<div class="lb">${L.slice(3).map((x,i)=>`<div class="lr ${i+4<=10?'sap':''} ${mine(x)?'mine':''}"${tp(x)}><b class="k">${i+4}</b><span class="av">${mine(x)?avatar():avFor(x)}</span><span class="nm">${esc(x.n||'—')} <i class="rk">${rl(x.r,x.t)}</i></span><b class="pt">${fmt(x.s)}</b></div>`).join('')}</div>`;
   let ln;
   if(me.pub===0)ln=t('hidden');
   else if(me.s<=0)ln=t('rkStart');
@@ -1420,7 +1452,7 @@ function fSheet(p){
   const x=NET.fr&&NET.fr.list.find(y=>y.p===p);if(!x)return;
   sheet(`<div style="display:flex;align-items:center;gap:14px"><span class="av" style="width:64px;height:64px;font-size:26px">${avFor(x)}</span><div><h2 class="h2" style="font-size:22px">${esc(x.n||'—')}</h2><div class="mut sm">${t('rank')} ${rl(x.r,x.t)} · ${t('streakN',x.st)}</div></div></div>
   <div class="grid2" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px"><div class="row" style="display:block"><div class="mut sm">${t('fWk')}</div><b style="font-size:22px">${fmt(x.s)}</b></div><div class="row" style="display:block"><div class="mut sm">${t('fAll')}</div><b style="font-size:22px">${fmt(x.all)}</b></div></div>
-  <button class="btn red" data-a="fdel" data-v="${esc(x.p)}">${t('delFr')}</button><button class="btn ghost" data-a="close">${t('cancel')}</button>`);
+  ${x.ph?`<button class="btn ghost" data-a="phrep" data-v="${esc(x.p)}">🚩 ${t('phRep')}</button>`:''}<button class="btn red" data-a="fdel" data-v="${esc(x.p)}">${t('delFr')}</button><button class="btn ghost" data-a="close">${t('cancel')}</button>`);
 }
 /* push */
 const pushOK=()=>!tg&&'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&location.protocol==='https:';
@@ -2104,9 +2136,43 @@ async function fbAdmAct(id,body){
   const f=FA.find(x=>x.id===id);if(f){if(body.reply){f.reply=body.reply;f.done=1}if(body.done!==undefined)f.done=body.done}
   S.fbn=FA.filter(x=>!x.done).length;save();haptic();drawFbAdm();
 }
+// ---- photo moderation (admin) and reports ----
+let PA=[];
+async function openPhAdm(){
+  sheet(`<h2 class="h2" style="font-size:22px">📷 ${t('paT')}</h2><p class="mut sm" style="margin:6px 0 0">${t('paS')}</p><div id="pal"><p class="mut">${t('rkLoad')}</p></div><button class="btn ghost" data-a="close">${t('done')}</button>`);
+  try{PA=(await api('/phadm')).list||[]}catch(e){const b=$('#pal');if(b)b.innerHTML=`<p class="mut">${t('rkErr')}</p>`;return}
+  drawPhAdm();
+}
+function drawPhAdm(){
+  const b=$('#pal');if(!b)return;
+  b.innerHTML=PA.length?PA.map(x=>`<div class="pai"><img src="${esc(x.img)}" alt=""><div style="flex:1;min-width:0"><b>${esc(x.name||'—')}</b> <span class="mut sm">${esc(x.code||'')}</span>${x.phrep?`<div class="sm" style="color:var(--red)">⚠️ ${t('paRep')}: ${x.phrep}</div>`:''}<div class="pills" style="margin-top:8px"><button class="chip sel" data-a="pha" data-v="${esc(x.id)}|1">✓ ${t('paOk')}</button><button class="chip" data-a="pha" data-v="${esc(x.id)}|0">✕ ${t('paNo')}</button></div></div></div>`).join(''):`<div class="fbok">✓ ${t('paNone')}</div>`;
+}
+async function phAct(id,ok){
+  try{await api('/phadm',{id,ok:ok?1:0})}catch(e){toast(t('rkErr'));return}
+  PA=PA.filter(x=>x.id!==id);S.phn=PA.length;save();drawPhAdm();haptic();toast(ok?t('paOkT'):t('paNoT'));
+}
+function phFind(p){for(const k of ['week','all','fr']){const L=NET[k]&&NET[k].list;const x=L&&L.find(y=>y.p===p);if(x)return x}return null}
+function phSheet(p){
+  const x=phFind(p);if(!x||!x.ph)return;
+  sheet(`<div style="text-align:center"><span class="av" style="width:160px;height:160px;font-size:48px;margin:6px auto 0;display:block">${avFor(x)}</span><h2 class="h2" style="font-size:22px;margin-top:12px">${esc(x.n||'—')}</h2><div class="mut sm">${t('rank')} ${rl(x.r,x.t)}</div></div>
+  <button class="btn ghost" data-a="phrep" data-v="${esc(x.p)}">🚩 ${t('phRep')}</button><button class="btn ghost" data-a="close">${t('cancel')}</button>`);
+}
+async function phReport(p){
+  sheetIn(`<h2 class="h2" style="font-size:22px">🚩 ${t('phRep')}</h2><p class="mut">${t('phRepQ')}</p><button class="btn red" data-a="phrep2" data-v="${esc(p)}">${t('phRepGo')}</button><button class="btn ghost" data-a="close">${t('cancel')}</button>`);
+}
+async function phReport2(p){
+  try{await api('/phrep',{p})}catch(e){toast(t('rkErr'));return}
+  for(const k of ['week','all','fr']){const L=NET[k]&&NET[k].list;if(L)L.forEach(y=>{if(y.p===p)y.ph=0})}
+  closeSheet();toast(t('phRepOk'));haptic();render();
+}
 function fbClick(a,v){
+  if(a==='phrep2'){phReport2(v);return true}
   if(a==='fbopen'){openFb(v==='list');return true}
   if(a==='fbadm'){openFbAdm();return true}
+  if(a==='phadm'){openPhAdm();return true}
+  if(a==='pha'){const [id,ok]=v.split('|');phAct(id,ok==='1');return true}
+  if(a==='phrep'){phReport(v);return true}
+  if(a==='tph'){phSheet(v);return true}
   if(a==='fare'){const x=$('#far'+v),r=(x&&x.value||'').trim();if(r)fbAdmAct(v,{reply:r});else if(x)x.focus();return true}
   if(a==='fadone'){const f=FA&&FA.find(x=>x.id===+v);fbAdmAct(v,{done:f&&f.done?0:1});return true}
   return false;
@@ -2186,6 +2252,7 @@ catchUp();
  if(q.has('tab'))try{history.replaceState(null,'',location.pathname+(q.has('i')&&!(S.acc&&S.acc.ok)?'?i='+encodeURIComponent(q.get('i')):''))}catch(e){}}
 render();
 gBoot();
+{const f=new URLSearchParams(location.search).get('ph');if(f==='adm'&&S.onboarded&&S.adm){try{history.replaceState(null,'',location.pathname)}catch(e){}tab='profile';render();openPhAdm()}}
 {const f=new URLSearchParams(location.search).get('fb');if(f&&S.onboarded){try{history.replaceState(null,'',location.pathname)}catch(e){}tab='profile';render();if(f==='adm'&&S.adm)openFbAdm();else openFb(true)}}
 pushRefresh();
 if(pendingY)showYesterday();

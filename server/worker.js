@@ -57,7 +57,8 @@ async function newCode(env) {
   throw new Error('code');
 }
 
-const pub = u => ({ p: u.pid, n: u.name, r: u.rank, t: u.tier || 0, g: u.gender, a: u.ava, ph: u.phv || 0 });
+const phOk = u => (u.phv && u.phok === u.phv ? u.phv : 0); // a photo is shown to others only after an admin approved it
+const pub = u => ({ p: u.pid, n: u.name, r: u.rank, t: u.tier || 0, g: u.gender, a: u.ava, ph: phOk(u) });
 
 async function weekScore(env, uid, w = weekRange()) {
   const r = await env.DB.prepare('SELECT COALESCE(SUM(pts),0) s FROM days WHERE uid=? AND day>=? AND day<=?').bind(uid, w[0], w[1]).first();
@@ -158,6 +159,10 @@ const TX = {
   ras: ['Dəvət sayılır. Daha çox dost çağırın', 'Приглашение засчитано. Зовите ещё', 'Invite counted. Invite more'],
   fbr: ['DARAJA rəyinizə cavab verdi', 'DARAJA ответил на ваш отзыв', 'DARAJA replied to your feedback'],
   fbn: ['Yeni rəy: {n}', 'Новый отзыв: {n}', 'New feedback: {n}'],
+  phn: ['Yoxlanılacaq yeni foto: {n}', 'Новое фото на проверку: {n}', 'New photo to review: {n}'],
+  phr: ['Fotoya şikayət: {n}', 'Жалоба на фото: {n}', 'Photo reported: {n}'],
+  phx: ['Foto yoxlamadan keçmədi', 'Фото не прошло проверку', 'Your photo was not approved'],
+  phxs: ['Başqa foto seç: üz, 18+ olmadan', 'Выбери другое фото: лицо, без 18+', 'Choose another photo: a face, nothing 18+'],
   test: ['Bildirişlər işləyir ✓', 'Уведомления работают ✓', 'Notifications work ✓'],
 };
 const tx = (u, k, v = {}) => { const a = TX[k], i = { az: 0, ru: 1, en: 2 }[u.lang] ?? 0; return (a[i] || a[1]).replace(/\{(\w)\}/g, (_, x) => v[x] ?? '') };
@@ -211,6 +216,7 @@ async function reg(req, env) {
 async function sync(req, env, u) {
   const b = await req.json().catch(() => ({}));
   const p = b.p || {}, st = [];
+  let newPh = 0;
   const tz = Math.max(-720, Math.min(840, parseInt(p.tz) || 0));
   const g = p.g === 'f' ? 'f' : 'm';
   const ava = g === 'f' && Number.isInteger(p.a) && p.a >= 0 && p.a < 30 ? p.a : null;
@@ -221,7 +227,7 @@ async function sync(req, env, u) {
   if (p.ph !== undefined) {
     if (g === 'm' && typeof p.ph === 'string' && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p.ph) && p.ph.length < 40000) {
       st.push(env.DB.prepare('INSERT OR REPLACE INTO photos(uid,img) VALUES(?,?)').bind(u.id, p.ph));
-      st.push(env.DB.prepare('UPDATE users SET phv=phv+1 WHERE id=?').bind(u.id));
+      st.push(env.DB.prepare('UPDATE users SET phv=phv+1,phrep=0 WHERE id=?').bind(u.id));newPh = 1;
     } else if (p.ph === null || g === 'f') {
       st.push(env.DB.prepare('DELETE FROM photos WHERE uid=?').bind(u.id));
       st.push(env.DB.prepare('UPDATE users SET phv=0 WHERE id=?').bind(u.id));
@@ -242,21 +248,24 @@ async function sync(req, env, u) {
   if (b.tg) { const id = await tgUser(b.tg, env); if (id) st.push(env.DB.prepare('UPDATE users SET tgid=? WHERE id=?').bind(String(id), u.id)) }
   await env.DB.batch(st);
   await refCheck(env, u);
-  const me = await env.DB.prepare('SELECT code,total,phv FROM users WHERE id=?').bind(u.id).first();
+  if (newPh) await admPush(env, u, a => ({ title: tx(a, 'phn', { n: u.name || u.code }), body: '', tag: 'ph', url: '/?ph=adm' }));
+  const me = await env.DB.prepare('SELECT code,total,phv,phok FROM users WHERE id=?').bind(u.id).first();
   const adm = isAdm(env, me);
   const fbr = (await env.DB.prepare('SELECT COALESCE(MAX(rts),0) m FROM fb WHERE uid=?').bind(u.id).first()).m;
   const fbn = adm ? (await env.DB.prepare('SELECT COUNT(*) c FROM fb WHERE done=0').first()).c : 0;
-  return J({ fbr, fbn, code: me.code, all: me.total, week: await weekScore(env, u.id), req: await pendingIn(env, u.id), ph: me.phv, inv: await invStats(env, u.id), adm: adm ? 1 : 0 });
+  const phn = adm ? (await env.DB.prepare('SELECT COUNT(*) c FROM users WHERE phv>0 AND COALESCE(phok,0)<>phv').first()).c : 0;
+  const phs = !me.phv ? 'no' : me.phok === me.phv ? 'ok' : 'wait';
+  return J({ fbr, fbn, phn, phs, code: me.code, all: me.total, week: await weekScore(env, u.id), req: await pendingIn(env, u.id), ph: me.phv, inv: await invStats(env, u.id), adm: adm ? 1 : 0 });
 }
 
 async function top(url, env, u) {
   const all = url.searchParams.get('w') === 'all', w = weekRange();
   let list, mine;
   if (all) {
-    list = (await env.DB.prepare('SELECT pid,name,rank,tier,gender,ava,phv,total s FROM users WHERE pub=1 AND total>0 ORDER BY total DESC,created ASC LIMIT 100').all()).results;
+    list = (await env.DB.prepare('SELECT pid,name,rank,tier,gender,ava,phv,phok,total s FROM users WHERE pub=1 AND total>0 ORDER BY total DESC,created ASC LIMIT 100').all()).results;
     mine = u.total;
   } else {
-    list = (await env.DB.prepare('SELECT u.pid,u.name,u.rank,u.tier,u.gender,u.ava,u.phv,SUM(d.pts) s FROM days d JOIN users u ON u.id=d.uid WHERE u.pub=1 AND d.day>=? AND d.day<=? GROUP BY d.uid HAVING s>0 ORDER BY s DESC,u.created ASC LIMIT 100').bind(w[0], w[1]).all()).results;
+    list = (await env.DB.prepare('SELECT u.pid,u.name,u.rank,u.tier,u.gender,u.ava,u.phv,u.phok,SUM(d.pts) s FROM days d JOIN users u ON u.id=d.uid WHERE u.pub=1 AND d.day>=? AND d.day<=? GROUP BY d.uid HAVING s>0 ORDER BY s DESC,u.created ASC LIMIT 100').bind(w[0], w[1]).all()).results;
     mine = await weekScore(env, u.id, w);
   }
   const higher = all
@@ -265,15 +274,15 @@ async function top(url, env, u) {
   const place = higher.c + 1;
   const me = { s: mine, place, up: higher.c ? higher.m - mine + 1 : 0, top: 0, pub: u.pub };
   if (place > 100 && list.length >= 100) me.top = list[99].s - mine + 1;
-  const ids = list.map(x => ({ p: x.pid, n: x.name, r: x.rank, t: x.tier || 0, g: x.gender, a: x.ava, ph: x.phv || 0, s: x.s }));
+  const ids = list.map(x => ({ p: x.pid, n: x.name, r: x.rank, t: x.tier || 0, g: x.gender, a: x.ava, ph: phOk(x), s: x.s }));
   return J({ list: ids, me, mypid: u.pid, week: w, req: await pendingIn(env, u.id) });
 }
 
 async function friends(env, u) {
   const w = weekRange();
-  const reqs = (await env.DB.prepare('SELECT u.pid,u.name,u.rank,u.tier,u.gender,u.ava,u.phv FROM friends f JOIN users u ON u.id=f.a WHERE f.b=? AND f.st=0 ORDER BY f.ts DESC LIMIT 50').bind(u.id).all()).results.map(pub);
-  const sent = (await env.DB.prepare('SELECT u.pid,u.name,u.rank,u.tier,u.gender,u.ava,u.phv FROM friends f JOIN users u ON u.id=f.b WHERE f.a=? AND f.st=0 ORDER BY f.ts DESC LIMIT 50').bind(u.id).all()).results.map(pub);
-  const fl = (await env.DB.prepare(`SELECT u.id,u.pid,u.name,u.rank,u.tier,u.gender,u.ava,u.phv,u.streak,u.total,
+  const reqs = (await env.DB.prepare('SELECT u.pid,u.name,u.rank,u.tier,u.gender,u.ava,u.phv,u.phok FROM friends f JOIN users u ON u.id=f.a WHERE f.b=? AND f.st=0 ORDER BY f.ts DESC LIMIT 50').bind(u.id).all()).results.map(pub);
+  const sent = (await env.DB.prepare('SELECT u.pid,u.name,u.rank,u.tier,u.gender,u.ava,u.phv,u.phok FROM friends f JOIN users u ON u.id=f.b WHERE f.a=? AND f.st=0 ORDER BY f.ts DESC LIMIT 50').bind(u.id).all()).results.map(pub);
+  const fl = (await env.DB.prepare(`SELECT u.id,u.pid,u.name,u.rank,u.tier,u.gender,u.ava,u.phv,u.phok,u.streak,u.total,
      (SELECT COALESCE(SUM(pts),0) FROM days d WHERE d.uid=u.id AND d.day>=? AND d.day<=?) s
      FROM users u WHERE u.id IN (SELECT b FROM friends WHERE a=? AND st=1 UNION SELECT a FROM friends WHERE b=? AND st=1 UNION SELECT ?)`).bind(w[0], w[1], u.id, u.id, u.id).all()).results
     .map(x => ({ ...pub(x), s: x.s, all: x.total, st: x.streak, me: x.id === u.id ? 1 : 0 }))
@@ -338,7 +347,7 @@ async function prefs(req, env, u) {
 }
 
 async function photo(pid, env) {
-  const r = await env.DB.prepare('SELECT p.img FROM photos p JOIN users u ON u.id=p.uid WHERE u.pid=?').bind(pid).first();
+  const r = await env.DB.prepare('SELECT p.img FROM photos p JOIN users u ON u.id=p.uid WHERE u.pid=? AND u.phv>0 AND u.phok=u.phv').bind(pid).first();
   if (!r) return new Response('', { status: 404, headers: { 'access-control-allow-origin': '*' } });
   const b = ub64(r.img.split(',')[1].replace(/\+/g, '-').replace(/\//g, '_'));
   return new Response(b, { headers: { 'content-type': 'image/jpeg', 'cache-control': 'public, max-age=604800, immutable', 'access-control-allow-origin': '*' } });
@@ -501,6 +510,38 @@ async function gclaim(req, env) {
   return J({ linked: 1, email: g.email });
 }
 
+// ---------- photo moderation ----------
+async function admPush(env, u, mk) {
+  const codes = admCodes(env);
+  if (!codes.length) return;
+  const adm = (await env.DB.prepare(`SELECT * FROM users WHERE code IN (${codes.map(() => '?').join(',')}) AND n_on=1`).bind(...codes).all()).results;
+  for (const a of adm) if (a.id !== u.id) await notify(env, a, mk(a)).catch(() => 0);
+}
+async function phRep(req, env, u) {
+  const b = await req.json().catch(() => ({}));
+  const t = await env.DB.prepare('SELECT id,phv,phok,phrep,name,code FROM users WHERE pid=?').bind(String(b.p || '').slice(0, 40)).first();
+  if (!t || !t.phv || t.id === u.id) return J({ ok: 1 });
+  // a report hides the photo again until an admin re-checks it
+  await env.DB.prepare('UPDATE users SET phok=0,phrep=COALESCE(phrep,0)+1 WHERE id=?').bind(t.id).run();
+  await admPush(env, u, a => ({ title: tx(a, 'phr', { n: t.name || t.code }), body: '', tag: 'ph', url: '/?ph=adm' }));
+  return J({ ok: 1 });
+}
+async function phAdm(req, env) {
+  if (req.method === 'POST') {
+    const b = await req.json().catch(() => ({}));
+    const t = await env.DB.prepare('SELECT * FROM users WHERE id=?').bind(String(b.id || '')).first();
+    if (!t) return E('nf', 404);
+    if (b.ok) await env.DB.prepare('UPDATE users SET phok=phv,phrep=0 WHERE id=?').bind(t.id).run();
+    else {
+      await env.DB.batch([env.DB.prepare('DELETE FROM photos WHERE uid=?').bind(t.id), env.DB.prepare('UPDATE users SET phv=0,phok=0,phrep=0 WHERE id=?').bind(t.id)]);
+      if (t.n_on) await notify(env, t, { title: tx(t, 'phx'), body: tx(t, 'phxs'), tag: 'ph', url: '/?tab=profile' }).catch(() => 0);
+    }
+    return J({ ok: 1 });
+  }
+  const r = (await env.DB.prepare('SELECT u.id,u.name,u.code,u.gender,u.phrep,p.img FROM users u JOIN photos p ON p.uid=u.id WHERE u.phv>0 AND COALESCE(u.phok,0)<>u.phv ORDER BY u.phrep DESC LIMIT 30').all()).results;
+  return J({ list: r });
+}
+
 // ---------- feedback ----------
 const admCodes = env => String(env.ADMINS || '').split(',').map(x => x.trim()).filter(Boolean);
 async function fbPost(req, env, u) {
@@ -583,6 +624,8 @@ export default {
       if (p === '/backup') return req.method === 'POST' ? backupPut(req, env, u) : backupGet(env, u);
       if (p === '/rcode' && req.method === 'POST') return rcode(env, u);
       if (p === '/fb') return req.method === 'POST' ? fbPost(req, env, u) : fbMine(env, u);
+      if (p === '/phrep' && req.method === 'POST') return phRep(req, env, u);
+      if (p === '/phadm') return isAdm(env, u) ? phAdm(req, env) : E('nf', 404);
       if (p === '/fbadm') return isAdm(env, u) ? fbAdm(req, env) : E('nf', 404);
       if (p === '/stats') return isAdm(env, u) ? stats(env) : E('nf', 404);
       if (p === '/prefs' && req.method === 'POST') return prefs(req, env, u);

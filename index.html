@@ -191,7 +191,8 @@ button{cursor:pointer;-webkit-user-select:none;user-select:none}
 .tprog,.tdone{font-size:12px;font-weight:600;margin-top:2px}.tdone{color:var(--tc)}.tprog{color:var(--ink);opacity:.7}
 .tbar{display:block;width:100%;height:4px;border-radius:2px;background:var(--track);margin-top:4px;overflow:hidden}.tbar i{display:block;height:100%;background:var(--tc);border-radius:2px}
 .shprev{width:78%;margin:14px auto 0;aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:#0D2347;display:grid;place-items:center;box-shadow:0 12px 30px rgba(0,0,0,.25)}
-.shprev img{width:100%;height:100%;object-fit:cover;display:block}
+.shprev.st{width:52%;aspect-ratio:9/16}.shfmt{display:flex;gap:8px;justify-content:center;margin:12px 0 0}
+.shprev{position:relative}.shprev img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .invst{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
 .invst div{text-align:center;padding:10px 4px;border-radius:14px;background:var(--inBg);border:1px solid var(--bd)}
 .mday{margin-top:12px}.mday .pills{margin-top:6px}.mch.miss{background:var(--redBg);color:var(--red);border-color:var(--red)}.mch.miss::before{content:'✕ '}.btn[disabled]{opacity:.45}
@@ -1281,7 +1282,7 @@ shInvS:['Намаз, Коран, тело и рост — каждый день'
 shSt:['дней подряд','gün ardıcıl','day streak'],shLv:['уровень','səviyyə','level'],shPts:['очков','xal','points'],
 shJoin:['Присоединяйся по моему коду {c}','Kodumla qoşul: {c}','Join with my code {c}'],
 shTx:['Я прокачиваю дисциплину в DARAJA: намаз, Коран, тело и рост каждый день. Присоединяйся по моей ссылке — будем соревноваться!','DARAJA-da nizamımı inkişaf etdirirəm: namaz, Quran, bədən və inkişaf hər gün. Linkimlə qoşul — yarışaq!','I am building discipline in DARAJA: prayer, Quran, body and growth every day. Join with my link and let’s compete!'],
-stepUp:['Новая ступень','Yeni pillə','New step'],nextStep:['Следующая ступень','Növbəti pillə','Next step'],step:['Ступень','Pillə','Step'],nowAt:['Сейчас','İndi','Now'],autoStep:['Ступень откроется сама, когда все требования выполнены.','Bütün tələblər yerinə yetiriləndə pillə özü açılacaq.','The step unlocks by itself once every requirement is met.'],copyLink:['Скопировать ссылку','Linki kopyala','Copy link'],shMore:['Поделиться прогрессом','İrəliləyişi paylaş','Share progress'],
+stepUp:['Новая ступень','Yeni pillə','New step'],nextStep:['Следующая ступень','Növbəti pillə','Next step'],step:['Ступень','Pillə','Step'],nowAt:['Сейчас','İndi','Now'],autoStep:['Ступень откроется сама, когда все требования выполнены.','Bütün tələblər yerinə yetiriləndə pillə özü açılacaq.','The step unlocks by itself once every requirement is met.'],copyLink:['Скопировать ссылку','Linki kopyala','Copy link'],shPost:['Пост','Post','Post'],shStory:['Сторис','Stories','Story'],shStL:['Ссылка — в стикере','Link stikerdədir','Link in the sticker'],shStT:['Ссылка скопирована — добавьте стикер «Ссылка» в сторис','Link kopyalandı — hekayəyə «Link» stikeri əlavə edin','Link copied — add a “Link” sticker to your story'],shMore:['Поделиться прогрессом','İrəliləyişi paylaş','Share progress'],
 invT:['Пригласите друзей','Dostları dəvət edin','Invite friends'],
 invS:['+{p} очков за каждого друга, когда он продержится 3 дня. Друг получит +{w}. Вы сразу станете друзьями.','Hər dost 3 gün davam etdikdə +{p} xal. Dost +{w} alacaq. Dərhal dost olacaqsınız.','+{p} points for each friend once they keep going for 3 days. Your friend gets +{w}. You become friends right away.'],
 mTitle:['Вас не было {n} дн.','{n} gün yox idiniz','You were away {n} days'],mSub:['как было с намазами?','namazlar necə idi?','how were your prayers?'],mNone:['Ни одного не пропустил(а)','Heç birini buraxmamışam','I missed none'],mOne:['Пропустил(а) один намаз','Bir namaz buraxmışam','I missed one prayer'],mSome:['Пропускал(а) несколько','Bir neçəsini buraxmışam','I missed several'],mOneT:['Какой намаз пропущен?','Hansı namaz buraxılıb?','Which prayer did you miss?'],mSomeT:['Отметьте пропущенные','Buraxılanları qeyd edin','Tap the missed ones'],mTap:['Остальные засчитаются как прочитанные. Пропущенные уйдут в каза.','Qalanları qılınmış sayılacaq. Buraxılanlar qəzaya düşəcək.','The rest count as prayed. Missed ones go to qada.'],mBack:['Назад','Geri','Back'],yDay:['Отчёт за день','Günün hesabatı','Day report'],yLeft:['осталось','qalıb','left'],invN:['приглашено','dəvət edilib','invited'],invGot:['получено','alınıb','earned'],invPend:['ожидают','gözləyir','pending'],invPendN:['Ещё не продержались 3 дня: {k}. Поддержите их — и очки ваши.','Hələ 3 gün davam etməyənlər: {k}. Onlara dəstək olun — xallar sizindir.','Not at 3 days yet: {k}. Support them and the points are yours.'],invA:['держатся','davam edir','active'],invBtn:['Пригласить друга','Dostu dəvət et','Invite a friend'],
@@ -1344,15 +1345,16 @@ function drawAv(x,img,X,Y,d,F){
   else{const g=x.createLinearGradient(X-d/2,Y-d/2,X+d/2,Y+d/2);g.addColorStop(0,'#5B9BFF');g.addColorStop(1,'#2456E6');x.fillStyle=g;x.fillRect(X-d/2,Y-d/2,d,d);x.fillStyle='#fff';x.font=`600 ${Math.round(d*.45)}px ${F}`;x.textAlign='center';x.fillText(((S.name||'D').trim()[0]||'D').toUpperCase(),X,Y+2)}
   x.restore();
 }
-async function makeCard(I){
-  const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+async function makeCard(I,story){
+  const W=1080,H=story?1920:1350,OY=story?230:0,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
   const R=RANKS[S.rank],C=calc(),lv=lvlOf(C.xp),a=lvNeed(lv),b=lvNeed(lv+1),col=I.g?TG_C[I.g]:R.c;
   const F='-apple-system,"SF Pro Display","Inter",system-ui,"Segoe UI",Roboto,sans-serif';
   const me=I.me,av=await myAvImg(),nm=S.name||'DARAJA';
   let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#173A70');g.addColorStop(.45,'#0D2347');g.addColorStop(1,'#081631');x.fillStyle=g;x.fillRect(0,0,W,H);
   g=x.createRadialGradient(170,90,0,170,90,760);g.addColorStop(0,'rgba(90,150,255,.42)');g.addColorStop(1,'rgba(90,150,255,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
-  g=x.createRadialGradient(W/2,520,0,W/2,520,520);g.addColorStop(0,hexA(col,.22));g.addColorStop(1,hexA(col,0));x.fillStyle=g;x.fillRect(0,0,W,H);
-  x.textBaseline='middle';
+  g=x.createRadialGradient(W/2,520+OY,0,W/2,520+OY,story?640:520);g.addColorStop(0,hexA(col,.22));g.addColorStop(1,hexA(col,0));x.fillStyle=g;x.fillRect(0,0,W,H);
+  if(story){g=x.createRadialGradient(W-120,H-160,0,W-120,H-160,700);g.addColorStop(0,'rgba(60,120,255,.28)');g.addColorStop(1,'rgba(60,120,255,0)');x.fillStyle=g;x.fillRect(0,0,W,H)}
+  x.textBaseline='middle';x.save();x.translate(0,OY);
   try{const ic=await loadImg('icon-192.png');x.save();rrect(x,72,62,86,86,22);x.clip();x.drawImage(ic,72,62,86,86);x.restore()}catch(e){}
   x.fillStyle='#FFFFFF';x.font=`700 46px ${F}`;x.textAlign='left';x.fillText('D A R A J A',184,106);
   x.textAlign='center';x.fillStyle='#A9CCFF';x.font=`600 34px ${F}`;x.fillText(String(I.head).toUpperCase(),W/2,236);
@@ -1387,16 +1389,20 @@ async function makeCard(I){
     x.fillStyle='#FFFFFF';x.font=`700 46px ${F}`;x.fillText(s[0],X+bw/2,by+50,bw-30);x.fillStyle='rgba(220,232,255,.7)';x.font=`500 26px ${F}`;x.fillText(s[1],X+bw/2,by+94,bw-30)});
   x.fillStyle='rgba(220,232,255,.75)';x.font=`500 30px ${F}`;x.fillText(t('shJoin').replace('{c}',S.code||''),cx,1268);
   x.fillStyle='#A9CCFF';x.font=`600 32px ${F}`;x.fillText('daraja-app.github.io',cx,1310);
+  x.restore();
+  if(story){const tx=t('shStL'),pw=Math.min(860,(x.font=`600 34px ${F}`,x.measureText(tx).width)+90),py=OY+1352;
+    rrect(x,cx-pw/2,py,pw,84,42);x.fillStyle='rgba(255,255,255,.95)';x.fill();x.fillStyle='#0D2347';x.textAlign='center';x.fillText(tx,cx,py+44,pw-40)}
   return await new Promise(res=>c.toBlob(res,'image/png'));
 }
-let SHF=null;
+let SHF=null,SHK=null;
 async function openShare(kind,id){
-  const I=shareInfo(kind,id);SHF=null;
-  sheet(`<h2 class="h2" style="font-size:22px;text-align:center">${I.head}</h2>${kind==='title'?`<p class="mut" style="text-align:center;margin:4px 0 0">${t(id)}</p>`:''}<div class="shprev" id="shp"><span class="mut sm">${t('rkLoad')}</span></div><button class="btn" data-a="shgo">${t('share')}</button><button class="btn ghost" data-a="shcopy">${t('copyLink')}</button><button class="btn ghost" data-a="close">${t('cancel')}</button>`);
-  try{await ensureAcc().catch(()=>{});const bl=await makeCard(I);SHF=new File([bl],'daraja.png',{type:'image/png'});const p=$('#shp');if(p)p.innerHTML=`<img src="${URL.createObjectURL(bl)}" alt="${esc(I.main)}">`}catch(e){}
+  const I=shareInfo(kind,id),st=S.shFmt==='story';SHF=null;SHK=[kind,id];
+  sheet(`<h2 class="h2" style="font-size:22px;text-align:center">${I.head}</h2>${kind==='title'?`<p class="mut" style="text-align:center;margin:4px 0 0">${t(id)}</p>`:''}<div class="shfmt"><button class="pill ${st?'':'on'}" data-a="shfmt" data-v="post">${t('shPost')}</button><button class="pill ${st?'on':''}" data-a="shfmt" data-v="story">${t('shStory')}</button></div><div class="shprev ${st?'st':''}" id="shp"><span class="mut sm">${t('rkLoad')}</span></div><button class="btn" data-a="shgo">${t('share')}</button><button class="btn ghost" data-a="shcopy">${t('copyLink')}</button><button class="btn ghost" data-a="close">${t('cancel')}</button>`);
+  try{await ensureAcc().catch(()=>{});const bl=await makeCard(I,st);SHF=new File([bl],'daraja.png',{type:'image/png'});const p=$('#shp');if(p)p.innerHTML=`<img src="${URL.createObjectURL(bl)}" alt="${esc(I.main)}">`}catch(e){}
 }
 function shareGo(){
   const url=invUrl(),text=t('shTx');
+  if(SHF&&S.shFmt==='story'&&navigator.canShare&&navigator.canShare({files:[SHF]})){try{navigator.clipboard.writeText(url).catch(()=>{})}catch(e){}navigator.share({files:[SHF]}).catch(()=>{});toast(t('shStT'));return}
   if(SHF&&navigator.canShare&&navigator.canShare({files:[SHF]})){navigator.share({files:[SHF],text:text+'\n'+url}).catch(()=>{});return}
   if(navigator.share){navigator.share({text,url}).catch(()=>{});return}
   if(tg&&tg.openTelegramLink){tg.openTelegramLink('https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(text));return}
@@ -1415,6 +1421,7 @@ function titleClick(a,v){
   if(a==='rkshare'){openShare('rank');return true}
   if(a==='stshare'){openShare('step');return true}
   if(a==='shgo'){shareGo();return true}
+  if(a==='shfmt'){if(S.shFmt!==v){S.shFmt=v;save();haptic();if(SHK)openShare(SHK[0],SHK[1])}return true}
   if(a==='shcopy'){const s=t('shTx')+'\n'+invUrl();try{navigator.clipboard.writeText(s).then(()=>{toast(t('copied'));haptic()},()=>toast(invUrl()))}catch(e){toast(invUrl())}return true}
   return false;
 }

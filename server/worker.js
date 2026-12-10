@@ -1,6 +1,6 @@
 // DARAJA API: world rating, friends, push reminders. Cloudflare Worker + D1 (binding DB).
 // Secrets: VAPID_JWK (private P-256 JWK as JSON), optional BOT_TOKEN (Telegram bot, for Mini App users).
-const DAY_MAX = 450, DAY_MIN = -300, BAKU = 240;
+const DAY_MAX = 450, DAY_MIN = -300, BAKU = 240, REF_PTS = 100, WELCOME_PTS = 30, REF_DAYS = 3;
 const CODE_ABC = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
 const H = { 'content-type': 'application/json; charset=utf-8', 'access-control-allow-origin': '*', 'access-control-allow-headers': 'authorization,content-type', 'access-control-allow-methods': 'GET,POST,OPTIONS', 'cache-control': 'no-store' };
 const J = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: H });
@@ -45,7 +45,7 @@ async function newCode(env) {
 const pub = u => ({ p: u.pid, n: u.name, r: u.rank, g: u.gender, a: u.ava, ph: u.phv || 0 });
 
 async function weekScore(env, uid, w = weekRange()) {
-  const r = await env.DB.prepare('SELECT COALESCE(SUM(pts),0) s FROM days WHERE uid=? AND day>=? AND day<=?').bind(uid, w[0], w[1]).first();
+  const r = await env.DB.prepare('SELECT COALESCE(SUM(pts),0) s FROM pts WHERE uid=? AND day>=? AND day<=?').bind(uid, w[0], w[1]).first();
   return r.s;
 }
 async function pendingIn(env, uid) {
@@ -137,9 +137,37 @@ const TX = {
   morns: ['Bu gün {n} tapşırıq. Bismillah', 'Сегодня {n} заданий. Бисмиллях', '{n} tasks today. Bismillah'],
   wk: ['Həftənin yekunu: {p}-ci yer', 'Итоги недели: {p}-е место', 'Week result: place {p}'],
   wks: ['{s} xal. Yeni həftə sabah başlayır', '{s} очков. Новая неделя начинается завтра', '{s} points. A new week starts tomorrow'],
+  rj: ['{n} dəvətinizlə qoşuldu', '{n} присоединился(ась) по вашему приглашению', '{n} joined with your invite'],
+  rjs: ['3 aktiv gündən sonra +{p} xal alacaqsınız', 'Через 3 активных дня вы получите +{p} очков', 'You get +{p} points after their 3 active days'],
+  ra: ['+{p} xal: {n} aktivdir', '+{p} очков: {n} держится', '+{p} points: {n} is active'],
+  ras: ['Dəvət sayılır. Daha çox dost çağırın', 'Приглашение засчитано. Зовите ещё', 'Invite counted. Invite more'],
   test: ['Bildirişlər işləyir ✓', 'Уведомления работают ✓', 'Notifications work ✓'],
 };
 const tx = (u, k, v = {}) => { const a = TX[k], i = { az: 0, ru: 1, en: 2 }[u.lang] ?? 0; return (a[i] || a[1]).replace(/\{(\w)\}/g, (_, x) => v[x] ?? '') };
+
+// ---------- invites ----------
+async function invStats(env, uid) {
+  const r = await env.DB.prepare('SELECT COUNT(*) n, COALESCE(SUM(act),0) act FROM refs WHERE a=?').bind(uid).first();
+  const b = await env.DB.prepare('SELECT COALESCE(SUM(pts),0) s FROM bonus WHERE uid=?').bind(uid).first();
+  return { n: r.n, act: r.act, bonus: b.s, need: REF_DAYS, pts: REF_PTS, wel: WELCOME_PTS };
+}
+async function refCheck(env, u) {
+  const rf = await env.DB.prepare('SELECT * FROM refs WHERE b=? AND act=0').bind(u.id).first();
+  if (!rf) return;
+  const c = (await env.DB.prepare('SELECT COUNT(*) c FROM days WHERE uid=? AND pts>0 AND day>=? AND day<=?').bind(u.id, dk(u.created, -720), dk(now(), 840)).first()).c;
+  if (c < REF_DAYS) return;
+  const r = await env.DB.prepare('UPDATE refs SET act=1 WHERE b=? AND act=0').bind(u.id).run();
+  if (!r.meta.changes) return;
+  const d = dk(now(), BAKU);
+  await env.DB.batch([
+    env.DB.prepare('INSERT INTO bonus(uid,day,pts,why,ref) VALUES(?,?,?,?,?)').bind(rf.a, d, REF_PTS, 'ref', u.id),
+    env.DB.prepare('INSERT INTO bonus(uid,day,pts,why,ref) VALUES(?,?,?,?,?)').bind(u.id, d, WELCOME_PTS, 'welcome', rf.a),
+    env.DB.prepare('UPDATE users SET total=(SELECT COALESCE(SUM(pts),0) FROM pts WHERE uid=?) WHERE id=?').bind(rf.a, rf.a),
+    env.DB.prepare('UPDATE users SET total=(SELECT COALESCE(SUM(pts),0) FROM pts WHERE uid=?) WHERE id=?').bind(u.id, u.id),
+  ]);
+  const inv = await env.DB.prepare('SELECT * FROM users WHERE id=?').bind(rf.a).first();
+  if (inv && inv.n_on) await notify(env, inv, { title: tx(inv, 'ra', { p: REF_PTS, n: u.name || 'DARAJA' }), body: tx(inv, 'ras'), tag: 'ref', url: '/?tab=top&seg=fr' });
+}
 
 // ---------- handlers ----------
 async function reg(req, env) {
@@ -149,6 +177,17 @@ async function reg(req, env) {
   if (ex) return ex.kh === await sha(b.key) ? J({ ok: 1 }) : E('taken', 409);
   const code = await newCode(env), pid = b64u(rnd(9)), t = now();
   await env.DB.prepare('INSERT INTO users(id,kh,pid,code,name,created,seen) VALUES(?,?,?,?,?,?,?)').bind(b.id, await sha(b.key), pid, code, clean(b.name, 24), t, t).run();
+  const rc = String(b.ref || '').toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/^DRJ/, '');
+  if (rc.length === 4) {
+    const inv = await env.DB.prepare('SELECT * FROM users WHERE code=?').bind('DRJ-' + rc).first();
+    if (inv) {
+      await env.DB.batch([
+        env.DB.prepare('INSERT OR IGNORE INTO refs(b,a,ts,act) VALUES(?,?,?,0)').bind(b.id, inv.id, t),
+        env.DB.prepare('INSERT OR IGNORE INTO friends(a,b,st,ts) VALUES(?,?,1,?)').bind(inv.id, b.id, t),
+      ]);
+      if (inv.n_on) await notify(env, inv, { title: tx(inv, 'rj', { n: clean(b.name, 24) || 'DARAJA' }), body: tx(inv, 'rjs', { p: REF_PTS }), tag: 'ref', url: '/?tab=top&seg=fr' });
+    }
+  }
   return J({ ok: 1, code });
 }
 
@@ -174,19 +213,20 @@ async function sync(req, env, u) {
   if (g === 'f' && u.phv) { st.push(env.DB.prepare('DELETE FROM photos WHERE uid=?').bind(u.id)); st.push(env.DB.prepare('UPDATE users SET phv=0 WHERE id=?').bind(u.id)) }
   // daily points: capped; after the first sync only recent days are accepted
   const loc = dk(now(), tz), lo = addD(loc, -3), hi = addD(loc, 1);
-  const hist = u.hist && !b.reset;
+  const hist = u.hist && !b.reset, c0 = dk(u.created, -720);
   if (b.reset) st.push(env.DB.prepare('DELETE FROM days WHERE uid=?').bind(u.id));
   const days = b.d && typeof b.d === 'object' ? Object.entries(b.d).slice(0, 2000) : [];
   for (const [d, v] of days) {
-    if (!okDay(d) || (hist && d < lo) || d > hi) continue;
+    if (!okDay(d) || (hist && d < lo) || d > hi || d < c0) continue;
     const pts = Math.max(DAY_MIN, Math.min(DAY_MAX, Math.round(+v) || 0));
     st.push(env.DB.prepare('INSERT INTO days(uid,day,pts) VALUES(?,?,?) ON CONFLICT(uid,day) DO UPDATE SET pts=excluded.pts').bind(u.id, d, pts));
   }
-  st.push(env.DB.prepare('UPDATE users SET hist=1,total=(SELECT COALESCE(SUM(pts),0) FROM days WHERE uid=?) WHERE id=?').bind(u.id, u.id));
+  st.push(env.DB.prepare('UPDATE users SET hist=1,total=(SELECT COALESCE(SUM(pts),0) FROM pts WHERE uid=?) WHERE id=?').bind(u.id, u.id));
   if (b.tg) { const id = await tgUser(b.tg, env); if (id) st.push(env.DB.prepare('UPDATE users SET tgid=? WHERE id=?').bind(String(id), u.id)) }
   await env.DB.batch(st);
+  await refCheck(env, u);
   const me = await env.DB.prepare('SELECT code,total,phv FROM users WHERE id=?').bind(u.id).first();
-  return J({ code: me.code, all: me.total, week: await weekScore(env, u.id), req: await pendingIn(env, u.id), ph: me.phv });
+  return J({ code: me.code, all: me.total, week: await weekScore(env, u.id), req: await pendingIn(env, u.id), ph: me.phv, inv: await invStats(env, u.id) });
 }
 
 async function top(url, env, u) {
@@ -196,12 +236,12 @@ async function top(url, env, u) {
     list = (await env.DB.prepare('SELECT pid,name,rank,gender,ava,phv,total s FROM users WHERE pub=1 AND total>0 ORDER BY total DESC,created ASC LIMIT 100').all()).results;
     mine = u.total;
   } else {
-    list = (await env.DB.prepare('SELECT u.pid,u.name,u.rank,u.gender,u.ava,u.phv,SUM(d.pts) s FROM days d JOIN users u ON u.id=d.uid WHERE u.pub=1 AND d.day>=? AND d.day<=? GROUP BY d.uid HAVING s>0 ORDER BY s DESC,u.created ASC LIMIT 100').bind(w[0], w[1]).all()).results;
+    list = (await env.DB.prepare('SELECT u.pid,u.name,u.rank,u.gender,u.ava,u.phv,SUM(d.pts) s FROM pts d JOIN users u ON u.id=d.uid WHERE u.pub=1 AND d.day>=? AND d.day<=? GROUP BY d.uid HAVING s>0 ORDER BY s DESC,u.created ASC LIMIT 100').bind(w[0], w[1]).all()).results;
     mine = await weekScore(env, u.id, w);
   }
   const higher = all
     ? await env.DB.prepare('SELECT COUNT(*) c, MIN(total) m FROM users WHERE pub=1 AND id<>? AND total>0 AND (total>? OR (total=? AND created<?))').bind(u.id, mine, mine, u.created).first()
-    : await env.DB.prepare('SELECT COUNT(*) c, MIN(s) m FROM (SELECT d.uid,SUM(d.pts) s,MAX(u.created) cr FROM days d JOIN users u ON u.id=d.uid WHERE u.pub=1 AND d.day>=? AND d.day<=? AND d.uid<>? GROUP BY d.uid HAVING s>0 AND (s>? OR (s=? AND cr<?)))').bind(w[0], w[1], u.id, mine, mine, u.created).first();
+    : await env.DB.prepare('SELECT COUNT(*) c, MIN(s) m FROM (SELECT d.uid,SUM(d.pts) s,MAX(u.created) cr FROM pts d JOIN users u ON u.id=d.uid WHERE u.pub=1 AND d.day>=? AND d.day<=? AND d.uid<>? GROUP BY d.uid HAVING s>0 AND (s>? OR (s=? AND cr<?)))').bind(w[0], w[1], u.id, mine, mine, u.created).first();
   const place = higher.c + 1;
   const me = { s: mine, place, up: higher.c ? higher.m - mine + 1 : 0, top: 0, pub: u.pub };
   if (place > 100 && list.length >= 100) me.top = list[99].s - mine + 1;
@@ -214,11 +254,11 @@ async function friends(env, u) {
   const reqs = (await env.DB.prepare('SELECT u.pid,u.name,u.rank,u.gender,u.ava,u.phv FROM friends f JOIN users u ON u.id=f.a WHERE f.b=? AND f.st=0 ORDER BY f.ts DESC LIMIT 50').bind(u.id).all()).results.map(pub);
   const sent = (await env.DB.prepare('SELECT u.pid,u.name,u.rank,u.gender,u.ava,u.phv FROM friends f JOIN users u ON u.id=f.b WHERE f.a=? AND f.st=0 ORDER BY f.ts DESC LIMIT 50').bind(u.id).all()).results.map(pub);
   const fl = (await env.DB.prepare(`SELECT u.id,u.pid,u.name,u.rank,u.gender,u.ava,u.phv,u.streak,u.total,
-     (SELECT COALESCE(SUM(pts),0) FROM days d WHERE d.uid=u.id AND d.day>=? AND d.day<=?) s
+     (SELECT COALESCE(SUM(pts),0) FROM pts d WHERE d.uid=u.id AND d.day>=? AND d.day<=?) s
      FROM users u WHERE u.id IN (SELECT b FROM friends WHERE a=? AND st=1 UNION SELECT a FROM friends WHERE b=? AND st=1 UNION SELECT ?)`).bind(w[0], w[1], u.id, u.id, u.id).all()).results
     .map(x => ({ ...pub(x), s: x.s, all: x.total, st: x.streak, me: x.id === u.id ? 1 : 0 }))
     .sort((a, b) => b.s - a.s || b.all - a.all);
-  return J({ code: u.code, reqs, sent, list: fl, week: w });
+  return J({ code: u.code, reqs, sent, list: fl, week: w, inv: await invStats(env, u.id) });
 }
 
 async function freq(req, env, u) {
@@ -306,7 +346,7 @@ async function cron(env, at = now()) {
       await env.DB.prepare('UPDATE users SET l_wk=? WHERE id=?').bind(ld, u.id).run();
       const s = await weekScore(env, u.id, w);
       if (s > 0) {
-        const c = (await env.DB.prepare('SELECT COUNT(*) c FROM (SELECT d.uid,SUM(d.pts) s FROM days d JOIN users x ON x.id=d.uid WHERE x.pub=1 AND d.day>=? AND d.day<=? AND d.uid<>? GROUP BY d.uid HAVING s>?)').bind(w[0], w[1], u.id, s).first()).c;
+        const c = (await env.DB.prepare('SELECT COUNT(*) c FROM (SELECT d.uid,SUM(d.pts) s FROM pts d JOIN users x ON x.id=d.uid WHERE x.pub=1 AND d.day>=? AND d.day<=? AND d.uid<>? GROUP BY d.uid HAVING s>?)').bind(w[0], w[1], u.id, s).first()).c;
         await notify(env, u, { title: tx(u, 'wk', { p: c + 1 }), body: tx(u, 'wks', { s }), tag: 'wk', url: '/?tab=top' });
       }
     }

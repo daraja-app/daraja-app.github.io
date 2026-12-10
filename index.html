@@ -7,6 +7,14 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="DARAJA">
+<meta property="og:title" content="DARAJA — от E до S">
+<meta property="og:description" content="Намаз, Коран, тело и рост каждый день. Ранги, друзья и рейтинг. Присоединяйся!">
+<meta property="og:image" content="https://daraja-app.github.io/og.png">
+<meta property="og:url" content="https://daraja-app.github.io/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="DARAJA — дисциплина мусульманина: намаз, Коран, тело и рост. Ранги от E до S, друзья и рейтинг.">
+
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
@@ -174,6 +182,18 @@ button{cursor:pointer;-webkit-user-select:none;user-select:none}
 @keyframes tick{0%{transform:scale(.8)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (max-width:360px){.lv{font-size:26px}.big{font-size:38px}}
+/* titles & share */
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.tt{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:12px;border-radius:18px;background:var(--card2);border:1px solid var(--bd);color:var(--ink);text-align:left;font:inherit;min-width:0}
+.tt b{font-size:14px;line-height:1.25}.tt small{font-size:12px;color:var(--mut);line-height:1.3}
+.tt.on{border-color:color-mix(in srgb,var(--tc) 65%,transparent);background:linear-gradient(150deg,color-mix(in srgb,var(--tc) 22%,transparent),transparent 70%),var(--card2)}
+.tt:not(.on){color:var(--mut)}.tt:not(.on) b{color:var(--ink);opacity:.75}
+.tbar{display:block;width:100%;height:4px;border-radius:2px;background:var(--track);margin-top:4px;overflow:hidden}.tbar i{display:block;height:100%;background:var(--tc);border-radius:2px}
+.shprev{width:78%;margin:14px auto 0;aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:#0D2347;display:grid;place-items:center;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.shprev img{width:100%;height:100%;object-fit:cover;display:block}
+.invst{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.invst div{text-align:center;padding:10px 4px;border-radius:14px;background:var(--inBg);border:1px solid var(--bd)}
+.invst b{display:block;font-size:20px}.invst small{font-size:12px;color:var(--mut)}
 /* rating & friends */
 .tb{position:relative}
 .bdg{position:absolute;top:3px;right:4px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#FF3B30;color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center;box-shadow:0 0 0 2px var(--base)}
@@ -503,6 +523,7 @@ function calc(){
   for(const a of S.ach){xp+=ACH[a.id]||0;st.iman+=ACH[a.id]||0}
   const wi=wInfo();if(wi){xp+=wi.pts;st.body+=wi.pts}
   xp+=S.qadaPts||0;
+  xp+=S.bonus||0;
   st.disc=ok*10+S.bestNoMiss*2+S.bestStreak*3;
   const cnt=id=>S.ach.filter(a=>a.id===id).length;
   return {xp:Math.max(0,xp),st,tah,khatm:cnt('khatm'),hajj:cnt('hajj'),umrah:cnt('umrah'),wi,daysIn:diffD(S.created,today())+1};
@@ -735,15 +756,14 @@ function vRanks(C){
   if(nx){const left=Math.max(0,nx.days-C.daysIn);
     h+=`<section class="hero"><div class="htop">${ring(S.rank+1,C.xp/nx.x,96)}<div><div class="mut" style="font-size:14px">${t('nextRank')}</div><div class="lv" style="font-size:24px">${nx.l} · ${t('r'+(S.rank+1))}</div><div class="mut sm">${fmt(Math.max(0,nx.x-C.xp))} ${t('pts')}${left?' · '+t('daysLeft',left):''}</div></div></div>${canPromote(C)?`<button class="btn" data-a="exam">${t('exam')}</button>`:''}</section>`}
   else h+=`<section class="hero"><div class="htop">${ring(5,1,96)}<div><div class="lv">S · ${t('r5')}</div></div></div></section>`;
+  h+=`<button class="chip" style="margin-top:12px" data-a="pshare">↗ ${t('shMore')}</button>`;
   let lad='';
   const LOCK='<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 11V8a4 4 0 018 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
   for(let i=RANKS.length-1;i>=0;i--){const R=RANKS[i],st=i<S.rank?'ok':i===S.rank?'cur':i===S.rank+1?'next':'lock';
     lad+=`<div class="rung"><span class="rl" style="color:${R.c};${st==='cur'?`text-shadow:0 0 14px ${R.c};font-weight:400`:''}${st==='lock'?';opacity:.55':''}">${R.l}</span><span style="flex:1"><span style="display:block;font-size:15px;font-weight:${st==='cur'?600:400}">${t('r'+i)}${st==='cur'?' · '+t('youAre'):''}</span><span class="mut sm">${i?`${t('minTime')} ${t(R.tm)} · ${fmt(R.x)} ${t('pts')}`:t('start')}</span></span><span class="sm" style="color:${st==='ok'?'var(--acc)':'var(--mut)'}">${st==='ok'?'✓':st==='lock'?LOCK:''}</span></div>`}
   h+=`<section class="card" style="padding:6px 16px">${lad}</section>`;
   if(nx)h+=card(`${t('rank')} ${nx.l}`,t('r'+(S.rank+1)),reqList(nx,C));
-  const ti=[];
-  if(C.hajj)ti.push('t_hajj');if(C.umrah)ti.push('t_umrah');if(C.khatm)ti.push('t_khatm');if(C.tah>=40)ti.push('t_tah');if(S.bestNoMiss>=30)ti.push('t_salah');if(S.bestStreak>=66)ti.push('t_streak');if(C.wi&&C.wi.reached)ti.push('t_weight');
-  h+=card(t('titles'),'',ti.length?`<div class="pills" style="margin-top:10px">${ti.map(k=>`<span class="pill on">${t(k)}</span>`).join('')}</div>`:`<p class="mut sm" style="margin:6px 0 0">${t('noTitles')}</p>`);
+  h+=vTitles(C);
   return h;
 }
 function vProfile(C){
@@ -800,6 +820,7 @@ function renderOb(){
   if(obStep===0){
     body=`<div style="margin-top:auto"></div><h1 class="big grad" style="white-space:pre-line">${t('ob0t')}</h1><p class="mut" style="font-size:16px;margin:12px 0 0">${t('ob0s')}</p>
     <div class="pills" style="margin-top:18px">${[['az','Azərbaycan'],['ru','Русский'],['en','English']].map(x=>`<button class="pill ${S.lang===x[0]?'on':''}" data-a="oblang" data-v="${x[0]}">${x[1]}</button>`).join('')}</div>`;
+    if(isIOS&&!tg&&!isSA())body+=`<p class="sm" style="margin:16px 0 0;padding:12px 14px;border-radius:14px;background:var(--inBg);border:1px solid var(--bd)">📲 ${t('iosAdd')}</p>`;
     btn=t('begin');
   } else if(obStep===1){
     body=`<div style="margin-top:72px"></div><h1 class="h1 grad">${t('ob1t')}</h1>
@@ -848,6 +869,7 @@ function render(){
   $('#view').innerHTML=tab==='home'?vHome(C):tab==='quests'?vQuests(C):tab==='ranks'?vRanks(C):tab==='top'?vTop():vProfile(C);
   $('#tabs').innerHTML=Object.keys(IC).map(k=>`<button class="tb ${tab===k?'on':''}" data-a="tab" data-v="${k}" aria-label="${t(LAB[k])}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>${tab===k?t(LAB[k]):''}</button>`).join('');
   updBadge();
+  checkTitles(C);
   save();
   syncSoon();
   if(tab==='top')netLoad(topSeg);
@@ -870,7 +892,7 @@ function showYesterday(){
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;
   const a=b.dataset.a,id=b.dataset.id,v=b.dataset.v,d=today();
-  if(netClick(a,v,b))return;
+  if(netClick(a,v,b)||titleClick(a,v))return;
   if(a==='tab'){tab=v;render();scrollTo(0,0);return}
   if(a==='seg'){seg=v;render();return}
   if(a==='tg'){const day=getDay(d);day.done[id]=!day.done[id];if(!day.done[id])delete day.done[id];haptic();render();return}
@@ -903,7 +925,7 @@ document.addEventListener('click',e=>{
   if(a==='reset'){sheet(`<h2 class="h2" style="font-size:22px;color:var(--red)">${t('reset')}</h2><p class="mut">${t('resetQ')}</p><button class="btn red" data-a="resetok">${t('reset')}</button><button class="btn ghost" data-a="close">${t('cancel')}</button>`);return}
   if(a==='resetok'){const lang=S.lang,th=S.theme,sy=S.style,acc=S.acc,code=S.code,n=S.n;S=fresh();S.lang=lang;S.theme=th;S.style=sy;if(acc){S.acc=acc;S.code=code;S.rst=1}if(n)S.n=n;lastSent='';NET.week=NET.all=NET.fr=null;NET.at={};CAT=null;closeSheet();lastLv=null;obStep=0;tab='home';render();return}
   if(a==='exam'){const C=calc();if(!canPromote(C))return;const from=RANKS[S.rank].l;S.rank++;const R=RANKS[S.rank];haptic('heavy');render();
-    sheet(`<div style="display:flex;justify-content:center;margin-top:6px">${ring(S.rank,1,150)}</div><h2 class="big grad" style="text-align:center;font-size:36px;margin-top:12px">${t('rankUp')}</h2><p class="mut" style="text-align:center;font-size:17px">${from} → ${R.l} · ${t('r'+S.rank)}</p><button class="btn" data-a="close">${t('accept')}</button>`);return}
+    sheet(`<div style="display:flex;justify-content:center;margin-top:6px">${ring(S.rank,1,150)}</div><h2 class="big grad" style="text-align:center;font-size:36px;margin-top:12px">${t('rankUp')}</h2><p class="mut" style="text-align:center;font-size:17px">${from} → ${R.l} · ${t('r'+S.rank)}</p><button class="btn" data-a="rkshare">${t('share')}</button><button class="btn ghost" data-a="close">${t('accept')}</button>`);return}
   if(a==='ytg'){b.classList.toggle('on');return}
   if(a==='yok'){const extra={};document.querySelectorAll('#sheetW .row.on').forEach(x=>extra[x.dataset.id]=true);finalizeDay(pendingY,extra);pendingY=null;closeSheet();render();return}
   if(a==='oblang'){S.lang=v;renderOb();return}
@@ -991,7 +1013,7 @@ function ensureAcc(){
   if(accP)return accP;
   accP=(async()=>{
     if(!S.acc){S.acc={id:rb64(16),key:rb64(32)};save()}
-    const r=await fetch(API+'/reg',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:S.acc.id,key:S.acc.key,name:S.name})});
+    const r=await fetch(API+'/reg',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:S.acc.id,key:S.acc.key,name:S.name,ref:S.ref})});
     const j=await r.json().catch(()=>({}));
     if(r.status===409){S.acc=null;save();throw Object.assign(new Error('taken'),{code:'net'})}
     if(!r.ok)throw Object.assign(new Error('net'),{code:'net'});
@@ -1036,6 +1058,7 @@ async function syncNow(){
   if(tg&&tg.initData)body.tg=tg.initData;
   const j=await api('/sync',body);
   lastSent=sig;S.synced=1;S.phK=phK;delete S.rst;if(j.code)S.code=j.code;
+  if(j.inv){S.inv=j.inv;if((S.bonus||0)!==j.inv.bonus){S.bonus=j.inv.bonus;save();if(S.onboarded&&$('#sheetW').hidden)render()}}
   if(j.req!==NET.req){NET.req=j.req||0;updBadge()}
   save();
 }
@@ -1050,6 +1073,7 @@ async function netLoad(seg,force){
     NET[seg]=j;NET.err[seg]=0;
     if(j.req!==undefined)NET.req=j.req;else if(seg==='fr')NET.req=j.reqs.length;
     if(j.code)S.code=j.code;
+    if(j.inv)S.inv=j.inv;
   }catch(e){NET.err[seg]=1;NET.at[seg]=0}
   updBadge();
   if(tab==='top'&&topSeg===seg&&$('#sheetW').hidden)render();
@@ -1089,7 +1113,7 @@ function vTop(){
   return h;
 }
 function vFriends(F){
-  let h=`<section class="card"><div class="mut sm" style="text-transform:uppercase;letter-spacing:.06em;font-weight:600">${t('myCode')}</div><div class="fcode">${esc(F.code||S.code||'')}</div>
+  let h=vInvite(F)+`<section class="card"><div class="mut sm" style="text-transform:uppercase;letter-spacing:.06em;font-weight:600">${t('myCode')}</div><div class="fcode">${esc(F.code||S.code||'')}</div>
   <div class="pills"><button class="chip" data-a="fcopy">${t('copy')}</button>${navigator.share?`<button class="chip" data-a="fshare">${t('share')}</button>`:''}</div>
   <form id="ff" class="ffind"><input id="fcode" placeholder="${t('codePh')}" aria-label="${t('findF')}" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" value="${esc(frCode)}"><button class="btn" type="submit">${t('findF')}</button></form></section>`;
   const fr=(x,extra)=>`<div class="lr"><span class="av">${avFor(x)}</span><span class="nm">${esc(x.n||'—')} <i class="rk">${rl(x.r)}</i><small>${extra}</small></span>`;
@@ -1182,6 +1206,141 @@ function netClick(a,v,b){
   return false;
 }
 
+/* ---------------- titles, share card, invites ---------------- */
+Object.assign(T,{
+t_d1:['Первый шаг','İlk addım','First step'],t_s7:['Неделя дисциплины','Nizam həftəsi','Week of discipline'],t_s30:['Месяц дисциплины','Nizam ayı','Month of discipline'],
+t_s100:['Сотня','Yüzlük','The Hundred'],t_s365:['Год дисциплины','Nizam ili','Year of discipline'],
+t_n7:['Неделя намаза','Namaz həftəsi','Week of prayer'],t_n100:['Столп религии','Dinin dirəyi','Pillar of the deen'],
+t_t10:['Пробуждённый','Oyanmış','Awakened'],t_q30:['Друг Корана','Quranın dostu','Friend of the Quran'],
+t_i1:['Проводник','Bələdçi','Guide'],t_i3:['Зовущий к благу','Xeyrə çağıran','Caller to good'],t_i5:['Вдохновитель','İlham verən','Inspirer'],
+t_i10:['Лидер','Lider','Leader'],t_i25:['Наставник','Mürşid','Mentor'],t_i50:['Посол DARAJA','DARAJA səfiri','DARAJA Ambassador'],
+td_d1:['Первый полностью закрытый день','İlk tam bağlanmış gün','Your first fully completed day'],
+td_disc:['{n} дней подряд — все задания дня','{n} gün ardıcıl — günün bütün tapşırıqları','{n} days in a row, every daily task'],
+td_salah:['{n} дней без пропуска фарда','{n} gün fərzi buraxmadan','{n} days without missing a fard prayer'],
+td_night:['Тахаджуд {n} раз','Təhəccüd {n} dəfə','Tahajjud {n} times'],
+td_quran:['Коран {n} дней','Quran {n} gün','Quran on {n} days'],td_khatm:['Полный хатм Корана','Quranın tam xətmi','A full khatm of the Quran'],
+td_inv:['Приглашённых друзей, которые держатся 3+ дня: {n}','3+ gün davam edən dəvət olunmuş dostlar: {n}','Invited friends who kept going 3+ days: {n}'],
+td_umrah:['Совершена умра','Ümrə edilib','Umrah performed'],td_hajj:['Совершён хадж','Həcc edilib','Hajj performed'],td_weight:['Цель по весу достигнута','Çəki hədəfinə çatılıb','Weight goal reached'],
+shNewT:['Новый титул','Yeni titul','New title'],shNewR:['Новый ранг','Yeni rütbə','New rank'],shProg:['Мой путь','Mənim yolum','My path'],shInv:['Приглашение','Dəvət','Invitation'],
+shRankS:['Поднимаюсь от E до S','E-dən S-ə yüksəlirəm','Rising from E to S'],
+shInvM:['Стань дисциплинированным вместе со мной','Mənimlə birlikdə nizamlı ol','Build discipline with me'],
+shInvS:['Намаз, Коран, тело и рост — каждый день','Namaz, Quran, bədən və inkişaf — hər gün','Prayer, Quran, body and growth, every day'],
+shSt:['дней подряд','gün ardıcıl','day streak'],shLv:['уровень','səviyyə','level'],shPts:['очков','xal','points'],
+shJoin:['Присоединяйся по моему коду {c}','Kodumla qoşul: {c}','Join with my code {c}'],
+shTx:['Я прокачиваю дисциплину в DARAJA: намаз, Коран, тело и рост каждый день. Присоединяйся по моей ссылке — будем соревноваться!','DARAJA-da nizamımı inkişaf etdirirəm: namaz, Quran, bədən və inkişaf hər gün. Linkimlə qoşul — yarışaq!','I am building discipline in DARAJA: prayer, Quran, body and growth every day. Join with my link and let’s compete!'],
+shMore:['Поделиться прогрессом','İrəliləyişi paylaş','Share progress'],
+invT:['Пригласите друзей','Dostları dəvət edin','Invite friends'],
+invS:['+{p} очков за каждого друга, когда он продержится 3 дня. Друг получит +{w}. Вы сразу станете друзьями.','Hər dost 3 gün davam etdikdə +{p} xal. Dost +{w} alacaq. Dərhal dost olacaqsınız.','+{p} points for each friend once they keep going for 3 days. Your friend gets +{w}. You become friends right away.'],
+invN:['приглашено','dəvət edilib','invited'],invA:['держатся','davam edir','active'],invBtn:['Пригласить друга','Dostu dəvət et','Invite a friend'],
+invHad:['«Указавший на благо получит награду, как совершивший его» — Муслим 1893','«Xeyrə yol göstərən onu edən kimi savab alır» — Müslim 1893','“Whoever guides to good gets a reward like the one who does it” — Muslim 1893'],
+iosAdd:['Чтобы работали уведомления и сохранялся прогресс, сначала добавьте DARAJA на экран «Домой»: «Поделиться» → «На экран Домой», и откройте оттуда.','Bildirişlər işləsin və irəliləyiş qorunsun deyə əvvəlcə DARAJA-nı «Əsas ekran»a əlavə edin: «Paylaş» → «Əsas ekrana» və oradan açın.','For notifications and saved progress, first add DARAJA to the Home Screen: Share → Add to Home Screen, then open it from there.']
+});
+const TG_C={disc:'#5B9BFF',salah:'#3DD9A0',night:'#9C8BFF',quran:'#3FC7C7',inv:'#F5C86B',spec:'#F5C86B'};
+const TT=[['t_d1','disc',X=>X.okDays,1],['t_s7','disc',()=>S.bestStreak,7],['t_s30','disc',()=>S.bestStreak,30],['t_streak','disc',()=>S.bestStreak,66],['t_s100','disc',()=>S.bestStreak,100],['t_s365','disc',()=>S.bestStreak,365],
+ ['t_n7','salah',()=>S.bestNoMiss,7],['t_salah','salah',()=>S.bestNoMiss,30],['t_n100','salah',()=>S.bestNoMiss,100],
+ ['t_t10','night',X=>X.tah,10],['t_tah','night',X=>X.tah,40],['t_q30','quran',X=>X.qd,30],['t_khatm','quran',X=>X.khatm,1],
+ ['t_i1','inv',()=>invS().act,1],['t_i3','inv',()=>invS().act,3],['t_i5','inv',()=>invS().act,5],['t_i10','inv',()=>invS().act,10],['t_i25','inv',()=>invS().act,25],['t_i50','inv',()=>invS().act,50],
+ ['t_umrah','spec',X=>X.umrah,1],['t_hajj','spec',X=>X.hajj,1],['t_weight','spec',X=>X.wi&&X.wi.reached?1:0,1]];
+const invS=()=>S.inv||{n:0,act:0,bonus:0,pts:100,wel:30};
+function titlesState(C){
+  const D=Object.values(S.days),X={...C,okDays:D.filter(d=>d.ok).length,qd:D.filter(d=>d.done&&d.done.quran).length};
+  return TT.map(([id,g,f,n])=>{const v=+f(X)||0;return {id,g,n,v,on:v>=n}});
+}
+const tdesc=x=>t('td_'+(x.id==='t_d1'?'d1':x.id==='t_khatm'?'khatm':x.g==='spec'?x.id.slice(2):x.g),x.n);
+function medal(g,on,sz){const id='md'+(rid++),c=TG_C[g];
+  return `<svg viewBox="0 0 48 48" width="${sz||40}" height="${sz||40}" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/><stop offset="1" stop-color="${c}"/></linearGradient></defs><path d="M24 3l17 9.8v19.6L24 42 7 32.4V12.8z" fill="${on?`url(#${id})`:'currentColor'}" opacity="${on?1:.18}"/><path d="M24 3l17 9.8v19.6L24 42 7 32.4V12.8z" fill="none" stroke="${on?'rgba(255,255,255,.7)':'currentColor'}" stroke-opacity="${on?1:.35}" stroke-width="1.2"/><path d="M24 14.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L24 29.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z" fill="${on?'#fff':'currentColor'}" opacity="${on?.95:.4}"/></svg>`}
+function vTitles(C){
+  const L=titlesState(C).filter(x=>x.on||x.g!=='spec'),k=L.filter(x=>x.on).length;
+  return card(`${t('titles')} · ${k}/${L.length}`,'',`<div class="tgrid">${L.map(x=>`<button class="tt ${x.on?'on':''}" ${x.on?`data-a="tshare" data-v="${x.id}"`:''} style="--tc:${TG_C[x.g]}">${medal(x.g,x.on)}<b>${t(x.id)}</b><small>${x.on?tdesc(x):`${fmt(Math.min(x.v,x.n))} / ${fmt(x.n)}`}</small>${x.on?'':`<i class="tbar"><i style="width:${Math.min(100,x.v/x.n*100)}%"></i></i>`}</button>`).join('')}</div>`);
+}
+function checkTitles(C){
+  const on=titlesState(C).filter(x=>x.on).map(x=>x.id);
+  if(!S.tSeen){S.tSeen=on;save();return}
+  const nw=on.filter(i=>!S.tSeen.includes(i));if(!nw.length)return;
+  S.tSeen=S.tSeen.concat(nw);save();
+  setTimeout(()=>{if($('#sheetW').hidden&&!pendingY){haptic('heavy');openShare('title',nw[nw.length-1])}},400);
+}
+/* share card */
+const invUrl=()=>'https://daraja-app.github.io/'+(S.code?'?i='+S.code:'');
+const loadImg=src=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src});
+const hexA=(h,a)=>`rgba(${parseInt(h.slice(1,3),16)},${parseInt(h.slice(3,5),16)},${parseInt(h.slice(5,7),16)},${a})`;
+const svgUrl=s=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '));
+function rrect(x,X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()}
+function wrapT(x,s,cx,y,maxW,lh,maxL){
+  const w=String(s).split(' ');let line='',n=0;
+  for(let i=0;i<w.length;i++){const tst=line?line+' '+w[i]:w[i];if(x.measureText(tst).width>maxW&&line){x.fillText(line,cx,y);y+=lh;line=w[i];if(++n>=(maxL||3)-1){line=w.slice(i).join(' ');break}}else line=tst}
+  x.fillText(line,cx,y);return y+lh;
+}
+function shareInfo(kind,id){
+  const R=RANKS[S.rank],C=calc();
+  if(kind==='title'){const x=titlesState(C).find(y=>y.id===id);return {head:t('shNewT'),main:t(id),sub:tdesc(x),g:x.g}}
+  if(kind==='rank')return {head:t('shNewR'),main:`${t('rank')} ${R.l} · ${t('r'+S.rank)}`,sub:t('shRankS'),full:1};
+  if(kind==='inv')return {head:t('shInv'),main:t('shInvM'),sub:t('shInvS')};
+  return {head:t('shProg'),main:`${t('rank')} ${R.l} · ${t('r'+S.rank)}`,sub:t('shRankS')};
+}
+async function makeCard(I){
+  const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const R=RANKS[S.rank],C=calc(),lv=lvlOf(C.xp),a=lvNeed(lv),b=lvNeed(lv+1),col=I.g?TG_C[I.g]:R.c;
+  const F='-apple-system,"SF Pro Display","Inter",system-ui,"Segoe UI",Roboto,sans-serif';
+  let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#173A70');g.addColorStop(.45,'#0D2347');g.addColorStop(1,'#081631');x.fillStyle=g;x.fillRect(0,0,W,H);
+  g=x.createRadialGradient(170,90,0,170,90,760);g.addColorStop(0,'rgba(90,150,255,.42)');g.addColorStop(1,'rgba(90,150,255,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+  g=x.createRadialGradient(W/2,560,0,W/2,560,520);g.addColorStop(0,hexA(col,.22));g.addColorStop(1,hexA(col,0));x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.textBaseline='middle';
+  try{const ic=await loadImg('icon-192.png');x.save();rrect(x,72,62,86,86,22);x.clip();x.drawImage(ic,72,62,86,86);x.restore()}catch(e){}
+  x.fillStyle='#FFFFFF';x.font=`700 46px ${F}`;x.textAlign='left';x.fillText('D A R A J A',184,106);
+  x.textAlign='center';x.fillStyle='#A9CCFF';x.font=`600 34px ${F}`;x.fillText(String(I.head).toUpperCase(),W/2,248);
+  const cx=W/2,cy=545,r=178,pct=I.g||I.full?1:Math.max(.05,Math.min(1,(C.xp-a)/(b-a)));
+  x.lineWidth=20;x.strokeStyle='rgba(255,255,255,.14)';x.beginPath();x.arc(cx,cy,r,0,Math.PI*2);x.stroke();
+  g=x.createLinearGradient(cx-r,cy-r,cx+r,cy+r);g.addColorStop(0,'#E3EEFF');g.addColorStop(1,col);
+  x.strokeStyle=g;x.lineCap='round';x.shadowColor=col;x.shadowBlur=46;x.beginPath();x.arc(cx,cy,r,-Math.PI/2,-Math.PI/2+Math.PI*2*pct);x.stroke();x.shadowBlur=0;
+  if(I.g){try{const m=await loadImg(svgUrl(medal(I.g,true,220).replace('aria-hidden="true"','')));x.drawImage(m,cx-120,cy-120,240,240)}catch(e){}}
+  else{g=x.createLinearGradient(0,cy-120,0,cy+120);g.addColorStop(0,'#FFFFFF');g.addColorStop(1,S.rank===5?'#F5C86B':'#A9CCFF');x.fillStyle=g;x.font=`300 230px ${F}`;x.fillText(R.l,cx,cy+10)}
+  x.fillStyle='#FFFFFF';x.font=`700 64px ${F}`;let y=wrapT(x,I.main,cx,840,940,76,2);
+  x.fillStyle='rgba(220,232,255,.78)';x.font=`400 36px ${F}`;y=wrapT(x,I.sub,cx,y+4,900,46,2);
+  // person
+  const nm=S.name||'DARAJA';x.font=`600 40px ${F}`;const nw=Math.min(560,x.measureText(nm).width),aw=84,gap=20,tw=aw+gap+nw,ax=cx-tw/2,ay=1010;
+  x.save();x.beginPath();x.arc(ax+aw/2,ay,aw/2,0,Math.PI*2);x.closePath();x.clip();
+  let av=null;try{if(S.gender==='m'&&S.photo)av=await loadImg(S.photo);else if(S.gender==='f'&&S.ava!=null&&AVA[S.ava])av=await loadImg(svgUrl(avSvg(S.ava).replace('width="100%" height="100%"','width="200" height="200"')))}catch(e){}
+  if(av)x.drawImage(av,ax,ay-aw/2,aw,aw);else{g=x.createLinearGradient(ax,ay-aw/2,ax+aw,ay+aw/2);g.addColorStop(0,'#5B9BFF');g.addColorStop(1,'#2456E6');x.fillStyle=g;x.fillRect(ax,ay-aw/2,aw,aw);x.fillStyle='#fff';x.font=`600 40px ${F}`;x.textAlign='center';x.fillText((nm.trim()[0]||'D').toUpperCase(),ax+aw/2,ay+2)}
+  x.restore();x.strokeStyle='rgba(255,255,255,.6)';x.lineWidth=3;x.beginPath();x.arc(ax+aw/2,ay,aw/2,0,Math.PI*2);x.stroke();
+  x.textAlign='left';x.fillStyle='#FFFFFF';x.font=`600 40px ${F}`;x.fillText(nm,ax+aw+gap,ay+2,560);
+  // stats
+  const st=[[fmt(S.streak),t('shSt')],[fmt(lv),t('shLv')],[fmt(C.xp),t('shPts')]],bw=300,bh=124,bx=(W-bw*3-30*2)/2,by=1092;
+  x.textAlign='center';
+  st.forEach((s,i)=>{const X=bx+i*(bw+30);rrect(x,X,by,bw,bh,30);x.fillStyle='rgba(255,255,255,.08)';x.fill();x.strokeStyle='rgba(255,255,255,.16)';x.lineWidth=2;x.stroke();
+    x.fillStyle='#FFFFFF';x.font=`700 46px ${F}`;x.fillText(s[0],X+bw/2,by+50,bw-30);x.fillStyle='rgba(220,232,255,.7)';x.font=`500 26px ${F}`;x.fillText(s[1],X+bw/2,by+94,bw-30)});
+  x.fillStyle='rgba(220,232,255,.75)';x.font=`500 30px ${F}`;x.fillText(t('shJoin').replace('{c}',S.code||''),cx,1262);
+  x.fillStyle='#A9CCFF';x.font=`600 32px ${F}`;x.fillText('daraja-app.github.io',cx,1306);
+  return await new Promise(res=>c.toBlob(res,'image/png'));
+}
+let SHF=null;
+async function openShare(kind,id){
+  const I=shareInfo(kind,id);SHF=null;
+  sheet(`<h2 class="h2" style="font-size:22px;text-align:center">${I.head}</h2>${kind==='title'?`<p class="mut" style="text-align:center;margin:4px 0 0">${t(id)}</p>`:''}<div class="shprev" id="shp"><span class="mut sm">${t('rkLoad')}</span></div><button class="btn" data-a="shgo">${t('share')}</button><button class="btn ghost" data-a="close">${t('cancel')}</button>`);
+  try{await ensureAcc().catch(()=>{});const bl=await makeCard(I);SHF=new File([bl],'daraja.png',{type:'image/png'});const p=$('#shp');if(p)p.innerHTML=`<img src="${URL.createObjectURL(bl)}" alt="${esc(I.main)}">`}catch(e){}
+}
+function shareGo(){
+  const url=invUrl(),text=t('shTx');
+  if(SHF&&navigator.canShare&&navigator.canShare({files:[SHF]})){navigator.share({files:[SHF],text:text+'\n'+url}).catch(()=>{});return}
+  if(navigator.share){navigator.share({text,url}).catch(()=>{});return}
+  if(tg&&tg.openTelegramLink){tg.openTelegramLink('https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(text));return}
+  try{navigator.clipboard.writeText(text+' '+url).then(()=>toast(t('copied')))}catch(e){}
+}
+function vInvite(F){
+  const I=F&&F.inv||invS();
+  return `<section class="card"><h2 class="h2">${t('invT')}</h2><p class="mut sm" style="margin:6px 0 0">${t('invS').replace('{p}',I.pts).replace('{w}',I.wel)}</p>
+  <div class="invst"><div><b>${fmt(I.n)}</b><small>${t('invN')}</small></div><div><b>${fmt(I.act)}</b><small>${t('invA')}</small></div><div><b>+${fmt(I.bonus)}</b><small>${t('shPts')}</small></div></div>
+  <button class="btn" data-a="invite">${t('invBtn')}</button><p class="mut" style="font-size:12px;margin:10px 0 0;text-align:center">${t('invHad')}</p></section>`;
+}
+function titleClick(a,v){
+  if(a==='tshare'){openShare('title',v);return true}
+  if(a==='invite'){openShare('inv');return true}
+  if(a==='pshare'){openShare('prog');return true}
+  if(a==='rkshare'){openShare('rank');return true}
+  if(a==='shgo'){shareGo();return true}
+  return false;
+}
+
 /* ---------------- boot ---------------- */
 const MQ=window.matchMedia?matchMedia('(prefers-color-scheme: light)'):null;
 function applyTheme(){
@@ -1195,7 +1354,10 @@ if(MQ&&MQ.addEventListener)MQ.addEventListener('change',()=>{if((S.theme||'auto'
 if(tg){try{tg.ready();tg.expand();tg.onEvent&&tg.onEvent('themeChanged',()=>{if((S.theme||'auto')==='auto')applyTheme()})}catch(e){}}
 applyTheme();
 catchUp();
-{const q=new URLSearchParams(location.search);if(q.get('tab')==='top'&&S.onboarded){tab='top';if(q.get('seg')==='fr')topSeg='fr'}if(q.has('tab'))try{history.replaceState(null,'',location.pathname)}catch(e){}}
+{const q=new URLSearchParams(location.search);if(q.get('tab')==='top'&&S.onboarded){tab='top';if(q.get('seg')==='fr')topSeg='fr'}
+ const ri=(q.get('i')||'').toUpperCase().replace(/[^A-Z0-9-]/g,'');
+ if(/^DRJ-?[A-Z0-9]{4}$/.test(ri)&&S.refUsed!==ri){S.refUsed=ri;if(S.acc&&S.acc.ok){if(ri.replace('-','')!==(S.code||'').replace('-',''))api('/freq',{code:ri}).then(j=>toast((j.accepted?t('nowFr'):t('reqSent'))+(j.n?' · '+j.n:''))).catch(()=>{})}else S.ref=ri;save()}
+ if(q.has('tab'))try{history.replaceState(null,'',location.pathname+(q.has('i')&&!(S.acc&&S.acc.ok)?'?i='+encodeURIComponent(q.get('i')):''))}catch(e){}}
 render();
 pushRefresh();
 if(pendingY)showYesterday();

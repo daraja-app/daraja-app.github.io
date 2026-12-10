@@ -2,7 +2,6 @@
   "name": "DARAJA",
   "short_name": "DARAJA",
   "description": "Поднимись от E до S",
-  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",

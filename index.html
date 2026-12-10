@@ -570,7 +570,7 @@ function checkSteps(C){
   let n=nextStep(),up=false;const from=rlab();
   while(n&&!n.main&&reqRows(n.R).every(q=>reqVal(q[0],C)>=q[1])){S.tier=n.tier;up=true;n=nextStep()}
   if(!up)return;save();
-  setTimeout(()=>{if(!$('#sheetW').hidden||pendingY)return;haptic('heavy');
+  setTimeout(()=>{if(!$('#sheetW').hidden||pendingY)return;haptic('heavy');sfx('up');
     sheet(`<div style="display:flex;justify-content:center;margin-top:6px">${ring(S.rank,1,150,S.tier)}</div><h2 class="big grad" style="text-align:center;font-size:34px;margin-top:12px">${t('stepUp')}</h2><p class="mut" style="text-align:center;font-size:17px">${from} → ${rlab()} · ${t('r'+S.rank)}</p><button class="btn" data-a="stshare">${t('share')}</button><button class="btn ghost" data-a="close">${t('accept')}</button>`)},300);
 }
 
@@ -820,6 +820,8 @@ function vProfile(C){
   if(S.adm)h+=`<section class="card"><button class="btn ghost" style="margin:0" data-a="stats">📊 ${t('stT')}</button></section>`;
   h+=`<section class="card" style="padding:6px 16px">
   <div class="set" style="flex-wrap:wrap;padding:8px 0;border-top:0"><span>${t('thm')}</span><span class="pills">${['auto','light','dark'].map(k=>`<button class="chip ${(S.theme||'auto')===k?'sel':''}" data-a="theme" data-v="${k}">${t('th_'+k)}</button>`).join('')}</span></div>
+  <div class="set" style="padding:8px 0"><span>${t('sndT')}</span>${swB(S.snd!==0,'snd')}</div>
+  <div class="set" style="padding:8px 0"><span>${t('vibT')}</span>${swB(S.vib!==0,'vib')}</div>
   <div class="set" style="flex-wrap:wrap;padding:8px 0"><span>${t('sty')}</span><span class="pills">${['std','glass'].map(k=>`<button class="chip ${(S.style||'std')===k?'sel':''}" data-a="style" data-v="${k}">${t('sy_'+k)}</button>`).join('')}</span></div>
   </section>`;
   h+=`<section class="card" style="padding:6px 16px">
@@ -903,6 +905,7 @@ quests:'<path d="M9 6h11M9 12h11M9 18h11" stroke="currentColor" stroke-width="1.
 top:'<path d="M8 4h8v5a4 4 0 0 1-8 0z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M10 17h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
 ranks:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
 profile:'<circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="1.8"/>'};
+let lastAll=null;
 const LAB={home:'tabHome',quests:'tabQ',top:'tabT',ranks:'tabR',profile:'tabP'};
 function render(){
   document.documentElement.lang=S.lang;
@@ -910,8 +913,9 @@ function render(){
   $('#ob').hidden=true;$('#ob').innerHTML='';$('#tabs').hidden=false;
   rid=0;avid=0;
   const C=calc(),lv=lvlOf(C.xp);
-  if(lastLv!==null&&lv>lastLv)toast(`${t('lvUp')} · ${t('level')} ${lv}`);
+  if(lastLv!==null&&lv>lastLv){toast(`${t('lvUp')} · ${t('level')} ${lv}`);sfx('up')}
   lastLv=lv;
+  {const ids=dailyIds(S.rank,today()).map(byId).filter(x=>x&&visible(x)),dy=S.days[today()],ad=!!dy&&ids.length>0&&ids.every(it=>satisfied(it,dy.done[it.id]));if(lastAll===false&&ad){sfx('done');haptic('medium')}lastAll=ad}
   checkSteps(C);
   $('#view').innerHTML=tab==='home'?vHome(C):tab==='quests'?vQuests(C):tab==='ranks'?vRanks(C):tab==='top'?vTop():vProfile(C);
   $('#tabs').innerHTML=Object.keys(IC).map(k=>`<button class="tb ${tab===k?'on':''}" data-a="tab" data-v="${k}" aria-label="${t(LAB[k])}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>${tab===k?t(LAB[k]):''}</button>`).join('');
@@ -924,7 +928,22 @@ function render(){
 function toast(msg){const el=document.createElement('div');el.textContent=msg;$('#toast').appendChild(el);setTimeout(()=>el.remove(),2600)}
 function sheet(html){const w=$('#sheetW');w.innerHTML=`<div class="sh" role="dialog"><div class="grab"></div>${html}</div>`;w.hidden=false}
 const closeSheet=()=>{HP=null;const w=$('#sheetW');w.hidden=true;w.innerHTML=''};
-const haptic=(k='light')=>{try{tg&&tg.HapticFeedback&&tg.HapticFeedback.impactOccurred(k)}catch(e){}};
+/* haptics: Telegram API, Android vibrate, iOS 18 switch-tick trick */
+let HSW=null;
+function iosTick(){try{if(!HSW){const l=document.createElement('label');l.setAttribute('aria-hidden','true');l.style.cssText='position:fixed;left:-200px;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none';const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.tabIndex=-1;l.appendChild(i);document.body.appendChild(l);HSW=l}HSW.click()}catch(e){}}
+const haptic=(k='light')=>{
+  if(S.vib===0)return;
+  try{if(tg&&tg.HapticFeedback){tg.HapticFeedback.impactOccurred(k);return}}catch(e){}
+  try{if(navigator.vibrate){navigator.vibrate(k==='heavy'?[25,60,35]:k==='medium'?20:9);return}}catch(e){}
+  iosTick();if(k==='heavy'){setTimeout(iosTick,110);setTimeout(iosTick,220)}else if(k==='medium')setTimeout(iosTick,90);
+};
+/* soft UI sounds (no music): short synthesized blips, respect the iPhone silent switch */
+let AC=null;
+function actx(){if(S.snd===0)return null;try{if(!AC){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch(e){}AC=new A()}if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}}
+function tone(f,st,dur,vol,f2){const c=actx();if(!c)return;const o=c.createOscillator(),g=c.createGain(),t0=c.currentTime+st+.01;o.type='sine';o.frequency.setValueAtTime(f,t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+dur);g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(vol,t0+.01);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);o.connect(g);g.connect(c.destination);o.start(t0);o.stop(t0+dur+.03)}
+const SFX={tick:()=>tone(1250,0,.07,.10,820),untick:()=>tone(520,0,.06,.05,400),done:()=>{tone(700,0,.16,.09);tone(1050,.1,.28,.09)},up:()=>{tone(587,0,.2,.08);tone(880,.12,.24,.08);tone(1175,.26,.45,.09)}};
+let sfxLock=0;
+function sfx(k){if(k!=='tick'&&k!=='untick'){if(Date.now()-sfxLock<700)return;sfxLock=Date.now()}try{SFX[k]&&SFX[k]()}catch(e){}}
 
 /* several missed days: one quick question */
 let MS=null;
@@ -971,15 +990,15 @@ document.addEventListener('click',e=>{
   if(netClick(a,v,b)||titleClick(a,v)||missClick(a,v,b)||zkClick(a,v))return;
   if(a==='tab'){tab=v;render();scrollTo(0,0);return}
   if(a==='seg'){seg=v;render();return}
-  if(a==='tg'){const day=getDay(d);day.done[id]=!day.done[id];if(!day.done[id])delete day.done[id];haptic();render();return}
-  if(a==='inc'||a==='dec'){const it=byId(id),day=getDay(d);let n=(+day.done[id]||0)+(a==='inc'?1:-1);n=Math.max(0,Math.min(it.max,n));if(n)day.done[id]=n;else delete day.done[id];haptic();render();return}
-  if(a==='tier'){const day=getDay(d),n=+v;if(day.done[id]===n)delete day.done[id];else day.done[id]=n;haptic();render();return}
-  if(a==='qada'){const q=S.qada.splice(+b.dataset.i,1)[0];if(q)S.qadaPts=(S.qadaPts||0)+(q.k==='fast'?5:1);haptic();render();return}
-  if(a==='penist'){S.penIst=Math.max(0,S.penIst-100);haptic();render();return}
+  if(a==='tg'){const day=getDay(d);day.done[id]=!day.done[id];if(!day.done[id])delete day.done[id];haptic();sfx(day.done[id]?'tick':'untick');render();return}
+  if(a==='inc'||a==='dec'){const it=byId(id),day=getDay(d);let n=(+day.done[id]||0)+(a==='inc'?1:-1);n=Math.max(0,Math.min(it.max,n));if(n)day.done[id]=n;else delete day.done[id];haptic();sfx(a==='inc'?'tick':'untick');render();return}
+  if(a==='tier'){const day=getDay(d),n=+v;if(day.done[id]===n)delete day.done[id];else day.done[id]=n;haptic();sfx(day.done[id]?'tick':'untick');render();return}
+  if(a==='qada'){const q=S.qada.splice(+b.dataset.i,1)[0];if(q)S.qadaPts=(S.qadaPts||0)+(q.k==='fast'?5:1);haptic();sfx('tick');render();return}
+  if(a==='penist'){S.penIst=Math.max(0,S.penIst-100);haptic();sfx('tick');render();return}
   if(a==='ach'){
     if(ACH[id]>=500){sheet(`<h2 class="h2" style="font-size:22px">${L3(NM[id])} · +${fmt(ACH[id])}</h2><p class="mut">${t('achConfirm')}</p><button class="btn" data-a="achok" data-id="${id}">${t('yes')}</button><button class="btn ghost" data-a="close">${t('cancel')}</button>`);return}
     S.ach.push({id,d});toast(`+${ACH[id]} · ${L3(NM[id])}`);render();return}
-  if(a==='achok'){S.ach.push({id,d});closeSheet();haptic('heavy');toast(`+${fmt(ACH[id])} · ${L3(NM[id])}`);render();return}
+  if(a==='achok'){S.ach.push({id,d});closeSheet();haptic('heavy');sfx('done');toast(`+${fmt(ACH[id])} · ${L3(NM[id])}`);render();return}
   if(a==='achundo'){S.ach.pop();render();return}
   if(a==='close'){closeSheet();return}
   if(a==='habits'){openHabits();return}
@@ -992,6 +1011,8 @@ document.addEventListener('click',e=>{
   if(a==='gender'){S.gender=v;if(v==='f')delete S.photo;render();return}
   if(a==='ava'){S.ava=+v<0?null:+v;haptic();render();return}
   if(a==='cropok'){if(CR)cropSave();return}
+  if(a==='snd'){S.snd=S.snd===0?1:0;save();render();if(S.snd)sfx('tick');return}
+  if(a==='vib'){S.vib=S.vib===0?1:0;save();render();haptic('medium');return}
   if(a==='theme'){S.theme=v;applyTheme();render();return}
   if(a==='style'){S.style=v;applyTheme();render();return}
   if(a==='avmore'){avMore=!avMore;render();return}
@@ -1000,7 +1021,7 @@ document.addEventListener('click',e=>{
   if(a==='tghome'){try{tg.addToHomeScreen()}catch(err){}return}
   if(a==='reset'){sheet(`<h2 class="h2" style="font-size:22px;color:var(--red)">${t('reset')}</h2><p class="mut">${t('resetQ')}</p><button class="btn red" data-a="resetok">${t('reset')}</button><button class="btn ghost" data-a="close">${t('cancel')}</button>`);return}
   if(a==='resetok'){const lang=S.lang,th=S.theme,sy=S.style,acc=S.acc,code=S.code,n=S.n;S=fresh();S.lang=lang;S.theme=th;S.style=sy;if(acc){S.acc=acc;S.code=code;S.rst=1}if(n)S.n=n;lastSent='';NET.week=NET.all=NET.fr=null;NET.at={};CAT=null;closeSheet();lastLv=null;obStep=0;tab='home';render();return}
-  if(a==='exam'){const C=calc();if(!canPromote(C))return;const from=rlab();S.rank++;S.tier=0;const R=RANKS[S.rank];haptic('heavy');render();
+  if(a==='exam'){const C=calc();if(!canPromote(C))return;const from=rlab();S.rank++;S.tier=0;const R=RANKS[S.rank];haptic('heavy');sfx('up');render();
     sheet(`<div style="display:flex;justify-content:center;margin-top:6px">${ring(S.rank,1,150,0)}</div><h2 class="big grad" style="text-align:center;font-size:36px;margin-top:12px">${t('rankUp')}</h2><p class="mut" style="text-align:center;font-size:17px">${from} → ${rlab()} · ${t('r'+S.rank)}</p><button class="btn" data-a="rkshare">${t('share')}</button><button class="btn ghost" data-a="close">${t('accept')}</button>`);return}
   if(a==='ytg'){b.classList.toggle('on');return}
   if(a==='yok'){const extra={};document.querySelectorAll('#sheetW .row.on').forEach(x=>extra[x.dataset.id]=true);finalizeDay(pendingY,extra,true);closeSheet();nextPend();return}
@@ -1321,7 +1342,7 @@ shInvS:['Намаз, Коран, тело и рост — каждый день'
 shSt:['дней подряд','gün ardıcıl','day streak'],shLv:['уровень','səviyyə','level'],shPts:['очков','xal','points'],
 shJoin:['Присоединяйся по моему коду {c}','Kodumla qoşul: {c}','Join with my code {c}'],
 shTx:['Я прокачиваю дисциплину в DARAJA: намаз, Коран, тело и рост каждый день. Присоединяйся по моей ссылке — будем соревноваться!','DARAJA-da nizamımı inkişaf etdirirəm: namaz, Quran, bədən və inkişaf hər gün. Linkimlə qoşul — yarışaq!','I am building discipline in DARAJA: prayer, Quran, body and growth every day. Join with my link and let’s compete!'],
-stepUp:['Новая ступень','Yeni pillə','New step'],nextStep:['Следующая ступень','Növbəti pillə','Next step'],step:['Ступень','Pillə','Step'],nowAt:['Сейчас','İndi','Now'],autoStep:['Ступень откроется сама, когда все требования выполнены.','Bütün tələblər yerinə yetiriləndə pillə özü açılacaq.','The step unlocks by itself once every requirement is met.'],copyLink:['Скопировать ссылку','Linki kopyala','Copy link'],zTap:['Нажимайте на экран — каждое нажатие засчитывается','Ekrana toxunun — hər toxunuş sayılır','Tap the screen — every tap counts'],zPrev:['Назад','Geri','Back'],zNext:['Дальше','İrəli','Next'],zMan:['Прочитал(а) сам(а) — отметить','Özüm oxudum — qeyd et','I read them myself — mark done'],zDoneT:['Азкары прочитаны ✓','Zikrlər oxundu ✓','Adhkar completed ✓'],zPenS:['Сделайте 100 — и отработка закроется','100 edin — cərimə bağlanacaq','Do 100 and the penalty is cleared'],zHomeS:['{n} азкаров · нажмите, чтобы читать','{n} zikr · oxumaq üçün toxunun','{n} adhkar · tap to read'],zCnt:['Счётчик','Sayğac','Counter'],zOpen:['Читать','Oxu','Read'],offT:['Попробуете один намаз?','Bir namazı sınayaq?','Try one prayer?'],offS:['Начните с одного намаза в день, а каждую неделю добавляйте ещё один. Мы поможем не сбиться.','Gündə bir namazla başlayın, hər həftə bir namaz əlavə edin. Sistem kömək edəcək.','Start with one prayer a day and add another each week. We\'ll help you keep going.'],offBtn:['Начать с одного намаза','Bir namazla başla','Start with one prayer'],offStarted:['Отлично! Начинаем с одного намаза','Əla! Bir namazla başlayırıq','Great! Starting with one prayer'],stT:['Статистика приложения','Tətbiq statistikası','App statistics'],stAll:['Участники','İştirakçılar','Members'],stTot:['всего','cəmi','total'],stNew1:['новых за 24 ч','24 saatda yeni','new in 24h'],stNew7:['новых за 7 дн.','7 gündə yeni','new in 7 days'],stActH:['Активные (отметили хотя бы одно дело)','Aktiv (ən azı bir iş qeyd edən)','Active (marked at least one task)'],stA1:['сегодня','bu gün','today'],stA3:['за 3 дня','3 gündə','3 days'],stA7:['за 7 дней','7 gündə','7 days'],stA30:['за 30 дней','30 gündə','30 days'],stAvg7:['в среднем в день (7 дн.)','gündə orta (7 gün)','avg per day (7d)'],stAvg30:['в среднем в день (30 дн.)','gündə orta (30 gün)','avg per day (30d)'],stOpen:['открыли за сутки','gün ərzində açıb','opened today'],stDau:['Активных по дням','Günlər üzrə aktivlər','Active per day'],stMore:['Ещё','Daha','More'],stPush:['с уведомлениями','bildirişli','with push'],stFr:['пар друзей','dost cütü','friend pairs'],stInv:['приглашений засчитано','dəvət sayılıb','invites counted'],stApp:['На экране «Домой»','Ana ekranda','Home Screen'],stWeb:['Браузер','Brauzer','Browser'],stOld:['ещё не обновились','hələ yenilənməyib','not updated yet'],stNote:['Видно только вам. Дни считаются по времени Баку.','Yalnız sizə görünür. Günlər Bakı vaxtı ilə sayılır.','Only you can see this. Days use Baku time.'],shPost:['Пост','Post','Post'],shStory:['Сторис','Stories','Story'],shStL:['Ссылка — в стикере','Link stikerdədir','Link in the sticker'],shStT:['Ссылка скопирована — добавьте стикер «Ссылка» в сторис','Link kopyalandı — hekayəyə «Link» stikeri əlavə edin','Link copied — add a “Link” sticker to your story'],shMore:['Поделиться прогрессом','İrəliləyişi paylaş','Share progress'],
+stepUp:['Новая ступень','Yeni pillə','New step'],nextStep:['Следующая ступень','Növbəti pillə','Next step'],step:['Ступень','Pillə','Step'],nowAt:['Сейчас','İndi','Now'],autoStep:['Ступень откроется сама, когда все требования выполнены.','Bütün tələblər yerinə yetiriləndə pillə özü açılacaq.','The step unlocks by itself once every requirement is met.'],copyLink:['Скопировать ссылку','Linki kopyala','Copy link'],sndT:['Звуки','Səslər','Sounds'],vibT:['Вибрация','Vibrasiya','Vibration'],zTap:['Нажимайте на экран — каждое нажатие засчитывается','Ekrana toxunun — hər toxunuş sayılır','Tap the screen — every tap counts'],zPrev:['Назад','Geri','Back'],zNext:['Дальше','İrəli','Next'],zMan:['Прочитал(а) сам(а) — отметить','Özüm oxudum — qeyd et','I read them myself — mark done'],zDoneT:['Азкары прочитаны ✓','Zikrlər oxundu ✓','Adhkar completed ✓'],zPenS:['Сделайте 100 — и отработка закроется','100 edin — cərimə bağlanacaq','Do 100 and the penalty is cleared'],zHomeS:['{n} азкаров · нажмите, чтобы читать','{n} zikr · oxumaq üçün toxunun','{n} adhkar · tap to read'],zCnt:['Счётчик','Sayğac','Counter'],zOpen:['Читать','Oxu','Read'],offT:['Попробуете один намаз?','Bir namazı sınayaq?','Try one prayer?'],offS:['Начните с одного намаза в день, а каждую неделю добавляйте ещё один. Мы поможем не сбиться.','Gündə bir namazla başlayın, hər həftə bir namaz əlavə edin. Sistem kömək edəcək.','Start with one prayer a day and add another each week. We\'ll help you keep going.'],offBtn:['Начать с одного намаза','Bir namazla başla','Start with one prayer'],offStarted:['Отлично! Начинаем с одного намаза','Əla! Bir namazla başlayırıq','Great! Starting with one prayer'],stT:['Статистика приложения','Tətbiq statistikası','App statistics'],stAll:['Участники','İştirakçılar','Members'],stTot:['всего','cəmi','total'],stNew1:['новых за 24 ч','24 saatda yeni','new in 24h'],stNew7:['новых за 7 дн.','7 gündə yeni','new in 7 days'],stActH:['Активные (отметили хотя бы одно дело)','Aktiv (ən azı bir iş qeyd edən)','Active (marked at least one task)'],stA1:['сегодня','bu gün','today'],stA3:['за 3 дня','3 gündə','3 days'],stA7:['за 7 дней','7 gündə','7 days'],stA30:['за 30 дней','30 gündə','30 days'],stAvg7:['в среднем в день (7 дн.)','gündə orta (7 gün)','avg per day (7d)'],stAvg30:['в среднем в день (30 дн.)','gündə orta (30 gün)','avg per day (30d)'],stOpen:['открыли за сутки','gün ərzində açıb','opened today'],stDau:['Активных по дням','Günlər üzrə aktivlər','Active per day'],stMore:['Ещё','Daha','More'],stPush:['с уведомлениями','bildirişli','with push'],stFr:['пар друзей','dost cütü','friend pairs'],stInv:['приглашений засчитано','dəvət sayılıb','invites counted'],stApp:['На экране «Домой»','Ana ekranda','Home Screen'],stWeb:['Браузер','Brauzer','Browser'],stOld:['ещё не обновились','hələ yenilənməyib','not updated yet'],stNote:['Видно только вам. Дни считаются по времени Баку.','Yalnız sizə görünür. Günlər Bakı vaxtı ilə sayılır.','Only you can see this. Days use Baku time.'],shPost:['Пост','Post','Post'],shStory:['Сторис','Stories','Story'],shStL:['Ссылка — в стикере','Link stikerdədir','Link in the sticker'],shStT:['Ссылка скопирована — добавьте стикер «Ссылка» в сторис','Link kopyalandı — hekayəyə «Link» stikeri əlavə edin','Link copied — add a “Link” sticker to your story'],shMore:['Поделиться прогрессом','İrəliləyişi paylaş','Share progress'],
 invT:['Пригласите друзей','Dostları dəvət edin','Invite friends'],
 invS:['+{p} очков за каждого друга, когда он продержится 3 дня. Друг получит +{w}. Вы сразу станете друзьями.','Hər dost 3 gün davam etdikdə +{p} xal. Dost +{w} alacaq. Dərhal dost olacaqsınız.','+{p} points for each friend once they keep going for 3 days. Your friend gets +{w}. You become friends right away.'],
 mTitle:['Вас не было {n} дн.','{n} gün yox idiniz','You were away {n} days'],mSub:['как было с намазами?','namazlar necə idi?','how were your prayers?'],mNone:['Ни одного не пропустил(а)','Heç birini buraxmamışam','I missed none'],mOne:['Пропустил(а) один намаз','Bir namaz buraxmışam','I missed one prayer'],mSome:['Пропускал(а) несколько','Bir neçəsini buraxmışam','I missed several'],mOneT:['Какой намаз пропущен?','Hansı namaz buraxılıb?','Which prayer did you miss?'],mSomeT:['Отметьте пропущенные','Buraxılanları qeyd edin','Tap the missed ones'],mTap:['Остальные засчитаются как прочитанные. Пропущенные уйдут в каза.','Qalanları qılınmış sayılacaq. Buraxılanlar qəzaya düşəcək.','The rest count as prayed. Missed ones go to qada.'],mBack:['Назад','Geri','Back'],yDay:['Отчёт за день','Günün hesabatı','Day report'],yLeft:['осталось','qalıb','left'],invN:['приглашено','dəvət edilib','invited'],invGot:['получено','alınıb','earned'],invPend:['ожидают','gözləyir','pending'],invPendN:['Ещё не продержались 3 дня: {k}. Поддержите их — и очки ваши.','Hələ 3 gün davam etməyənlər: {k}. Onlara dəstək olun — xallar sizindir.','Not at 3 days yet: {k}. Support them and the points are yours.'],invA:['держатся','davam edir','active'],invBtn:['Пригласить друга','Dostu dəvət et','Invite a friend'],
@@ -1351,7 +1372,7 @@ function checkTitles(C){
   if(!S.tSeen){S.tSeen=on;save();return}
   const nw=on.filter(i=>!S.tSeen.includes(i));if(!nw.length)return;
   S.tSeen=S.tSeen.concat(nw);save();
-  setTimeout(()=>{if($('#sheetW').hidden&&!pendingY){haptic('heavy');openShare('title',nw[nw.length-1])}},400);
+  setTimeout(()=>{if($('#sheetW').hidden&&!pendingY){haptic('heavy');sfx('up');openShare('title',nw[nw.length-1])}},400);
 }
 /* share card */
 const invUrl=()=>'https://daraja-app.github.io/'+(S.code?'?i='+S.code:'');
@@ -1587,7 +1608,6 @@ function zTap(){
   const {k,i}=ZV,L=zkList(k),z=L[i],st=zState()[k],c=st[z.id]||0;
   if(c>=z.n){if(i<L.length-1){ZV.i++;drawZk()}return}
   st[z.id]=c+1;save();
-  try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}
   const el=$('#zc');if(el){el.textContent=c+1;const p=el.parentNode;p.classList.remove('pop');void p.offsetWidth;p.classList.add('pop')}
   if(c+1>=z.n){haptic('medium');
     if(zDone(k)===L.length){zComplete(k);setTimeout(()=>{drawZk();render()},250);return}
@@ -1619,7 +1639,6 @@ function tsbApply(c){
 function tsbTap(d){
   if(!TV)return;
   const st=zState().t,k=TV.pen?'pen':TV.id,c=Math.max(0,(st[k]||0)+d);st[k]=c;save();
-  if(d>0)try{navigator.vibrate&&navigator.vibrate(10)}catch(e){}
   if(d>0&&tsbApply(c))return;
   const g=tsbTarget(c),el=$('#zc');
   if(el){el.textContent=fmt(c);$('#zg').textContent='/ '+fmt(g);$('#tc').setAttribute('stroke-dashoffset',2*Math.PI*88*(1-Math.min(1,c/g)));const p=el.parentNode;p.classList.remove('pop');void p.offsetWidth;p.classList.add('pop')}

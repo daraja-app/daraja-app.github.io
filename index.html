@@ -195,6 +195,14 @@ button{cursor:pointer;-webkit-user-select:none;user-select:none}
 .znav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
 .tsb{padding-bottom:22px}.tring{position:relative;width:200px;height:200px;margin:14px auto 6px}.tring .zcnt{position:absolute;inset:0;margin:0;align-items:center;flex-direction:column;gap:0}.tring circle#tc{transition:stroke-dashoffset .2s}
 .zcard{display:flex;align-items:center;gap:12px;cursor:pointer}.zgo{width:44px;height:44px;border-radius:50%;background:var(--accG);color:#fff;display:grid;place-items:center;flex:none}
+.faq details{border-top:1px solid var(--bd);padding:2px 0}.faq details:first-child{border-top:0}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:10px;padding:12px 0;font-size:15px;font-weight:600}.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';color:var(--mut);font-weight:400;font-size:20px;line-height:1}.faq details[open] summary::after{content:'−'}
+.faq p{margin:0 0 12px;font-size:14px;line-height:1.5;color:var(--mut)}
+.intro ol{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.45}.intro li{margin-top:6px}
+.nsl{display:flex;align-items:center;gap:12px;width:100%;color:inherit;font:inherit;text-align:left}
+.dt summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px}.dt summary::-webkit-details-marker{display:none}
+.dt summary::after{content:'▾';color:var(--mut)}.dt[open] summary::after{content:'▴'}
 @keyframes tick{0%{transform:scale(.8)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (max-width:360px){.lv{font-size:26px}.big{font-size:38px}}
@@ -627,7 +635,7 @@ function rowFor(it,d){
   const em=note?`<em>${note}</em>`:'';
   if(it.t==='count')return `<div class="row ${v?'on':''}"><span class="lb"><span>${nm(it.id)}</span>${em}</span><span class="cnt"><button data-a="dec" data-id="${it.id}" aria-label="−">−</button><b>${+v||0}</b><button data-a="inc" data-id="${it.id}" aria-label="+">+</button></span></div>`;
   if(it.t==='tier')return `<div class="row ${v?'on':''}" style="flex-wrap:wrap"><span class="lb" style="flex:1 1 auto;min-width:0"><span>${nm(it.id)}</span></span>${TSB[it.id]?`<button class="chip zchip" data-a="tsb" data-v="${it.id}">${t('zCnt')}</button><span style="flex-basis:100%;height:0"></span>`:''}<span class="pills">${it.tiers.map(x=>`<button class="chip ${v===x[0]?'sel':''}" data-a="tier" data-id="${it.id}" data-v="${x[0]}">${fmt(x[0])} · +${x[1]}</button>`).join('')}</span></div>`;
-  const bt=`<button class="row ${v?'on':''}" data-a="tg" data-id="${it.id}" aria-pressed="${!!v}"><span class="ck">${CK}</span><span class="lb"><span>${nm(it.id)}</span>${em}</span><span class="pt">+${it.p}${penOn?`<s>${t('missPen')}${it.pen}</s>`:''}</span></button>`;
+  const bt=`<button class="row ${v?'on':''}" data-a="tg" data-id="${it.id}" aria-pressed="${!!v}"><span class="ck">${CK}</span><span class="lb"><span>${nm(it.id)}</span>${em}</span><span class="pt">+${it.p}</span></button>`;
   if((it.id==='adh_m'||it.id==='adh_e')&&d===today()){const k=it.id==='adh_m'?'m':'e',n=zDone(k);return `<div class="zrow">${bt}<button class="zplay" data-a="zk" data-v="${k}" aria-label="${t('zOpen')}"><span>▶</span>${n&&!v?`<small>${n}/${zkList(k).length}</small>`:''}</button></div>`}
   return bt;
 }
@@ -760,15 +768,15 @@ function vHome(C){
   const ids=dailyIds(S.rank,d).map(byId).filter(x=>x&&visible(x));
   const dn=ids.filter(it=>satisfied(it,day.done[it.id])).length,all=dn===ids.length;
   let foot=all?t('dailyDone'):t('dailyNote');
+  if(activeFard(d).length)foot+=' '+t('penFoot');
   if(S.pray!=='all'&&S.pray!=='off'&&activeFard(d).length<5){const left=7-(diffD(S.prayStart,d)%7);foot+=' '+t('newPrayer',left)}
-  h+=vOffCard()+vZkHome();
+  h+=vIntro()+vOffCard()+vZkHome();
   const need=HMIN[S.rank]-(S.habits||[]).length;
   if(need>0)h+=card(t('hMore',need),'',`<button class="btn" data-a="habits">${t('myH')}</button>`,'pen');
   h+=card(t('daily'),`${dn} / ${ids.length}`,`<div class="bar" style="margin-top:10px"><i style="width:${dn/ids.length*100}%"></i></div>${ids.map(it=>rowFor(it,d)).join('')}<p class="mut sm" style="margin:10px 2px 0">${foot}</p><button class="chip" style="margin-top:10px" data-a="habits">${t('myH')} · ${t('hEdit')}</button>`,'sheet');
   const ns=nextStep();
-  if(ns)h+=card(`${t(ns.main?'nextRank':'nextStep')}: ${rlab(ns.rank,ns.tier)}`,t('r'+ns.rank),reqList(ns.R,C)+(ns.main&&canPromote(C)?`<button class="btn" data-a="exam">${t('exam')}</button>`:ns.main?'':`<p class="mut sm" style="margin:8px 0 0">${t('autoStep')}</p>`));
-  const mx=Math.max(50,...Object.values(C.st));
-  h+=card(t('stats'),'',['iman','body','mind','disc','dunya'].map(k=>`<div class="st"><span>${t(k)}</span><div class="bar"><i style="width:${C.st[k]/mx*100}%"></i></div><b>${fmt(C.st[k])}</b></div>`).join(''));
+  if(ns&&ns.main&&canPromote(C))h+=card(`${t('nextRank')}: ${rlab(ns.rank,ns.tier)}`,t('r'+ns.rank),reqList(ns.R,C)+`<button class="btn" data-a="exam">${t('exam')}</button>`);
+  else if(ns){const q=reqRows(ns.R),k=q.filter(r=>reqVal(r[0],C)>=r[1]).length;h+=`<button class="card nsl" data-a="tab" data-v="ranks"><span style="flex:1;text-align:left"><b>${t(ns.main?'nextRank':'nextStep')}: ${rlab(ns.rank,ns.tier)}</b><span class="mut sm" style="display:block;margin-top:2px">${t('nsDone').replace('{a}',k).replace('{b}',q.length)}</span></span><span class="bar" style="width:70px;margin:0"><i style="width:${k/q.length*100}%"></i></span><span class="mut">›</span></button>`}
   return h;
 }
 const SEGS={ibadah:['fard','wajib','sunnah','nafl','quran','dhikr'],fast:['fast'],body:['body'],mind:['mind'],dunya:['dunya'],mine:['custom'],ach:['ach']};
@@ -809,6 +817,8 @@ function vRanks(C){
   h+=`<section class="card" style="padding:6px 16px">${lad}</section>`;
   if(ns)h+=card(`${t(ns.main?'rank':'step')} ${rlab(ns.rank,ns.tier)}`,t('r'+ns.rank),reqList(ns.R,C)+(ns.main?'':`<p class="mut sm" style="margin:8px 0 0">${t('autoStep')}</p>`));
   h+=vTitles(C);
+  const mx=Math.max(50,...Object.values(C.st));
+  h+=card(t('stats'),'',['iman','body','mind','disc','dunya'].map(k=>`<div class="st"><span>${t(k)}</span><div class="bar"><i style="width:${C.st[k]/mx*100}%"></i></div><b>${fmt(C.st[k])}</b></div>`).join(''));
   return h;
 }
 function vProfile(C){
@@ -816,19 +826,21 @@ function vProfile(C){
   let h=`<header style="display:flex;align-items:center;gap:14px"><div class="av" style="width:64px;height:64px;font-size:26px">${avatar()}</div><div><h1 class="h1 grad" style="font-size:28px">${esc(S.name||'—')}</h1><div class="mut" style="font-size:14px">${L3(MZ[S.madhab])} · ${t('rank')} ${rlab()}</div></div></header>`;
   h+=S.gender==='m'?card(t('avatar'),'',`<div style="display:flex;gap:8px;flex-wrap:wrap"><label class="chip" style="display:inline-flex;align-items:center;cursor:pointer">${t('upPhoto')}<input id="ph" type="file" accept="image/*" hidden></label>${S.photo?`<button class="chip" data-a="delphoto">${t('delPhoto')}</button>`:''}</div>`)
    :card(t('avaF'),t('avaNote'),`<div class="avs">${AVA.slice(0,avMore?30:10).map((_,i)=>`<div><button class="${S.ava===i?'sel':''}" data-a="ava" data-v="${i}" aria-label="${L3(AVN[i])}">${avSvg(i)}</button><small>${L3(AVN[i])}</small></div>`).join('')}</div><button class="chip" style="margin-top:12px;margin-right:6px" data-a="avmore">${avMore?'▲ '+t('avLess'):'▼ '+t('avMore')}</button>${S.ava!=null?`<button class="chip" style="margin-top:12px" data-a="ava" data-v="-1">${t('noAva')}</button>`:''}`);
+  const canTg=tg&&typeof tg.addToHomeScreen==='function';
+  if(!isSA()&&(canTg||!tg))h+=card(t('home'),'',`${canTg?`<button class="btn" data-a="tghome">${t('homeBtn')}</button>`:''}<p class="mut sm" style="margin:8px 0 0">${t('homeTxt')}</p>`);
   h+=vNtf();
   if(S.adm)h+=`<section class="card"><button class="btn ghost" style="margin:0" data-a="stats">📊 ${t('stT')}</button></section>`;
-  h+=`<section class="card" style="padding:6px 16px">
-  <div class="set" style="flex-wrap:wrap;padding:8px 0;border-top:0"><span>${t('thm')}</span><span class="pills">${['auto','light','dark'].map(k=>`<button class="chip ${(S.theme||'auto')===k?'sel':''}" data-a="theme" data-v="${k}">${t('th_'+k)}</button>`).join('')}</span></div>
-  <div class="set" style="padding:8px 0"><span>${t('sndT')}</span>${swB(S.snd!==0,'snd')}</div>
-  <div class="set" style="padding:8px 0"><span>${t('vibT')}</span>${swB(S.vib!==0,'vib')}</div>
-  <div class="set" style="flex-wrap:wrap;padding:8px 0"><span>${t('sty')}</span><span class="pills">${['std','glass'].map(k=>`<button class="chip ${(S.style||'std')===k?'sel':''}" data-a="style" data-v="${k}">${t('sy_'+k)}</button>`).join('')}</span></div>
-  </section>`;
-  h+=`<section class="card" style="padding:6px 16px">
+  h+=`<section class="card" style="padding:6px 16px"><div class="h2" style="font-size:17px;margin:10px 0 2px">${t('setT')}</div>
   <div class="set"><span>${t('name')}</span><input id="pn" value="${esc(S.name)}" maxlength="40" aria-label="${t('name')}"></div>
   <div class="set" style="flex-wrap:wrap;padding:8px 0"><span>${t('lang')}</span><span class="pills">${[['az','AZ'],['ru','RU'],['en','EN']].map(x=>`<button class="chip ${S.lang===x[0]?'sel':''}" data-a="lang" data-v="${x[0]}">${x[1]}</button>`).join('')}</span></div>
+  <div class="set" style="flex-wrap:wrap;padding:8px 0"><span>${t('thm')}</span><span class="pills">${['auto','light','dark'].map(k=>`<button class="chip ${(S.theme||'auto')===k?'sel':''}" data-a="theme" data-v="${k}">${t('th_'+k)}</button>`).join('')}</span></div>
+  <div class="set" style="flex-wrap:wrap;padding:8px 0"><span>${t('sty')}</span><span class="pills">${['std','glass'].map(k=>`<button class="chip ${(S.style||'std')===k?'sel':''}" data-a="style" data-v="${k}">${t('sy_'+k)}</button>`).join('')}</span></div>
+  <div class="set" style="padding:8px 0"><span>${t('sndT')}</span>${swB(S.snd!==0,'snd')}</div>
+  <div class="set" style="padding:8px 0"><span>${t('vibT')}</span>${swB(S.vib!==0,'vib')}</div>
+  </section>`;
+  h+=`<section class="card" style="padding:6px 16px"><div class="h2" style="font-size:17px;margin:10px 0 2px">${t('prayT')}</div>
+  <div class="set"><span>${t('prayMode')}</span><select id="pp" aria-label="${t('prayMode')}">${['all','some','off'].concat(S.pray==='none'?['none']:[]).map(k=>`<option value="${k}" ${S.pray===k?'selected':''}>${t('ps_'+k)}</option>`).join('')}</select></div>
   <div class="set"><span>${t('madhab')}</span><select id="pm" aria-label="${t('madhab')}">${Object.keys(MZ).map(k=>`<option value="${k}" ${S.madhab===k?'selected':''}>${L3(MZ[k])}</option>`).join('')}</select></div>
-  <div class="set"><span>${t('prayMode')}</span><select id="pp" aria-label="${t('prayMode')}">${['all','some','off'].concat(S.pray==='none'?['none']:[]).map(k=>`<option value="${k}" ${S.pray===k?'selected':''}>${t(k==='none'?'p_none2':'p_'+k)}</option>`).join('')}</select></div>
   <div class="set" style="flex-wrap:wrap;padding:8px 0"><span>${t('gender')}</span><span class="pills"><button class="chip ${S.gender==='m'?'sel':''}" data-a="gender" data-v="m">${t('male')}</button><button class="chip ${S.gender==='f'?'sel':''}" data-a="gender" data-v="f">${t('female')}</button></span></div>
   <div class="set" style="flex-wrap:wrap;padding:8px 0"><span>${t('hOff')}<span class="mut sm" style="display:block">${t('hOffNote')}</span></span><span class="pills">${[-1,0,1].map(n=>`<button class="chip ${(S.hOff||0)===n?'sel':''}" data-a="hoff" data-v="${n}">${n>0?'+':''}${n}</button>`).join('')}</span></div>
   </section>`;
@@ -844,18 +856,9 @@ function vProfile(C){
   }
   wb+=`<form id="wf"><div class="grid3"><label class="fld">${t('height')}<input id="wh" type="number" inputmode="decimal" value="${w?w.h:''}" required></label><label class="fld">${t('curW')}<input id="wc" type="number" step="0.1" inputmode="decimal" value="${wi?wi.cur:''}" required></label><label class="fld">${t('goalW')}<input id="wg" type="number" step="0.1" inputmode="decimal" required></label></div>
   <p class="sm" id="werr" style="color:var(--red);margin:6px 0 0"></p><button class="btn" type="submit">${t('setGoal')}</button></form><p class="mut sm" style="margin:10px 0 0">${t('wRule')}</p>`;
-  h+=card(t('weight'),wi?`+${fmt(wi.pts)}`:'',wb);
-  const canTg=tg&&typeof tg.addToHomeScreen==='function';
-  h+=card(t('home'),'',`${canTg?`<button class="btn" data-a="tghome">${t('homeBtn')}</button>`:''}<p class="mut sm" style="margin:8px 0 0">${t('homeTxt')}</p>`);
-  h+=card(t('about'),'',`<ul class="src">
-  <li>Lally et al., 2010: привычка закрепляется за 18–254 дня, в среднем 66; один пропуск почти не мешает → ранги растянуты на год, есть заморозки.</li>
-  <li>Gollwitzer &amp; Sheeran, 2006: план «если–то» повышает выполнение целей → фиксированное задание дня.</li>
-  <li>Kahneman &amp; Tversky, 1979: потеря ощущается сильнее выигрыша → штраф за пропуск фарда.</li>
-  <li>NHS: безопасное похудение 0,5–1 кг в неделю; ВОЗ: здоровый ИМТ 18,5–24,9 → лимиты цели по весу.</li>
-  <li>Watson et al., 2015: взрослым нужно 7+ часов сна. Paluch et al., 2022: польза шагов растёт примерно до 6–10 тыс. в день.</li>
-  <li>Бухари 6502 (хадис кудси): раб приближается фардом, затем нафилем → фард обязателен, нафиль даёт рост.</li>
-  <li>Бухари 5063: «Я и молюсь, и сплю, и пощусь, и не пощусь» → лимиты без перегибов. Муслим 1162: достоинство поста Арафа и Ашуры.</li></ul>
-  <p class="mut sm">${t('discl')}</p><p class="mut sm">${t('local')}</p><button class="btn red" data-a="reset">${t('reset')}</button>`);
+  h+=`<details class="card dt" ${w?'open':''}><summary><span class="h2">${t('weight')}</span>${wi?`<small class="mut">+${fmt(wi.pts)}</small>`:''}</summary>${wb}</details>`;
+  h+=card(t('faqT'),'',faqList()+`<p class="mut sm" style="margin:12px 0 0">${t('discl')}</p>`);
+  h+=`<p class="mut sm" style="margin:16px 4px 0">${t('local')}</p><button class="btn ghost" style="color:var(--red)" data-a="reset">${t('reset')}</button>`;
   return h;
 }
 
@@ -884,7 +887,7 @@ function renderOb(){
     ${Object.keys(MZ).map(k=>`<button class="row ${S.madhab===k?'on':''}" data-a="obm" data-v="${k}"><span class="lb"><span>${L3(MZ[k])}</span></span><span class="ck">${CK}</span></button>`).join('')}`;
     btn=t('next');
   } else if(obStep===4){
-    if(!OBH)OBH={sel:S.habits||[],orig:[],lock:false};S.habits=OBH.sel;
+    if(!OBH)OBH={sel:S.habits&&S.habits.length?S.habits:['quran','adh_m','water'],orig:[],lock:false};S.habits=OBH.sel;
     const n=OBH.sel.length;
     body=`<div style="margin-top:72px"></div><h1 class="h1 grad">${t('obHt')}</h1><p class="mut" style="margin:8px 0 4px">${t('obHs')}</p>
     <p class="sm" style="margin:6px 0 0;padding:10px 12px;border-radius:14px;background:var(--card);border:1px solid var(--bd)">🔒 ${t('hLock')}</p>
@@ -987,7 +990,7 @@ function showYesterday(){
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;
   const a=b.dataset.a,id=b.dataset.id,v=b.dataset.v,d=today();
-  if(netClick(a,v,b)||titleClick(a,v)||missClick(a,v,b)||zkClick(a,v))return;
+  if(netClick(a,v,b)||titleClick(a,v)||missClick(a,v,b)||zkClick(a,v)||helpClick(a))return;
   if(a==='tab'){tab=v;render();scrollTo(0,0);return}
   if(a==='seg'){seg=v;render();return}
   if(a==='tg'){const day=getDay(d);day.done[id]=!day.done[id];if(!day.done[id])delete day.done[id];haptic();sfx(day.done[id]?'tick':'untick');render();return}
@@ -1191,7 +1194,7 @@ const CROWN='<svg class="crown" viewBox="0 0 32 22" aria-hidden="true"><defs><li
 const ddmm=s=>s?s.slice(8,10)+'.'+s.slice(5,7):'';
 function vTop(){
   let sub='';
-  if(topSeg==='week'){const W=NET.week&&NET.week.week,left=7-(new Date().getDay()+6)%7;sub=t('rkSubW',left).replace('{r}',W?ddmm(W[0])+'–'+ddmm(W[1]):'')}
+  if(topSeg==='week'){const W=NET.week&&NET.week.week,left=7-(new Date().getDay()+6)%7;const mo=addD(today(),-((new Date().getDay()+6)%7));sub=t('rkSubW',left).replace('{r}',W?ddmm(W[0])+'–'+ddmm(W[1]):ddmm(mo)+'–'+ddmm(addD(mo,6)))}
   else sub=t(topSeg==='all'?'rkSubA':'rkSubF');
   let h=`<header><h1 class="h1 grad" style="font-size:30px">${t('tabT')}</h1><div class="mut" style="font-size:14px;margin-top:2px">${sub}</div></header>
   <div class="rseg">${[['week','rkWeek'],['all','rkAll'],['fr','rkFr']].map(([k,l])=>`<button class="${topSeg===k?'on':''}" data-a="rseg" data-v="${k}">${t(l)}${k==='fr'&&NET.req?`<span class="bdg">${NET.req}</span>`:''}</button>`).join('')}</div>`;
@@ -1365,7 +1368,8 @@ function medal(g,on,sz){const id='md'+(rid++),c=TG_C[g];
   return `<svg viewBox="0 0 48 48" width="${sz||40}" height="${sz||40}" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/><stop offset="1" stop-color="${c}"/></linearGradient></defs><path d="M24 3l17 9.8v19.6L24 42 7 32.4V12.8z" fill="${on?`url(#${id})`:'currentColor'}" opacity="${on?1:.18}"/><path d="M24 3l17 9.8v19.6L24 42 7 32.4V12.8z" fill="none" stroke="${on?'rgba(255,255,255,.7)':'currentColor'}" stroke-opacity="${on?1:.35}" stroke-width="1.2"/><path d="M24 14.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L24 29.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z" fill="${on?'#fff':'currentColor'}" opacity="${on?.95:.4}"/></svg>`}
 function vTitles(C){
   const L=titlesState(C).filter(x=>x.on||x.g!=='spec'),k=L.filter(x=>x.on).length;
-  return card(`${t('titles')} · ${k}/${L.length}`,'',`<div class="tgrid">${L.map(x=>`<button class="tt ${x.on?'on':''}" ${x.on?`data-a="tshare" data-v="${x.id}"`:''} style="--tc:${TG_C[x.g]}">${medal(x.g,x.on)}<b>${t(x.id)}</b><small>${tdesc(x)}</small>${x.on?`<span class="tdone">✓ ${t('tGot')}</span>`:`<span class="tprog">${fmt(Math.min(x.v,x.n))} / ${fmt(x.n)}</span><i class="tbar"><i style="width:${Math.min(100,x.v/x.n*100)}%"></i></i>`}</button>`).join('')}</div>`);
+  const V=tAllOpen?L:L.filter(x=>x.on).concat(L.filter(x=>!x.on).sort((a,b)=>b.v/b.n-a.v/a.n).slice(0,4));
+  return card(`${t('titles')} · ${k}/${L.length}`,'',`<div class="tgrid">${V.map(x=>`<button class="tt ${x.on?'on':''}" ${x.on?`data-a="tshare" data-v="${x.id}"`:''} style="--tc:${TG_C[x.g]}">${medal(x.g,x.on)}<b>${t(x.id)}</b><small>${tdesc(x)}</small>${x.on?`<span class="tdone">✓ ${t('tGot')}</span>`:`<span class="tprog">${fmt(Math.min(x.v,x.n))} / ${fmt(x.n)}</span><i class="tbar"><i style="width:${Math.min(100,x.v/x.n*100)}%"></i></i>`}</button>`).join('')}</div>${V.length<L.length||tAllOpen?`<button class="chip" style="margin-top:12px" data-a="tall">${tAllOpen?'▲ '+t('avLess'):'▼ '+t('tAll').replace('{n}',L.length)}</button>`:''}`);
 }
 function checkTitles(C){
   const on=titlesState(C).filter(x=>x.on).map(x=>x.id);
@@ -1669,6 +1673,58 @@ function vOffCard(){
   if(S.pray!=='off'||(S.offHide&&diffD(S.offHide,today())<7))return '';
   return `<section class="card" style="display:flex;gap:12px;align-items:flex-start"><div style="flex:1"><b>${t('offT')}</b><div class="mut sm" style="margin-top:4px">${t('offS')}</div><button class="btn" style="min-height:44px;font-size:15px;margin-top:10px" data-a="offstart">${t('offBtn')}</button></div><button class="zx" data-a="offhide" aria-label="✕">✕</button></section>`;
 }
+
+/* ---------------- help: first-days intro + FAQ ---------------- */
+Object.assign(T,{
+faqT:['Вопросы и ответы','Sual-cavab','Questions & answers'],ps_all:['Все 5 каждый день','Hər gün 5 vaxt','All 5 daily'],ps_some:['Иногда','Bəzən','Sometimes'],ps_off:['Не совершаю','Qılmıram','I don’t pray'],ps_none:['Начинаю, +1 в неделю','Başlayıram, həftədə +1','Starting, +1 weekly'],setT:['Настройки','Ayarlar','Settings'],prayT:['Намаз и мазхаб','Namaz və məzhəb','Prayer & madhab'],
+penFoot:['Пропуск фард-намаза: −15 очков и каза.','Fərz namazı buraxsan: −15 xal və qəza.','Missing a fard prayer: −15 points and a qada.'],
+nsDone:['выполнено {a} из {b}','{b} tələbdən {a} tamam','{a} of {b} done'],
+tAll:['Показать все ({n})','Hamısını göstər ({n})','Show all ({n})'],
+hiT:['Как это работает','Necə işləyir','How it works'],
+hi1:['Отмечайте дела в «Задании дня» — так растут очки и ранг.','«Günün tapşırığı»nda etdiklərini qeyd et — xal və rütbə belə artır.','Mark tasks in the Daily quest — that is how points and rank grow.'],
+hi2:['Выполните всё задание за день — серия растёт, очки умножаются.','Tapşırığı gün ərzində tam et — seriya artır, xallar çoxalır.','Complete the whole quest in a day — the streak grows and points multiply.'],
+hi3:['Не успели отметить — завтра приложение само спросит о вчерашних намазах.','Qeyd etməyə çatmadın — sabah tətbiq dünənki namazları özü soruşacaq.','Did not mark in time — tomorrow the app will ask about yesterday’s prayers.'],
+hiOk:['Понятно','Aydındır','Got it'],
+local:['Прогресс хранится на этом телефоне. Если удалить приложение или очистить данные Safari, он пропадёт.','İrəliləyiş bu telefonda saxlanılır. Tətbiqi silsən və ya Safari məlumatlarını təmizləsən, itəcək.','Progress is stored on this phone. Deleting the app or clearing Safari data erases it.'],
+pubN:['В рейтинге видны имя, ранг и аватар. Друзья видят вас всегда. «Эта неделя» — только очки за задания дня (кроме своих заданий, не больше 450 в день); «За всё время» — плюс очки за приглашения.','Reytinqdə ad, rütbə və avatar görünür. Dostlar sizi həmişə görür. «Bu həftə» — yalnız günün tapşırıqlarının xalları (öz tapşırıqlarınız istisna, gündə 450-dən çox deyil); «Bütün vaxt» — üstəgəl dəvət xalları.','The ranking shows your name, rank and avatar. Friends always see you. “This week” counts only daily-quest points (not your custom tasks, up to 450 a day); “All time” adds invite points.'],
+});
+const FAQ=[
+[['Как получать очки?','Xalları necə qazanmaq olar?','How do I earn points?'],
+ ['Отмечайте выполненное в «Задании дня» или во вкладке «Задания». У каждого дела свои очки (+3, +5…). Очки повышают уровень и ранг.','«Günün tapşırığı»nda və ya «Tapşırıqlar» bölməsində etdiklərini qeyd et. Hər işin öz xalı var (+3, +5…). Xallar səviyyəni və rütbəni artırır.','Mark what you have done in the Daily quest or the Quests tab. Each task has its own points (+3, +5…). Points raise your level and rank.']],
+[['Что такое серия и заморозка?','Seriya və dondurma nədir?','What are the streak and freezes?'],
+ ['Серия — сколько дней подряд вы выполнили всё задание дня. Каждые 7 дней серии дают 1 заморозку (максимум 2): она спасает серию, если один день не получился. С серией от 7 дней очки ×1,1, от 30 — ×1,25, от 66 — ×1,5.','Seriya — günün tapşırığını ardıcıl neçə gün tam yerinə yetirdiyindir. Seriyanın hər 7 günü 1 dondurma verir (ən çox 2): bir gün alınmasa, seriyanı qoruyur. 7 gündən seriyada xallar ×1,1, 30 gündən ×1,25, 66 gündən ×1,5.','The streak is how many days in a row you completed the whole daily quest. Every 7 streak days give 1 freeze (max 2), which saves the streak if one day goes wrong. From 7 days points are ×1.1, from 30 ×1.25, from 66 ×1.5.']],
+[['Что будет, если пропустить намаз?','Namazı buraxsam nə olur?','What if I miss a prayer?'],
+ ['−15 очков, намаз попадает в список «Каза», и появляется задание «100 истигфаров» (есть счётчик). Совершили каза-намаз — нажмите «Возместил». Пока штраф не закрыт, бонус серии не действует.','−15 xal, namaz «Qəza» siyahısına düşür və «100 istiğfar» tapşırığı yaranır (sayğac var). Qəzasını qıldıqda «Qəza etdim» düyməsini bas. Cəza bağlanana qədər seriya bonusu işləmir.','−15 points, the prayer goes to the Qada list and a “100 × istighfar” task appears (with a counter). When you make it up, tap “Made up”. Until the penalty is cleared, the streak bonus is off.']],
+[['Забыл(а) отметить вчера — что делать?','Dünən qeyd etməyi unutdum — nə edim?','I forgot to mark yesterday — what now?'],
+ ['Ничего страшного. При следующем открытии приложение спросит, какие намазы вы совершили. Ответьте честно — это пара секунд. Если пропущено несколько дней, будет один короткий вопрос.','Narahat olma. Növbəti dəfə açanda tətbiq hansı namazları qıldığını soruşacaq. Düzgün cavab ver — bir neçə saniyədir. Bir neçə gün buraxılıbsa, bir qısa sual olacaq.','No problem. Next time you open the app it asks which prayers you performed. Answer honestly — it takes seconds. If several days were missed, there is one short question.']],
+[['Как поднять ранг?','Rütbəni necə qaldırmaq olar?','How do I rank up?'],
+ ['Ранги: E → D → C → B → A → S. Внутри каждого три ступени: III → II → I. Ступени открываются сами, когда выполнены требования (вкладка «Ранги»). Для нового ранга нужен экзамен — кнопка появится, когда всё готово.','Rütbələr: E → D → C → B → A → S. Hər birinin içində üç pillə var: III → II → I. Tələblər yerinə yetiriləndə pillələr özü açılır («Rütbələr» bölməsi). Yeni rütbə üçün imtahan lazımdır — hər şey hazır olanda düymə görünəcək.','Ranks: E → D → C → B → A → S. Each has three steps: III → II → I. Steps unlock automatically once requirements are met (Ranks tab). A new rank needs an exam — the button appears when you are ready.']],
+[['Почему привычку нельзя убрать 7 дней?','Niyə vərdişi 7 gün silmək olmur?','Why can’t I remove a habit for 7 days?'],
+ ['Чтобы привычка закрепилась, её нужно держать хотя бы неделю. Добавлять новые можно в любой момент.','Vərdişin möhkəmlənməsi üçün onu ən azı bir həftə saxlamaq lazımdır. Yenilərini istənilən vaxt əlavə etmək olar.','A habit needs at least a week to settle. You can add new ones at any time.']],
+[['Как работает рейтинг?','Reytinq necə işləyir?','How does the ranking work?'],
+ ['«Эта неделя» — очки за задания дня с понедельника. «За всё время» — все очки плюс бонусы за приглашения. «Друзья» — добавьте друга по коду DRJ-XXXX. Скрыться из мирового рейтинга можно в Профиле.','«Bu həftə» — bazar ertəsindən günün tapşırıqlarının xalları. «Bütün vaxt» — bütün xallar və dəvət bonusları. «Dostlar» — dostu DRJ-XXXX kodu ilə əlavə et. Dünya reytinqindən Profildə gizlənmək olar.','“This week” — daily-quest points since Monday. “All time” — all points plus invite bonuses. “Friends” — add a friend by DRJ-XXXX code. You can hide from the world ranking in Profile.']],
+[['Как включить уведомления на iPhone?','iPhone-da bildirişləri necə açmaq olar?','How do I turn on notifications on iPhone?'],
+ ['Откройте сайт в Safari → «Поделиться» → «На экран Домой». Запустите DARAJA с иконки и включите уведомления в Профиле. Нужен iOS 16.4 или новее.','Saytı Safari-də aç → «Paylaş» → «Ana ekrana əlavə et». DARAJA-nı ikondan aç və Profildə bildirişləri yandır. iOS 16.4 və ya daha yenisi lazımdır.','Open the site in Safari → Share → Add to Home Screen. Launch DARAJA from the icon and turn notifications on in Profile. iOS 16.4 or later is required.']],
+[['Я не совершаю намаз — подойдёт ли приложение?','Namaz qılmıram — tətbiq mənə uyğundur?','I don’t pray — is the app for me?'],
+ ['Да. Выберите в Профиле «Нет, не совершаю»: намазы не будут отмечаться и штрафов не будет. Когда будете готовы, начните с одного намаза в день.','Bəli. Profildə «Xeyr, qılmıram» seç: namazlar qeyd olunmayacaq və cərimə olmayacaq. Hazır olanda gündə bir namazla başla.','Yes. Choose “No, I don’t pray” in Profile: prayers are not tracked and there are no penalties. When you are ready, start with one prayer a day.']],
+[['Где хранятся мои данные?','Məlumatlarım harada saxlanılır?','Where is my data stored?'],
+ ['Прогресс хранится на этом телефоне. Для рейтинга на сервер уходят только имя, ранг, аватар и очки по дням. Если удалить приложение с экрана «Домой» или очистить данные Safari, прогресс пропадёт.','İrəliləyiş bu telefonda saxlanılır. Reytinq üçün serverə yalnız ad, rütbə, avatar və günlük xallar gedir. Tətbiqi ana ekrandan silsən və ya Safari məlumatlarını təmizləsən, irəliləyiş itəcək.','Progress is stored on this phone. For the ranking, only your name, rank, avatar and daily points go to the server. If you delete the app from the Home Screen or clear Safari data, progress is lost.']],
+];
+const faqList=()=>`<div class="faq">${FAQ.map(([q,a])=>`<details><summary>${L3(q)}</summary><p>${L3(a)}</p></details>`).join('')}</div>`;
+function vIntro(){
+  if(S.introOk||diffD(S.created||today(),today())>14)return '';
+  return `<section class="card intro"><div class="hd"><h2 class="h2">${t('hiT')}</h2></div><ol>${['hi1','hi2','hi3'].map(k=>`<li>${t(k)}</li>`).join('')}</ol><div class="pills" style="margin-top:10px"><button class="chip sel" data-a="introok">${t('hiOk')}</button><button class="chip" data-a="faq">${t('faqT')}</button></div></section>`;
+}
+function helpClick(a){
+  if(a==='introok'){S.introOk=1;save();render();return true}
+  if(a==='faq'){sheet(`<h2 class="h2" style="font-size:22px">${t('faqT')}</h2>${faqList()}<p class="mut sm" style="margin:12px 0 0">${t('discl')}</p><button class="btn ghost" data-a="close">${t('cancel')}</button>`);return true}
+  if(a==='tall'){tAllOpen=!tAllOpen;render();return true}
+  return false;
+}
+let tAllOpen=false;
+/* new day while the app stays open */
+let dayNow=null;
+setInterval(()=>{const d=today();if(dayNow===null){dayNow=d;return}if(d!==dayNow&&S.onboarded&&!document.hidden&&$('#sheetW').hidden){dayNow=d;catchUp();render();if(pendingY)showYesterday()}},60000);
 
 /* ---------------- boot ---------------- */
 const MQ=window.matchMedia?matchMedia('(prefers-color-scheme: light)'):null;

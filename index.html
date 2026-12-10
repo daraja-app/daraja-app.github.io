@@ -534,7 +534,26 @@ const lvlOf=xp=>{let n=1;while(25*(n+1)*n<=xp)n++;return n};
 const lvNeed=n=>25*n*(n-1);
 const reqVal=(k,C)=>k==='streak'?S.bestStreak:k==='nomiss'?S.bestNoMiss:k==='tah'?C.tah:k==='khatm'?C.khatm:k==='days'?C.daysIn:C.xp;
 const reqRows=R=>[['xp',R.x],['days',R.days]].concat(R.req);
-function canPromote(C){const n=RANKS[S.rank+1];return !!n&&reqRows(n).every(r=>reqVal(r[0],C)>=r[1])}
+function canPromote(C){const n=RANKS[S.rank+1];return !!n&&(S.tier||0)>=2&&reqRows(n).every(r=>reqVal(r[0],C)>=r[1])}
+const TIERS=['III','II','I'];
+const rlab=(r=S.rank,tr=S.tier||0)=>RANKS[r].l+' '+TIERS[tr];
+const SX=[{x:90000,days:545,req:[['nomiss',450],['tah',90],['streak',130]]},{x:120000,days:730,req:[['nomiss',600],['tah',120],['streak',160]]}];
+function stepReq(r,tr){
+  if(r>=5)return SX[tr-1];
+  const A=RANKS[r],B=RANKS[r+1],f=tr/3,rd=v=>v>=100?Math.round(v/10)*10:Math.round(v);
+  return {x:rd(A.x+(B.x-A.x)*f),days:Math.round(A.days+(B.days-A.days)*f),req:B.req.filter(q=>q[0]!=='khatm').map(([k,v])=>{const a=(A.req.find(q=>q[0]===k)||[k,0])[1];return [k,Math.max(1,Math.round(a+(v-a)*f))]})};
+}
+function nextStep(){const r=S.rank,tr=S.tier||0;
+  if(tr<2)return {rank:r,tier:tr+1,main:false,R:stepReq(r,tr+1)};
+  if(r<5)return {rank:r+1,tier:0,main:true,R:RANKS[r+1]};
+  return null}
+function checkSteps(C){
+  let n=nextStep(),up=false;const from=rlab();
+  while(n&&!n.main&&reqRows(n.R).every(q=>reqVal(q[0],C)>=q[1])){S.tier=n.tier;up=true;n=nextStep()}
+  if(!up)return;save();
+  setTimeout(()=>{if(!$('#sheetW').hidden||pendingY)return;haptic('heavy');
+    sheet(`<div style="display:flex;justify-content:center;margin-top:6px">${ring(S.rank,1,150,S.tier)}</div><h2 class="big grad" style="text-align:center;font-size:34px;margin-top:12px">${t('stepUp')}</h2><p class="mut" style="text-align:center;font-size:17px">${from} → ${rlab()} · ${t('r'+S.rank)}</p><button class="btn" data-a="stshare">${t('share')}</button><button class="btn ghost" data-a="close">${t('accept')}</button>`)},300);
+}
 
 /* ---------------- day closing ---------------- */
 function finalizeDay(d,extra,asked){
@@ -574,10 +593,10 @@ function catchUp(){
 /* ---------------- ui pieces ---------------- */
 const CK='<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 let rid=0;
-function ring(r,pct,size){
+function ring(r,pct,size,tier){
   const R=RANKS[r],rad=size/2-6,c=2*Math.PI*rad,id='g'+(rid++);
   pct=Math.max(0,Math.min(1,pct||0));
-  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="${t('rank')} ${R.l}" style="flex:none"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--rgA1)"/><stop offset="1" stop-color="${R.c}"/></linearGradient><linearGradient id="${id}t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--rgT1)"/><stop offset="1" ${r===5?'stop-color="#F5C86B"':'style="stop-color:var(--rgT2)"'}/></linearGradient></defs><circle cx="${size/2}" cy="${size/2}" r="${rad}" fill="none" style="stroke:var(--rgTrack)" stroke-width="6"/><circle cx="${size/2}" cy="${size/2}" r="${rad}" fill="none" stroke="url(#${id})" stroke-width="6" stroke-linecap="round" stroke-dasharray="${(c*pct).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 ${size/2} ${size/2})"/><text x="50%" y="${(size/2+size*0.155).toFixed(1)}" text-anchor="middle" font-family="Inter,sans-serif" font-weight="400" font-size="${(size*0.44).toFixed(1)}" fill="url(#${id}t)">${R.l}</text></svg>`;
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="${t('rank')} ${R.l}" style="flex:none"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--rgA1)"/><stop offset="1" stop-color="${R.c}"/></linearGradient><linearGradient id="${id}t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--rgT1)"/><stop offset="1" ${r===5?'stop-color="#F5C86B"':'style="stop-color:var(--rgT2)"'}/></linearGradient></defs><circle cx="${size/2}" cy="${size/2}" r="${rad}" fill="none" style="stroke:var(--rgTrack)" stroke-width="6"/><circle cx="${size/2}" cy="${size/2}" r="${rad}" fill="none" stroke="url(#${id})" stroke-width="6" stroke-linecap="round" stroke-dasharray="${(c*pct).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 ${size/2} ${size/2})"/><text x="50%" y="${(size/2+size*0.155).toFixed(1)}" text-anchor="middle" font-family="Inter,sans-serif" font-weight="400" font-size="${(size*0.44).toFixed(1)}" fill="url(#${id}t)">${R.l}</text>${tier!=null?[0,1,2].map(i=>`<circle cx="${(size/2+(i-1)*size*0.095).toFixed(1)}" cy="${(size/2+rad*0.7).toFixed(1)}" r="${(size*0.028).toFixed(1)}" ${i<=tier?`fill="${R.c}"`:'style="fill:var(--rgTrack)"'}/>`).join(''):''}</svg>`;
 }
 const visible=it=>!(it.men&&S.gender!=='m');
 function rowFor(it,d){
@@ -709,7 +728,7 @@ function vHome(C){
   let h=`<header style="display:flex;justify-content:space-between;align-items:center;gap:12px">
   <div><div class="mut" style="font-size:15px">${t('salam')}</div><h1 class="h1 grad" style="font-size:30px">${esc(S.name||'—')}</h1></div><button class="av" data-a="tab" data-v="profile" aria-label="${t('tabP')}">${avatar()}</button></header>
   <div class="mut sm" style="margin-top:4px">${esc(dt.toLocaleDateString(S.lang,{weekday:'long',day:'numeric',month:'long'}))} · ${esc(hijLabel(d))}</div>${canAsk()&&!S.nSkip?`<section class="card" style="display:flex;align-items:center;gap:12px"><div style="flex:1"><b>${t('nAskT')}</b><div class="mut sm" style="margin-top:2px">${t('nAskS')}</div><button class="btn" style="min-height:44px;font-size:15px;margin-top:10px" data-a="ntfask">${t('ntfOn')}</button></div><button class="chip" style="align-self:flex-start" data-a="ntfskip" aria-label="${t('cancel')}">✕</button></section>`:''}
-  <section class="hero"><div class="htop">${ring(S.rank,(C.xp-a)/(b-a),118)}<div><div class="mut" style="font-size:14px">${t('rank')} ${R.l} · ${t('r'+S.rank)}</div><div class="lv">${t('level')} ${lv}</div><div class="mut sm">${fmt(b-C.xp)} ${t('pts')} ${t('toLv')} ${lv+1}</div></div></div>
+  <section class="hero"><div class="htop">${ring(S.rank,(C.xp-a)/(b-a),118,S.tier||0)}<div><div class="mut" style="font-size:14px">${t('rank')} ${rlab()} · ${t('r'+S.rank)}</div><div class="lv">${t('level')} ${lv}</div><div class="mut sm">${fmt(b-C.xp)} ${t('pts')} ${t('toLv')} ${lv+1}</div></div></div>
   <div class="trio"><span class="pill">${t('streakP')} <b>${S.streak}</b></span><span class="pill">${t('bonusP')} <b>×${String(curMult()).replace('.',',')}</b></span><span class="pill">${t('frzP')} <b>${S.freezes}</b></span></div></section>`;
   if(penaltyActive()){
     let body='';
@@ -724,8 +743,8 @@ function vHome(C){
   const need=HMIN[S.rank]-(S.habits||[]).length;
   if(need>0)h+=card(t('hMore',need),'',`<button class="btn" data-a="habits">${t('myH')}</button>`,'pen');
   h+=card(t('daily'),`${dn} / ${ids.length}`,`<div class="bar" style="margin-top:10px"><i style="width:${dn/ids.length*100}%"></i></div>${ids.map(it=>rowFor(it,d)).join('')}<p class="mut sm" style="margin:10px 2px 0">${foot}</p><button class="chip" style="margin-top:10px" data-a="habits">${t('myH')} · ${t('hEdit')}</button>`,'sheet');
-  const nx=RANKS[S.rank+1];
-  if(nx)h+=card(`${t('nextRank')}: ${nx.l}`,t('r'+(S.rank+1)),reqList(nx,C)+(canPromote(C)?`<button class="btn" data-a="exam">${t('exam')}</button>`:''));
+  const ns=nextStep();
+  if(ns)h+=card(`${t(ns.main?'nextRank':'nextStep')}: ${rlab(ns.rank,ns.tier)}`,t('r'+ns.rank),reqList(ns.R,C)+(ns.main&&canPromote(C)?`<button class="btn" data-a="exam">${t('exam')}</button>`:ns.main?'':`<p class="mut sm" style="margin:8px 0 0">${t('autoStep')}</p>`));
   const mx=Math.max(50,...Object.values(C.st));
   h+=card(t('stats'),'',['iman','body','mind','disc','dunya'].map(k=>`<div class="st"><span>${t(k)}</span><div class="bar"><i style="width:${C.st[k]/mx*100}%"></i></div><b>${fmt(C.st[k])}</b></div>`).join(''));
   return h;
@@ -755,24 +774,24 @@ function newQuestForm(){
   <button class="btn" type="submit">${t('addBtn')}</button></form>`;
 }
 function vRanks(C){
-  const nx=RANKS[S.rank+1];
+  const nx=RANKS[S.rank+1],ns=nextStep();
   let h=`<h1 class="h1 grad">${t('tabR')}</h1>`;
-  if(nx){const left=Math.max(0,nx.days-C.daysIn);
-    h+=`<section class="hero"><div class="htop">${ring(S.rank+1,C.xp/nx.x,96)}<div><div class="mut" style="font-size:14px">${t('nextRank')}</div><div class="lv" style="font-size:24px">${nx.l} · ${t('r'+(S.rank+1))}</div><div class="mut sm">${fmt(Math.max(0,nx.x-C.xp))} ${t('pts')}${left?' · '+t('daysLeft',left):''}</div></div></div>${canPromote(C)?`<button class="btn" data-a="exam">${t('exam')}</button>`:''}</section>`}
-  else h+=`<section class="hero"><div class="htop">${ring(5,1,96)}<div><div class="lv">S · ${t('r5')}</div></div></div></section>`;
+  if(ns){const R=ns.R,left=Math.max(0,R.days-C.daysIn);
+    h+=`<section class="hero"><div class="htop">${ring(ns.rank,C.xp/R.x,96,ns.tier)}<div><div class="mut" style="font-size:14px">${t(ns.main?'nextRank':'nextStep')}</div><div class="lv" style="font-size:24px">${rlab(ns.rank,ns.tier)} · ${t('r'+ns.rank)}</div><div class="mut sm">${fmt(Math.max(0,R.x-C.xp))} ${t('pts')}${left?' · '+t('daysLeft',left):''}</div><div class="mut sm" style="margin-top:2px">${t('nowAt')}: ${rlab()}</div></div></div>${ns.main&&canPromote(C)?`<button class="btn" data-a="exam">${t('exam')}</button>`:''}</section>`}
+  else h+=`<section class="hero"><div class="htop">${ring(5,1,96,2)}<div><div class="lv">S I · ${t('r5')}</div></div></div></section>`;
   h+=`<button class="chip" style="margin-top:12px" data-a="pshare">↗ ${t('shMore')}</button>`;
   let lad='';
   const LOCK='<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 11V8a4 4 0 018 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
   for(let i=RANKS.length-1;i>=0;i--){const R=RANKS[i],st=i<S.rank?'ok':i===S.rank?'cur':i===S.rank+1?'next':'lock';
     lad+=`<div class="rung"><span class="rl" style="color:${R.c};${st==='cur'?`text-shadow:0 0 14px ${R.c};font-weight:400`:''}${st==='lock'?';opacity:.55':''}">${R.l}</span><span style="flex:1"><span style="display:block;font-size:15px;font-weight:${st==='cur'?600:400}">${t('r'+i)}${st==='cur'?' · '+t('youAre'):''}</span><span class="mut sm">${i?`${t('minTime')} ${t(R.tm)} · ${fmt(R.x)} ${t('pts')}`:t('start')}</span></span><span class="sm" style="color:${st==='ok'?'var(--acc)':'var(--mut)'}">${st==='ok'?'✓':st==='lock'?LOCK:''}</span></div>`}
   h+=`<section class="card" style="padding:6px 16px">${lad}</section>`;
-  if(nx)h+=card(`${t('rank')} ${nx.l}`,t('r'+(S.rank+1)),reqList(nx,C));
+  if(ns)h+=card(`${t(ns.main?'rank':'step')} ${rlab(ns.rank,ns.tier)}`,t('r'+ns.rank),reqList(ns.R,C)+(ns.main?'':`<p class="mut sm" style="margin:8px 0 0">${t('autoStep')}</p>`));
   h+=vTitles(C);
   return h;
 }
 function vProfile(C){
   const w=S.w,wi=C.wi;
-  let h=`<header style="display:flex;align-items:center;gap:14px"><div class="av" style="width:64px;height:64px;font-size:26px">${avatar()}</div><div><h1 class="h1 grad" style="font-size:28px">${esc(S.name||'—')}</h1><div class="mut" style="font-size:14px">${L3(MZ[S.madhab])} · ${t('rank')} ${RANKS[S.rank].l}</div></div></header>`;
+  let h=`<header style="display:flex;align-items:center;gap:14px"><div class="av" style="width:64px;height:64px;font-size:26px">${avatar()}</div><div><h1 class="h1 grad" style="font-size:28px">${esc(S.name||'—')}</h1><div class="mut" style="font-size:14px">${L3(MZ[S.madhab])} · ${t('rank')} ${rlab()}</div></div></header>`;
   h+=S.gender==='m'?card(t('avatar'),'',`<div style="display:flex;gap:8px;flex-wrap:wrap"><label class="chip" style="display:inline-flex;align-items:center;cursor:pointer">${t('upPhoto')}<input id="ph" type="file" accept="image/*" hidden></label>${S.photo?`<button class="chip" data-a="delphoto">${t('delPhoto')}</button>`:''}</div>`)
    :card(t('avaF'),t('avaNote'),`<div class="avs">${AVA.slice(0,avMore?30:10).map((_,i)=>`<div><button class="${S.ava===i?'sel':''}" data-a="ava" data-v="${i}" aria-label="${L3(AVN[i])}">${avSvg(i)}</button><small>${L3(AVN[i])}</small></div>`).join('')}</div><button class="chip" style="margin-top:12px;margin-right:6px" data-a="avmore">${avMore?'▲ '+t('avLess'):'▼ '+t('avMore')}</button>${S.ava!=null?`<button class="chip" style="margin-top:12px" data-a="ava" data-v="-1">${t('noAva')}</button>`:''}`);
   h+=vNtf();
@@ -870,6 +889,7 @@ function render(){
   const C=calc(),lv=lvlOf(C.xp);
   if(lastLv!==null&&lv>lastLv)toast(`${t('lvUp')} · ${t('level')} ${lv}`);
   lastLv=lv;
+  checkSteps(C);
   $('#view').innerHTML=tab==='home'?vHome(C):tab==='quests'?vQuests(C):tab==='ranks'?vRanks(C):tab==='top'?vTop():vProfile(C);
   $('#tabs').innerHTML=Object.keys(IC).map(k=>`<button class="tb ${tab===k?'on':''}" data-a="tab" data-v="${k}" aria-label="${t(LAB[k])}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>${tab===k?t(LAB[k]):''}</button>`).join('');
   updBadge();
@@ -957,8 +977,8 @@ document.addEventListener('click',e=>{
   if(a==='tghome'){try{tg.addToHomeScreen()}catch(err){}return}
   if(a==='reset'){sheet(`<h2 class="h2" style="font-size:22px;color:var(--red)">${t('reset')}</h2><p class="mut">${t('resetQ')}</p><button class="btn red" data-a="resetok">${t('reset')}</button><button class="btn ghost" data-a="close">${t('cancel')}</button>`);return}
   if(a==='resetok'){const lang=S.lang,th=S.theme,sy=S.style,acc=S.acc,code=S.code,n=S.n;S=fresh();S.lang=lang;S.theme=th;S.style=sy;if(acc){S.acc=acc;S.code=code;S.rst=1}if(n)S.n=n;lastSent='';NET.week=NET.all=NET.fr=null;NET.at={};CAT=null;closeSheet();lastLv=null;obStep=0;tab='home';render();return}
-  if(a==='exam'){const C=calc();if(!canPromote(C))return;const from=RANKS[S.rank].l;S.rank++;const R=RANKS[S.rank];haptic('heavy');render();
-    sheet(`<div style="display:flex;justify-content:center;margin-top:6px">${ring(S.rank,1,150)}</div><h2 class="big grad" style="text-align:center;font-size:36px;margin-top:12px">${t('rankUp')}</h2><p class="mut" style="text-align:center;font-size:17px">${from} → ${R.l} · ${t('r'+S.rank)}</p><button class="btn" data-a="rkshare">${t('share')}</button><button class="btn ghost" data-a="close">${t('accept')}</button>`);return}
+  if(a==='exam'){const C=calc();if(!canPromote(C))return;const from=rlab();S.rank++;S.tier=0;const R=RANKS[S.rank];haptic('heavy');render();
+    sheet(`<div style="display:flex;justify-content:center;margin-top:6px">${ring(S.rank,1,150,0)}</div><h2 class="big grad" style="text-align:center;font-size:36px;margin-top:12px">${t('rankUp')}</h2><p class="mut" style="text-align:center;font-size:17px">${from} → ${rlab()} · ${t('r'+S.rank)}</p><button class="btn" data-a="rkshare">${t('share')}</button><button class="btn ghost" data-a="close">${t('accept')}</button>`);return}
   if(a==='ytg'){b.classList.toggle('on');return}
   if(a==='yok'){const extra={};document.querySelectorAll('#sheetW .row.on').forEach(x=>extra[x.dataset.id]=true);finalizeDay(pendingY,extra,true);closeSheet();nextPend();return}
   if(a==='oblang'){S.lang=v;renderOb();return}
@@ -1261,7 +1281,7 @@ shInvS:['Намаз, Коран, тело и рост — каждый день'
 shSt:['дней подряд','gün ardıcıl','day streak'],shLv:['уровень','səviyyə','level'],shPts:['очков','xal','points'],
 shJoin:['Присоединяйся по моему коду {c}','Kodumla qoşul: {c}','Join with my code {c}'],
 shTx:['Я прокачиваю дисциплину в DARAJA: намаз, Коран, тело и рост каждый день. Присоединяйся по моей ссылке — будем соревноваться!','DARAJA-da nizamımı inkişaf etdirirəm: namaz, Quran, bədən və inkişaf hər gün. Linkimlə qoşul — yarışaq!','I am building discipline in DARAJA: prayer, Quran, body and growth every day. Join with my link and let’s compete!'],
-copyLink:['Скопировать ссылку','Linki kopyala','Copy link'],shMore:['Поделиться прогрессом','İrəliləyişi paylaş','Share progress'],
+stepUp:['Новая ступень','Yeni pillə','New step'],nextStep:['Следующая ступень','Növbəti pillə','Next step'],step:['Ступень','Pillə','Step'],nowAt:['Сейчас','İndi','Now'],autoStep:['Ступень откроется сама, когда все требования выполнены.','Bütün tələblər yerinə yetiriləndə pillə özü açılacaq.','The step unlocks by itself once every requirement is met.'],copyLink:['Скопировать ссылку','Linki kopyala','Copy link'],shMore:['Поделиться прогрессом','İrəliləyişi paylaş','Share progress'],
 invT:['Пригласите друзей','Dostları dəvət edin','Invite friends'],
 invS:['+{p} очков за каждого друга, когда он продержится 3 дня. Друг получит +{w}. Вы сразу станете друзьями.','Hər dost 3 gün davam etdikdə +{p} xal. Dost +{w} alacaq. Dərhal dost olacaqsınız.','+{p} points for each friend once they keep going for 3 days. Your friend gets +{w}. You become friends right away.'],
 mTitle:['Вас не было {n} дн.','{n} gün yox idiniz','You were away {n} days'],mSub:['как было с намазами?','namazlar necə idi?','how were your prayers?'],mNone:['Ни одного не пропустил(а)','Heç birini buraxmamışam','I missed none'],mOne:['Пропустил(а) один намаз','Bir namaz buraxmışam','I missed one prayer'],mSome:['Пропускал(а) несколько','Bir neçəsini buraxmışam','I missed several'],mOneT:['Какой намаз пропущен?','Hansı namaz buraxılıb?','Which prayer did you miss?'],mSomeT:['Отметьте пропущенные','Buraxılanları qeyd edin','Tap the missed ones'],mTap:['Остальные засчитаются как прочитанные. Пропущенные уйдут в каза.','Qalanları qılınmış sayılacaq. Buraxılanlar qəzaya düşəcək.','The rest count as prayed. Missed ones go to qada.'],mBack:['Назад','Geri','Back'],yDay:['Отчёт за день','Günün hesabatı','Day report'],yLeft:['осталось','qalıb','left'],invN:['приглашено','dəvət edilib','invited'],invGot:['получено','alınıb','earned'],invPend:['ожидают','gözləyir','pending'],invPendN:['Ещё не продержались 3 дня: {k}. Поддержите их — и очки ваши.','Hələ 3 gün davam etməyənlər: {k}. Onlara dəstək olun — xallar sizindir.','Not at 3 days yet: {k}. Support them and the points are yours.'],invA:['держатся','davam edir','active'],invBtn:['Пригласить друга','Dostu dəvət et','Invite a friend'],
@@ -1302,9 +1322,10 @@ function rrect(x,X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,
 function shareInfo(kind,id){
   const R=RANKS[S.rank],C=calc();
   if(kind==='title'){const x=titlesState(C).find(y=>y.id===id);return {head:t('shNewT'),main:t(id),sub:tdesc(x),g:x.g}}
-  if(kind==='rank')return {head:t('shNewR'),main:`${t('rank')} ${R.l} · ${t('r'+S.rank)}`,sub:t('shRankS'),full:1};
+  if(kind==='rank')return {head:t('shNewR'),main:`${t('rank')} ${rlab()} · ${t('r'+S.rank)}`,sub:t('shRankS'),full:1};
+  if(kind==='step')return {head:t('stepUp'),main:`${t('rank')} ${rlab()} · ${t('r'+S.rank)}`,sub:t('shRankS'),full:1};
   if(kind==='inv')return {head:t('shInv'),main:t('shInvM'),sub:t('shInvS'),me:1};
-  return {head:t('shProg'),main:`${t('rank')} ${R.l} · ${t('r'+S.rank)}`,sub:t('shRankS')};
+  return {head:t('shProg'),main:`${t('rank')} ${rlab()} · ${t('r'+S.rank)}`,sub:t('shRankS')};
 }
 function wrapT(x,s,cx,y,maxW,lh,maxL){
   const L=[];let line='';
@@ -1392,6 +1413,7 @@ function titleClick(a,v){
   if(a==='invite'){openShare('inv');return true}
   if(a==='pshare'){openShare('prog');return true}
   if(a==='rkshare'){openShare('rank');return true}
+  if(a==='stshare'){openShare('step');return true}
   if(a==='shgo'){shareGo();return true}
   if(a==='shcopy'){const s=t('shTx')+'\n'+invUrl();try{navigator.clipboard.writeText(s).then(()=>{toast(t('copied'));haptic()},()=>toast(invUrl()))}catch(e){toast(invUrl())}return true}
   return false;

@@ -319,7 +319,14 @@ async function freq(req, env, u) {
   }
   const out = (await env.DB.prepare('SELECT COUNT(*) c FROM friends WHERE a=? AND st=0').bind(u.id).first()).c;
   if (out >= 30) return E('limit', 429);
-  await env.DB.prepare('INSERT INTO friends(a,b,st,ts) VALUES(?,?,0,?)').bind(u.id, t.id, now()).run();
+  // to one and the same person: at most 3 requests in 30 days (cancel + resend counts)
+  const pr = (await env.DB.prepare('SELECT COUNT(*) c FROM freqlog WHERE a=? AND b=? AND ts>?').bind(u.id, t.id, now() - 30 * 864e5).first()).c;
+  if (pr >= 3) return E('pairlim', 429);
+  await env.DB.batch([
+    env.DB.prepare('INSERT INTO friends(a,b,st,ts) VALUES(?,?,0,?)').bind(u.id, t.id, now()),
+    env.DB.prepare('INSERT INTO freqlog(a,b,ts) VALUES(?,?,?)').bind(u.id, t.id, now()),
+    env.DB.prepare('DELETE FROM freqlog WHERE ts<?').bind(now() - 31 * 864e5),
+  ]);
   if (t.n_on && t.n_fr) await notify(env, t, { title: tx(t, 'fr', { n: u.name || 'DARAJA' }), body: tx(t, 'frs'), tag: 'fr', url: '/?tab=top&seg=fr' });
   return J({ ok: 1, n: t.name });
 }
@@ -468,6 +475,7 @@ async function absorb(env, oldId, newId) {
     P('UPDATE bonus SET uid=? WHERE uid=?', newId, oldId),
     P('INSERT OR IGNORE INTO friends(a,b,st,ts) SELECT CASE WHEN a=?1 THEN ?2 ELSE a END, CASE WHEN b=?1 THEN ?2 ELSE b END, st, ts FROM friends WHERE (a=?1 OR b=?1) AND a<>?2 AND b<>?2', oldId, newId),
     P('DELETE FROM friends WHERE a=? OR b=?', oldId, oldId),
+    P('DELETE FROM freqlog WHERE a=? OR b=?', oldId, oldId),
     P('UPDATE OR IGNORE refs SET b=? WHERE b=? AND a<>?', newId, oldId, newId),
     P('UPDATE refs SET a=? WHERE a=? AND b<>?', newId, oldId, newId),
     P('DELETE FROM refs WHERE a=? OR b=? OR (a=? AND b=?)', oldId, oldId, newId, newId),

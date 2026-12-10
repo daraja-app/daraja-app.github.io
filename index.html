@@ -1370,7 +1370,7 @@ frWeek:['Друзья · неделя','Dostlar · həftə','Friends · week'],
 noFr:['Добавьте друга по коду — вместе легче дойти до конца.','Dostu kodla əlavə edin — birlikdə sona çatmaq asandır.','Add a friend by code. It is easier to go the distance together.'],
 streakN:['серия {n} дн.','seriya {n} gün','streak {n} d'],
 e_notfound:['Код не найден','Kod tapılmadı','Code not found'],e_self:['Это ваш код','Bu sizin kodunuzdur','That is your own code'],e_already:['Вы уже друзья','Siz artıq dostsunuz','You are already friends'],
-e_sent:['Заявка уже отправлена','Sorğu artıq göndərilib','Request already sent'],e_limit:['Слишком много заявок','Həddən çox sorğu','Too many requests'],e_net:['Нет связи с сервером','Serverlə əlaqə yoxdur','No connection to the server'],
+e_sent:['Заявка уже отправлена','Sorğu artıq göndərilib','Request already sent'],e_limit:['Слишком много заявок','Həddən çox sorğu','Too many requests'],e_pairlim:['Этому человеку можно отправить не больше 3 заявок за 30 дней','Bu şəxsə 30 gündə 3-dən çox sorğu göndərmək olmaz','You can send this person at most 3 requests in 30 days'],e_net:['Нет связи с сервером','Serverlə əlaqə yoxdur','No connection to the server'],
 reqSent:['Заявка отправлена','Sorğu göndərildi','Request sent'],nowFr:['Теперь вы друзья','İndi dostsunuz','You are friends now'],delFr:['Удалить из друзей','Dostlardan sil','Remove friend'],
 weekP:['Неделя','Həftə','Week'],fWk:['Очки за эту неделю','Bu həftənin xalları','Points this week'],fAll:['Очки за всё время','Bütün vaxtın xalları','All-time points'],
 ntf:['Уведомления','Bildirişlər','Notifications'],ntfOn:['Включить уведомления','Bildirişləri aç','Turn on notifications'],nAskT:['Не пропускайте свой день','Gününüzü buraxmayın','Don’t miss your day'],nAskS:['Напомним в 21:00, если задания не закрыты, и сообщим о заявках друзей. Выключить можно в профиле.','Tapşırıqlar bağlanmayıbsa 21:00-da xatırladacağıq və dost sorğuları barədə xəbər verəcəyik. Profildə söndürmək olar.','We will remind you at 21:00 if tasks are open and tell you about friend requests. You can turn it off in Profile.'],ntfFr:['Заявки в друзья','Dostluq sorğuları','Friend requests'],
@@ -1630,7 +1630,7 @@ function netClick(a,v,b){
   if(a==='fdel'){fAct(v,'del');return true}
   if(a==='fsheet'){fSheet(v);return true}
   if(a==='tpub'){pubSheet(v);return true}
-  if(a==='fradd'){b.disabled=true;api('/freq',{p:v}).then(j=>{haptic('medium');toast(t(j&&j.accepted?'frAcc2':'frSent'));b.textContent=t(j&&j.accepted?'frAcc2':'frSent');netLoad('fr',true)}).catch(e=>{if(e.code==='sent'||e.code==='already'){b.textContent=t(e.code==='sent'?'frSent':'frAcc2');return}b.disabled=false;toast(t('rkErr'))});return true}
+  if(a==='fradd'){b.disabled=true;api('/freq',{p:v}).then(j=>{haptic('medium');toast(t(j&&j.accepted?'frAcc2':'frSent'));b.textContent=t(j&&j.accepted?'frAcc2':'frSent');netLoad('fr',true)}).catch(e=>{if(e.code==='sent'||e.code==='already'){b.textContent=t(e.code==='sent'?'frSent':'frAcc2');return}if(e.code==='pairlim'){toast(t('e_pairlim'));return}b.disabled=false;toast(t('rkErr'))});return true}
   if(a==='nudge'){b.disabled=true;api('/nudge',{p:v}).then(j=>{toast(t(j&&j.dup?'ndDone':'ndOk'));haptic('medium');const x=NET.fr&&NET.fr.list.find(y=>y.p===v);if(x)x.nd=1;b.textContent=t('ndDone')}).catch(()=>{b.disabled=false;toast(t('rkErr'))});return true}
   if(a==='ntfask'){pushOn();return true}
   if(a==='ntfskip'){S.nSkip=1;save();render();return true}

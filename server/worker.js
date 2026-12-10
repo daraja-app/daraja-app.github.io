@@ -353,6 +353,38 @@ async function cron(env, at = now()) {
   }
 }
 
+// ---------- backup & recovery code ----------
+const rcNorm = c => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+async function backupPut(req, env, u) {
+  const b = await req.json().catch(() => ({}));
+  if (typeof b.data !== 'string' || b.data.length > 900000 || b.data[0] !== '{') return E('bad');
+  const t = now();
+  await env.DB.prepare('INSERT INTO backups(uid,data,ts) VALUES(?,?,?) ON CONFLICT(uid) DO UPDATE SET data=excluded.data,ts=excluded.ts').bind(u.id, b.data, t).run();
+  return J({ ok: 1, ts: t });
+}
+async function backupGet(env, u) {
+  const r = await env.DB.prepare('SELECT data,ts FROM backups WHERE uid=?').bind(u.id).first();
+  return J(r ? { data: r.data, ts: r.ts } : { data: null });
+}
+async function rcode(env, u) {
+  let c = '';
+  for (const x of rnd(16)) c += CODE_ABC[x % CODE_ABC.length];
+  c = c.match(/.{4}/g).join('-');
+  await env.DB.prepare('UPDATE users SET rc=? WHERE id=?').bind(await sha('rc:' + rcNorm(c)), u.id).run();
+  return J({ rc: c });
+}
+async function restore(req, env) {
+  const b = await req.json().catch(() => ({}));
+  const n = rcNorm(b.rc);
+  if (n.length !== 16) return E('rc', 404);
+  const u = await env.DB.prepare('SELECT id,code FROM users WHERE rc=?').bind(await sha('rc:' + n)).first();
+  if (!u) return E('rc', 404);
+  const key = b64u(rnd(32));
+  await env.DB.prepare('UPDATE users SET kh=?,seen=? WHERE id=?').bind(await sha(key), now(), u.id).run();
+  const r = await env.DB.prepare('SELECT data,ts FROM backups WHERE uid=?').bind(u.id).first();
+  return J({ id: u.id, key, code: u.code, data: r ? r.data : null, ts: r ? r.ts : 0 });
+}
+
 const isAdm = (env, u) => String(env.ADMINS || '').split(',').map(x => x.trim()).filter(Boolean).includes(u.code);
 async function stats(env) {
   const D = env.DB, t = now(), td = dk(t, 240), from = addD(td, -29);
@@ -384,6 +416,7 @@ export default {
       if (p === '/vapid') return J({ key: env.VAPID_JWK ? (await vapid(env)).pub : null });
       if (p.startsWith('/ph/')) return photo(p.slice(4), env);
       if (p === '/reg' && req.method === 'POST') return reg(req, env);
+      if (p === '/restore' && req.method === 'POST') return restore(req, env);
       const u = await auth(req, env);
       if (!u) return E('auth', 401);
       if (p === '/sync' && req.method === 'POST') return sync(req, env, u);
@@ -391,6 +424,8 @@ export default {
       if (p === '/friends') return friends(env, u);
       if (p === '/freq' && req.method === 'POST') return freq(req, env, u);
       if (p === '/fans' && req.method === 'POST') return fans(req, env, u);
+      if (p === '/backup') return req.method === 'POST' ? backupPut(req, env, u) : backupGet(env, u);
+      if (p === '/rcode' && req.method === 'POST') return rcode(env, u);
       if (p === '/stats') return isAdm(env, u) ? stats(env) : E('nf', 404);
       if (p === '/prefs' && req.method === 'POST') return prefs(req, env, u);
       return E('nf', 404);

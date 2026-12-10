@@ -196,6 +196,7 @@ button{cursor:pointer;-webkit-user-select:none;user-select:none}
 .invst{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
 .invst div{text-align:center;padding:10px 4px;border-radius:14px;background:var(--inBg);border:1px solid var(--bd)}
 .mday{margin-top:12px}.mday .pills{margin-top:6px}.mch.miss{background:var(--redBg);color:var(--red);border-color:var(--red)}.mch.miss::before{content:'✕ '}.btn[disabled]{opacity:.45}
+.invst.st4{grid-template-columns:repeat(4,1fr)}.stch{display:flex;align-items:flex-end;gap:3px;height:120px;padding:8px;border-radius:14px;background:var(--inBg);border:1px solid var(--bd)}.stch i{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}.stch span{width:100%;max-width:18px;border-radius:4px 4px 2px 2px;background:linear-gradient(180deg,#7FB2FF,#2F6BFF)}.stch em{font-style:normal;font-size:10px;line-height:12px;height:12px;color:var(--mut)}.stch small{font-size:9px;line-height:11px;height:11px;color:var(--mut);margin-top:3px;white-space:nowrap}
 .invst b{display:block;font-size:20px}.invst .pend b{color:var(--acc)}.invst .pend{border-style:dashed}.invst small{font-size:12px;color:var(--mut)}
 /* rating & friends */
 .tb{position:relative}
@@ -796,6 +797,7 @@ function vProfile(C){
   h+=S.gender==='m'?card(t('avatar'),'',`<div style="display:flex;gap:8px;flex-wrap:wrap"><label class="chip" style="display:inline-flex;align-items:center;cursor:pointer">${t('upPhoto')}<input id="ph" type="file" accept="image/*" hidden></label>${S.photo?`<button class="chip" data-a="delphoto">${t('delPhoto')}</button>`:''}</div>`)
    :card(t('avaF'),t('avaNote'),`<div class="avs">${AVA.slice(0,avMore?30:10).map((_,i)=>`<div><button class="${S.ava===i?'sel':''}" data-a="ava" data-v="${i}" aria-label="${L3(AVN[i])}">${avSvg(i)}</button><small>${L3(AVN[i])}</small></div>`).join('')}</div><button class="chip" style="margin-top:12px;margin-right:6px" data-a="avmore">${avMore?'▲ '+t('avLess'):'▼ '+t('avMore')}</button>${S.ava!=null?`<button class="chip" style="margin-top:12px" data-a="ava" data-v="-1">${t('noAva')}</button>`:''}`);
   h+=vNtf();
+  if(S.adm)h+=`<section class="card"><button class="btn ghost" style="margin:0" data-a="stats">📊 ${t('stT')}</button></section>`;
   h+=`<section class="card" style="padding:6px 16px">
   <div class="set" style="flex-wrap:wrap;padding:8px 0;border-top:0"><span>${t('thm')}</span><span class="pills">${['auto','light','dark'].map(k=>`<button class="chip ${(S.theme||'auto')===k?'sel':''}" data-a="theme" data-v="${k}">${t('th_'+k)}</button>`).join('')}</span></div>
   <div class="set" style="flex-wrap:wrap;padding:8px 0"><span>${t('sty')}</span><span class="pills">${['std','glass'].map(k=>`<button class="chip ${(S.style||'std')===k?'sel':''}" data-a="style" data-v="${k}">${t('sy_'+k)}</button>`).join('')}</span></div>
@@ -1103,7 +1105,7 @@ async function syncNow(){
   const full=!S.synced,d={},lo=addD(today(),-3);
   for(const k of Object.keys(S.days).sort())if(full||k>=lo)d[k]=rPts(k);
   const [dn,nd]=todayDone();
-  const p={n:S.name,r:S.rank,t:S.tier||0,g:S.gender,a:S.gender==='f'&&S.ava!=null?S.ava:null,l:S.lang,tz:-new Date().getTimezoneOffset(),s:S.streak,td:today(),dn,nd,pub:S.pub===0?0:1};
+  const p={n:S.name,r:S.rank,t:S.tier||0,g:S.gender,a:S.gender==='f'&&S.ava!=null?S.ava:null,l:S.lang,tz:-new Date().getTimezoneOffset(),s:S.streak,td:today(),dn,nd,pub:S.pub===0?0:1,src:tg?'tg':isSA()?'app':'web'};
   const phK=S.gender==='m'&&S.photo?S.photo.length+':'+S.photo.slice(-40):'';
   const body={p,d},sig=JSON.stringify(body)+'|'+phK+(full?'|F':'');
   if(sig===lastSent)return;
@@ -1114,6 +1116,7 @@ async function syncNow(){
   lastSent=sig;S.synced=1;S.phK=phK;delete S.rst;if(j.code)S.code=j.code;
   if(j.inv){S.inv=j.inv;if((S.bonus||0)!==j.inv.bonus){S.bonus=j.inv.bonus;save();if(S.onboarded&&$('#sheetW').hidden)render()}}
   if(j.req!==NET.req){NET.req=j.req||0;updBadge()}
+  if((S.adm||0)!==(j.adm||0)){S.adm=j.adm||0;save();if(tab==='profile'&&$('#sheetW').hidden)render()}
   save();
 }
 function syncSoon(){clearTimeout(syncT);syncT=setTimeout(()=>syncNow().catch(()=>{}),1500)}
@@ -1240,7 +1243,23 @@ function vNtf(){
   }
   return card(t('ntf'),'',b)+card(t('tabT'),'',`<div class="set" style="border-top:0"><span style="flex:1">${t('pubT')}</span>${swB(S.pub!==0,'pub')}</div><p class="mut sm" style="margin:4px 0 0">${t('pubN')}</p>`);
 }
+async function openStats(){
+  sheet(`<h2 class="h2" style="font-size:22px;text-align:center">${t('stT')}</h2><div id="stb"><p class="mut" style="text-align:center">${t('rkLoad')}</p></div><button class="btn ghost" data-a="close">${t('cancel')}</button>`);
+  let j;try{j=await api('/stats')}catch(e){const b=$('#stb');if(b)b.innerHTML=`<p class="mut" style="text-align:center">${t('rkErr')}</p>`;return}
+  const b=$('#stb');if(!b)return;
+  const box=(v,l,c)=>`<div class="${c||''}"><b>${typeof v==='number'&&v%1?String(v).replace('.',S.lang==='en'?'.':','):fmt(v)}</b><small>${l}</small></div>`;
+  const mx=Math.max(1,...j.series.map(x=>x[1])),last=j.series.slice(-30);
+  const SRC={app:t('stApp'),web:t('stWeb'),tg:'Telegram','?':t('stOld')};
+  b.innerHTML=`<p class="mut sm" style="margin:12px 0 0">${t('stAll')}</p><div class="invst">${box(j.total,t('stTot'))}${box(j.new1,t('stNew1'))}${box(j.new7,t('stNew7'))}</div>
+  <p class="mut sm" style="margin:16px 0 0">${t('stActH')}</p><div class="invst st4">${box(j.a1,t('stA1'),'pend')}${box(j.a3,t('stA3'))}${box(j.a7,t('stA7'))}${box(j.a30,t('stA30'))}</div>
+  <div class="invst">${box(j.avg7,t('stAvg7'))}${box(j.avg30,t('stAvg30'))}${box(j.open1,t('stOpen'))}</div>
+  <p class="mut sm" style="margin:16px 0 6px">${t('stDau')}</p><div class="stch">${last.map((x,i)=>`<i title="${x[0]}: ${x[1]}"><em>${i===last.length-1||x[1]===mx&&last.findIndex(y=>y[1]===mx)===i?x[1]:''}</em><span style="height:calc((100% - 26px) * ${Math.max(.02,x[1]/mx).toFixed(3)})"></span><small>${(last.length-1-i)%5===0?+x[0].slice(8):''}</small></i>`).join('')}</div>
+  <p class="mut sm" style="margin:16px 0 0">${t('stMore')}</p><div class="invst">${box(j.push,t('stPush'))}${box(j.fr,t('stFr'))}${box(j.invAct+'/'+j.inv,t('stInv'))}</div>
+  <p class="mut sm" style="margin:10px 0 0">${Object.entries(j.src).map(([k,v])=>`${SRC[k]||k}: <b>${v}</b>`).join(' · ')}</p>
+  <p class="mut" style="font-size:12px;margin:12px 0 0">${t('stNote')}</p>`;
+}
 function netClick(a,v,b){
+  if(a==='stats'){openStats();return true}
   if(a==='rseg'){topSeg=v;render();netLoad(v);return true}
   if(a==='rretry'){NET.err[topSeg]=0;render();netLoad(topSeg,true);return true}
   if(a==='fcopy'){const c=S.code||'';try{navigator.clipboard.writeText(c).then(()=>toast(t('copied')),()=>toast(c))}catch(e){toast(c)}return true}
@@ -1282,7 +1301,7 @@ shInvS:['Намаз, Коран, тело и рост — каждый день'
 shSt:['дней подряд','gün ardıcıl','day streak'],shLv:['уровень','səviyyə','level'],shPts:['очков','xal','points'],
 shJoin:['Присоединяйся по моему коду {c}','Kodumla qoşul: {c}','Join with my code {c}'],
 shTx:['Я прокачиваю дисциплину в DARAJA: намаз, Коран, тело и рост каждый день. Присоединяйся по моей ссылке — будем соревноваться!','DARAJA-da nizamımı inkişaf etdirirəm: namaz, Quran, bədən və inkişaf hər gün. Linkimlə qoşul — yarışaq!','I am building discipline in DARAJA: prayer, Quran, body and growth every day. Join with my link and let’s compete!'],
-stepUp:['Новая ступень','Yeni pillə','New step'],nextStep:['Следующая ступень','Növbəti pillə','Next step'],step:['Ступень','Pillə','Step'],nowAt:['Сейчас','İndi','Now'],autoStep:['Ступень откроется сама, когда все требования выполнены.','Bütün tələblər yerinə yetiriləndə pillə özü açılacaq.','The step unlocks by itself once every requirement is met.'],copyLink:['Скопировать ссылку','Linki kopyala','Copy link'],shPost:['Пост','Post','Post'],shStory:['Сторис','Stories','Story'],shStL:['Ссылка — в стикере','Link stikerdədir','Link in the sticker'],shStT:['Ссылка скопирована — добавьте стикер «Ссылка» в сторис','Link kopyalandı — hekayəyə «Link» stikeri əlavə edin','Link copied — add a “Link” sticker to your story'],shMore:['Поделиться прогрессом','İrəliləyişi paylaş','Share progress'],
+stepUp:['Новая ступень','Yeni pillə','New step'],nextStep:['Следующая ступень','Növbəti pillə','Next step'],step:['Ступень','Pillə','Step'],nowAt:['Сейчас','İndi','Now'],autoStep:['Ступень откроется сама, когда все требования выполнены.','Bütün tələblər yerinə yetiriləndə pillə özü açılacaq.','The step unlocks by itself once every requirement is met.'],copyLink:['Скопировать ссылку','Linki kopyala','Copy link'],stT:['Статистика приложения','Tətbiq statistikası','App statistics'],stAll:['Участники','İştirakçılar','Members'],stTot:['всего','cəmi','total'],stNew1:['новых за 24 ч','24 saatda yeni','new in 24h'],stNew7:['новых за 7 дн.','7 gündə yeni','new in 7 days'],stActH:['Активные (отметили хотя бы одно дело)','Aktiv (ən azı bir iş qeyd edən)','Active (marked at least one task)'],stA1:['сегодня','bu gün','today'],stA3:['за 3 дня','3 gündə','3 days'],stA7:['за 7 дней','7 gündə','7 days'],stA30:['за 30 дней','30 gündə','30 days'],stAvg7:['в среднем в день (7 дн.)','gündə orta (7 gün)','avg per day (7d)'],stAvg30:['в среднем в день (30 дн.)','gündə orta (30 gün)','avg per day (30d)'],stOpen:['открыли за сутки','gün ərzində açıb','opened today'],stDau:['Активных по дням','Günlər üzrə aktivlər','Active per day'],stMore:['Ещё','Daha','More'],stPush:['с уведомлениями','bildirişli','with push'],stFr:['пар друзей','dost cütü','friend pairs'],stInv:['приглашений засчитано','dəvət sayılıb','invites counted'],stApp:['На экране «Домой»','Ana ekranda','Home Screen'],stWeb:['Браузер','Brauzer','Browser'],stOld:['ещё не обновились','hələ yenilənməyib','not updated yet'],stNote:['Видно только вам. Дни считаются по времени Баку.','Yalnız sizə görünür. Günlər Bakı vaxtı ilə sayılır.','Only you can see this. Days use Baku time.'],shPost:['Пост','Post','Post'],shStory:['Сторис','Stories','Story'],shStL:['Ссылка — в стикере','Link stikerdədir','Link in the sticker'],shStT:['Ссылка скопирована — добавьте стикер «Ссылка» в сторис','Link kopyalandı — hekayəyə «Link» stikeri əlavə edin','Link copied — add a “Link” sticker to your story'],shMore:['Поделиться прогрессом','İrəliləyişi paylaş','Share progress'],
 invT:['Пригласите друзей','Dostları dəvət edin','Invite friends'],
 invS:['+{p} очков за каждого друга, когда он продержится 3 дня. Друг получит +{w}. Вы сразу станете друзьями.','Hər dost 3 gün davam etdikdə +{p} xal. Dost +{w} alacaq. Dərhal dost olacaqsınız.','+{p} points for each friend once they keep going for 3 days. Your friend gets +{w}. You become friends right away.'],
 mTitle:['Вас не было {n} дн.','{n} gün yox idiniz','You were away {n} days'],mSub:['как было с намазами?','namazlar necə idi?','how were your prayers?'],mNone:['Ни одного не пропустил(а)','Heç birini buraxmamışam','I missed none'],mOne:['Пропустил(а) один намаз','Bir namaz buraxmışam','I missed one prayer'],mSome:['Пропускал(а) несколько','Bir neçəsini buraxmışam','I missed several'],mOneT:['Какой намаз пропущен?','Hansı namaz buraxılıb?','Which prayer did you miss?'],mSomeT:['Отметьте пропущенные','Buraxılanları qeyd edin','Tap the missed ones'],mTap:['Остальные засчитаются как прочитанные. Пропущенные уйдут в каза.','Qalanları qılınmış sayılacaq. Buraxılanlar qəzaya düşəcək.','The rest count as prayed. Missed ones go to qada.'],mBack:['Назад','Geri','Back'],yDay:['Отчёт за день','Günün hesabatı','Day report'],yLeft:['осталось','qalıb','left'],invN:['приглашено','dəvət edilib','invited'],invGot:['получено','alınıb','earned'],invPend:['ожидают','gözləyir','pending'],invPendN:['Ещё не продержались 3 дня: {k}. Поддержите их — и очки ваши.','Hələ 3 gün davam etməyənlər: {k}. Onlara dəstək olun — xallar sizindir.','Not at 3 days yet: {k}. Support them and the points are yours.'],invA:['держатся','davam edir','active'],invBtn:['Пригласить друга','Dostu dəvət et','Invite a friend'],

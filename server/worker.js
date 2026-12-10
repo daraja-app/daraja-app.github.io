@@ -197,9 +197,9 @@ async function sync(req, env, u) {
   const tz = Math.max(-720, Math.min(840, parseInt(p.tz) || 0));
   const g = p.g === 'f' ? 'f' : 'm';
   const ava = g === 'f' && Number.isInteger(p.a) && p.a >= 0 && p.a < 30 ? p.a : null;
-  st.push(env.DB.prepare('UPDATE users SET tier=?,name=?,rank=?,gender=?,ava=?,lang=?,tz=?,streak=?,tday=?,tdone=?,tneed=?,pub=?,seen=? WHERE id=?')
+  st.push(env.DB.prepare('UPDATE users SET tier=?,name=?,rank=?,gender=?,ava=?,lang=?,tz=?,streak=?,tday=?,tdone=?,tneed=?,pub=?,seen=?,src=? WHERE id=?')
     .bind(Math.max(0, Math.min(2, parseInt(p.t) || 0)), clean(p.n, 24), Math.max(0, Math.min(5, parseInt(p.r) || 0)), g, ava, ['az', 'ru', 'en'].includes(p.l) ? p.l : 'az', tz,
-      Math.max(0, Math.min(5000, parseInt(p.s) || 0)), okDay(p.td) ? p.td : null, Math.max(0, Math.min(60, parseInt(p.dn) || 0)), Math.max(0, Math.min(60, parseInt(p.nd) || 0)), p.pub === 0 ? 0 : 1, now(), u.id));
+      Math.max(0, Math.min(5000, parseInt(p.s) || 0)), okDay(p.td) ? p.td : null, Math.max(0, Math.min(60, parseInt(p.dn) || 0)), Math.max(0, Math.min(60, parseInt(p.nd) || 0)), p.pub === 0 ? 0 : 1, now(), ['tg', 'app', 'web'].includes(p.src) ? p.src : null, u.id));
   // photo (men only): small JPEG data URL, or null to delete
   if (p.ph !== undefined) {
     if (g === 'm' && typeof p.ph === 'string' && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p.ph) && p.ph.length < 40000) {
@@ -226,7 +226,7 @@ async function sync(req, env, u) {
   await env.DB.batch(st);
   await refCheck(env, u);
   const me = await env.DB.prepare('SELECT code,total,phv FROM users WHERE id=?').bind(u.id).first();
-  return J({ code: me.code, all: me.total, week: await weekScore(env, u.id), req: await pendingIn(env, u.id), ph: me.phv, inv: await invStats(env, u.id) });
+  return J({ code: me.code, all: me.total, week: await weekScore(env, u.id), req: await pendingIn(env, u.id), ph: me.phv, inv: await invStats(env, u.id), adm: isAdm(env, me) ? 1 : 0 });
 }
 
 async function top(url, env, u) {
@@ -353,6 +353,28 @@ async function cron(env, at = now()) {
   }
 }
 
+const isAdm = (env, u) => String(env.ADMINS || '').split(',').map(x => x.trim()).filter(Boolean).includes(u.code);
+async function stats(env) {
+  const D = env.DB, t = now(), td = dk(t, 240), from = addD(td, -29);
+  const one = async (q, ...a) => (await D.prepare(q).bind(...a).first()).c;
+  const act = d => one('SELECT COUNT(DISTINCT uid) c FROM days WHERE pts>0 AND day>=? AND day<=?', d, td);
+  const first = (await D.prepare('SELECT MIN(created) m FROM users').first()).m || t;
+  const dau = (await D.prepare('SELECT day,COUNT(DISTINCT uid) c FROM days WHERE pts>0 AND day>=? AND day<=? GROUP BY day').bind(from, td).all()).results;
+  const map = Object.fromEntries(dau.map(r => [r.day, r.c])), f0 = dk(first, 240), series = [];
+  for (let i = 29; i >= 0; i--) { const d = addD(td, -i); if (d >= f0) series.push([d, map[d] || 0]) }
+  const avg = n => { const s = series.slice(-n); return s.length ? Math.round(s.reduce((a, x) => a + x[1], 0) / s.length * 10) / 10 : 0 };
+  const src = (await D.prepare("SELECT COALESCE(src,'?') k,COUNT(*) c FROM users GROUP BY k").all()).results;
+  return J({
+    today: td, total: await one('SELECT COUNT(*) c FROM users'),
+    new1: await one('SELECT COUNT(*) c FROM users WHERE created>=?', t - 864e5), new7: await one('SELECT COUNT(*) c FROM users WHERE created>=?', t - 7 * 864e5),
+    open1: await one('SELECT COUNT(*) c FROM users WHERE seen>=?', t - 864e5), open7: await one('SELECT COUNT(*) c FROM users WHERE seen>=?', t - 7 * 864e5),
+    a1: await act(td), a3: await act(addD(td, -2)), a7: await act(addD(td, -6)), a30: await act(from),
+    avg7: avg(7), avg30: avg(30), series, src: Object.fromEntries(src.map(r => [r.k, r.c])),
+    push: await one('SELECT COUNT(DISTINCT uid) c FROM subs'), inv: await one('SELECT COUNT(*) c FROM refs'), invAct: await one('SELECT COUNT(*) c FROM refs WHERE act=1'),
+    fr: await one('SELECT COUNT(*) c FROM friends WHERE st=1'),
+  });
+}
+
 export default {
   async fetch(req, env) {
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: H });
@@ -369,6 +391,7 @@ export default {
       if (p === '/friends') return friends(env, u);
       if (p === '/freq' && req.method === 'POST') return freq(req, env, u);
       if (p === '/fans' && req.method === 'POST') return fans(req, env, u);
+      if (p === '/stats') return isAdm(env, u) ? stats(env) : E('nf', 404);
       if (p === '/prefs' && req.method === 'POST') return prefs(req, env, u);
       return E('nf', 404);
     } catch (e) { return J({ error: 'server', m: String(e && e.message || e) }, 500) }

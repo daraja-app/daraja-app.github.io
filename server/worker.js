@@ -58,7 +58,7 @@ async function newCode(env) {
 }
 
 const phOk = u => (u.phv && u.phok === u.phv ? u.phv : 0); // a photo is shown to others only after an admin approved it
-const pub = u => ({ p: u.pid, n: u.name, r: u.rank, t: u.tier || 0, g: u.gender, a: u.ava, ph: phOk(u), mc: u.mc || 0 });
+const pub = u => ({ p: u.pid, n: u.name, r: u.rank, t: u.tier || 0, g: u.gender, a: u.ava, ph: phOk(u), mc: u.mc || 0, xp: u.xp || 0 });
 const mlClean = v => typeof v === 'string' && /^[a-z0-9_:,]{0,400}$/.test(v) ? v : '';
 
 async function weekScore(env, uid, w = weekRange()) {
@@ -242,6 +242,7 @@ async function sync(req, env, u) {
     }
   }
   if (p.mc !== undefined) st.push(env.DB.prepare('UPDATE users SET mc=?,ml=? WHERE id=?').bind(Math.max(0, Math.min(999, parseInt(p.mc) || 0)), mlClean(p.ml), u.id));
+  if (p.xp !== undefined) st.push(env.DB.prepare('UPDATE users SET xp=? WHERE id=?').bind(Math.max(0, Math.min(1e7, parseInt(p.xp) || 0)), u.id));
   if (g === 'f' && u.phv) { st.push(env.DB.prepare('DELETE FROM photos WHERE uid=?').bind(u.id)); st.push(env.DB.prepare('UPDATE users SET phv=0 WHERE id=?').bind(u.id)) }
   // daily points: capped; after the first sync only recent days are accepted
   const loc = dk(now(), tz), lo = addD(loc, -3), hi = addD(loc, 1);
@@ -291,7 +292,7 @@ async function friends(env, u) {
   const w = weekRange();
   const reqs = (await env.DB.prepare('SELECT u.pid,u.name,u.rank,u.tier,u.gender,u.ava,u.phv,u.phok FROM friends f JOIN users u ON u.id=f.a WHERE f.b=? AND f.st=0 ORDER BY f.ts DESC LIMIT 50').bind(u.id).all()).results.map(pub);
   const sent = (await env.DB.prepare('SELECT u.pid,u.name,u.rank,u.tier,u.gender,u.ava,u.phv,u.phok FROM friends f JOIN users u ON u.id=f.b WHERE f.a=? AND f.st=0 ORDER BY f.ts DESC LIMIT 50').bind(u.id).all()).results.map(pub);
-  const fl = (await env.DB.prepare(`SELECT u.id,u.pid,u.name,u.rank,u.tier,u.gender,u.ava,u.phv,u.phok,u.streak,u.total,u.mc,u.ml,u.l_nd,
+  const fl = (await env.DB.prepare(`SELECT u.id,u.pid,u.name,u.rank,u.tier,u.gender,u.ava,u.phv,u.phok,u.streak,u.total,u.mc,u.ml,u.l_nd,u.xp,
      (SELECT COALESCE(SUM(pts),0) FROM days d WHERE d.uid=u.id AND d.day>=? AND d.day<=?) s
      FROM users u WHERE u.id IN (SELECT b FROM friends WHERE a=? AND st=1 UNION SELECT a FROM friends WHERE b=? AND st=1 UNION SELECT ?)`).bind(w[0], w[1], u.id, u.id, u.id).all()).results
     .map(x => ({ ...pub(x), s: x.s, all: x.total, st: x.streak, ml: x.ml || '', me: x.id === u.id ? 1 : 0, nd: x.id !== u.id && (x.l_nd || '').startsWith(u.pid + '|' + dk(now(), u.tz)) ? 1 : 0 }))
@@ -569,6 +570,11 @@ async function phRep(req, env, u) {
   const b = await req.json().catch(() => ({}));
   const t = await env.DB.prepare('SELECT id,phv,phok,phrep,name,code FROM users WHERE pid=?').bind(String(b.p || '').slice(0, 40)).first();
   if (!t || !t.phv || t.id === u.id) return J({ ok: 1 });
+  // one person: at most 5 reports a day, and a repeat report on the same photo is ignored
+  const d = dk(now(), u.tz), [ld, ln, lp] = String(u.l_rep || '').split(':');
+  const n = ld === d ? +ln || 0 : 0;
+  if (n >= 5 || (ld === d && (lp || '').split(',').includes(t.id.slice(0, 8)))) return J({ ok: 1 });
+  await env.DB.prepare('UPDATE users SET l_rep=? WHERE id=?').bind(d + ':' + (n + 1) + ':' + (ld === d && lp ? lp + ',' : '') + t.id.slice(0, 8), u.id).run();
   // a report hides the photo again until an admin re-checks it
   await env.DB.prepare('UPDATE users SET phok=0,phrep=COALESCE(phrep,0)+1 WHERE id=?').bind(t.id).run();
   await admPush(env, u, a => ({ title: tx(a, 'phr', { n: t.name || t.code }), body: '', tag: 'ph', url: '/?ph=adm' }));

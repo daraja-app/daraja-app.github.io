@@ -1383,7 +1383,7 @@ ntfIos:['На iPhone уведомления работают, когда DARAJA 
 ntfTg:['В Telegram уведомления не приходят. Добавьте DARAJA на экран «Домой» из Safari и включите их там.','Telegram-da bildirişlər gəlmir. DARAJA-nı Safari-dən «Əsas ekran»a əlavə edin və orada açın.','Notifications do not work inside Telegram. Add DARAJA to the Home Screen from Safari and turn them on there.'],
 ntfNo:['Этот браузер не поддерживает уведомления','Bu brauzer bildirişləri dəstəkləmir','This browser does not support notifications'],
 pubT:['Показывать меня в мировом рейтинге','Məni dünya reytinqində göstər','Show me in the world ranking'],
-pubN:['В рейтинге видны имя, ранг и аватар. Друзья видят вас всегда. «Эта неделя» — только очки за задания дня (кроме своих заданий, не больше 450 в день); «За всё время» — плюс очки за приглашения.','Reytinqdə ad, rütbə və avatar görünür. Dostlar sizi həmişə görür. Günün tapşırıqlarının xalları sayılır (öz tapşırıqlarınız istisna), gündə 450-dən çox deyil.','The ranking shows your name, rank and avatar. Friends always see you. Points from daily tasks count, except your own custom tasks, up to 450 a day.']
+pubN:['В рейтинге видны имя, ранг, уровень, серия, аватар и медали — любой может открыть ваш профиль. Друзья видят вас всегда. «Эта неделя» — только очки за задания дня (кроме своих заданий, не больше 450 в день); «За всё время» — плюс очки за приглашения.','Reytinqdə ad, rütbə, səviyyə, seriya, avatar və medallar görünür — hər kəs profilinizi aça bilər. Dostlar sizi həmişə görür. Günün tapşırıqlarının xalları sayılır (öz tapşırıqlarınız istisna), gündə 450-dən çox deyil.','The ranking shows your name, rank, level, streak, avatar and medals, and anyone can open your profile. Friends always see you. Points from daily tasks count, except your own custom tasks, up to 450 a day.']
 });
 let topSeg='week',frCode='',prT=null,syncT=null,lastSent='',accP=null;
 const NET={week:null,all:null,fr:null,err:{},at:{},req:0};
@@ -1417,6 +1417,7 @@ function rPts(d){
   const m=day.mult||1;let p=0;
   for(const it of catalogue()){if(it.custom)continue;const r=rawPts(it,day.done[it.id]);if(r>0)p+=Math.round(r*m)}
   if(day.done.fast){const fi=fastInfo(d);if(fi.p>0)p+=Math.round(fi.p*m)}
+  if(day.zb)p+=Math.round(3*Object.keys(day.zb).length*m);
   return p+(day.pen||0);
 }
 function todayDone(){
@@ -1430,7 +1431,7 @@ async function syncNow(){
   const full=!S.synced,d={},lo=addD(today(),-3);
   for(const k of Object.keys(S.days).sort())if(full||k>=lo)d[k]=rPts(k);
   const [dn,nd]=todayDone();
-  const p={n:S.name,r:S.rank,t:S.tier||0,g:S.gender,a:S.gender==='f'&&S.ava!=null?S.ava:null,l:S.lang,tz:-new Date().getTimezoneOffset(),s:S.streak,td:today(),dn,nd,pub:S.pub===0?0:1,src:tg?'tg':isSA()?'app':'web',mc:(S.ach||[]).length,ml:S.mdPub===0?'':medML()};
+  const p={n:S.name,r:S.rank,t:S.tier||0,g:S.gender,a:S.gender==='f'&&S.ava!=null?S.ava:null,l:S.lang,tz:-new Date().getTimezoneOffset(),s:S.streak,td:today(),dn,nd,pub:S.pub===0?0:1,src:tg?'tg':isSA()?'app':'web',mc:(S.ach||[]).length,ml:S.mdPub===0?'':medML(),xp:calc().xp};
   const phK=S.gender==='m'&&S.photo?S.photo.length+':'+S.photo.slice(-40):'';
   const body={p,d},sig=JSON.stringify(body)+'|'+phK+(full?'|F':'');
   if(sig===lastSent)return;
@@ -1525,7 +1526,7 @@ function fSheet(p){
   sheet(profHtml({...x,fr:1}));
 }
 function profHtml(x){
-  const R=RANKS[x.r]||RANKS[0],all=x.all||0,lv=lvlOf(all),a=lvNeed(lv),b=lvNeed(lv+1),pr=Math.max(0,Math.min(1,(all-a)/(b-a))),C=2*Math.PI*46;
+  const R=RANKS[x.r]||RANKS[0],all=x.all||0,xp=x.xp||all,lv=lvlOf(xp),a=lvNeed(lv),b=lvNeed(lv+1),pr=Math.max(0,Math.min(1,(xp-a)/(b-a))),C=2*Math.PI*46;
   const ring=`<span class="frk" style="width:92px;height:92px"><svg width="92" height="92" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="rgba(127,150,200,.25)" stroke-width="5"/><circle cx="50" cy="50" r="46" fill="none" stroke="${R.c}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pr)}"/></svg><span class="av" style="width:70px;height:70px;font-size:28px">${avFor(x)}</span><span class="rb" style="background:${R.c}">${R.l}</span><span class="lb2">${lv}</span></span>`;
   const ML=(x.ml||'').split(',').filter(Boolean).map(q=>q.split(':')).filter(q=>MED.some(m=>m.id===q[0]));
   let md='';
@@ -2133,7 +2134,7 @@ function checkMed(){
   if(th){const R={},W={};
     for(const k in S.days){const h=hij(k);if(!h)continue;if(h.m===9)R[h.y]=R[h.y]||k;if(h.m===10&&h.d>1&&S.days[k].done.fast)W[h.y]=(W[h.y]||0)+1}
     for(const y in R){const Y=+y;if(has('m_ram',Y)||!(th.y>Y||(th.y===Y&&th.m>9)))continue;const L=ramadanDays(Y,R[y]);
-      if(L.length>=29&&L.every(k=>{const dy=S.days[k];return dy&&(dy.done.fast||dy.fastEx||dy.hayd)}))add('m_ram',L[L.length-1],Y)}
+      if(L.length>=29&&L.every(k=>{const dy=S.days[k];return dy&&(dy.done.fast||dy.done.fastEx||dy.hayd)}))add('m_ram',L[L.length-1],Y)}
     for(const y in W)if(W[y]>=6&&!has('m_shaw',+y))add('m_shaw',null,+y);
   }
   if(!got.length)return;
@@ -2149,7 +2150,7 @@ function vLantern(d){
   const svg=`<svg width="58" height="76" viewBox="0 0 70 90" aria-hidden="true">${st?`<circle cx="35" cy="48" r="${18+fl*10}" fill="#FFB547" opacity="${.12+fl*.16}"/>`:''}<path d="M35 2v8M24 10h22l6 12H18zM18 22h34l-5 50H23zM23 72h24l-3 10H26z" fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round"/>${pat}${st?`<path d="M35 ${54-fl*20}c7 8 8 14 4 20c-2 3-6 3-8 0c-4-6-3-12 4-20z" fill="#FFB547" transform="translate(0 ${fl*0})"/><path d="M35 ${62-fl*10}c3 4 3 7 1 9c-1 1-2 1-3 0c-2-2-1-5 2-9z" fill="#FFF1C2"/>`:''}</svg>`;
   const mo=addD(d,-((pd(d).getDay()+6)%7)),WD=S.lang==='az'?AZWS:null;
   const days=Array.from({length:7},(_,i)=>{const x=addD(mo,i),dy=S.days[x];let cls='',ic='';
-    if(x<d){if(dy&&dy.ok){cls='ok';ic='✓'}else if(dy&&dy.frozen){cls='fz';ic='❄'}else ic='·'}
+    if(x<d){if(dy&&dy.ok){cls='ok';ic='✓'}else if(dy&&dy.frozen){cls='fz';ic='❄'}else if(x>=(S.created||x))ic='·'}
     else if(x===d){cls='td'+(dy&&dy.ok?' ok':'');ic=dy&&dy.ok?'✓':''}
     const lb=WD?WD[pd(x).getDay()]:pd(x).toLocaleDateString(S.lang,{weekday:'short'}).slice(0,2);
     return `<span class="${cls}">${esc(lb)}<b>${ic}</b></span>`}).join('');
@@ -2186,8 +2187,8 @@ hi1:['Отмечайте дела в «Задании дня» — так рас
 hi2:['Выполните всё задание за день — серия растёт, очки умножаются.','Tapşırığı gün ərzində tam et — seriya artır, xallar çoxalır.','Complete the whole quest in a day — the streak grows and points multiply.'],
 hi3:['Не успели отметить — завтра приложение само спросит о вчерашних намазах.','Qeyd etməyə çatmadın — sabah tətbiq dünənki namazları özü soruşacaq.','Did not mark in time — tomorrow the app will ask about yesterday’s prayers.'],
 hiOk:['Понятно','Aydındır','Got it'],
-local:['Прогресс хранится на этом телефоне. Если удалить приложение или очистить данные Safari, он пропадёт.','İrəliləyiş bu telefonda saxlanılır. Tətbiqi silsən və ya Safari məlumatlarını təmizləsən, itəcək.','Progress is stored on this phone. Deleting the app or clearing Safari data erases it.'],
-pubN:['В рейтинге видны имя, ранг и аватар. Друзья видят вас всегда. «Эта неделя» — только очки за задания дня (кроме своих заданий, не больше 450 в день); «За всё время» — плюс очки за приглашения.','Reytinqdə ad, rütbə və avatar görünür. Dostlar sizi həmişə görür. «Bu həftə» — yalnız günün tapşırıqlarının xalları (öz tapşırıqlarınız istisna, gündə 450-dən çox deyil); «Bütün vaxt» — üstəgəl dəvət xalları.','The ranking shows your name, rank and avatar. Friends always see you. “This week” counts only daily-quest points (not your custom tasks, up to 450 a day); “All time” adds invite points.'],
+local:['Прогресс хранится на телефоне, а его копия — на сервере DARAJA. Чтобы вернуть его на новом телефоне, войдите через Google или сохраните код восстановления.','İrəliləyiş telefonda saxlanılır, surəti isə DARAJA serverində. Yeni telefonda qaytarmaq üçün Google ilə daxil olun və ya bərpa kodunu saxlayın.','Progress is stored on this phone, with a copy on the DARAJA server. To get it back on a new phone, sign in with Google or keep your recovery code.'],
+pubN:['В рейтинге видны имя, ранг, уровень, серия, аватар и медали — любой может открыть ваш профиль. Друзья видят вас всегда. «Эта неделя» — только очки за задания дня (кроме своих заданий, не больше 450 в день); «За всё время» — плюс очки за приглашения.','Reytinqdə ad, rütbə, səviyyə, seriya, avatar və medallar görünür — hər kəs profilinizi aça bilər. Dostlar sizi həmişə görür. «Bu həftə» — yalnız günün tapşırıqlarının xalları (öz tapşırıqlarınız istisna, gündə 450-dən çox deyil); «Bütün vaxt» — üstəgəl dəvət xalları.','The ranking shows your name, rank, level, streak, avatar and medals, and anyone can open your profile. Friends always see you. “This week” counts only daily-quest points (not your custom tasks, up to 450 a day); “All time” adds invite points.'],
 });
 const FAQ=[
 [['Как получать очки?','Xalları necə qazanmaq olar?','How do I earn points?'],
@@ -2211,7 +2212,7 @@ const FAQ=[
 [['Я не совершаю намаз — подойдёт ли приложение?','Namaz qılmıram — tətbiq mənə uyğundur?','I don’t pray — is the app for me?'],
  ['Да. Выберите в Профиле «Нет, не совершаю»: намазы не будут отмечаться и штрафов не будет. Когда будете готовы, начните с одного намаза в день.','Bəli. Profildə «Xeyr, qılmıram» seç: namazlar qeyd olunmayacaq və cərimə olmayacaq. Hazır olanda gündə bir namazla başla.','Yes. Choose “No, I don’t pray” in Profile: prayers are not tracked and there are no penalties. When you are ready, start with one prayer a day.']],
 [['Где хранятся мои данные?','Məlumatlarım harada saxlanılır?','Where is my data stored?'],
- ['Прогресс хранится на этом телефоне. Для рейтинга на сервер уходят только имя, ранг, аватар и очки по дням. Если удалить приложение с экрана «Домой» или очистить данные Safari, прогресс пропадёт.','İrəliləyiş bu telefonda saxlanılır. Reytinq üçün serverə yalnız ad, rütbə, avatar və günlük xallar gedir. Tətbiqi ana ekrandan silsən və ya Safari məlumatlarını təmizləsən, irəliləyiş itəcək.','Progress is stored on this phone. For the ranking, only your name, rank, avatar and daily points go to the server. If you delete the app from the Home Screen or clear Safari data, progress is lost.']],
+ ['Прогресс хранится на телефоне, а резервная копия — на сервере DARAJA (Cloudflare), чтобы его можно было вернуть по коду или через Google. В рейтинге всем видны имя, ранг, уровень, серия, очки и количество медалей; какие именно медали — только если вы их не скрыли в «Медалях». Убрать себя из мирового рейтинга можно в Профиле. Данные не продаются и не передаются третьим лицам.','İrəliləyiş telefonda, ehtiyat nüsxəsi isə DARAJA serverində (Cloudflare) saxlanılır ki, kodla və ya Google ilə qaytarmaq mümkün olsun. Reytinqdə hamı adınızı, rütbənizi, səviyyənizi, seriyanızı, xallarınızı və medal sayınızı görür; hansı medallar olduğunu isə yalnız «Medallar»da gizlətməmisinizsə. Dünya reytinqindən Profildə çıxa bilərsiniz. Məlumatlar satılmır və üçüncü tərəflərə verilmir.','Progress is stored on your phone, with a backup on the DARAJA server (Cloudflare) so you can restore it with a code or Google. Everyone in the ranking sees your name, rank, level, streak, points and number of medals; which medals, only if you have not hidden them under Medals. You can leave the world ranking in Profile. Your data is not sold or shared with third parties.']],
 ];
 const faqList=()=>`<div class="faq">${FAQ.map(([q,a])=>`<details><summary>${L3(q)}</summary><p>${L3(a)}</p></details>`).join('')}</div>`;
 function vIntro(){

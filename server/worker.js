@@ -332,6 +332,7 @@ async function photo(pid, env) {
 // ---------- cron: reminders every 5 minutes ----------
 const mins = s => { const [h, m] = s.split(':'); return +h * 60 + +m };
 async function cron(env, at = now()) {
+  { const d = new Date(at); if (d.getUTCHours() === 2 && d.getUTCMinutes() < 5) await sweepEmpty(env, at).catch(() => 0) }
   const us = (await env.DB.prepare('SELECT * FROM users WHERE n_on=1').all()).results;
   const w = weekRange(at);
   for (const u of us) {
@@ -378,6 +379,45 @@ async function rcode(env, u) {
   await env.DB.prepare('UPDATE users SET rc=? WHERE id=?').bind(await sha('rc:' + rcNorm(c)), u.id).run();
   return J({ rc: c });
 }
+// A device that restores / signs into another account leaves its own account unreachable.
+// Fold it into the account it moved to: points (max per day), bonuses, friends, invites,
+// push subscriptions and feedback move over, then the empty shell is deleted. Nothing is lost.
+async function absorb(env, oldId, newId) {
+  if (!oldId || oldId === newId) return;
+  const o = await env.DB.prepare('SELECT id,gsub,gmail,tgid,n_on FROM users WHERE id=?').bind(oldId).first();
+  const n = await env.DB.prepare('SELECT id,gsub FROM users WHERE id=?').bind(newId).first();
+  if (!o || !n) return;
+  if (o.gsub && n.gsub && o.gsub !== n.gsub) return; // two different Google identities: keep both
+  const P = (q, ...a) => env.DB.prepare(q).bind(...a);
+  await env.DB.batch([
+    P('INSERT INTO days(uid,day,pts) SELECT ?,day,pts FROM days WHERE uid=? AND 1 ON CONFLICT(uid,day) DO UPDATE SET pts=MAX(days.pts,excluded.pts)', newId, oldId),
+    P('DELETE FROM days WHERE uid=?', oldId),
+    P('UPDATE bonus SET uid=? WHERE uid=?', newId, oldId),
+    P('INSERT OR IGNORE INTO friends(a,b,st,ts) SELECT CASE WHEN a=?1 THEN ?2 ELSE a END, CASE WHEN b=?1 THEN ?2 ELSE b END, st, ts FROM friends WHERE (a=?1 OR b=?1) AND a<>?2 AND b<>?2', oldId, newId),
+    P('DELETE FROM friends WHERE a=? OR b=?', oldId, oldId),
+    P('UPDATE OR IGNORE refs SET b=? WHERE b=? AND a<>?', newId, oldId, newId),
+    P('UPDATE refs SET a=? WHERE a=? AND b<>?', newId, oldId, newId),
+    P('DELETE FROM refs WHERE a=? OR b=? OR (a=? AND b=?)', oldId, oldId, newId, newId),
+    P('UPDATE subs SET uid=? WHERE uid=?', newId, oldId),
+    P('UPDATE fb SET uid=? WHERE uid=?', newId, oldId),
+    P('INSERT OR IGNORE INTO photos(uid,img) SELECT ?,img FROM photos WHERE uid=?', newId, oldId),
+    P('DELETE FROM photos WHERE uid=?', oldId),
+    P('DELETE FROM backups WHERE uid=?', oldId),
+    P('DELETE FROM users WHERE id=?', oldId),
+    P('UPDATE users SET gsub=COALESCE(gsub,?),gmail=COALESCE(gmail,?),tgid=COALESCE(tgid,?),n_on=MAX(n_on,?),total=(SELECT COALESCE(SUM(pts),0) FROM pts WHERE uid=?) WHERE id=?', o.gsub, o.gmail, o.tgid, o.n_on || 0, newId, newId),
+  ]);
+}
+// Daily: remove only accounts that hold nothing at all (no points, no friends, no login method) and were idle 30+ days.
+async function sweepEmpty(env, at) {
+  const lim = at - 30 * 864e5;
+  const adm = admCodes(env), ids = (await env.DB.prepare(`SELECT id,code FROM users u WHERE created<?1 AND COALESCE(seen,0)<?1 AND gsub IS NULL AND rc IS NULL AND COALESCE(total,0)<=0
+    AND NOT EXISTS(SELECT 1 FROM days d WHERE d.uid=u.id AND d.pts<>0) AND NOT EXISTS(SELECT 1 FROM bonus x WHERE x.uid=u.id)
+    AND NOT EXISTS(SELECT 1 FROM friends f WHERE f.a=u.id OR f.b=u.id) AND NOT EXISTS(SELECT 1 FROM refs r WHERE r.a=u.id)
+    AND NOT EXISTS(SELECT 1 FROM fb WHERE fb.uid=u.id) LIMIT 200`).bind(lim).all()).results.filter(r => !adm.includes(r.code)).map(r => r.id);
+  for (const id of ids) await env.DB.batch(['days', 'subs', 'photos', 'backups'].map(tb => env.DB.prepare(`DELETE FROM ${tb} WHERE uid=?`).bind(id))
+    .concat(env.DB.prepare('DELETE FROM refs WHERE b=?').bind(id), env.DB.prepare('DELETE FROM users WHERE id=?').bind(id)));
+  return ids.length;
+}
 async function restore(req, env) {
   const b = await req.json().catch(() => ({}));
   const n = rcNorm(b.rc);
@@ -386,6 +426,8 @@ async function restore(req, env) {
   if (!u) return E('rc', 404);
   const key = b64u(rnd(32));
   await env.DB.prepare('UPDATE users SET kh=?,seen=? WHERE id=?').bind(await sha(key), now(), u.id).run();
+  const me = await auth(req, env).catch(() => null);
+  if (me && me.id !== u.id) await absorb(env, me.id, u.id);
   const r = await env.DB.prepare('SELECT data,ts FROM backups WHERE uid=?').bind(u.id).first();
   return J({ id: u.id, key, code: u.code, data: r ? r.data : null, ts: r ? r.ts : 0 });
 }
@@ -432,6 +474,7 @@ async function gclaim(req, env) {
   if (own) {
     if (me && !b.take) return J({ other: 1, name: own.name });
     const key = b64u(rnd(32));
+    if (me && me.id !== own.id) await absorb(env, me.id, own.id);
     await env.DB.prepare('UPDATE users SET kh=?,seen=?,gmail=? WHERE id=?').bind(await sha(key), now(), g.email, own.id).run();
     const r = await env.DB.prepare('SELECT data,ts FROM backups WHERE uid=?').bind(own.id).first();
     await done();

@@ -104,6 +104,7 @@ button{cursor:pointer;-webkit-user-select:none;user-select:none}
 .pill{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:0 14px;border-radius:999px;background:var(--card2);border:1px solid var(--bd);font-size:14px;white-space:nowrap}
 .pill.on{background:var(--tabOn);color:var(--tabOnInk);border-color:transparent;font-weight:600}
 .pills{display:flex;flex-wrap:wrap;gap:8px}
+.sub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}.sub .chip{justify-content:center;text-align:center;min-width:0;padding-left:6px;padding-right:6px}
 .seg{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:14px -18px 0;padding:0 18px 2px}
 .seg::-webkit-scrollbar{display:none}
 .seg .pill{flex:none}
@@ -189,6 +190,7 @@ button{cursor:pointer;-webkit-user-select:none;user-select:none}
 .zar{font-family:"Geeza Pro","Noto Naskh Arabic","Amiri","Traditional Arabic",serif;font-size:24px;line-height:2;text-align:right}
 .zla{margin-top:10px;font-style:italic;color:var(--mut);font-size:14px;line-height:1.5}
 .ztr{margin-top:8px;font-size:15px;line-height:1.5}
+.zdots{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.zd{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--bd);background:var(--inBg);color:var(--mut);font:600 11px/1 inherit;display:grid;place-items:center;padding:0;cursor:pointer}.zd.ok{background:#34C77B;border-color:#34C77B;color:#fff;font-size:13px}.zd.cur{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
 .zcnt{display:flex;align-items:baseline;justify-content:center;gap:6px;margin:16px 0 4px}.zcnt b{font-size:44px;font-weight:700;color:var(--acc)}.zcnt span{font-size:18px;color:var(--mut)}.zcnt.ok b{color:#34C77B}
 .zcnt.pop b{animation:tick .25s ease-out}
 .zfoot{position:sticky;bottom:calc(-24px - env(safe-area-inset-bottom,0px));margin:12px -18px calc(-24px - env(safe-area-inset-bottom,0px));padding:6px 18px calc(14px + env(safe-area-inset-bottom,0px));background:var(--sheetBg);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-top:1px solid var(--bd)}.zfoot .zcnt{margin:4px 0 0;cursor:pointer;touch-action:manipulation}.zfoot .zcnt b{font-size:38px}
@@ -208,6 +210,8 @@ button{cursor:pointer;-webkit-user-select:none;user-select:none}
 .fbi{margin-top:10px;padding:12px 14px;border-radius:16px;background:var(--card2);border:1px solid var(--bd);font-size:15px;line-height:1.4;overflow-wrap:anywhere}.fbi.dn{opacity:.6}
 .fbr{margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--inBg);border-left:3px solid var(--acc)}.fbr b{font-size:13px;color:var(--acc)}
 .fbok{margin:14px 0;padding:16px;border-radius:16px;background:var(--inBg);text-align:center;font-weight:600}
+.hon{margin:10px 2px 0;padding:10px 12px;border-radius:12px;background:var(--inBg);font-size:13px;line-height:1.45;color:var(--mut)}
+.hyd{border-color:rgba(182,162,255,.45)!important;background:linear-gradient(135deg,rgba(182,162,255,.14),transparent 70%),var(--card)}.qtr .pills{flex:none}
 .gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:50px;padding:0 16px;border-radius:14px;border:1px solid #dadce0;background:#fff;color:#1f1f1f;font:600 16px -apple-system,system-ui,sans-serif;cursor:pointer}.gbtn:active{opacity:.8}.gbtn svg{flex:none}
 .rcin{width:100%;margin-top:12px;min-height:52px;padding:0 14px;border-radius:14px;border:1px solid var(--bd);background:var(--inBg);color:inherit;font:600 18px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.05em;text-transform:uppercase}
 @keyframes tick{0%{transform:scale(.8)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
@@ -310,15 +314,36 @@ salam:['Ас-саляму алейкум,','Əssəlamu aleykum,','Assalamu alaik
 level:['Уровень','Səviyyə','Level'],rank:['Ранг','Rütbə','Rank'],pts:['очков','xal','pts'],toLv:['до уровня','səviyyəyə qədər','to level'],
 streakP:['Серия','Seriya','Streak'],bonusP:['Бонус','Bonus','Bonus'],frzP:['Заморозка','Dondurma','Freeze'],
 daily:['Задание дня','Günün tapşırığı','Daily quest'],dailyDone:['Задание выполнено. Серия продолжается.','Tapşırıq yerinə yetirildi. Seriya davam edir.','Quest complete. Your streak continues.'],
+hydT:['Хайд / нифас','Heyz / nifas','Hayd / nifas'],hydS:['Намазы и посты на эти дни уберутся из заданий без штрафов','Bu günlərdə namaz və oruc tapşırıqlardan cəriməsiz çıxarılır','Prayers and fasts are removed from tasks with no penalty'],
+hydHome:['Сейчас дни хайда','İndi heyz günləridir','Hayd days now'],hydHomeS:['Намазы скрыты и не штрафуются, серия не сгорит. Зикр, дуа и благие дела — по-прежнему с наградой.','Namazlar gizlədilib və cərimə yoxdur, seriya yanmayacaq. Zikr, dua və xeyirli işlər yenə savabdır.','Prayers are hidden with no penalty, your streak is safe. Dhikr, dua and good deeds still count.'],
+hydDay:['День {n}','{n}-ci gün','Day {n}'],hydLong:['Уже {n} дней — не забыла выключить?','Artıq {n} gündür — söndürməyi unutmamısan?','{n} days already — forgot to switch it off?'],
+hydEnd:['Я очистилась — вернуть намазы','Pakam — namazları qaytar','I\'m pure again — bring prayers back'],hydOnT:['Хайд включён: намазы скрыты','Heyz açıldı: namazlar gizlədildi','Hayd on: prayers hidden'],hydOffT:['Намазы вернулись. Сегодня без штрафов','Namazlar qayıtdı. Bu gün cərimə yoxdur','Prayers are back. No penalty today'],
+qtIntro:['Есть пропущенные намазы за прошлые годы? Укажи, сколько нужно восполнить, и отмечай каждый восполненный — приложение посчитает остаток и примерную дату завершения.','Keçmiş illərdən qılınmamış namazların var? Nə qədər qəza etməli olduğunu yaz və hər qıldığını qeyd et — tətbiq qalığı və təxmini bitmə tarixini hesablayacaq.','Have missed prayers from past years? Enter how many you need to make up and tick each one you pray — the app tracks what is left and an estimated finish date.'],
+qtSetup:['Настроить каза','Qəzanı qur','Set up qada'],qtEdit:['Изменить количество','Sayı dəyiş','Edit amounts'],qtNone:['Долгов нет. Альхамдулиллях!','Borc yoxdur. Əlhəmdulillah!','Nothing to make up. Alhamdulillah!'],
+qtLeftOf:['осталось из {a}','{a}-dən qalıb','left of {a}'],qtTd:['Сегодня восполнено','Bu gün qəza edildi','Made up today'],qtEta:['так закончишь ≈ {d}','bu tempdə ≈ {d} bitirəcəksən','at this pace ≈ {d}'],qtYrs:['лет','il','years'],
+qtL:['осталось {n}','{n} qalıb','{n} left'],qtDoneK:['восполнено','tamamlandı','done'],qtFast:['Пост','Oruc','Fast'],qtFastT:['Каза постов','Oruc qəzası','Qada fasts'],qtFastD:['Дни поста','Oruc günləri','Fast days'],
+qtNote:['Каждый восполненный намаз: +1 очко (до 30 в день). Нажимай +1 сразу после намаза.','Hər qəza namazı: +1 xal (gündə 30-a qədər). Namazdan dərhal sonra +1 bas.','Each made-up prayer: +1 point (up to 30 a day). Tap +1 right after praying.'],
+qtNoteF:['Каждый восполненный день поста: +5 очков.','Hər qəza orucu günü: +5 xal.','Each made-up fast day: +5 points.'],
+qtHomeQ:['Что сегодня восполнил(а)?','Bu gün nəyi qəza etdin?','What did you make up today?'],qtHomeS:['Отметь каза-намаз, если совершил(а)','Qəza namazı qıldınsa, qeyd et','Tick a qada prayer if you prayed one'],qtHomeD:['Сегодня уже {n} — МашаАллах!','Bu gün artıq {n} — MaşaAllah!','{n} today already — MashaAllah!'],
+qtSetS:['Можно посчитать по периоду (например, с совершеннолетия до начала намазов) или ввести числа вручную. Числа потом можно менять.','Dövrə görə hesablaya (məsələn, həddi-buluğdan namaza başlayana qədər) və ya rəqəmləri əl ilə yaza bilərsən. Sonra dəyişmək olar.','Calculate by period (e.g. from puberty until you began praying) or enter numbers manually. You can change them later.'],
+qtByP:['1. По периоду','1. Dövrə görə','1. By period'],qtY:['Лет','İl','Years'],qtM:['Месяцев','Ay','Months'],qtHd:['Дней хайда в месяц','Ayda heyz günü','Hayd days a month'],qtCalc:['Посчитать','Hesabla','Calculate'],
+qtMan:['2. Сколько осталось восполнить','2. Nə qədər qəza qalıb','2. How many are left'],qtHint:['Для женщин дни хайда вычитаются: в эти дни намаз не обязателен и не восполняется, а пост — восполняется.','Qadınlar üçün heyz günləri çıxılır: bu günlərdə namaz fərz deyil və qəzası yoxdur, orucun isə qəzası var.','For women, hayd days are subtracted: prayer is not owed for them, but fasts are made up.'],
+qtSave:['Сохранить','Yadda saxla','Save'],qtSaved:['Каза-трекер сохранён','Qəza izləyicisi saxlanıldı','Qada tracker saved'],qtDel:['Удалить трекер','İzləyicini sil','Delete tracker'],qtDelQ:['Удалить каза-трекер?','Qəza izləyicisi silinsin?','Delete the qada tracker?'],qtDelS:['Счётчики и история восполнения исчезнут. Заработанные очки останутся.','Sayğaclar və tarixçə silinəcək. Qazanılan xallar qalacaq.','Counters and history will be removed. Earned points stay.'],
+honFoot:['Отмечай только то, что действительно сделал. Очки здесь — не для других: ты отвечаешь перед Аллахом, а DARAJA существует, чтобы ты стал лучше.','Yalnız həqiqətən etdiyini qeyd et. Xallar başqaları üçün deyil: Allah qarşısında cavab verəcəksən, DARAJA isə daha yaxşı olmağın üçündür.','Mark only what you truly did. Points are not for others: you answer to Allah, and DARAJA exists to help you become better.'],
+honT:['Все задания дня выполнены','Günün bütün tapşırıqları tamamlandı','All of today\'s tasks are done'],
+honQ:['МашаАллах! Всё отмечено честно? Обмануть приложение легко, но Аллах видит каждое дело. Если что-то не сделал — просто сними галочку.','MaşaAllah! Hər şey dürüst qeyd olunub? Tətbiqi aldatmaq asandır, amma Allah hər əməli görür. Nəyisə etməmisənsə — sadəcə işarəni götür.','MashaAllah! Was everything marked honestly? Fooling an app is easy, but Allah sees every deed. If you skipped something, just untick it.'],
+honAy:['«Кто сделает добро весом с пылинку, увидит его» — 99:7','«Kim zərrə qədər yaxşılıq etsə, onu görəcək» — 99:7','“Whoever does an atom’s weight of good will see it” — 99:7'],
+honYes:['Да, всё честно','Bəli, hər şey dürüstdür','Yes, all honest'],
+honFix:['Исправлю отметки','Qeydləri düzəldəcəyəm','I\'ll fix my marks'],
 dailyNote:['Не выполнишь до конца дня — серия сгорит, если нет заморозки.','Gün bitənə qədər etməsən, dondurma yoxdursa seriya yanacaq.','Miss it by the end of the day and the streak burns unless you have a freeze.'],
 newPrayer:['Следующий намаз добавится в задание через {n} дн.','Növbəti namaz {n} gün sonra tapşırığa əlavə olunacaq.','The next prayer joins your quest in {n} days.'],
 pen:['Штрафное задание','Cəza tapşırığı','Penalty quest'],penNote:['Пока штраф не закрыт, бонус серии не действует.','Cəza bağlanana qədər seriya bonusu işləmir.','Until the penalty is cleared, the streak bonus is off.'],
 qadaBtn:['Возместил','Qəza etdim','Made up'],istPen:['100 истигфаров','100 istiğfar','100 × istighfar'],done:['Готово','Hazır','Done'],qadaW:['Каза','Qəza','Qada'],fastW:['пост','oruc','fast'],
 stats:['Характеристики','Xüsusiyyətlər','Stats'],iman:['Иман','İman','Iman'],body:['Тело','Bədən','Body'],mind:['Разум','Ağıl','Mind'],disc:['Дисциплина','İntizam','Discipline'],dunya:['Дунья','Dünya','Dunya'],
 nextRank:['Следующий ранг','Növbəti rütbə','Next rank'],exam:['Пройти экзамен на ранг','Rütbə imtahanından keç','Take the rank exam'],missPen:['пропуск −','buraxsan −','miss −'],
-s_ibadah:['Ибадат','İbadət','Worship'],s_fast:['Пост','Oruc','Fasting'],s_body:['Тело','Bədən','Body'],s_mind:['Разум','Ağıl','Mind'],s_dunya:['Дунья','Dünya','Dunya'],s_mine:['Мои','Mənim','Mine'],s_ach:['Достижения','Nailiyyətlər','Achievements'],
+s_ibadah:['Ибадат','İbadət','Worship'],u_namaz:['Намаз','Namaz','Salah'],u_quran:['Коран','Quran','Quran'],u_zikr:['Зикр','Zikr','Dhikr'],u_fast:['Пост','Oruc','Fasting'],u_good:['Садака','Sədəqə','Sadaqa'],u_ilm:['Уроки','Dərslər','Lessons'],s_fast:['Пост','Oruc','Fasting'],s_body:['Тело','Bədən','Body'],s_mind:['Разум','Ağıl','Mind'],s_dunya:['Дунья','Dünya','Dunya'],s_mine:['Мои','Mənim','Mine'],s_ach:['Достижения','Nailiyyətlər','Achievements'],
 g_fard:['Фард-намазы','Fərz namazlar','Fard prayers'],g_wajib:['Ваджиб','Vacib','Wajib'],g_sunnah:['Сунна-намазы','Sünnə namazlar','Sunnah prayers'],g_sunnahJ:['Нафилы','Nafilələr','Nafila prayers'],
-g_nafl:['Нафиль','Nafilə','Nafl'],g_quran:['Коран','Quran','Quran'],g_dhikr:['Зикр и благие дела','Zikr və xeyirli işlər','Dhikr and good deeds'],g_fast:['Пост сегодня','Bu günün orucu','Today\'s fast'],
+g_nafl:['Нафиль','Nafilə','Nafl'],g_quran:['Коран','Quran','Quran'],g_dhikr:['Зикр и дуа','Zikr və dua','Dhikr and dua'],g_ilm:['Уроки и знания','Dərslər və elm','Lessons and knowledge'],g_good:['Садака и добрые дела','Sədəqə və xeyirli işlər','Sadaqa and good deeds'],g_qada:['Каза-намазы','Qəza namazları','Qada prayers'],g_fast:['Пост сегодня','Bu günün orucu','Today\'s fast'],
 g_body:['Тело','Bədən','Body'],g_mind:['Разум','Ağıl','Mind'],g_dunya:['Работа и цели','İş və məqsədlər','Work and goals'],g_custom:['Мои задания','Mənim tapşırıqlarım','My quests'],
 g_ach:['Достижения на всю жизнь','Ömürlük nailiyyətlər','Lifetime achievements'],achNote:['Дают титул и очки опыта, но не идут в недельный рейтинг.','Titul və təcrübə xalı verir, həftəlik reytinqə düşmür.','Give a title and XP but do not count in the weekly rating.'],
 achConfirm:['Подтверди честно. Аллах видит.','Səmimi təsdiqlə. Allah görür.','Confirm honestly. Allah sees.'],yes:['Подтверждаю','Təsdiq edirəm','I confirm'],cancel:['Отмена','Ləğv et','Cancel'],undo:['Отменить последнее','Sonuncunu ləğv et','Undo last'],
@@ -362,6 +387,7 @@ home:['Иконка на экране телефона','Telefon ekranında ikon
 about:['Почему так устроено','Niyə belə qurulub','Why it works this way'],
 discl:['Очки — только инструмент дисциплины. Награда за поклонение — у Аллаха, и её не измерить очками. Списки по каждому мазхабу стоит показать знающему человеку.','Xallar yalnız intizam alətidir. İbadətin mükafatı Allahın yanındadır və xalla ölçülmür. Hər məzhəb üzrə siyahıları bilikli bir insana göstərmək yaxşıdır.','Points are only a discipline tool. The reward for worship is with Allah and cannot be measured in points. Have someone knowledgeable review the lists for each madhab.'],
 local:['Данные пока хранятся только на этом устройстве.','Məlumatlar hələlik yalnız bu cihazda saxlanılır.','For now, data is stored only on this device.'],
+reset2T:['Вы точно уверены?','Tam əminsiniz?','Are you absolutely sure?'],reset2Q:['Будут стёрты ранг, очки, серия, история и все отметки. Вернуть их будет нельзя.','Rütbə, xallar, seriya, tarixçə və bütün qeydlər silinəcək. Onları qaytarmaq olmayacaq.','Your rank, points, streak, history and all marks will be erased. They cannot be restored.'],reset2No:['Нет, оставить всё','Xeyr, hər şey qalsın','No, keep everything'],reset2Yes:['Да, стереть навсегда','Bəli, həmişəlik sil','Yes, erase forever'],
 reset:['Сбросить все данные','Bütün məlumatları sil','Reset all data'],resetQ:['Удалить весь прогресс? Это нельзя отменить.','Bütün irəliləyiş silinsin? Bu geri qaytarılmır.','Delete all progress? This cannot be undone.'],
 yTitle:['Отчёт за вчера','Dünənin hesabatı','Yesterday\'s report'],yTxt:['Отметь, что ты совершил вчера. Неотмеченное станет долгом (каза) и штрафом.','Dünən etdiklərini qeyd et. Qeyd olunmayan borc (qəza) və cəza olacaq.','Mark what you did yesterday. Anything unmarked becomes a debt (qada) and a penalty.'],confirm:['Подтвердить','Təsdiqlə','Confirm'],
 ob0t:['Поднимись\nот E до S','E-dən S-ə\nyüksəl','Rise\nfrom E to S'],ob0s:['Каждый день Система даёт задание: намаз, Коран, тело, разум, цели. Выполняй — и расти в ранге.','Sistem hər gün tapşırıq verir: namaz, Quran, bədən, ağıl, məqsədlər. Yerinə yetir və rütbədə yüksəl.','Every day the System gives you a quest: prayer, Quran, body, mind, goals. Complete it and rise in rank.'],
@@ -373,7 +399,7 @@ p_someN:['Начнём с 3 намазов, каждую неделю +1.','3 na
 ob4t:['Система\nактивирована','Sistem\naktivləşdi','System\nactivated'],ob4s:['Ты стал Игроком. Ранг E. Самый быстрый путь до S — один год.','Sən Oyunçu oldun. Rütbə E. S-ə ən sürətli yol — bir il.','You are now a Player. Rank E. The fastest path to S is one year.'],accept:['Принять','Qəbul et','Accept'],
 lvUp:['Уровень повышен','Səviyyə yüksəldi','Level up'],rankUp:['Повышение ранга','Rütbə yüksəldi','Rank up'],
 };
-const MZ={hanafi:['Ханафитский','Hənəfi','Hanafi'],shafii:['Шафиитский','Şafii','Shafi\'i'],maliki:['Маликитский','Maliki','Maliki'],hanbali:['Ханбалитский','Hənbəli','Hanbali'],jafari:['Джафаритский','Cəfəri','Ja\'fari']};
+const MZ={hanafi:['Ханафитский','Hənəfi','Hanafi'],shafii:['Шафиитский','Şafii','Shafi\'i'],maliki:['Маликитский','Maliki','Maliki'],hanbali:['Ханбалитский','Hənbəli','Hanbali'],jafari:['Шиитский','Şiə','Shia']};
 const NM={
 fajr:['Фаджр','Sübh','Fajr'],dhuhr:['Зухр','Zöhr','Dhuhr'],asr:['Аср','Əsr','Asr'],maghrib:['Магриб','Şam','Maghrib'],isha:['Иша','Xiftən','Isha'],
 jamaat:['Намазов в джамаате','Camaatla namaz','Prayers in congregation'],witr:['Витр','Vitr','Witr'],shafwitr:['Шафъ и витр','Şəf və vitr','Shaf\' and witr'],
@@ -386,7 +412,11 @@ j_fajr:['Нафила Фаджра (2 ракаата)','Sübh nafiləsi (2 rük�
 j_maghrib:['Нафила Магриба (4 ракаата)','Şam nafiləsi (4 rükət)','Maghrib nafila (4)'],j_isha:['Ватира (2 ракаата после Иши)','Vətirə (xiftəndən sonra 2 rükət)','Watira (2 after Isha)'],j_layl:['Ночной намаз (11 ракаатов)','Gecə namazı (11 rükət)','Night prayer (11)'],
 duha:['Духа','Zühə (Duha)','Duha'],tahajjud:['Тахаджуд','Təhəccüd','Tahajjud'],quran:['Чтение Корана','Quran oxumaq','Reading the Quran'],
 adh_m:['Утренние азкары','Səhər zikrləri','Morning adhkar'],adh_e:['Вечерние азкары','Axşam zikrləri','Evening adhkar'],istighfar:['Истигфар','İstiğfar','Istighfar'],hamd:['Альхамдулиллях','Əlhəmdulillah','Alhamdulillah'],
-salawat:['Салават 100 раз','100 salavat','100 × salawat'],ilm:['Изучение религии, 20 мин','Dini elm, 20 dəq','Religious study, 20 min'],sadaqa:['Садака (любая сумма)','Sədəqə (istənilən məbləğ)','Sadaqa (any amount)'],parents:['Добро родителям','Valideynlərə yaxşılıq','Kindness to parents'],
+salawat:['Салават 100 раз','100 salavat','100 × salawat'],ilm:['Изучение религии, 20 мин','Dini elm, 20 dəq','Religious study, 20 min'],
+q_hifz:['Выучить новые аяты наизусть','Yeni ayələr əzbərləmək','Memorise new ayat'],q_listen:['Слушать Коран 15 мин','15 dəq Quran dinləmək','Listen to the Quran, 15 min'],
+tsb33:['Тасбих после намаза (33·33·34)','Namazdan sonra təsbeh (33·33·34)','Tasbih after prayer (33·33·34)'],dua:['Личное дуа','Şəxsi dua','Personal dua'],
+l_aqida:['Урок по акыде','Əqidə dərsi','Aqidah lesson'],l_fiqh:['Урок по фикху','Fiqh dərsi','Fiqh lesson'],l_hadith:['Урок по хадисам','Hədis dərsi','Hadith lesson'],l_tafsir:['Урок тафсира','Təfsir dərsi','Tafsir lesson'],l_sira:['Урок по сире (жизнь Пророка ﷺ)','Siyər dərsi (Peyğəmbərin ﷺ həyatı)','Seerah lesson (life of the Prophet ﷺ)'],l_arabic:['Урок арабского','Ərəb dili dərsi','Arabic lesson'],
+silat:['Связь с родственниками (звонок, визит)','Qohumlarla əlaqə (zəng, ziyarət)','Ties with relatives (call, visit)'],helpn:['Помочь кому-то','Kiməsə kömək etmək','Help someone'],feed:['Накормить кого-то','Kimisə yedirtmək','Feed someone'],tongue:['День без гыйбы и сплетен','Qeybətsiz və dedi-qodusuz gün','A day without backbiting or gossip'],sadaqa:['Садака (любая сумма)','Sədəqə (istənilən məbləğ)','Sadaqa (any amount)'],parents:['Добро родителям','Valideynlərə yaxşılıq','Kindness to parents'],
 water:['Вода 2 литра','2 litr su','2 litres of water'],sleep:['Сон 7–9 часов','7–9 saat yuxu','Sleep 7–9 hours'],early:['Лёг спать до 23:00','23:00-dan əvvəl yatdım','In bed before 23:00'],
 steps:['Шаги','Addım','Steps'],workout:['Тренировка, минут','Məşq, dəqiqə','Workout, minutes'],cold:['Холодный душ','Soyuq duş','Cold shower'],nosugar:['День без сахара','Şəkərsiz gün','No-sugar day'],
 read:['Чтение книги, 20 мин','Kitab, 20 dəq','Reading, 20 min'],noshorts:['День без коротких видео','Qısa videosuz gün','No short-video day'],
@@ -394,7 +424,7 @@ deep:['Глубокая работа или учёба, 2 ч','Dərin iş və ya
 hajj:['Хадж','Həcc','Hajj'],umrah:['Умра','Ümrə','Umrah'],khatm:['Хатм Корана','Quranı xətm','Completed the Quran'],
 surah_s:['Выучил короткую суру (до 10 аятов)','Qısa surə əzbərlədim (10 ayəyədək)','Memorized a short surah (up to 10 ayahs)'],surah_m:['Выучил суру средней длины','Orta surə əzbərlədim','Memorized a medium surah'],surah_l:['Выучил длинную суру (100+ аятов)','Uzun surə əzbərlədim (100+ ayə)','Memorized a long surah (100+ ayahs)'],
 };
-const NOTE={cold:['не при болезнях сердца','ürək xəstəliyində yox','not with heart conditions'],quran:['любой объём: страница или 5 минут — главное постоянство','istənilən həcm: bir səhifə və ya 5 dəqiqə — əsas olan davamlılıqdır','any amount, a page or 5 minutes: consistency is what counts'],jamaat:['+3 за каждый, до 5','hər biri +3, 5-ə qədər','+3 each, up to 5'],
+const NOTE={q_hifz:['хоть один аят — с повторением','bir ayə də olsa — təkrarla','even one ayah — with revision'],les:['15+ минут: книга, урок или лекция','15+ dəqiqə: kitab, dərs və ya mühazirə','15+ min: a book, class or lecture'],tongue:['следи за словами весь день','bütün gün sözlərinə diqqət et','watch your words all day'],cold:['не при болезнях сердца','ürək xəstəliyində yox','not with heart conditions'],quran:['любой объём: страница или 5 минут — главное постоянство','istənilən həcm: bir səhifə və ya 5 dəqiqə — əsas olan davamlılıqdır','any amount, a page or 5 minutes: consistency is what counts'],jamaat:['+3 за каждый, до 5','hər biri +3, 5-ə qədər','+3 each, up to 5'],
 witrH:['ваджиб в ханафитском мазхабе','Hənəfi məzhəbində vacib','wajib in the Hanafi school'],witrS:['сунна муаккада','müəkkəd sünnə','sunnah mu\'akkadah'],sasr:['желательная сунна','müstəhəb sünnə','optional sunnah']};
 
 /* ---------------- state ---------------- */
@@ -416,9 +446,11 @@ const L3=a=>a[li()]??a[0];
 /* ---------------- catalogue by madhab ---------------- */
 const FARD=['fajr','dhuhr','asr','maghrib','isha'];
 const COMMON=[
-{id:'quran',g:'quran',s:'iman',p:8,note:'quran'},
+{id:'quran',g:'quran',s:'iman',p:8,note:'quran'},{id:'q_hifz',g:'quran',s:'iman',p:10,note:'q_hifz'},{id:'q_listen',g:'quran',s:'iman',p:4},
 {id:'adh_m',g:'dhikr',s:'iman',p:4},{id:'adh_e',g:'dhikr',s:'iman',p:4},{id:'istighfar',g:'dhikr',s:'iman',t:'tier',tiers:[[100,5],[1000,30]]},{id:'hamd',g:'dhikr',s:'iman',t:'tier',tiers:[[100,5],[1000,30]]},
-{id:'salawat',g:'dhikr',s:'iman',p:5},{id:'ilm',g:'dhikr',s:'mind',p:10},{id:'sadaqa',g:'dhikr',s:'iman',p:10},{id:'parents',g:'dhikr',s:'iman',p:10},
+{id:'salawat',g:'dhikr',s:'iman',p:5},{id:'tsb33',g:'dhikr',s:'iman',p:4},{id:'dua',g:'dhikr',s:'iman',p:3},
+{id:'ilm',g:'ilm',s:'mind',p:10},{id:'l_aqida',g:'ilm',s:'mind',p:8,note:'les'},{id:'l_fiqh',g:'ilm',s:'mind',p:8,note:'les'},{id:'l_hadith',g:'ilm',s:'mind',p:8,note:'les'},{id:'l_tafsir',g:'ilm',s:'mind',p:8,note:'les'},{id:'l_sira',g:'ilm',s:'mind',p:8,note:'les'},{id:'l_arabic',g:'ilm',s:'mind',p:8,note:'les'},
+{id:'sadaqa',g:'good',s:'iman',p:10},{id:'parents',g:'good',s:'iman',p:10},{id:'silat',g:'good',s:'iman',p:10},{id:'helpn',g:'good',s:'iman',p:8},{id:'feed',g:'good',s:'iman',p:10},{id:'tongue',g:'good',s:'iman',p:8,note:'tongue'},
 {id:'water',g:'body',s:'body',p:2},{id:'sleep',g:'body',s:'body',p:5},{id:'early',g:'body',s:'body',p:3},{id:'steps',g:'body',s:'body',t:'tier',tiers:[[8000,3],[12000,6]]},
 {id:'workout',g:'body',s:'body',t:'tier',tiers:[[30,10],[60,15]]},{id:'cold',g:'body',s:'body',p:5,note:'cold'},{id:'nosugar',g:'body',s:'body',p:5},
 {id:'read',g:'mind',s:'mind',p:8},{id:'noshorts',g:'mind',s:'mind',p:10},
@@ -452,9 +484,9 @@ const HMIN=[3,4,5,6,7,8];
 const witrReq=d=>S.madhab==='hanafi'&&activeFard(d).length===5;
 function dailyIds(rank,d){
   d=d||today();
-  return activeFard(d).concat(witrReq(d)?['witr']:[],(S.habits||[]).filter(id=>byId(id)&&!(id==='witr'&&witrReq(d))));
+  const hd=isHayd(d);return activeFard(d).concat(witrReq(d)?['witr']:[],(S.habits||[]).filter(id=>{const it=byId(id);return it&&!(id==='witr'&&witrReq(d))&&!(hd&&PRG.includes(it.g))}));
 }
-function hPool(){return catalogue().filter(it=>['sunnah','nafl','quran','dhikr','body','mind','dunya','custom'].includes(it.g)&&visible(it))}
+function hPool(){return catalogue().filter(it=>['sunnah','nafl','quran','dhikr','ilm','good','body','mind','dunya','custom'].includes(it.g)&&visible(it))}
 const hLocked=()=>!!S.hSet&&diffD(S.hSet,today())<7;
 const hUnlockDate=()=>{const x=pd(S.hSet);x.setDate(x.getDate()+7);return dF(x,'dm')};
 const ptsOf=it=>it.t==='tier'?it.tiers.map(x=>x[1]).join('/'):it.t==='count'?it.p+'×':it.p;
@@ -474,7 +506,10 @@ function drawHabits(){
   <button class="btn" data-a="hpsave">${t('save')}</button><button class="btn ghost" data-a="close">${t('cancel')}</button>`);
 }
 const ORD={none:['maghrib','isha','dhuhr','asr','fajr'],some:['dhuhr','maghrib','isha','asr','fajr']};
+const PRG=['fard','wajib','sunnah','nafl'];
+function isHayd(d){d=d||today();if(S.gender!=='f')return false;const y=S.days[d];if(y&&'hayd' in y)return !!y.hayd;return !!S.hayd&&d>=S.hayd}
 function activeFard(d){
+  if(isHayd(d))return [];
   if(S.pray==='all')return FARD.slice();
   if(S.pray==='off')return [];
   const w=Math.max(0,Math.floor(diffD(S.prayStart,d)/7));
@@ -540,7 +575,7 @@ function satisfied(it,v){if(!it)return true;if(it.t==='count')return (+v||0)>=1;
 const penaltyActive=()=>S.qada.length>0||S.penIst>0;
 const multFor=s=>s>=66?1.5:s>=30?1.25:s>=7?1.1:1;
 const curMult=()=>penaltyActive()?1:multFor(S.streak);
-function getDay(d){if(!S.days[d])S.days[d]={done:{},mult:curMult()};return S.days[d]}
+function getDay(d){if(!S.days[d]){S.days[d]={done:{},mult:curMult()};if(S.gender==='f'&&S.hayd&&d>=S.hayd)S.days[d].hayd=1}return S.days[d]}
 function dayEarn(d){
   const day=S.days[d],m=day.mult||1,st={iman:0,body:0,mind:0,dunya:0};let pts=0;
   for(const it of catalogue()){const r=rawPts(it,day.done[it.id]);if(r>0){const v=Math.round(r*m);pts+=v;st[it.s]=(st[it.s]||0)+v}}
@@ -601,13 +636,13 @@ function checkSteps(C){
 function finalizeDay(d,extra,asked){
   const day=getDay(d);
   if(extra)Object.assign(day.done,extra);
-  const has=!!asked||Object.keys(day.done).some(k=>day.done[k]);
+  const hd=isHayd(d)||!!day.hEnd,has=!!asked||hd||Object.keys(day.done).some(k=>day.done[k]);
   const missed=[];let pen=0;
   if(has){
-    for(const id of activeFard(d))if(!day.done[id]){pen-=15;missed.push(id)}
-    if(witrReq(d)&&!day.done.witr){pen-=5;missed.push('witr')}
+    if(!hd){for(const id of activeFard(d))if(!day.done[id]){pen-=15;missed.push(id)}
+    if(witrReq(d)&&!day.done.witr){pen-=5;missed.push('witr')}}
     const fi=fastInfo(d);
-    if(fi.k==='ramadan'&&!day.done.fast&&!day.done.fastEx){pen-=50;missed.push('fast')}
+    if(fi.k==='ramadan'&&!day.done.fast&&!day.done.fastEx){if(isHayd(d)){day.done.fastEx=true;if(S.qt){S.qt.set.fast=(S.qt.set.fast||0)+1}}else{pen-=50;missed.push('fast')}}
   }
   day.pen=pen;
   missed.forEach(k=>S.qada.push({d,k}));
@@ -631,6 +666,80 @@ function catchUp(){
   pendingY=pendQ[0]||null;
   save();
 }
+
+/* ---------------- qada tracker ---------------- */
+const QTP=['fajr','dhuhr','asr','maghrib','isha','witr'];
+const qtKs=m=>m==='f'?['fast']:QTP.filter(k=>k!=='witr'||S.madhab==='hanafi'||(S.qt&&S.qt.set.witr));
+const qtLeft=k=>Math.max(0,((S.qt.set[k]||0)-(S.qt.done[k]||0)));
+const qtSum=(ks,o)=>ks.reduce((a,k)=>a+(o[k]||0),0);
+function qtToday(){const L=S.qt.log[today()]||{};return L}
+function qtEta(ks){
+  const left=ks.reduce((a,k)=>a+qtLeft(k),0);if(!left)return '';
+  let n=0;for(let i=0;i<14;i++){const L=S.qt.log[addD(today(),-i)];if(L)n+=qtSum(ks,L)}
+  if(!n)return '';const days=Math.ceil(left/(n/14));const x=new Date();x.setDate(x.getDate()+days);
+  return t('qtEta').replace('{d}',days>3650?'10+ '+t('qtYrs'):dF(x,'num'));
+}
+function qtCard(m){
+  if(!S.qt){if(m==='f')return '';return card(t('g_qada'),'',`<p class="mut sm" style="margin:6px 0 10px">${t('qtIntro')}</p><button class="btn" data-a="qtset">${t('qtSetup')}</button>`)}
+  const ks=qtKs(m).filter(k=>(S.qt.set[k]||0)>0);if(!ks.length)return m==='f'?'':card(t('g_qada'),'',`<p class="mut sm" style="margin:6px 0 10px">${t('qtNone')}</p><button class="chip" data-a="qtset">${t('qtEdit')}</button>`);
+  const tot=qtSum(ks,S.qt.set),dn=ks.reduce((a,k)=>a+Math.min(S.qt.done[k]||0,S.qt.set[k]||0),0),L=qtToday(),td=qtSum(ks,L),eta=qtEta(ks);
+  let b=`<div style="display:flex;align-items:baseline;gap:8px;margin-top:6px"><span style="font-size:28px;font-weight:700;letter-spacing:-.02em">${fmt(tot-dn)}</span><span class="mut sm">${t('qtLeftOf').replace('{a}',fmt(tot))}</span></div>
+  <div class="bar" style="margin-top:8px"><i style="width:${tot?dn/tot*100:0}%"></i></div>
+  <div class="mut sm" style="margin-top:6px">${t('qtTd')}: <b>${td}</b>${eta?' · '+eta:''}</div>`;
+  b+=ks.map(k=>{const l=qtLeft(k);return `<div class="row qtr"><span class="lb"><span>${k==='fast'?t('qtFast'):nm(k)}</span><em>${l?t('qtL',l):'✓ '+t('qtDoneK')}</em></span><span class="pills">${L[k]?`<button class="chip" data-a="qtm" data-v="${k}" aria-label="−1">−</button>`:''}<button class="chip sel" data-a="qtp" data-v="${k}" ${l?'':'disabled'}>+1</button></span></div>`}).join('');
+  b+=`<p class="mut sm" style="margin:10px 2px 0">${t(m==='f'?'qtNoteF':'qtNote')}</p><button class="chip" style="margin-top:8px" data-a="qtset">${t('qtEdit')}</button>`;
+  return card(m==='f'?t('qtFastT'):t('g_qada'),dn&&tot?Math.floor(dn/tot*100)+'%':'',b);
+}
+function qtHome(){
+  if(!S.qt||isHayd())return '';const ks=qtKs('p').concat('fast').filter(k=>qtLeft(k)>0);if(!ks.length)return '';
+  const L=qtToday(),td=qtSum(ks.concat(QTP,'fast').filter((k,i,a)=>a.indexOf(k)===i),L),left=ks.reduce((a,k)=>a+qtLeft(k),0);
+  return `<section class="card"><div class="hd"><h2 class="h2">${t('qtHomeQ')}</h2><small>${fmt(left)}</small></div><div class="mut sm" style="margin:4px 0 8px">${td?t('qtHomeD',td):t('qtHomeS')}</div><div class="pills">${ks.map(k=>`<button class="chip" data-a="qtp" data-v="${k}">+ ${k==='fast'?t('qtFast'):nm(k)}${L[k]?` · ${L[k]}`:''}</button>`).join('')}</div></section>`;
+}
+function qtAdd(k,n){
+  const q=S.qt,d=today();q.log[d]=q.log[d]||{};
+  if(n>0&&qtLeft(k)<=0)return;if(n<0&&!(q.log[d][k]>0))return;
+  q.done[k]=(q.done[k]||0)+n;q.log[d][k]=(q.log[d][k]||0)+n;if(!q.log[d][k])delete q.log[d][k];
+  const tdp=qtSum(QTP,q.log[d]);const v=k==='fast'?5:1;
+  if(n>0&&(k==='fast'?q.log[d].fast<=1:tdp<=30)){S.qadaPts=(S.qadaPts||0)+v;q.pts=q.pts||{};q.pts[d]=(q.pts[d]||0)+v}
+  else if(n<0&&q.pts&&q.pts[d]>0){const w=Math.min(v,q.pts[d]);q.pts[d]-=w;S.qadaPts=Math.max(0,(S.qadaPts||0)-w)}
+  if(n>0){haptic();sfx('tick');if(qtLeft(k)===0)toast('✓ '+t('qtDoneK')+' · '+(k==='fast'?t('qtFast'):nm(k)))}
+  save();render();
+}
+function qtSetup(){
+  const q=S.qt||{set:{}},f=S.gender==='f';
+  sheet(`<h2 class="h2" style="font-size:22px">${t('g_qada')}</h2><p class="mut sm">${t('qtSetS')}</p>
+  <form id="qtf"><div class="h2" style="font-size:15px;margin-top:14px">${t('qtByP')}</div>
+  <div style="display:grid;grid-template-columns:repeat(${f?3:2},minmax(0,1fr));gap:8px"><label class="fld">${t('qtY')}<input id="qty" type="number" inputmode="numeric" min="0" max="80" placeholder="0"></label><label class="fld">${t('qtM')}<input id="qtm" type="number" inputmode="numeric" min="0" max="11" placeholder="0"></label>${f?`<label class="fld">${t('qtHd')}<input id="qth" type="number" inputmode="numeric" min="0" max="15" value="7"></label>`:''}</div>
+  <button class="chip" type="button" style="margin-top:10px" data-a="qtcalc">${t('qtCalc')}</button>
+  <div class="h2" style="font-size:15px;margin-top:16px">${t('qtMan')}</div>
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">${QTP.concat('fast').map(k=>`<label class="fld">${k==='fast'?t('qtFastD'):nm(k)}<input id="qt_${k}" type="number" inputmode="numeric" min="0" max="99999" value="${q.set[k]?Math.max(0,q.set[k]-(q.done&&q.done[k]||0)):''}" placeholder="0"></label>`).join('')}</div>
+  <p class="mut sm" style="margin:10px 2px 0">${t('qtHint')}</p>
+  <button class="btn" type="submit">${t('qtSave')}</button>${S.qt?`<button class="btn ghost" type="button" data-a="qtdel">${t('qtDel')}</button>`:''}</form>`);
+}
+function qtCalc(){
+  const y=+($('#qty').value||0),m=+($('#qtm').value||0),h=$('#qth')?+($('#qth').value||0):0;
+  let days=Math.round(y*365.25+m*30.4);if(h>0)days=Math.round(days*(1-Math.min(15,h)/30));
+  QTP.forEach(k=>{if(k==='witr'&&S.madhab!=='hanafi')return;$('#qt_'+k).value=days||''});
+  if(!$('#qt_fast').value&&(y||m)){const r=y+(m>=1?1:0);$('#qt_fast').value=r?r*30:''}
+  haptic();
+}
+function qtSave(){
+  const old=S.qt,set={},done={};
+  QTP.concat('fast').forEach(k=>{const v=Math.max(0,Math.min(99999,Math.floor(+($('#qt_'+k).value||0))));if(v){set[k]=v;done[k]=0}});
+  if(old){QTP.concat('fast').forEach(k=>{const dn=old.done[k]||0;if(set[k]||dn){set[k]=(set[k]||0)+dn;done[k]=dn}})}
+  S.qt={set,done,sd:old?old.sd:today(),log:old?old.log:{},pts:old?old.pts:{}};
+  closeSheet();save();toast(t('qtSaved'));render();
+}
+function qtClick(a,v){
+  if(a==='qtset'){qtSetup();return true}
+  if(a==='qtcalc'){qtCalc();return true}
+  if(a==='qtp'){qtAdd(v,1);return true}
+  if(a==='qtm'){qtAdd(v,-1);return true}
+  if(a==='qtdel'){sheetIn(`<h2 class="h2" style="font-size:22px">${t('qtDelQ')}</h2><p class="mut">${t('qtDelS')}</p><button class="btn ghost" data-a="close">${t('reset2No')}</button><button class="btn red" style="margin-top:14px" data-a="qtdel2">${t('qtDel')}</button>`);return true}
+  if(a==='qtdel2'){S.qt=null;closeSheet();save();render();return true}
+  return false;
+}
+document.addEventListener('submit',e=>{if(e.target.id==='qtf'){e.preventDefault();qtSave()}});
 
 /* ---------------- ui pieces ---------------- */
 const CK='<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -785,20 +894,30 @@ function vHome(C){
   let foot=all?t('dailyDone'):t('dailyNote');
   if(activeFard(d).length)foot+=' '+t('penFoot');
   if(S.pray!=='all'&&S.pray!=='off'&&activeFard(d).length<5){const left=7-(diffD(S.prayStart,d)%7);foot+=' '+t('newPrayer',left)}
+  if(isHayd(d)){const n=diffD(S.hayd||d,d)+1;h+=`<section class="card hyd"><div style="display:flex;gap:12px;align-items:flex-start"><span style="font-size:28px">🌙</span><div style="flex:1"><b>${t('hydHome')}</b><div class="mut sm" style="margin-top:4px">${t('hydHomeS')}</div>${n>15?`<div class="sm" style="margin-top:6px;color:var(--red)">${t('hydLong',n)}</div>`:`<div class="mut sm" style="margin-top:6px">${t('hydDay',n)}</div>`}<button class="chip" style="margin-top:10px" data-a="hayd">${t('hydEnd')}</button></div></div></section>`}
   h+=vIntro()+vRcNudge()+vOffCard()+vZkHome();
   const need=HMIN[S.rank]-(S.habits||[]).length;
   if(need>0)h+=card(t('hMore',need),'',`<button class="btn" data-a="habits">${t('myH')}</button>`,'pen');
-  h+=card(t('daily'),`${dn} / ${ids.length}`,`<div class="bar" style="margin-top:10px"><i style="width:${dn/ids.length*100}%"></i></div>${ids.map(it=>rowFor(it,d)).join('')}<p class="mut sm" style="margin:10px 2px 0">${foot}</p><button class="chip" style="margin-top:10px" data-a="habits">${t('myH')} · ${t('hEdit')}</button>`,'sheet');
+  h+=card(t('daily'),`${dn} / ${ids.length}`,`<div class="bar" style="margin-top:10px"><i style="width:${dn/ids.length*100}%"></i></div>${ids.map(it=>rowFor(it,d)).join('')}<p class="mut sm" style="margin:10px 2px 0">${foot}</p><p class="hon">🤍 ${t('honFoot')}</p><button class="chip" style="margin-top:10px" data-a="habits">${t('myH')} · ${t('hEdit')}</button>`,'sheet');
+  h+=qtHome();
   const ns=nextStep();
   if(ns&&ns.main&&canPromote(C))h+=card(`${t('nextRank')}: ${rlab(ns.rank,ns.tier)}`,t('r'+ns.rank),reqList(ns.R,C)+`<button class="btn" data-a="exam">${t('exam')}</button>`);
   else if(ns){const q=reqRows(ns.R),k=q.filter(r=>reqVal(r[0],C)>=r[1]).length;h+=`<button class="card nsl" data-a="tab" data-v="ranks"><span style="flex:1;text-align:left"><b>${t(ns.main?'nextRank':'nextStep')}: ${rlab(ns.rank,ns.tier)}</b><span class="mut sm" style="display:block;margin-top:2px">${t('nsDone').replace('{a}',k).replace('{b}',q.length)}</span></span><span class="bar" style="width:70px;margin:0"><i style="width:${k/q.length*100}%"></i></span><span class="mut">›</span></button>`}
   return h;
 }
-const SEGS={ibadah:['fard','wajib','sunnah','nafl','quran','dhikr'],fast:['fast'],body:['body'],mind:['mind'],dunya:['dunya'],mine:['custom'],ach:['ach']};
+const SUBS={namaz:['fard','wajib','sunnah','nafl','qada'],quran:['quran'],zikr:['dhikr'],fast:['fast','qadaF'],good:['good'],ilm:['ilm']};let sub='namaz';
+const SEGS={ibadah:[],body:['body'],mind:['mind'],dunya:['dunya'],mine:['custom'],ach:['ach']};
 function vQuests(C){
   const d=today();
+  if(!SEGS[seg])seg='ibadah';
   let h=`<h1 class="h1 grad">${t('tabQ')}</h1><div class="seg">${Object.keys(SEGS).map(k=>`<button class="pill ${seg===k?'on':''}" data-a="seg" data-v="${k}">${t('s_'+k)}</button>`).join('')}</div>`;
-  for(const g of SEGS[seg]){
+  if(seg==='ibadah')h+=`<div class="sub">${Object.keys(SUBS).map(k=>`<button class="chip ${sub===k?'sel':''}" data-a="sub" data-v="${k}">${t('u_'+k)}</button>`).join('')}</div>`;
+  const hd=isHayd(d);
+  if(hd&&seg==='ibadah'&&(sub==='namaz'||sub==='fast'))h+=`<section class="card hyd"><b>🌙 ${t('hydHome')}</b><div class="mut sm" style="margin-top:4px">${t('hydHomeS')}</div></section>`;
+  for(const g of (seg==='ibadah'?SUBS[sub]:SEGS[seg])){
+    if(g==='qada'){h+=qtCard('p');continue}
+    if(g==='qadaF'){h+=qtCard('f');continue}
+    if(hd&&PRG.includes(g))continue;
     if(g==='fast'){h+=card(t('g_fast'),esc(hijLabel(d)),fastRows(d));continue}
     if(g==='ach'){h+=card(t('g_ach'),'',`<p class="mut sm" style="margin:6px 0 2px">${t('achNote')}</p>`+Object.keys(ACH).map(id=>{const n=S.ach.filter(a=>a.id===id).length;return `<button class="row" data-a="ach" data-id="${id}"><span class="lb"><span>${L3(NM[id])}</span>${n?`<em>× ${n}</em>`:''}</span><span class="pt">+${fmt(ACH[id])}</span></button>`}).join('')+(S.ach.length?`<button class="btn ghost" data-a="achundo">${t('undo')}: ${L3(NM[S.ach[S.ach.length-1].id])}</button>`:''));continue}
     if(g==='custom'){h+=card(t('g_custom'),'',(S.custom.length?S.custom.map(c=>rowFor(byId(c.id),d)+`<div class="pills" style="justify-content:flex-end;margin-top:6px"><button class="chip" data-a="habits">${t('myH')}</button><button class="chip" data-a="cdel" data-id="${c.id}">${t('del')}</button></div>`).join(''):`<p class="mut sm" style="margin:6px 0 0">${t('noCustom')}</p>`)+newQuestForm());continue}
@@ -857,7 +976,7 @@ function vProfile(C){
   h+=`<section class="card" style="padding:6px 16px"><div class="h2" style="font-size:17px;margin:10px 0 2px">${t('prayT')}</div>
   <div class="set"><span>${t('prayMode')}</span><select id="pp" aria-label="${t('prayMode')}">${['all','some','off'].concat(S.pray==='none'?['none']:[]).map(k=>`<option value="${k}" ${S.pray===k?'selected':''}>${t('ps_'+k)}</option>`).join('')}</select></div>
   <div class="set"><span>${t('madhab')}</span><select id="pm" aria-label="${t('madhab')}">${Object.keys(MZ).map(k=>`<option value="${k}" ${S.madhab===k?'selected':''}>${L3(MZ[k])}</option>`).join('')}</select></div>
-  <div class="set" style="flex-wrap:wrap;padding:8px 0"><span>${t('gender')}</span><span class="pills"><button class="chip ${S.gender==='m'?'sel':''}" data-a="gender" data-v="m">${t('male')}</button><button class="chip ${S.gender==='f'?'sel':''}" data-a="gender" data-v="f">${t('female')}</button></span></div>
+  <div class="set" style="flex-wrap:wrap;padding:8px 0"><span>${t('gender')}</span><span class="pills"><button class="chip ${S.gender==='m'?'sel':''}" data-a="gender" data-v="m">${t('male')}</button><button class="chip ${S.gender==='f'?'sel':''}" data-a="gender" data-v="f">${t('female')}</button></span></div>${S.gender==='f'?`<div class="set" style="padding:8px 0"><span>🌙 ${t('hydT')}<span class="mut sm" style="display:block">${t('hydS')}</span></span>${swB(!!S.hayd,'hayd')}</div>`:''}
   <div class="set" style="flex-wrap:wrap;padding:8px 0"><span>${t('hOff')}<span class="mut sm" style="display:block">${t('hOffNote')}</span></span><span class="pills">${[-1,0,1].map(n=>`<button class="chip ${(S.hOff||0)===n?'sel':''}" data-a="hoff" data-v="${n}">${n>0?'+':''}${n}</button>`).join('')}</span></div>
   </section>`;
   let wb='';
@@ -936,7 +1055,7 @@ function render(){
   const C=calc(),lv=lvlOf(C.xp);
   if(lastLv!==null&&lv>lastLv){toast(`${t('lvUp')} · ${t('level')} ${lv}`);sfx('up')}
   lastLv=lv;
-  {const ids=dailyIds(S.rank,today()).map(byId).filter(x=>x&&visible(x)),dy=S.days[today()],ad=!!dy&&ids.length>0&&ids.every(it=>satisfied(it,dy.done[it.id]));if(lastAll===false&&ad){sfx('done');haptic('medium')}lastAll=ad}
+  {const ids=dailyIds(S.rank,today()).map(byId).filter(x=>x&&visible(x)),dy=S.days[today()],ad=!!dy&&ids.length>0&&ids.every(it=>satisfied(it,dy.done[it.id]));if(lastAll===false&&ad){sfx('done');haptic('medium');if(S.honD!==today()){S.honD=today();setTimeout(honAsk,900)}}lastAll=ad}
   checkSteps(C);
   $('#view').innerHTML=tab==='home'?vHome(C):tab==='quests'?vQuests(C):tab==='ranks'?vRanks(C):tab==='top'?vTop():vProfile(C);
   $('#tabs').innerHTML=Object.keys(IC).map(k=>`<button class="tb ${tab===k?'on':''}" data-a="tab" data-v="${k}" aria-label="${t(LAB[k])}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>${tab===k?t(LAB[k]):''}</button>`).join('');
@@ -947,6 +1066,7 @@ function render(){
   backupSoon();
   if(tab==='top')netLoad(topSeg);
 }
+function honAsk(){if(!$('#sheetW').hidden)return;sheet(`<div style="text-align:center;font-size:44px;margin-top:4px">🤲</div><h2 class="h2" style="font-size:22px;text-align:center">${t('honT')}</h2><p class="mut" style="text-align:center">${t('honQ')}</p><p class="sm" style="text-align:center;font-style:italic;margin:8px 0 16px">${t('honAy')}</p><button class="btn" data-a="close">${t('honYes')}</button><button class="btn ghost" style="margin-top:10px" data-a="close">${t('honFix')}</button>`)}
 function toast(msg){const el=document.createElement('div');el.textContent=msg;$('#toast').appendChild(el);setTimeout(()=>el.remove(),2600)}
 function sheet(html){const w=$('#sheetW');w.innerHTML=`<div class="sh" role="dialog"><div class="grab"></div>${html}</div>`;w.hidden=false}
 const closeSheet=()=>{HP=null;const w=$('#sheetW');w.hidden=true;w.innerHTML=''};
@@ -1009,9 +1129,10 @@ function showYesterday(){
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;
   const a=b.dataset.a,id=b.dataset.id,v=b.dataset.v,d=today();
-  if(netClick(a,v,b)||titleClick(a,v)||missClick(a,v,b)||zkClick(a,v)||helpClick(a)||bkClick(a)||gClick(a,v)||fbClick(a,v))return;
+  if(netClick(a,v,b)||titleClick(a,v)||missClick(a,v,b)||zkClick(a,v)||helpClick(a)||bkClick(a)||gClick(a,v)||fbClick(a,v)||qtClick(a,v))return;
   if(a==='tab'){tab=v;render();scrollTo(0,0);return}
   if(a==='seg'){seg=v;render();return}
+  if(a==='sub'){sub=v;render();return}
   if(a==='tg'){const day=getDay(d);day.done[id]=!day.done[id];if(!day.done[id])delete day.done[id];haptic();sfx(day.done[id]?'tick':'untick');render();return}
   if(a==='inc'||a==='dec'){const it=byId(id),day=getDay(d);let n=(+day.done[id]||0)+(a==='inc'?1:-1);n=Math.max(0,Math.min(it.max,n));if(n)day.done[id]=n;else delete day.done[id];haptic();sfx(a==='inc'?'tick':'untick');render();return}
   if(a==='tier'){const day=getDay(d),n=+v;if(day.done[id]===n)delete day.done[id];else day.done[id]=n;haptic();sfx(day.done[id]?'tick':'untick');render();return}
@@ -1033,6 +1154,7 @@ document.addEventListener('click',e=>{
   if(a==='gender'){S.gender=v;if(v==='f')delete S.photo;render();return}
   if(a==='ava'){S.ava=+v<0?null:+v;haptic();render();return}
   if(a==='cropok'){if(CR)cropSave();return}
+  if(a==='hayd'){const dy=getDay(today());if(S.hayd){S.hayd=null;dy.hayd=0;dy.hEnd=1;toast(t('hydOffT'))}else{S.hayd=today();dy.hayd=1;delete dy.hEnd;toast(t('hydOnT'))}haptic();save();render();return}
   if(a==='snd'){S.snd=S.snd===0?1:0;save();render();if(S.snd)sfx('tick');return}
   if(a==='vib'){S.vib=S.vib===0?1:0;save();render();haptic('medium');return}
   if(a==='theme'){S.theme=v;applyTheme();render();return}
@@ -1041,7 +1163,8 @@ document.addEventListener('click',e=>{
   if(a==='delphoto'){delete S.photo;render();return}
   if(a==='hoff'){S.hOff=+v;render();return}
   if(a==='tghome'){try{tg.addToHomeScreen()}catch(err){}return}
-  if(a==='reset'){sheet(`<h2 class="h2" style="font-size:22px;color:var(--red)">${t('reset')}</h2><p class="mut">${t('resetQ')}</p><button class="btn red" data-a="resetok">${t('reset')}</button><button class="btn ghost" data-a="close">${t('cancel')}</button>`);return}
+  if(a==='reset'){sheet(`<h2 class="h2" style="font-size:22px;color:var(--red)">${t('reset')}</h2><p class="mut">${t('resetQ')}</p><button class="btn red" data-a="reset2">${t('reset')}</button><button class="btn ghost" data-a="close">${t('cancel')}</button>`);return}
+  if(a==='reset2'){sheetIn(`<h2 class="h2" style="font-size:22px;color:var(--red)">⚠️ ${t('reset2T')}</h2><p class="mut">${t('reset2Q')}</p><button class="btn ghost" data-a="close">${t('reset2No')}</button><button class="btn red" style="margin-top:18px" data-a="resetok">${t('reset2Yes')}</button>`);return}
   if(a==='resetok'){const lang=S.lang,th=S.theme,sy=S.style,acc=S.acc,code=S.code,n=S.n;S=fresh();S.lang=lang;S.theme=th;S.style=sy;if(acc){S.acc=acc;S.code=code;S.rst=1}if(n)S.n=n;lastSent='';NET.week=NET.all=NET.fr=null;NET.at={};CAT=null;closeSheet();lastLv=null;obStep=0;tab='home';render();return}
   if(a==='exam'){const C=calc();if(!canPromote(C))return;const from=rlab();S.rank++;S.tier=0;const R=RANKS[S.rank];haptic('heavy');sfx('up');render();
     sheet(`<div style="display:flex;justify-content:center;margin-top:6px">${ring(S.rank,1,150,0)}</div><h2 class="big grad" style="text-align:center;font-size:36px;margin-top:12px">${t('rankUp')}</h2><p class="mut" style="text-align:center;font-size:17px">${from} → ${rlab()} · ${t('r'+S.rank)}</p><button class="btn" data-a="rkshare">${t('share')}</button><button class="btn ghost" data-a="close">${t('accept')}</button>`);return}
@@ -1111,7 +1234,7 @@ streakN:['серия {n} дн.','seriya {n} gün','streak {n} d'],
 e_notfound:['Код не найден','Kod tapılmadı','Code not found'],e_self:['Это ваш код','Bu sizin kodunuzdur','That is your own code'],e_already:['Вы уже друзья','Siz artıq dostsunuz','You are already friends'],
 e_sent:['Заявка уже отправлена','Sorğu artıq göndərilib','Request already sent'],e_limit:['Слишком много заявок','Həddən çox sorğu','Too many requests'],e_net:['Нет связи с сервером','Serverlə əlaqə yoxdur','No connection to the server'],
 reqSent:['Заявка отправлена','Sorğu göndərildi','Request sent'],nowFr:['Теперь вы друзья','İndi dostsunuz','You are friends now'],delFr:['Удалить из друзей','Dostlardan sil','Remove friend'],
-weekP:['Неделя','Həftə','Week'],
+weekP:['Неделя','Həftə','Week'],fWk:['Очки за эту неделю','Bu həftənin xalları','Points this week'],fAll:['Очки за всё время','Bütün vaxtın xalları','All-time points'],
 ntf:['Уведомления','Bildirişlər','Notifications'],ntfOn:['Включить уведомления','Bildirişləri aç','Turn on notifications'],nAskT:['Не пропускайте свой день','Gününüzü buraxmayın','Don’t miss your day'],nAskS:['Напомним в 21:00, если задания не закрыты, и сообщим о заявках друзей. Выключить можно в профиле.','Tapşırıqlar bağlanmayıbsa 21:00-da xatırladacağıq və dost sorğuları barədə xəbər verəcəyik. Profildə söndürmək olar.','We will remind you at 21:00 if tasks are open and tell you about friend requests. You can turn it off in Profile.'],ntfFr:['Заявки в друзья','Dostluq sorğuları','Friend requests'],
 ntfRem:['Напоминание о заданиях','Tapşırıq xatırlatması','Task reminder'],ntfRemN:['если день ещё не закрыт','gün hələ bağlanmayıbsa','if the day is not closed yet'],
 ntfMorn:['Утреннее напоминание','Səhər xatırlatması','Morning reminder'],ntfWk:['Итоги недели (воскр. 20:00)','Həftənin yekunu (bazar 20:00)','Weekly results (Sun 20:00)'],
@@ -1257,7 +1380,7 @@ async function fFind(){
 function fSheet(p){
   const x=NET.fr&&NET.fr.list.find(y=>y.p===p);if(!x)return;
   sheet(`<div style="display:flex;align-items:center;gap:14px"><span class="av" style="width:64px;height:64px;font-size:26px">${avFor(x)}</span><div><h2 class="h2" style="font-size:22px">${esc(x.n||'—')}</h2><div class="mut sm">${t('rank')} ${rl(x.r,x.t)} · ${t('streakN',x.st)}</div></div></div>
-  <div class="grid2" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px"><div class="row" style="display:block"><div class="mut sm">${t('weekP')}</div><b style="font-size:22px">${fmt(x.s)}</b></div><div class="row" style="display:block"><div class="mut sm">${t('rkAll')}</div><b style="font-size:22px">${fmt(x.all)}</b></div></div>
+  <div class="grid2" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px"><div class="row" style="display:block"><div class="mut sm">${t('fWk')}</div><b style="font-size:22px">${fmt(x.s)}</b></div><div class="row" style="display:block"><div class="mut sm">${t('fAll')}</div><b style="font-size:22px">${fmt(x.all)}</b></div></div>
   <button class="btn red" data-a="fdel" data-v="${esc(x.p)}">${t('delFr')}</button><button class="btn ghost" data-a="close">${t('cancel')}</button>`);
 }
 /* push */
@@ -1371,7 +1494,7 @@ shInvS:['Намаз, Коран, тело и рост — каждый день'
 shSt:['дней подряд','gün ardıcıl','day streak'],shLv:['уровень','səviyyə','level'],shPts:['очков','xal','points'],
 shJoin:['Присоединяйся по моему коду {c}','Kodumla qoşul: {c}','Join with my code {c}'],
 shTx:['Я прокачиваю дисциплину в DARAJA: намаз, Коран, тело и рост каждый день. Присоединяйся по моей ссылке — будем соревноваться!','DARAJA-da nizamımı inkişaf etdirirəm: namaz, Quran, bədən və inkişaf hər gün. Linkimlə qoşul — yarışaq!','I am building discipline in DARAJA: prayer, Quran, body and growth every day. Join with my link and let’s compete!'],
-stepUp:['Новая ступень','Yeni pillə','New step'],nextStep:['Следующая ступень','Növbəti pillə','Next step'],step:['Ступень','Pillə','Step'],nowAt:['Сейчас','İndi','Now'],autoStep:['Ступень откроется сама, когда все требования выполнены.','Bütün tələblər yerinə yetiriləndə pillə özü açılacaq.','The step unlocks by itself once every requirement is met.'],copyLink:['Скопировать ссылку','Linki kopyala','Copy link'],sndT:['Звуки','Səslər','Sounds'],vibT:['Вибрация','Vibrasiya','Vibration'],zTap:['Нажимайте на экран — каждое нажатие засчитывается','Ekrana toxunun — hər toxunuş sayılır','Tap the screen — every tap counts'],zPrev:['Назад','Geri','Back'],zNext:['Дальше','İrəli','Next'],zMan:['Прочитал(а) сам(а) — отметить','Özüm oxudum — qeyd et','I read them myself — mark done'],zDoneT:['Азкары прочитаны ✓','Zikrlər oxundu ✓','Adhkar completed ✓'],zPenS:['Сделайте 100 — и отработка закроется','100 edin — cərimə bağlanacaq','Do 100 and the penalty is cleared'],zHomeS:['{n} азкаров · нажмите, чтобы читать','{n} zikr · oxumaq üçün toxunun','{n} adhkar · tap to read'],zCnt:['Счётчик','Sayğac','Counter'],zOpen:['Читать','Oxu','Read'],offT:['Попробуете один намаз?','Bir namazı sınayaq?','Try one prayer?'],offS:['Начните с одного намаза в день, а каждую неделю добавляйте ещё один. Мы поможем не сбиться.','Gündə bir namazla başlayın, hər həftə bir namaz əlavə edin. Sistem kömək edəcək.','Start with one prayer a day and add another each week. We\'ll help you keep going.'],offBtn:['Начать с одного намаза','Bir namazla başla','Start with one prayer'],offStarted:['Отлично! Начинаем с одного намаза','Əla! Bir namazla başlayırıq','Great! Starting with one prayer'],stT:['Статистика приложения','Tətbiq statistikası','App statistics'],stAll:['Участники','İştirakçılar','Members'],stTot:['всего','cəmi','total'],stNew1:['новых за 24 ч','24 saatda yeni','new in 24h'],stNew7:['новых за 7 дн.','7 gündə yeni','new in 7 days'],stActH:['Активные (отметили хотя бы одно дело)','Aktiv (ən azı bir iş qeyd edən)','Active (marked at least one task)'],stA1:['сегодня','bu gün','today'],stA3:['за 3 дня','3 gündə','3 days'],stA7:['за 7 дней','7 gündə','7 days'],stA30:['за 30 дней','30 gündə','30 days'],stAvg7:['в среднем в день (7 дн.)','gündə orta (7 gün)','avg per day (7d)'],stAvg30:['в среднем в день (30 дн.)','gündə orta (30 gün)','avg per day (30d)'],stOpen:['открыли за сутки','gün ərzində açıb','opened today'],stDau:['Активных по дням','Günlər üzrə aktivlər','Active per day'],stMore:['Ещё','Daha','More'],stPush:['с уведомлениями','bildirişli','with push'],stFr:['пар друзей','dost cütü','friend pairs'],stInv:['приглашений засчитано','dəvət sayılıb','invites counted'],stApp:['На экране «Домой»','Ana ekranda','Home Screen'],stWeb:['Браузер','Brauzer','Browser'],stOld:['ещё не обновились','hələ yenilənməyib','not updated yet'],stNote:['Видно только вам. Дни считаются по времени Баку.','Yalnız sizə görünür. Günlər Bakı vaxtı ilə sayılır.','Only you can see this. Days use Baku time.'],shPost:['Пост','Post','Post'],shStory:['Сторис','Stories','Story'],shStL:['Ссылка — в стикере','Link stikerdədir','Link in the sticker'],shStT:['Ссылка скопирована — добавьте стикер «Ссылка» в сторис','Link kopyalandı — hekayəyə «Link» stikeri əlavə edin','Link copied — add a “Link” sticker to your story'],shMore:['Поделиться прогрессом','İrəliləyişi paylaş','Share progress'],
+stepUp:['Новая ступень','Yeni pillə','New step'],nextStep:['Следующая ступень','Növbəti pillə','Next step'],step:['Ступень','Pillə','Step'],nowAt:['Сейчас','İndi','Now'],autoStep:['Ступень откроется сама, когда все требования выполнены.','Bütün tələblər yerinə yetiriləndə pillə özü açılacaq.','The step unlocks by itself once every requirement is met.'],copyLink:['Скопировать ссылку','Linki kopyala','Copy link'],sndT:['Звуки','Səslər','Sounds'],vibT:['Вибрация','Vibrasiya','Vibration'],zTap:['Нажимайте на экран — каждое нажатие засчитывается','Ekrana toxunun — hər toxunuş sayılır','Tap the screen — every tap counts'],zPrev:['Назад','Geri','Back'],zNext:['Дальше','İrəli','Next'],zMan:['Я прочитал(а) все азкары','Bütün zikrləri oxudum','I read all the adhkar'],zDoneT:['Азкары прочитаны ✓','Zikrlər oxundu ✓','Adhkar completed ✓'],zPenS:['Сделайте 100 — и отработка закроется','100 edin — cərimə bağlanacaq','Do 100 and the penalty is cleared'],zHomeS:['{n} азкаров · нажмите, чтобы читать','{n} zikr · oxumaq üçün toxunun','{n} adhkar · tap to read'],zCnt:['Счётчик','Sayğac','Counter'],zOpen:['Читать','Oxu','Read'],offT:['Попробуете один намаз?','Bir namazı sınayaq?','Try one prayer?'],offS:['Начните с одного намаза в день, а каждую неделю добавляйте ещё один. Мы поможем не сбиться.','Gündə bir namazla başlayın, hər həftə bir namaz əlavə edin. Sistem kömək edəcək.','Start with one prayer a day and add another each week. We\'ll help you keep going.'],offBtn:['Начать с одного намаза','Bir namazla başla','Start with one prayer'],offStarted:['Отлично! Начинаем с одного намаза','Əla! Bir namazla başlayırıq','Great! Starting with one prayer'],stT:['Статистика приложения','Tətbiq statistikası','App statistics'],stAll:['Участники','İştirakçılar','Members'],stTot:['всего','cəmi','total'],stNew1:['новых за 24 ч','24 saatda yeni','new in 24h'],stNew7:['новых за 7 дн.','7 gündə yeni','new in 7 days'],stActH:['Активные (отметили хотя бы одно дело)','Aktiv (ən azı bir iş qeyd edən)','Active (marked at least one task)'],stA1:['сегодня','bu gün','today'],stA3:['за 3 дня','3 gündə','3 days'],stA7:['за 7 дней','7 gündə','7 days'],stA30:['за 30 дней','30 gündə','30 days'],stAvg7:['в среднем в день (7 дн.)','gündə orta (7 gün)','avg per day (7d)'],stAvg30:['в среднем в день (30 дн.)','gündə orta (30 gün)','avg per day (30d)'],stOpen:['открыли за сутки','gün ərzində açıb','opened today'],stDau:['Активных по дням','Günlər üzrə aktivlər','Active per day'],stMore:['Ещё','Daha','More'],stPush:['с уведомлениями','bildirişli','with push'],stFr:['пар друзей','dost cütü','friend pairs'],stInv:['приглашений засчитано','dəvət sayılıb','invites counted'],stApp:['На экране «Домой»','Ana ekranda','Home Screen'],stWeb:['Браузер','Brauzer','Browser'],stOld:['ещё не обновились','hələ yenilənməyib','not updated yet'],stNote:['Видно только вам. Дни считаются по времени Баку.','Yalnız sizə görünür. Günlər Bakı vaxtı ilə sayılır.','Only you can see this. Days use Baku time.'],shPost:['Пост','Post','Post'],shStory:['Сторис','Stories','Story'],shStL:['Ссылка — в стикере','Link stikerdədir','Link in the sticker'],shStT:['Ссылка скопирована — добавьте стикер «Ссылка» в сторис','Link kopyalandı — hekayəyə «Link» stikeri əlavə edin','Link copied — add a “Link” sticker to your story'],shMore:['Поделиться прогрессом','İrəliləyişi paylaş','Share progress'],
 invT:['Пригласите друзей','Dostları dəvət edin','Invite friends'],
 invS:['+{p} очков за каждого друга, когда он продержится 3 дня. Друг получит +{w}. Вы сразу станете друзьями.','Hər dost 3 gün davam etdikdə +{p} xal. Dost +{w} alacaq. Dərhal dost olacaqsınız.','+{p} points for each friend once they keep going for 3 days. Your friend gets +{w}. You become friends right away.'],
 mTitle:['Вас не было {n} дн.','{n} gün yox idiniz','You were away {n} days'],mSub:['как было с намазами?','namazlar necə idi?','how were your prayers?'],mNone:['Ни одного не пропустил(а)','Heç birini buraxmamışam','I missed none'],mOne:['Пропустил(а) один намаз','Bir namaz buraxmışam','I missed one prayer'],mSome:['Пропускал(а) несколько','Bir neçəsini buraxmışam','I missed several'],mOneT:['Какой намаз пропущен?','Hansı namaz buraxılıb?','Which prayer did you miss?'],mSomeT:['Отметьте пропущенные','Buraxılanları qeyd edin','Tap the missed ones'],mTap:['Остальные засчитаются как прочитанные. Пропущенные уйдут в каза.','Qalanları qılınmış sayılacaq. Buraxılanlar qəzaya düşəcək.','The rest count as prayed. Missed ones go to qada.'],mBack:['Назад','Geri','Back'],yDay:['Отчёт за день','Günün hesabatı','Day report'],yLeft:['осталось','qalıb','left'],invN:['приглашено','dəvət edilib','invited'],invGot:['получено','alınıb','earned'],invPend:['ожидают','gözləyir','pending'],invPendN:['Ещё не продержались 3 дня: {k}. Поддержите их — и очки ваши.','Hələ 3 gün davam etməyənlər: {k}. Onlara dəstək olun — xallar sizindir.','Not at 3 days yet: {k}. Support them and the points are yours.'],invA:['держатся','davam edir','active'],invBtn:['Пригласить друга','Dostu dəvət et','Invite a friend'],
@@ -1617,14 +1740,14 @@ function drawZk(){
   const tr=zPick(z.tr,k)[li()===0?0:li()===1?1:2],lat=S.lang==='ru'?zPick(z.cy,k):zPick(z.la,k);
   const dn=zDone(k);
   sheetIn(`<div class="zhd"><div><h2 class="h2" style="font-size:20px">${nm(id)}</h2><div class="mut sm">${dn} / ${L.length}${full?' · ✓':''}</div></div><button class="zx" data-a="close" aria-label="${t('cancel')}">✕</button></div>
-  <div class="bar" style="margin-top:10px"><i style="width:${dn/L.length*100}%"></i></div>
+  <div class="zdots">${L.map((q,j)=>`<button class="zd${(st[q.id]||0)>=q.n?' ok':''}${j===i?' cur':''}" data-a="zj" data-v="${j}" aria-label="${j+1}">${(st[q.id]||0)>=q.n?'✓':j+1}</button>`).join('')}</div>
   <div class="ztap" data-a="zt" role="button" aria-label="${t('zTap')}">
     <div class="zar" dir="rtl" lang="ar">${esc(zPick(z.ar,k)).replace(/\n/g,'<br>')}</div>
     <div class="zla">${esc(lat)}</div>
     <div class="ztr">${esc(tr)}</div>
     <div class="mut" style="font-size:12px;margin-top:8px">${z.s.map(s=>L3(ZSRC[s])).join(', ')}</div>
   </div>
-  ${full?'':`<button class="btn ghost" data-a="zman">${t('zMan')}</button>`}
+  ${!full&&i===L.length-1?`<button class="btn" data-a="zman">✓ ${t('zMan')}</button>`:''}
   <div class="zfoot"><div class="zcnt ${c>=z.n?'ok':''}" data-a="zt"><b id="zc">${c}</b><span>/ ${z.n}</span></div><div class="mut" style="font-size:12px;text-align:center" data-a="zt">${c>=z.n?'✓ '+t('zNext'):t('zTap')}</div>
   <div class="znav"><button class="chip" data-a="zp" ${i?'':'disabled'}>‹ ${t('zPrev')}</button><span class="mut sm">${i+1} / ${L.length}</span><button class="chip" data-a="zn" ${i<L.length-1?'':'disabled'}>${t('zNext')} ›</button></div></div>`);
 }
@@ -1680,6 +1803,7 @@ function zkClick(a,v){
   if(a==='zt'){zTap();return true}
   if(a==='zn'){ZV.i++;drawZk();return true}
   if(a==='zp'){ZV.i--;drawZk();return true}
+  if(a==='zj'){ZV.i=+v;drawZk();return true}
   if(a==='zman'){zComplete(ZV.k);ZV=null;closeSheet();render();return true}
   if(a==='tsb'){openTsb(v);return true}
   if(a==='tsbpen'){openTsb('istighfar',1);return true}
@@ -1762,7 +1886,7 @@ rcT:['Ваш код восстановления','Bərpa kodunuz','Your recover
 rcS:['Сохраните его в Заметки или сделайте скриншот. С этим кодом вы вернёте весь прогресс на любом телефоне.','Onu Qeydlərdə saxla və ya ekran şəkli çək. Bu kodla irəliləyişini istənilən telefonda qaytaracaqsan.','Save it in Notes or take a screenshot. With this code you can get all your progress back on any phone.'],
 rcWarn:['Никому не показывайте код — по нему можно войти в ваш аккаунт.','Kodu heç kimə göstərmə — onunla hesabına daxil olmaq olar.','Don’t show the code to anyone — it opens your account.'],
 rsT:['Восстановить прогресс','İrəliləyişi bərpa et','Restore progress'],rsS:['Введите код восстановления из 16 символов.','16 simvollu bərpa kodunu daxil et.','Enter your 16-character recovery code.'],
-rsWarn:['Прогресс на этом телефоне будет заменён сохранённым.','Bu telefondakı irəliləyiş saxlanılanla əvəz olunacaq.','Progress on this phone will be replaced with the saved one.'],
+rsWarn:['Очки, набранные на этом телефоне, не пропадут — они объединятся с восстановленным профилем.','Bu telefonda topladığın xallar itməyəcək — bərpa olunan profillə birləşəcək.','Points earned on this phone won\'t be lost — they will be merged into the restored profile.'],
 rsGo:['Восстановить','Bərpa et','Restore'],rsOk:['Прогресс восстановлен ✓','İrəliləyiş bərpa olundu ✓','Progress restored ✓'],
 rsEmpty:['Аккаунт найден, но сохранённого прогресса в нём нет.','Hesab tapıldı, amma saxlanmış irəliləyiş yoxdur.','Account found, but it has no saved progress.'],
 rsBad:['Код не найден. Проверьте его и попробуйте ещё раз.','Kod tapılmadı. Yoxla və yenidən cəhd et.','Code not found. Check it and try again.'],
@@ -1806,15 +1930,30 @@ async function doRestore(){
   if(code.replace(/[^A-Za-z0-9]/g,'').length!==16){if(err)err.textContent=t('rsBad');return}
   if(btn)btn.disabled=true;if(err)err.textContent='';
   let r,j;
-  try{r=await fetch(API+'/restore',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({rc:code})});j=await r.json().catch(()=>({}))}
+  const hd={'content-type':'application/json'};if(S.acc&&S.acc.ok)hd.authorization='Bearer '+S.acc.id+'.'+S.acc.key;
+  try{r=await fetch(API+'/restore',{method:'POST',headers:hd,body:JSON.stringify({rc:code})});j=await r.json().catch(()=>({}))}
   catch(e){if(err)err.textContent=t('rkErr');if(btn)btn.disabled=false;return}
   if(!r.ok){if(err)err.textContent=t(r.status===404?'rsBad':'rkErr');if(btn)btn.disabled=false;return}
   applyAcc(j);
 }
+// keep progress made on this device in another (duplicate) account: union of days, achievements, qada
+function mergeLocal(o){
+  S.days=S.days||{};
+  for(const d in (o.days||{})){const a=o.days[d],b=S.days[d];
+    if(!b){S.days[d]=a;continue}
+    for(const k in (a.done||{})){const x=a.done[k],y=b.done[k];if(!y)b.done[k]=x;else if(typeof x==='number'&&typeof y==='number')b.done[k]=Math.max(x,y)}
+    b.mult=Math.max(b.mult||1,a.mult||1);if(a.pen!=null&&b.pen!=null)b.pen=Math.max(a.pen,b.pen);
+  }
+  const seen=new Set((S.ach||[]).map(x=>x.id+'|'+x.d));(o.ach||[]).forEach(x=>{if(!seen.has(x.id+'|'+x.d))(S.ach=S.ach||[]).push(x)});
+  S.qadaPts=Math.max(S.qadaPts||0,0)+(o.qadaPts||0);
+  if(o.qt&&!S.qt)S.qt=o.qt;
+  if(o.created&&(!S.created||o.created<S.created))S.created=o.created;
+  S.bestStreak=Math.max(S.bestStreak||0,o.bestStreak||0);S.bestNoMiss=Math.max(S.bestNoMiss||0,o.bestNoMiss||0);
+}
 function applyAcc(j){
   const keep={lang:S.lang,theme:S.theme,style:S.style};
   let data=null;try{data=j.data?JSON.parse(j.data):null}catch(e){}
-  if(data&&data.onboarded){S=data;if(!S.lang)S.lang=keep.lang}
+  if(data&&data.onboarded){const old=S;S=data;if(!S.lang)S.lang=keep.lang;if(old.onboarded&&!(old.acc&&old.acc.id===j.id))mergeLocal(old)}
   else if(!S.onboarded){S.acc={id:j.id,key:j.key,ok:1};S.code=j.code;if(j.email)S.gml=j.email;save();closeSheet();render();toast(t('rsEmpty'));return}
   S.acc={id:j.id,key:j.key,ok:1};S.code=j.code;S.synced=1;S.rcSeen=1;S.bkTs=j.ts||S.bkTs;if(j.email)S.gml=j.email;
   lastSent='';bkLast='';CAT=null;lastLv=null;OBH=null;obStep=0;tab='home';NET.week=NET.all=NET.fr=null;NET.at={};
@@ -1914,7 +2053,7 @@ gOk:['Google привязан ✓ Прогресс в безопасности',
 gPend:['Google подключён. Пройдите настройку — прогресс будет сохраняться в нём.','Google qoşuldu. Tənzimləməni bitir — irəliləyiş orada saxlanacaq.','Google connected. Finish the setup — your progress will be saved there.'],
 gErr:['Не удалось войти через Google. Попробуйте ещё раз.','Google ilə daxil olmaq alınmadı. Yenidən cəhd et.','Couldn’t sign in with Google. Please try again.'],
 gOthT:['У этого Google уже есть прогресс','Bu Google-da artıq irəliləyiş var','This Google account already has progress'],
-gOthS:['К аккаунту привязан прогресс «{n}». Загрузить его на этот телефон? Текущий прогресс здесь будет заменён.','Hesaba «{n}» irəliləyişi bağlıdır. Onu bu telefona yükləyək? Buradakı irəliləyiş əvəz olunacaq.','Progress “{n}” is linked to this account. Load it on this phone? Current progress here will be replaced.'],
+gOthS:['К этому Google уже привязан профиль «{n}». Загрузить его на этот телефон? Очки, набранные здесь, не пропадут — они объединятся в один профиль.','Bu Google hesabına artıq «{n}» profili bağlıdır. Onu bu telefona yükləyək? Burada topladığın xallar itməyəcək — bir profildə birləşəcək.','Profile “{n}” is already linked to this Google account. Load it on this phone? Points earned here won\'t be lost — they will be merged into one profile.'],
 gLoad:['Загрузить','Yüklə','Load'],
 });
 const GCID='639491197891-nd7bkrckqkfebs234h3f17vfi7nf62p9.apps.googleusercontent.com';

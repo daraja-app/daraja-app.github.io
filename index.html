@@ -179,6 +179,22 @@ button{cursor:pointer;-webkit-user-select:none;user-select:none}
 #toast div{background:var(--tabOn);color:var(--tabOnInk);border-radius:999px;padding:12px 18px;text-align:center;font-weight:600;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.25);animation:drop .3s ease-out}
 @keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
 @keyframes drop{from{transform:translateY(-12px);opacity:0}to{transform:none;opacity:1}}
+.zrow{display:flex;gap:8px;align-items:stretch}.zrow>.row{flex:1;min-width:0}
+.zplay{flex:none;width:56px;margin-top:8px;border-radius:16px;border:1px solid var(--bd);background:var(--accG);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:16px}.zplay small{font-size:10px;opacity:.9}
+.zchip{background:var(--accG)!important;color:#fff!important;border-color:transparent!important}
+.zhd{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-top:6px}
+.zx{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--bd);background:var(--card2);font-size:15px;color:var(--mut)}
+.ztap{margin-top:12px;padding:16px;border-radius:22px;background:var(--card2);border:1px solid var(--bd);cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.ztap:active{transform:scale(.995)}
+.zar{font-family:"Geeza Pro","Noto Naskh Arabic","Amiri","Traditional Arabic",serif;font-size:24px;line-height:2;text-align:right}
+.zla{margin-top:10px;font-style:italic;color:var(--mut);font-size:14px;line-height:1.5}
+.ztr{margin-top:8px;font-size:15px;line-height:1.5}
+.zcnt{display:flex;align-items:baseline;justify-content:center;gap:6px;margin:16px 0 4px}.zcnt b{font-size:44px;font-weight:700;color:var(--acc)}.zcnt span{font-size:18px;color:var(--mut)}.zcnt.ok b{color:#34C77B}
+.zcnt.pop b{animation:tick .25s ease-out}
+.zfoot{position:sticky;bottom:calc(-24px - env(safe-area-inset-bottom,0px));margin:12px -18px calc(-24px - env(safe-area-inset-bottom,0px));padding:6px 18px calc(14px + env(safe-area-inset-bottom,0px));background:var(--sheetBg);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-top:1px solid var(--bd)}.zfoot .zcnt{margin:4px 0 0;cursor:pointer;touch-action:manipulation}.zfoot .zcnt b{font-size:38px}
+.znav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
+.tsb{padding-bottom:22px}.tring{position:relative;width:200px;height:200px;margin:14px auto 6px}.tring .zcnt{position:absolute;inset:0;margin:0;align-items:center;flex-direction:column;gap:0}.tring circle#tc{transition:stroke-dashoffset .2s}
+.zcard{display:flex;align-items:center;gap:12px;cursor:pointer}.zgo{width:44px;height:44px;border-radius:50%;background:var(--accG);color:#fff;display:grid;place-items:center;flex:none}
 @keyframes tick{0%{transform:scale(.8)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (max-width:360px){.lv{font-size:26px}.big{font-size:38px}}
@@ -337,7 +353,7 @@ ob0t:['Поднимись\nот E до S','E-dən S-ə\nyüksəl','Rise\nfrom E 
 begin:['Начать','Başla','Begin'],next:['Продолжить','Davam et','Continue'],back:['Назад','Geri','Back'],
 ob1t:['Как тебя зовут?','Adın nədir?','What is your name?'],ob2t:['Совершаешь ли ты намаз?','Namaz qılırsan?','Do you pray?'],ob3t:['Твой мазхаб','Məzhəbin','Your madhab'],
 ob2s:['Система подстроит задания под тебя.','Sistem tapşırıqları sənə uyğunlaşdıracaq.','The System adapts the quests to you.'],ob3s:['От него зависят сунна-намазы, витр и дни поста. Можно поменять в профиле.','Sünnə namazlar, vitr və oruc günləri ondan asılıdır. Profildə dəyişmək olar.','It sets the sunnah prayers, witr and fasting days. You can change it in your profile.'],
-p_all:['Да, все 5 каждый день','Bəli, hər gün 5 vaxt','Yes, all 5 every day'],p_some:['Иногда, не все','Bəzən, hamısını yox','Sometimes, not all'],p_none:['Пока нет, хочу начать','Hələ yox, başlamaq istəyirəm','Not yet, I want to start'],
+p_all:['Да, все 5 каждый день','Bəli, hər gün 5 vaxt','Yes, all 5 every day'],p_some:['Иногда, не все','Bəzən, hamısını yox','Sometimes, not all'],p_none:['Пока нет, хочу начать','Hələ yox, başlamaq istəyirəm','Not yet, I want to start'],p_off:['Нет, не совершаю','Xeyr, qılmıram','No, I don\'t pray'],p_none2:['Начинаю: 1 намаз, +1 в неделю','Başlayıram: 1 namaz, həftədə +1','Starting: 1 prayer, +1 a week'],p_offN:['Хорошо. Намазы не будут отмечаться и штрафов за них не будет. Когда будете готовы — начните с одного намаза в Профиле или на Главной.','Yaxşı. Namazlar qeyd olunmayacaq və onlara görə cərimə olmayacaq. Hazır olanda Profildə və ya Ana səhifədə bir namazla başlayın.','OK. Prayers won\'t be tracked and there are no penalties for them. When you\'re ready, start with one prayer from Profile or Home.'],
 p_someN:['Начнём с 3 намазов, каждую неделю +1.','3 namazla başlayırıq, hər həftə +1.','We start with 3 prayers, +1 each week.'],p_noneN:['Начнём с одного намаза, каждую неделю +1. Все пять — фард, Система поможет дойти до них.','Bir namazla başlayırıq, hər həftə +1. Beşi də fərzdir, Sistem çatmağa kömək edəcək.','We start with one prayer, +1 each week. All five are fard; the System helps you get there.'],
 ob4t:['Система\nактивирована','Sistem\naktivləşdi','System\nactivated'],ob4s:['Ты стал Игроком. Ранг E. Самый быстрый путь до S — один год.','Sən Oyunçu oldun. Rütbə E. S-ə ən sürətli yol — bir il.','You are now a Player. Rank E. The fastest path to S is one year.'],accept:['Принять','Qəbul et','Accept'],
 lvUp:['Уровень повышен','Səviyyə yüksəldi','Level up'],rankUp:['Повышение ранга','Rütbə yüksəldi','Rank up'],
@@ -354,7 +370,7 @@ m_maghrib:['Нафиль после Магриба','Şamdan sonra nafilə','Naf
 j_fajr:['Нафила Фаджра (2 ракаата)','Sübh nafiləsi (2 rükət)','Fajr nafila (2)'],j_dhuhr:['Нафила Зухра (8 ракаатов)','Zöhr nafiləsi (8 rükət)','Dhuhr nafila (8)'],j_asr:['Нафила Асра (8 ракаатов)','Əsr nafiləsi (8 rükət)','Asr nafila (8)'],
 j_maghrib:['Нафила Магриба (4 ракаата)','Şam nafiləsi (4 rükət)','Maghrib nafila (4)'],j_isha:['Ватира (2 ракаата после Иши)','Vətirə (xiftəndən sonra 2 rükət)','Watira (2 after Isha)'],j_layl:['Ночной намаз (11 ракаатов)','Gecə namazı (11 rükət)','Night prayer (11)'],
 duha:['Духа','Zühə (Duha)','Duha'],tahajjud:['Тахаджуд','Təhəccüd','Tahajjud'],quran:['Чтение Корана','Quran oxumaq','Reading the Quran'],
-adh_m:['Утренние азкары','Səhər zikrləri','Morning adhkar'],adh_e:['Вечерние азкары','Axşam zikrləri','Evening adhkar'],istighfar:['Истигфар','İstiğfar','Istighfar'],
+adh_m:['Утренние азкары','Səhər zikrləri','Morning adhkar'],adh_e:['Вечерние азкары','Axşam zikrləri','Evening adhkar'],istighfar:['Истигфар','İstiğfar','Istighfar'],hamd:['Альхамдулиллях','Əlhəmdulillah','Alhamdulillah'],
 salawat:['Салават 100 раз','100 salavat','100 × salawat'],ilm:['Изучение религии, 20 мин','Dini elm, 20 dəq','Religious study, 20 min'],sadaqa:['Садака (любая сумма)','Sədəqə (istənilən məbləğ)','Sadaqa (any amount)'],parents:['Добро родителям','Valideynlərə yaxşılıq','Kindness to parents'],
 water:['Вода 2 литра','2 litr su','2 litres of water'],sleep:['Сон 7–9 часов','7–9 saat yuxu','Sleep 7–9 hours'],early:['Лёг спать до 23:00','23:00-dan əvvəl yatdım','In bed before 23:00'],
 steps:['Шаги','Addım','Steps'],workout:['Тренировка, минут','Məşq, dəqiqə','Workout, minutes'],cold:['Холодный душ','Soyuq duş','Cold shower'],nosugar:['День без сахара','Şəkərsiz gün','No-sugar day'],
@@ -386,7 +402,7 @@ const L3=a=>a[li()]??a[0];
 const FARD=['fajr','dhuhr','asr','maghrib','isha'];
 const COMMON=[
 {id:'quran',g:'quran',s:'iman',p:8,note:'quran'},
-{id:'adh_m',g:'dhikr',s:'iman',p:4},{id:'adh_e',g:'dhikr',s:'iman',p:4},{id:'istighfar',g:'dhikr',s:'iman',t:'tier',tiers:[[100,5],[1000,30]]},
+{id:'adh_m',g:'dhikr',s:'iman',p:4},{id:'adh_e',g:'dhikr',s:'iman',p:4},{id:'istighfar',g:'dhikr',s:'iman',t:'tier',tiers:[[100,5],[1000,30]]},{id:'hamd',g:'dhikr',s:'iman',t:'tier',tiers:[[100,5],[1000,30]]},
 {id:'salawat',g:'dhikr',s:'iman',p:5},{id:'ilm',g:'dhikr',s:'mind',p:10},{id:'sadaqa',g:'dhikr',s:'iman',p:10},{id:'parents',g:'dhikr',s:'iman',p:10},
 {id:'water',g:'body',s:'body',p:2},{id:'sleep',g:'body',s:'body',p:5},{id:'early',g:'body',s:'body',p:3},{id:'steps',g:'body',s:'body',t:'tier',tiers:[[8000,3],[12000,6]]},
 {id:'workout',g:'body',s:'body',t:'tier',tiers:[[30,10],[60,15]]},{id:'cold',g:'body',s:'body',p:5,note:'cold'},{id:'nosugar',g:'body',s:'body',p:5},
@@ -445,6 +461,7 @@ function drawHabits(){
 const ORD={none:['maghrib','isha','dhuhr','asr','fajr'],some:['dhuhr','maghrib','isha','asr','fajr']};
 function activeFard(d){
   if(S.pray==='all')return FARD.slice();
+  if(S.pray==='off')return [];
   const w=Math.max(0,Math.floor(diffD(S.prayStart,d)/7));
   const n=(S.pray==='none'?1:3)+w;
   if(n>=5)return FARD.slice();
@@ -577,7 +594,7 @@ function finalizeDay(d,extra,asked){
   else if(S.streak>0&&S.freezes>0){S.freezes--;day.frozen=true}
   else S.streak=0;
   S.bestStreak=Math.max(S.bestStreak,S.streak);
-  if(has&&!missed.some(k=>FARD.includes(k)))S.noMiss++;else S.noMiss=0;
+  if(has&&S.pray!=='off'&&!missed.some(k=>FARD.includes(k)))S.noMiss++;else S.noMiss=0;
   S.bestNoMiss=Math.max(S.bestNoMiss,S.noMiss);
   day.final=true;S.lastFinal=d;
 }
@@ -609,8 +626,10 @@ function rowFor(it,d){
   if(!act)note=t('notActive');
   const em=note?`<em>${note}</em>`:'';
   if(it.t==='count')return `<div class="row ${v?'on':''}"><span class="lb"><span>${nm(it.id)}</span>${em}</span><span class="cnt"><button data-a="dec" data-id="${it.id}" aria-label="−">−</button><b>${+v||0}</b><button data-a="inc" data-id="${it.id}" aria-label="+">+</button></span></div>`;
-  if(it.t==='tier')return `<div class="row ${v?'on':''}" style="flex-wrap:wrap"><span class="lb"><span>${nm(it.id)}</span></span><span class="pills">${it.tiers.map(x=>`<button class="chip ${v===x[0]?'sel':''}" data-a="tier" data-id="${it.id}" data-v="${x[0]}">${fmt(x[0])} · +${x[1]}</button>`).join('')}</span></div>`;
-  return `<button class="row ${v?'on':''}" data-a="tg" data-id="${it.id}" aria-pressed="${!!v}"><span class="ck">${CK}</span><span class="lb"><span>${nm(it.id)}</span>${em}</span><span class="pt">+${it.p}${penOn?`<s>${t('missPen')}${it.pen}</s>`:''}</span></button>`;
+  if(it.t==='tier')return `<div class="row ${v?'on':''}" style="flex-wrap:wrap"><span class="lb"><span>${nm(it.id)}</span></span><span class="pills">${TSB[it.id]?`<button class="chip zchip" data-a="tsb" data-v="${it.id}">${t('zCnt')}</button>`:''}${it.tiers.map(x=>`<button class="chip ${v===x[0]?'sel':''}" data-a="tier" data-id="${it.id}" data-v="${x[0]}">${fmt(x[0])} · +${x[1]}</button>`).join('')}</span></div>`;
+  const bt=`<button class="row ${v?'on':''}" data-a="tg" data-id="${it.id}" aria-pressed="${!!v}"><span class="ck">${CK}</span><span class="lb"><span>${nm(it.id)}</span>${em}</span><span class="pt">+${it.p}${penOn?`<s>${t('missPen')}${it.pen}</s>`:''}</span></button>`;
+  if((it.id==='adh_m'||it.id==='adh_e')&&d===today()){const k=it.id==='adh_m'?'m':'e',n=zDone(k);return `<div class="zrow">${bt}<button class="zplay" data-a="zk" data-v="${k}" aria-label="${t('zOpen')}"><span>▶</span>${n&&!v?`<small>${n}/${zkList(k).length}</small>`:''}</button></div>`}
+  return bt;
 }
 function fastRows(d){
   const fi=fastInfo(d),day=getDay(d);
@@ -735,13 +754,14 @@ function vHome(C){
   if(penaltyActive()){
     let body='';
     S.qada.forEach((q,i)=>{body+=`<div class="row"><span class="lb"><span>${t('qadaW')}: ${q.k==='fast'?t('fastW'):nm(q.k)}</span><em>${esc(pd(q.d).toLocaleDateString(S.lang))}</em></span><button class="chip" data-a="qada" data-i="${i}">${t('qadaBtn')}</button></div>`});
-    if(S.penIst>0)body+=`<div class="row"><span class="lb"><span>${t('istPen')}${S.penIst>100?` × ${S.penIst/100}`:''}</span></span><button class="chip" data-a="penist">${t('done')}</button></div>`;
+    if(S.penIst>0)body+=`<div class="row"><span class="lb"><span>${t('istPen')}${S.penIst>100?` × ${S.penIst/100}`:''}</span></span><span class="pills"><button class="chip zchip" data-a="tsbpen">${t('zCnt')}</button><button class="chip" data-a="penist">${t('done')}</button></span></div>`;
     h+=card(t('pen'),'',body+`<p class="sm" style="color:var(--red);margin:10px 0 0">${t('penNote')}</p>`,'pen');
   }
   const ids=dailyIds(S.rank,d).map(byId).filter(x=>x&&visible(x));
   const dn=ids.filter(it=>satisfied(it,day.done[it.id])).length,all=dn===ids.length;
   let foot=all?t('dailyDone'):t('dailyNote');
-  if(S.pray!=='all'&&activeFard(d).length<5){const left=7-(diffD(S.prayStart,d)%7);foot+=' '+t('newPrayer',left)}
+  if(S.pray!=='all'&&S.pray!=='off'&&activeFard(d).length<5){const left=7-(diffD(S.prayStart,d)%7);foot+=' '+t('newPrayer',left)}
+  h+=vOffCard()+vZkHome();
   const need=HMIN[S.rank]-(S.habits||[]).length;
   if(need>0)h+=card(t('hMore',need),'',`<button class="btn" data-a="habits">${t('myH')}</button>`,'pen');
   h+=card(t('daily'),`${dn} / ${ids.length}`,`<div class="bar" style="margin-top:10px"><i style="width:${dn/ids.length*100}%"></i></div>${ids.map(it=>rowFor(it,d)).join('')}<p class="mut sm" style="margin:10px 2px 0">${foot}</p><button class="chip" style="margin-top:10px" data-a="habits">${t('myH')} · ${t('hEdit')}</button>`,'sheet');
@@ -806,7 +826,7 @@ function vProfile(C){
   <div class="set"><span>${t('name')}</span><input id="pn" value="${esc(S.name)}" maxlength="40" aria-label="${t('name')}"></div>
   <div class="set" style="flex-wrap:wrap;padding:8px 0"><span>${t('lang')}</span><span class="pills">${[['az','AZ'],['ru','RU'],['en','EN']].map(x=>`<button class="chip ${S.lang===x[0]?'sel':''}" data-a="lang" data-v="${x[0]}">${x[1]}</button>`).join('')}</span></div>
   <div class="set"><span>${t('madhab')}</span><select id="pm" aria-label="${t('madhab')}">${Object.keys(MZ).map(k=>`<option value="${k}" ${S.madhab===k?'selected':''}>${L3(MZ[k])}</option>`).join('')}</select></div>
-  <div class="set"><span>${t('prayMode')}</span><select id="pp" aria-label="${t('prayMode')}">${['all','some','none'].map(k=>`<option value="${k}" ${S.pray===k?'selected':''}>${t('p_'+k)}</option>`).join('')}</select></div>
+  <div class="set"><span>${t('prayMode')}</span><select id="pp" aria-label="${t('prayMode')}">${['all','some','off'].concat(S.pray==='none'?['none']:[]).map(k=>`<option value="${k}" ${S.pray===k?'selected':''}>${t(k==='none'?'p_none2':'p_'+k)}</option>`).join('')}</select></div>
   <div class="set" style="flex-wrap:wrap;padding:8px 0"><span>${t('gender')}</span><span class="pills"><button class="chip ${S.gender==='m'?'sel':''}" data-a="gender" data-v="m">${t('male')}</button><button class="chip ${S.gender==='f'?'sel':''}" data-a="gender" data-v="f">${t('female')}</button></span></div>
   <div class="set" style="flex-wrap:wrap;padding:8px 0"><span>${t('hOff')}<span class="mut sm" style="display:block">${t('hOffNote')}</span></span><span class="pills">${[-1,0,1].map(n=>`<button class="chip ${(S.hOff||0)===n?'sel':''}" data-a="hoff" data-v="${n}">${n>0?'+':''}${n}</button>`).join('')}</span></div>
   </section>`;
@@ -855,7 +875,7 @@ function renderOb(){
     btn=t('next');
   } else if(obStep===2){
     body=`<div style="margin-top:72px"></div><h1 class="h1 grad">${t('ob2t')}</h1><p class="mut" style="margin:8px 0 6px">${t('ob2s')}</p>
-    ${['all','some','none'].map(k=>`<button class="row ${S.pray===k?'on':''}" data-a="obp" data-v="${k}"><span class="lb"><span>${t('p_'+k)}</span>${k!=='all'&&S.pray===k?`<em>${t(k==='some'?'p_someN':'p_noneN')}</em>`:''}</span><span class="ck">${CK}</span></button>`).join('')}`;
+    ${['all','some','off'].map(k=>`<button class="row ${S.pray===k?'on':''}" data-a="obp" data-v="${k}"><span class="lb"><span>${t('p_'+k)}</span>${k!=='all'&&S.pray===k?`<em>${t(k==='some'?'p_someN':'p_offN')}</em>`:''}</span><span class="ck">${CK}</span></button>`).join('')}`;
     btn=t('next');
   } else if(obStep===3){
     body=`<div style="margin-top:72px"></div><h1 class="h1 grad">${t('ob3t')}</h1><p class="mut" style="margin:8px 0 6px">${t('ob3s')}</p>
@@ -948,7 +968,7 @@ function showYesterday(){
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;
   const a=b.dataset.a,id=b.dataset.id,v=b.dataset.v,d=today();
-  if(netClick(a,v,b)||titleClick(a,v)||missClick(a,v,b))return;
+  if(netClick(a,v,b)||titleClick(a,v)||missClick(a,v,b)||zkClick(a,v))return;
   if(a==='tab'){tab=v;render();scrollTo(0,0);return}
   if(a==='seg'){seg=v;render();return}
   if(a==='tg'){const day=getDay(d);day.done[id]=!day.done[id];if(!day.done[id])delete day.done[id];haptic();render();return}
@@ -1301,7 +1321,7 @@ shInvS:['Намаз, Коран, тело и рост — каждый день'
 shSt:['дней подряд','gün ardıcıl','day streak'],shLv:['уровень','səviyyə','level'],shPts:['очков','xal','points'],
 shJoin:['Присоединяйся по моему коду {c}','Kodumla qoşul: {c}','Join with my code {c}'],
 shTx:['Я прокачиваю дисциплину в DARAJA: намаз, Коран, тело и рост каждый день. Присоединяйся по моей ссылке — будем соревноваться!','DARAJA-da nizamımı inkişaf etdirirəm: namaz, Quran, bədən və inkişaf hər gün. Linkimlə qoşul — yarışaq!','I am building discipline in DARAJA: prayer, Quran, body and growth every day. Join with my link and let’s compete!'],
-stepUp:['Новая ступень','Yeni pillə','New step'],nextStep:['Следующая ступень','Növbəti pillə','Next step'],step:['Ступень','Pillə','Step'],nowAt:['Сейчас','İndi','Now'],autoStep:['Ступень откроется сама, когда все требования выполнены.','Bütün tələblər yerinə yetiriləndə pillə özü açılacaq.','The step unlocks by itself once every requirement is met.'],copyLink:['Скопировать ссылку','Linki kopyala','Copy link'],stT:['Статистика приложения','Tətbiq statistikası','App statistics'],stAll:['Участники','İştirakçılar','Members'],stTot:['всего','cəmi','total'],stNew1:['новых за 24 ч','24 saatda yeni','new in 24h'],stNew7:['новых за 7 дн.','7 gündə yeni','new in 7 days'],stActH:['Активные (отметили хотя бы одно дело)','Aktiv (ən azı bir iş qeyd edən)','Active (marked at least one task)'],stA1:['сегодня','bu gün','today'],stA3:['за 3 дня','3 gündə','3 days'],stA7:['за 7 дней','7 gündə','7 days'],stA30:['за 30 дней','30 gündə','30 days'],stAvg7:['в среднем в день (7 дн.)','gündə orta (7 gün)','avg per day (7d)'],stAvg30:['в среднем в день (30 дн.)','gündə orta (30 gün)','avg per day (30d)'],stOpen:['открыли за сутки','gün ərzində açıb','opened today'],stDau:['Активных по дням','Günlər üzrə aktivlər','Active per day'],stMore:['Ещё','Daha','More'],stPush:['с уведомлениями','bildirişli','with push'],stFr:['пар друзей','dost cütü','friend pairs'],stInv:['приглашений засчитано','dəvət sayılıb','invites counted'],stApp:['На экране «Домой»','Ana ekranda','Home Screen'],stWeb:['Браузер','Brauzer','Browser'],stOld:['ещё не обновились','hələ yenilənməyib','not updated yet'],stNote:['Видно только вам. Дни считаются по времени Баку.','Yalnız sizə görünür. Günlər Bakı vaxtı ilə sayılır.','Only you can see this. Days use Baku time.'],shPost:['Пост','Post','Post'],shStory:['Сторис','Stories','Story'],shStL:['Ссылка — в стикере','Link stikerdədir','Link in the sticker'],shStT:['Ссылка скопирована — добавьте стикер «Ссылка» в сторис','Link kopyalandı — hekayəyə «Link» stikeri əlavə edin','Link copied — add a “Link” sticker to your story'],shMore:['Поделиться прогрессом','İrəliləyişi paylaş','Share progress'],
+stepUp:['Новая ступень','Yeni pillə','New step'],nextStep:['Следующая ступень','Növbəti pillə','Next step'],step:['Ступень','Pillə','Step'],nowAt:['Сейчас','İndi','Now'],autoStep:['Ступень откроется сама, когда все требования выполнены.','Bütün tələblər yerinə yetiriləndə pillə özü açılacaq.','The step unlocks by itself once every requirement is met.'],copyLink:['Скопировать ссылку','Linki kopyala','Copy link'],zTap:['Нажимайте на экран — каждое нажатие засчитывается','Ekrana toxunun — hər toxunuş sayılır','Tap the screen — every tap counts'],zPrev:['Назад','Geri','Back'],zNext:['Дальше','İrəli','Next'],zMan:['Прочитал(а) сам(а) — отметить','Özüm oxudum — qeyd et','I read them myself — mark done'],zDoneT:['Азкары прочитаны ✓','Zikrlər oxundu ✓','Adhkar completed ✓'],zPenS:['Сделайте 100 — и отработка закроется','100 edin — cərimə bağlanacaq','Do 100 and the penalty is cleared'],zHomeS:['{n} азкаров · нажмите, чтобы читать','{n} zikr · oxumaq üçün toxunun','{n} adhkar · tap to read'],zCnt:['Счётчик','Sayğac','Counter'],zOpen:['Читать','Oxu','Read'],offT:['Попробуете один намаз?','Bir namazı sınayaq?','Try one prayer?'],offS:['Начните с одного намаза в день, а каждую неделю добавляйте ещё один. Мы поможем не сбиться.','Gündə bir namazla başlayın, hər həftə bir namaz əlavə edin. Sistem kömək edəcək.','Start with one prayer a day and add another each week. We\'ll help you keep going.'],offBtn:['Начать с одного намаза','Bir namazla başla','Start with one prayer'],offStarted:['Отлично! Начинаем с одного намаза','Əla! Bir namazla başlayırıq','Great! Starting with one prayer'],stT:['Статистика приложения','Tətbiq statistikası','App statistics'],stAll:['Участники','İştirakçılar','Members'],stTot:['всего','cəmi','total'],stNew1:['новых за 24 ч','24 saatda yeni','new in 24h'],stNew7:['новых за 7 дн.','7 gündə yeni','new in 7 days'],stActH:['Активные (отметили хотя бы одно дело)','Aktiv (ən azı bir iş qeyd edən)','Active (marked at least one task)'],stA1:['сегодня','bu gün','today'],stA3:['за 3 дня','3 gündə','3 days'],stA7:['за 7 дней','7 gündə','7 days'],stA30:['за 30 дней','30 gündə','30 days'],stAvg7:['в среднем в день (7 дн.)','gündə orta (7 gün)','avg per day (7d)'],stAvg30:['в среднем в день (30 дн.)','gündə orta (30 gün)','avg per day (30d)'],stOpen:['открыли за сутки','gün ərzində açıb','opened today'],stDau:['Активных по дням','Günlər üzrə aktivlər','Active per day'],stMore:['Ещё','Daha','More'],stPush:['с уведомлениями','bildirişli','with push'],stFr:['пар друзей','dost cütü','friend pairs'],stInv:['приглашений засчитано','dəvət sayılıb','invites counted'],stApp:['На экране «Домой»','Ana ekranda','Home Screen'],stWeb:['Браузер','Brauzer','Browser'],stOld:['ещё не обновились','hələ yenilənməyib','not updated yet'],stNote:['Видно только вам. Дни считаются по времени Баку.','Yalnız sizə görünür. Günlər Bakı vaxtı ilə sayılır.','Only you can see this. Days use Baku time.'],shPost:['Пост','Post','Post'],shStory:['Сторис','Stories','Story'],shStL:['Ссылка — в стикере','Link stikerdədir','Link in the sticker'],shStT:['Ссылка скопирована — добавьте стикер «Ссылка» в сторис','Link kopyalandı — hekayəyə «Link» stikeri əlavə edin','Link copied — add a “Link” sticker to your story'],shMore:['Поделиться прогрессом','İrəliləyişi paylaş','Share progress'],
 invT:['Пригласите друзей','Dostları dəvət edin','Invite friends'],
 invS:['+{p} очков за каждого друга, когда он продержится 3 дня. Друг получит +{w}. Вы сразу станете друзьями.','Hər dost 3 gün davam etdikdə +{p} xal. Dost +{w} alacaq. Dərhal dost olacaqsınız.','+{p} points for each friend once they keep going for 3 days. Your friend gets +{w}. You become friends right away.'],
 mTitle:['Вас не было {n} дн.','{n} gün yox idiniz','You were away {n} days'],mSub:['как было с намазами?','namazlar necə idi?','how were your prayers?'],mNone:['Ни одного не пропустил(а)','Heç birini buraxmamışam','I missed none'],mOne:['Пропустил(а) один намаз','Bir namaz buraxmışam','I missed one prayer'],mSome:['Пропускал(а) несколько','Bir neçəsini buraxmışam','I missed several'],mOneT:['Какой намаз пропущен?','Hansı namaz buraxılıb?','Which prayer did you miss?'],mSomeT:['Отметьте пропущенные','Buraxılanları qeyd edin','Tap the missed ones'],mTap:['Остальные засчитаются как прочитанные. Пропущенные уйдут в каза.','Qalanları qılınmış sayılacaq. Buraxılanlar qəzaya düşəcək.','The rest count as prayed. Missed ones go to qada.'],mBack:['Назад','Geri','Back'],yDay:['Отчёт за день','Günün hesabatı','Day report'],yLeft:['осталось','qalıb','left'],invN:['приглашено','dəvət edilib','invited'],invGot:['получено','alınıb','earned'],invPend:['ожидают','gözləyir','pending'],invPendN:['Ещё не продержались 3 дня: {k}. Поддержите их — и очки ваши.','Hələ 3 gün davam etməyənlər: {k}. Onlara dəstək olun — xallar sizindir.','Not at 3 days yet: {k}. Support them and the points are yours.'],invA:['держатся','davam edir','active'],invBtn:['Пригласить друга','Dostu dəvət et','Invite a friend'],
@@ -1443,6 +1463,192 @@ function titleClick(a,v){
   if(a==='shfmt'){if(S.shFmt!==v){S.shFmt=v;save();haptic();if(SHK)openShare(SHK[0],SHK[1])}return true}
   if(a==='shcopy'){const s=t('shTx')+'\n'+invUrl();try{navigator.clipboard.writeText(s).then(()=>{toast(t('copied'));haptic()},()=>toast(invUrl()))}catch(e){toast(invUrl())}return true}
   return false;
+}
+
+/* ---------------- adhkar & tasbih counters ---------------- */
+const ZSRC={bu:['аль-Бухари','əl-Buxari','al-Bukhari'],mu:['Муслим','Müslim','Muslim'],ad:['Абу Дауд','Əbu Davud','Abu Dawud'],ti:['ат-Тирмизи','ət-Tirmizi','at-Tirmidhi'],na:['ан-Насаи','ən-Nəsai','an-Nasa\'i'],ha:['аль-Хаким','əl-Hakim','al-Hakim']};
+// each: n = times, o = only 'm' | 'e', ar/la/cy/tr may be [morning, evening]
+const ZK=[
+{id:'kursi',n:1,s:['na','ha'],
+ ar:'أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ\nاللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ',
+ la:'A‘udhu billahi minash-shaytanir-rajim. Allahu la ilaha illa huwal-hayyul-qayyum, la ta’khudhuhu sinatun wa la nawm, lahu ma fis-samawati wa ma fil-ard, man dhal-ladhi yashfa‘u ‘indahu illa bi-idhnih, ya‘lamu ma bayna aydihim wa ma khalfahum, wa la yuhituna bi-shay’in min ‘ilmihi illa bima sha’, wasi‘a kursiyyuhus-samawati wal-ard, wa la ya’uduhu hifzuhuma, wa huwal-‘aliyyul-‘azim.',
+ cy:'А‘узу биЛляхи минаш-шайтанир-раджим. Аллаху ля иляха илля хуваль-хайюль-кайюм, ля та’хузуху синатув-ва ля наум, ляху ма фис-самавати ва ма филь-ард, ман заллязи йашфа‘у ‘индаху илля би-изних, йа‘ляму ма байна айдихим ва ма хальфахум, ва ля йухитуна би-шай’им-мин ‘ильмихи илля би-ма шаа, васи‘а курсийюхус-самавати валь-ард, ва ля йа’удуху хифзухума, ва хуваль-‘алийюль-‘азым.',
+ tr:[['Аят аль-Курси. Аллах — нет божества, кроме Него, Живого, Вседержителя. Им не овладевают ни дремота, ни сон. Ему принадлежит то, что на небесах, и то, что на земле. Кто заступится перед Ним без Его позволения? Он знает, что было до них и что будет после них, а они постигают из Его знания лишь то, что Он пожелает. Его Курси объемлет небеса и землю, и не тяготит Его оберегать их. Он — Возвышенный, Великий.','Ayətül-Kürsi. Allah – Ondan başqa heç bir ilah yoxdur. O, Diridir, hər şeyi idarə edəndir. Onu nə mürgü, nə də yuxu tutar. Göylərdə və yerdə nə varsa, Onundur. Onun izni olmadan Onun yanında kim şəfaət edə bilər? O, onlardan əvvəlkini də, sonrakını da bilir. Onlar isə Onun elmindən yalnız Onun istədiyi qədərini qavraya bilərlər. Onun Kürsüsü göyləri və yeri əhatə edir və onları qorumaq Ona ağır gəlmir. O, Ucadır, Böyükdür.','Ayat al-Kursi. Allah — there is no god but He, the Ever-Living, the Sustainer of all. Neither drowsiness nor sleep overtakes Him. To Him belongs whatever is in the heavens and on the earth. Who could intercede with Him except by His permission? He knows what is before them and what is behind them, and they grasp nothing of His knowledge except what He wills. His Kursi extends over the heavens and the earth, and guarding them does not tire Him. He is the Most High, the Most Great.']]},
+{id:'ikhlas',n:3,s:['ad','ti'],
+ ar:'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\nقُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ',
+ la:'Bismillahir-rahmanir-rahim. Qul huwallahu ahad. Allahus-samad. Lam yalid wa lam yulad. Wa lam yakun lahu kufuwan ahad.',
+ cy:'БисмиЛляхир-рахманир-рахим. Куль хуваЛлаху ахад. Аллахус-самад. Лям йалид ва лям йуляд. Ва лям йакул-ляху куфуван ахад.',
+ tr:[['Сура «аль-Ихлас». Скажи: «Он — Аллах Единый, Аллах Самодостаточный. Он не родил и не был рождён, и нет никого, равного Ему».','«İxlas» surəsi. De: «O, Allah birdir. Allah heç nəyə möhtac deyil, hər şey Ona möhtacdır. O, doğmamış və doğulmamışdır. Heç kəs Ona tay deyildir».','Surah al-Ikhlas. Say: He is Allah, the One. Allah, the Self-Sufficient. He neither begets nor is born, and there is none comparable to Him.']]},
+{id:'falaq',n:3,s:['ad','ti'],
+ ar:'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\nقُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِنْ شَرِّ مَا خَلَقَ ۝ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ',
+ la:'Bismillahir-rahmanir-rahim. Qul a‘udhu bi-rabbil-falaq. Min sharri ma khalaq. Wa min sharri ghasiqin idha waqab. Wa min sharrin-naffathati fil-‘uqad. Wa min sharri hasidin idha hasad.',
+ cy:'БисмиЛляхир-рахманир-рахим. Куль а‘узу би-раббиль-фаляк. Мин шарри ма халяк. Ва мин шарри гасикын иза вакаб. Ва мин шаррин-наффасати филь-‘укад. Ва мин шарри хасидин иза хасад.',
+ tr:[['Сура «аль-Фалак». Скажи: «Прибегаю к защите Господа рассвета от зла того, что Он сотворил, от зла мрака, когда он наступает, от зла колдуний, дующих на узлы, и от зла завистника, когда он завидует».','«Fələq» surəsi. De: «Sığınıram sübhün Rəbbinə – yaratdıqlarının şərindən, çökən gecə qaranlığının şərindən, düyünlərə üfürən ovsunçuların şərindən və həsəd aparan paxılın şərindən».','Surah al-Falaq. Say: I seek refuge in the Lord of daybreak, from the evil of what He has created, from the evil of darkness when it settles, from the evil of those who blow on knots, and from the evil of an envier when he envies.']]},
+{id:'nas',n:3,s:['ad','ti'],
+ ar:'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\nقُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ',
+ la:'Bismillahir-rahmanir-rahim. Qul a‘udhu bi-rabbin-nas. Malikin-nas. Ilahin-nas. Min sharril-waswasil-khannas. Alladhi yuwaswisu fi sudurin-nas. Minal-jinnati wan-nas.',
+ cy:'БисмиЛляхир-рахманир-рахим. Куль а‘узу би-раббин-нас. Маликин-нас. Иляхин-нас. Мин шарриль-васвасиль-ханнас. Аллязи йувасвису фи судурин-нас. Миналь-джиннати ван-нас.',
+ tr:[['Сура «ан-Нас». Скажи: «Прибегаю к защите Господа людей, Царя людей, Бога людей от зла искусителя, отступающего при поминании Аллаха, который наущает в сердцах людей, — из джиннов и людей».','«Nas» surəsi. De: «Sığınıram insanların Rəbbinə, insanların Hökmdarına, insanların İlahına – Allah anılanda geri çəkilən vəsvəsəçinin şərindən, o kəs ki, insanların qəlbinə vəsvəsə salır – istər cinlərdən, istərsə insanlardan».','Surah an-Nas. Say: I seek refuge in the Lord of mankind, the King of mankind, the God of mankind, from the evil of the retreating whisperer, who whispers into the hearts of mankind, from among jinn and mankind.']]},
+{id:'asbahna',n:1,s:['mu'],
+ ar:['أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَٰذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَٰذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ',
+     'أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَٰذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَٰذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ'],
+ la:['Asbahna wa asbahal-mulku lillah, wal-hamdu lillah, la ilaha illallahu wahdahu la sharika lah, lahul-mulku wa lahul-hamdu wa huwa ‘ala kulli shay’in qadir. Rabbi as’aluka khayra ma fi hadhal-yawmi wa khayra ma ba‘dah, wa a‘udhu bika min sharri ma fi hadhal-yawmi wa sharri ma ba‘dah. Rabbi a‘udhu bika minal-kasali wa su’il-kibar. Rabbi a‘udhu bika min ‘adhabin fin-nari wa ‘adhabin fil-qabr.',
+     'Amsayna wa amsal-mulku lillah, wal-hamdu lillah, la ilaha illallahu wahdahu la sharika lah, lahul-mulku wa lahul-hamdu wa huwa ‘ala kulli shay’in qadir. Rabbi as’aluka khayra ma fi hadhihil-laylati wa khayra ma ba‘daha, wa a‘udhu bika min sharri ma fi hadhihil-laylati wa sharri ma ba‘daha. Rabbi a‘udhu bika minal-kasali wa su’il-kibar. Rabbi a‘udhu bika min ‘adhabin fin-nari wa ‘adhabin fil-qabr.'],
+ cy:['Асбахна ва асбахаль-мульку лиЛлях, валь-хамду лиЛлях, ля иляха иллаЛлаху вахдаху ля шарика лях, ляхуль-мульку ва ляхуль-хамду ва хува ‘аля кулли шай’ин кадир. Рабби ас’алюка хайра ма фи хазаль-йауми ва хайра ма ба‘дах, ва а‘узу бика мин шарри ма фи хазаль-йауми ва шарри ма ба‘дах. Рабби а‘узу бика миналь-кясали ва су’иль-кибар. Рабби а‘узу бика мин ‘азабин фин-нари ва ‘азабин филь-кабр.',
+     'Амсайна ва амсаль-мульку лиЛлях, валь-хамду лиЛлях, ля иляха иллаЛлаху вахдаху ля шарика лях, ляхуль-мульку ва ляхуль-хамду ва хува ‘аля кулли шай’ин кадир. Рабби ас’алюка хайра ма фи хазихиль-ляйляти ва хайра ма ба‘даха, ва а‘узу бика мин шарри ма фи хазихиль-ляйляти ва шарри ма ба‘даха. Рабби а‘узу бика миналь-кясали ва су’иль-кибар. Рабби а‘узу бика мин ‘азабин фин-нари ва ‘азабин филь-кабр.'],
+ tr:[['Мы дожили до утра, и вся власть принадлежит Аллаху. Хвала Аллаху. Нет божества, кроме одного Аллаха, у Которого нет сотоварища. Ему принадлежит власть, Ему хвала, и Он над всякой вещью мощен. Господи, прошу Тебя о благе этого дня и того, что после него, и прибегаю к Тебе от зла этого дня и того, что после него. Господи, прибегаю к Тебе от лени и тягот старости. Господи, прибегаю к Тебе от мучений в Огне и мучений в могиле.','Biz səhərə çıxdıq, mülk də Allaha məxsus olaraq səhərə çıxdı. Həmd Allaha məxsusdur. Allahdan başqa ilah yoxdur, O təkdir, şəriki yoxdur. Mülk Onundur, həmd Onadır və O, hər şeyə qadirdir. Rəbbim, Səndən bu günün və ondan sonrakının xeyrini istəyirəm, bu günün və ondan sonrakının şərindən Sənə sığınıram. Rəbbim, tənbəllikdən və qocalığın çətinliyindən Sənə sığınıram. Rəbbim, cəhənnəm əzabından və qəbir əzabından Sənə sığınıram.','We have entered the morning, and all dominion belongs to Allah. Praise be to Allah. There is no god but Allah alone, without partner; His is the dominion and His is the praise, and He has power over all things. My Lord, I ask You for the good of this day and what comes after it, and I seek refuge in You from the evil of this day and what comes after it. My Lord, I seek refuge in You from laziness and the hardship of old age. My Lord, I seek refuge in You from punishment in the Fire and punishment in the grave.'],
+     ['Мы дожили до вечера, и вся власть принадлежит Аллаху. Хвала Аллаху. Нет божества, кроме одного Аллаха, у Которого нет сотоварища. Ему принадлежит власть, Ему хвала, и Он над всякой вещью мощен. Господи, прошу Тебя о благе этой ночи и того, что после неё, и прибегаю к Тебе от зла этой ночи и того, что после неё. Господи, прибегаю к Тебе от лени и тягот старости. Господи, прибегаю к Тебе от мучений в Огне и мучений в могиле.','Biz axşama çıxdıq, mülk də Allaha məxsus olaraq axşama çıxdı. Həmd Allaha məxsusdur. Allahdan başqa ilah yoxdur, O təkdir, şəriki yoxdur. Mülk Onundur, həmd Onadır və O, hər şeyə qadirdir. Rəbbim, Səndən bu gecənin və ondan sonrakının xeyrini istəyirəm, bu gecənin və ondan sonrakının şərindən Sənə sığınıram. Rəbbim, tənbəllikdən və qocalığın çətinliyindən Sənə sığınıram. Rəbbim, cəhənnəm əzabından və qəbir əzabından Sənə sığınıram.','We have entered the evening, and all dominion belongs to Allah. Praise be to Allah. There is no god but Allah alone, without partner; His is the dominion and His is the praise, and He has power over all things. My Lord, I ask You for the good of this night and what comes after it, and I seek refuge in You from the evil of this night and what comes after it. My Lord, I seek refuge in You from laziness and the hardship of old age. My Lord, I seek refuge in You from punishment in the Fire and punishment in the grave.']]},
+{id:'bika',n:1,s:['ti','ad'],
+ ar:['اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ','اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ'],
+ la:['Allahumma bika asbahna, wa bika amsayna, wa bika nahya, wa bika namutu, wa ilaykan-nushur.','Allahumma bika amsayna, wa bika asbahna, wa bika nahya, wa bika namutu, wa ilaykal-masir.'],
+ cy:['Аллахумма бика асбахна, ва бика амсайна, ва бика нахья, ва бика намуту, ва иляйкан-нушур.','Аллахумма бика амсайна, ва бика асбахна, ва бика нахья, ва бика намуту, ва иляйкаль-масыр.'],
+ tr:[['О Аллах, по Твоей воле мы дожили до утра и до вечера, по Твоей воле живём и умираем, и к Тебе — воскрешение.','Allahım, Sənin sayəndə səhərə və axşama çıxdıq, Sənin sayəndə yaşayır və ölürük, dirilib qalxmaq da Sənə doğrudur.','O Allah, by You we enter the morning and by You we enter the evening, by You we live and by You we die, and to You is the resurrection.'],
+     ['О Аллах, по Твоей воле мы дожили до вечера и до утра, по Твоей воле живём и умираем, и к Тебе — возвращение.','Allahım, Sənin sayəndə axşama və səhərə çıxdıq, Sənin sayəndə yaşayır və ölürük, dönüş də Sənədir.','O Allah, by You we enter the evening and by You we enter the morning, by You we live and by You we die, and to You is the final return.']]},
+{id:'sayyid',n:1,s:['bu'],
+ ar:'اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَىٰ عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ',
+ la:'Allahumma anta rabbi la ilaha illa ant, khalaqtani wa ana ‘abduk, wa ana ‘ala ‘ahdika wa wa‘dika mastata‘t, a‘udhu bika min sharri ma sana‘t, abu’u laka bi-ni‘matika ‘alayy, wa abu’u bi-dhanbi faghfir li, fa-innahu la yaghfirudh-dhunuba illa ant.',
+ cy:'Аллахумма анта рабби ля иляха илля ант, халяктани ва ана ‘абдук, ва ана ‘аля ‘ахдика ва ва‘дика мастата‘т, а‘узу бика мин шарри ма сана‘т, абу’у ляка би-ни‘матика ‘аляййа, ва абу’у би-занби фагфир ли, фа-иннаху ля йагфируз-зунуба илля ант.',
+ tr:[['Лучшая мольба о прощении. О Аллах, Ты — мой Господь, нет божества, кроме Тебя. Ты создал меня, а я — Твой раб, и я верен завету и обещанию Тебе, насколько могу. Прибегаю к Тебе от зла того, что я сделал. Признаю милость Твою ко мне и признаю свой грех. Прости же меня, ведь никто не прощает грехи, кроме Тебя.','Seyyidül-istiğfar. Allahım, Sən mənim Rəbbimsən, Səndən başqa ilah yoxdur. Məni Sən yaratdın, mən Sənin qulunam. Gücüm çatdıqca Sənə verdiyim əhdə və vədə sadiqəm. Etdiklərimin şərindən Sənə sığınıram. Mənə verdiyin neməti etiraf edirəm, günahımı da etiraf edirəm. Məni bağışla, çünki günahları Səndən başqa heç kəs bağışlamaz.','The best prayer for forgiveness. O Allah, You are my Lord; there is no god but You. You created me and I am Your servant, and I keep Your covenant and promise as far as I can. I seek refuge in You from the evil of what I have done. I acknowledge Your favour upon me and I acknowledge my sin, so forgive me, for none forgives sins but You.']]},
+{id:'bism',n:3,s:['ad','ti'],
+ ar:'بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ',
+ la:'Bismillahil-ladhi la yadurru ma‘asmihi shay’un fil-ardi wa la fis-sama’, wa huwas-sami‘ul-‘alim.',
+ cy:'БисмиЛляхил-лязи ля йадурру ма‘асмихи шай’ун филь-арды ва ля фис-самаа, ва хувас-сами‘уль-‘алим.',
+ tr:[['С именем Аллаха, с именем Которого ничто не причинит вреда ни на земле, ни на небе. Он — Слышащий, Знающий.','Adı anılanda yerdə və göydə heç bir şeyin zərər verə bilmədiyi Allahın adı ilə. O, Eşidəndir, Biləndir.','In the name of Allah, with whose name nothing on earth or in the heavens can cause harm. He is the All-Hearing, the All-Knowing.']]},
+{id:'audhu',n:3,o:'e',s:['mu'],
+ ar:'أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ',
+ la:'A‘udhu bi-kalimatillahit-tammati min sharri ma khalaq.',
+ cy:'А‘узу би-калиматиЛляхит-таммати мин шарри ма халяк.',
+ tr:[['Прибегаю к совершенным словам Аллаха от зла того, что Он сотворил.','Allahın kamil kəlmələrinə sığınıram – yaratdıqlarının şərindən.','I seek refuge in the perfect words of Allah from the evil of what He has created.']]},
+{id:'radi',n:3,s:['ad','ti'],
+ ar:'رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا',
+ la:'Raditu billahi rabba, wa bil-islami dina, wa bi-Muhammadin sallallahu ‘alayhi wa sallama nabiyya.',
+ cy:'Радыту биЛляхи рабба, ва биль-ислами дина, ва би-Мухаммадин саллаЛлаху ‘аляйхи ва салляма набийя.',
+ tr:[['Я доволен Аллахом как Господом, исламом как религией и Мухаммадом ﷺ как пророком.','Rəbb olaraq Allahdan, din olaraq İslamdan, peyğəmbər olaraq Muhəmməddən ﷺ razıyam.','I am pleased with Allah as my Lord, with Islam as my religion and with Muhammad ﷺ as my Prophet.']]},
+{id:'hasbi',n:7,s:['ad'],
+ ar:'حَسْبِيَ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ، عَلَيْهِ تَوَكَّلْتُ، وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ',
+ la:'Hasbiyallahu la ilaha illa huwa, ‘alayhi tawakkaltu, wa huwa rabbul-‘arshil-‘azim.',
+ cy:'ХасбияЛлаху ля иляха илля хува, ‘аляйхи таваккяльту, ва хува раббуль-‘аршиль-‘азым.',
+ tr:[['Достаточно мне Аллаха, нет божества, кроме Него. На Него я уповаю, и Он — Господь великого Трона.','Allah mənə kifayətdir, Ondan başqa ilah yoxdur. Yalnız Ona təvəkkül etdim. O, böyük Ərşin Rəbbidir.','Allah is sufficient for me; there is no god but He. In Him I put my trust, and He is the Lord of the Mighty Throne.']]},
+{id:'hayy',n:1,s:['ha'],
+ ar:'يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَىٰ نَفْسِي طَرْفَةَ عَيْنٍ',
+ la:'Ya Hayyu ya Qayyum, bi-rahmatika astaghith, aslih li sha’ni kullah, wa la takilni ila nafsi tarfata ‘ayn.',
+ cy:'Йа Хайю йа Кайюм, би-рахматика астагыс, аслих ли ша’ни куллях, ва ля такильни иля нафси тарфата ‘айн.',
+ tr:[['О Живой, о Вседержитель! К Твоей милости взываю о помощи: приведи в порядок все мои дела и не оставляй меня на самого себя ни на мгновение.','Ey Diri, ey hər şeyi idarə edən! Sənin rəhmətinlə kömək diləyirəm. Bütün işlərimi düzəlt və məni bir göz qırpımı belə öz nəfsimə tapşırma.','O Ever-Living, O Sustainer, by Your mercy I seek help. Set right all my affairs and do not leave me to myself even for the blink of an eye.']]},
+{id:'adada',n:3,o:'m',s:['mu'],
+ ar:'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ',
+ la:'Subhanallahi wa bi-hamdih, ‘adada khalqih, wa rida nafsih, wa zinata ‘arshih, wa midada kalimatih.',
+ cy:'СубханаЛлахи ва би-хамдих, ‘адада хальких, ва рида нафсих, ва зината ‘арших, ва мидада калимятих.',
+ tr:[['Пречист Аллах, и хвала Ему — столько раз, сколько Его творений, сколько Ему угодно, сколько весит Его Трон и сколько нужно чернил, чтобы записать Его слова.','Allah pakdır və həmd Ona məxsusdur – yaratdıqlarının sayı qədər, Onun razı olacağı qədər, Ərşinin ağırlığı qədər və kəlmələrinin mürəkkəbi qədər.','Glory be to Allah and praise be to Him, as many times as the number of His creation, as much as pleases Him, as much as the weight of His Throne and the ink of His words.']]},
+{id:'tahlil',n:10,s:['na'],
+ ar:'لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ',
+ la:'La ilaha illallahu wahdahu la sharika lah, lahul-mulku wa lahul-hamd, wa huwa ‘ala kulli shay’in qadir.',
+ cy:'Ля иляха иллаЛлаху вахдаху ля шарика лях, ляхуль-мульку ва ляхуль-хамд, ва хува ‘аля кулли шай’ин кадир.',
+ tr:[['Нет божества, кроме одного Аллаха, у Которого нет сотоварища. Ему принадлежит власть, Ему хвала, и Он над всякой вещью мощен.','Allahdan başqa ilah yoxdur, O təkdir, şəriki yoxdur. Mülk Onundur, həmd Onadır və O, hər şeyə qadirdir.','There is no god but Allah alone, without partner. His is the dominion and His is the praise, and He has power over all things.']]},
+{id:'subhan',n:100,s:['mu'],
+ ar:'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ',
+ la:'Subhanallahi wa bi-hamdih.',
+ cy:'СубханаЛлахи ва би-хамдих.',
+ tr:[['Пречист Аллах, и хвала Ему.','Allah pakdır və həmd Ona məxsusdur.','Glory be to Allah and praise be to Him.']]},
+];
+const TSB={
+  istighfar:{ar:'أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ',la:'Astaghfirullaha wa atubu ilayh',cy:'АстагфируЛлаха ва атубу иляйх',tr:['Прошу прощения у Аллаха и каюсь перед Ним','Allahdan bağışlanma diləyir və Ona tövbə edirəm','I seek Allah’s forgiveness and turn to Him in repentance']},
+  hamd:{ar:'الْحَمْدُ لِلَّهِ',la:'Alhamdulillah',cy:'Аль-хамду лиЛлях',tr:['Хвала Аллаху','Həmd Allaha məxsusdur','All praise is due to Allah']},
+};
+const zkList=k=>ZK.filter(z=>!z.o||z.o===k);
+const zPick=(v,k)=>Array.isArray(v)?v[k==='e'&&v.length>1?1:0]:v;
+function zState(){const d=today();if(!S.zk||S.zk.d!==d)S.zk={d,m:{},e:{},t:{}};S.zk.t=S.zk.t||{};return S.zk}
+const zDone=k=>{const st=zState()[k];return zkList(k).filter(z=>(st[z.id]||0)>=z.n).length};
+let ZV=null;
+function sheetIn(html){const w=$('#sheetW'),sh=w.querySelector('.sh');if(sh&&!w.hidden){sh.innerHTML='<div class="grab"></div>'+html;sh.scrollTop=0}else sheet(html)}
+function openZk(k){const L=zkList(k),st=zState()[k];let i=L.findIndex(z=>(st[z.id]||0)<z.n);if(i<0)i=0;ZV={k,i};drawZk()}
+function drawZk(){
+  const {k,i}=ZV,L=zkList(k),z=L[i],st=zState()[k],c=st[z.id]||0,id=k==='m'?'adh_m':'adh_e',full=!!getDay(today()).done[id];
+  const tr=zPick(z.tr,k)[li()===0?0:li()===1?1:2],lat=S.lang==='ru'?zPick(z.cy,k):zPick(z.la,k);
+  const dn=zDone(k);
+  sheetIn(`<div class="zhd"><div><h2 class="h2" style="font-size:20px">${nm(id)}</h2><div class="mut sm">${dn} / ${L.length}${full?' · ✓':''}</div></div><button class="zx" data-a="close" aria-label="${t('cancel')}">✕</button></div>
+  <div class="bar" style="margin-top:10px"><i style="width:${dn/L.length*100}%"></i></div>
+  <div class="ztap" data-a="zt" role="button" aria-label="${t('zTap')}">
+    <div class="zar" dir="rtl" lang="ar">${esc(zPick(z.ar,k)).replace(/\n/g,'<br>')}</div>
+    <div class="zla">${esc(lat)}</div>
+    <div class="ztr">${esc(tr)}</div>
+    <div class="mut" style="font-size:12px;margin-top:8px">${z.s.map(s=>L3(ZSRC[s])).join(', ')}</div>
+  </div>
+  ${full?'':`<button class="btn ghost" data-a="zman">${t('zMan')}</button>`}
+  <div class="zfoot"><div class="zcnt ${c>=z.n?'ok':''}" data-a="zt"><b id="zc">${c}</b><span>/ ${z.n}</span></div><div class="mut" style="font-size:12px;text-align:center" data-a="zt">${c>=z.n?'✓ '+t('zNext'):t('zTap')}</div>
+  <div class="znav"><button class="chip" data-a="zp" ${i?'':'disabled'}>‹ ${t('zPrev')}</button><span class="mut sm">${i+1} / ${L.length}</span><button class="chip" data-a="zn" ${i<L.length-1?'':'disabled'}>${t('zNext')} ›</button></div></div>`);
+}
+function zComplete(k){
+  const id=k==='m'?'adh_m':'adh_e',day=getDay(today());
+  if(!day.done[id]){day.done[id]=true;haptic('heavy');toast(t('zDoneT'))}
+  save();
+}
+function zTap(){
+  if(!ZV)return;
+  const {k,i}=ZV,L=zkList(k),z=L[i],st=zState()[k],c=st[z.id]||0;
+  if(c>=z.n){if(i<L.length-1){ZV.i++;drawZk()}return}
+  st[z.id]=c+1;save();
+  try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}
+  const el=$('#zc');if(el){el.textContent=c+1;const p=el.parentNode;p.classList.remove('pop');void p.offsetWidth;p.classList.add('pop')}
+  if(c+1>=z.n){haptic('medium');
+    if(zDone(k)===L.length){zComplete(k);setTimeout(()=>{drawZk();render()},250);return}
+    setTimeout(()=>{if(!ZV||ZV.i!==i)return;const nx=L.findIndex((y,j)=>j>i&&(st[y.id]||0)<y.n);ZV.i=nx>=0?nx:L.findIndex(y=>(st[y.id]||0)<y.n);if(ZV.i<0)ZV.i=i;drawZk()},420)}
+  else haptic();
+}
+/* tasbih: istighfar / hamd (and the 100-istighfar penalty) */
+let TV=null;
+function openTsb(id,pen){TV={id,pen:!!pen};drawTsb()}
+function tsbTarget(c){return TV.pen?100:c<100?100:1000}
+function drawTsb(){
+  const {id}=TV,X=TSB[id],c=TV.pen?(zState().t.pen||0):(zState().t[id]||0),g=tsbTarget(c),it=byId(id);
+  sheetIn(`<div class="zhd"><div><h2 class="h2" style="font-size:20px">${TV.pen?t('istPen'):nm(id)}</h2><div class="mut sm">${TV.pen?t('zPenS'):it&&it.tiers?it.tiers.map(x=>`${fmt(x[0])} → +${x[1]}`).join(' · '):''}</div></div><button class="zx" data-a="close" aria-label="${t('cancel')}">✕</button></div>
+  <div class="ztap tsb" data-a="tt" role="button" aria-label="${t('zTap')}">
+    <div class="zar" dir="rtl" lang="ar" style="text-align:center;font-size:30px">${X.ar}</div>
+    <div class="zla" style="text-align:center">${S.lang==='ru'?X.cy:X.la}</div>
+    <div class="ztr" style="text-align:center">${L3(X.tr)}</div>
+    <div class="tring"><svg viewBox="0 0 200 200" width="200" height="200" aria-hidden="true"><circle cx="100" cy="100" r="88" fill="none" style="stroke:var(--rgTrack)" stroke-width="10"/><circle id="tc" cx="100" cy="100" r="88" fill="none" stroke="url(#tg1)" stroke-width="10" stroke-linecap="round" transform="rotate(-90 100 100)" stroke-dasharray="${2*Math.PI*88}" stroke-dashoffset="${2*Math.PI*88*(1-Math.min(1,c/g))}"/><defs><linearGradient id="tg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9CC3FF"/><stop offset="1" stop-color="#2F6BFF"/></linearGradient></defs></svg><div class="zcnt"><b id="zc">${fmt(c)}</b><span id="zg">/ ${fmt(g)}</span></div></div>
+    <div class="mut sm" style="text-align:center">${t('zTap')}</div>
+  </div>
+  <div class="znav"><button class="chip" data-a="tminus" ${c?'':'disabled'}>−1</button><button class="chip" data-a="close">${t('done')}</button></div>`);
+}
+function tsbApply(c){
+  const it=byId(TV.id),day=getDay(today());
+  if(TV.pen){if(c>=100&&S.penIst>0){S.penIst=Math.max(0,S.penIst-100);zState().t.pen=0;haptic('heavy');toast('✓');save();closeSheet();TV=null;render();return true}return false}
+  if(it&&it.tiers){let best=0;for(const x of it.tiers)if(c>=x[0])best=x[0];if(best&&(+day.done[TV.id]||0)<best){day.done[TV.id]=best;haptic('heavy');toast(`${nm(TV.id)} · ${fmt(best)} ✓`)}}
+  save();return false;
+}
+function tsbTap(d){
+  if(!TV)return;
+  const st=zState().t,k=TV.pen?'pen':TV.id,c=Math.max(0,(st[k]||0)+d);st[k]=c;save();
+  if(d>0)try{navigator.vibrate&&navigator.vibrate(10)}catch(e){}
+  if(d>0&&tsbApply(c))return;
+  const g=tsbTarget(c),el=$('#zc');
+  if(el){el.textContent=fmt(c);$('#zg').textContent='/ '+fmt(g);$('#tc').setAttribute('stroke-dashoffset',2*Math.PI*88*(1-Math.min(1,c/g)));const p=el.parentNode;p.classList.remove('pop');void p.offsetWidth;p.classList.add('pop')}
+  const m=$('[data-a="tminus"]');if(m)m.disabled=!c;
+  if(d>0&&c%33===0)haptic('medium');else haptic();
+}
+function zkClick(a,v){
+  if(a==='zk'){openZk(v);return true}
+  if(a==='zt'){zTap();return true}
+  if(a==='zn'){ZV.i++;drawZk();return true}
+  if(a==='zp'){ZV.i--;drawZk();return true}
+  if(a==='zman'){zComplete(ZV.k);ZV=null;closeSheet();render();return true}
+  if(a==='tsb'){openTsb(v);return true}
+  if(a==='tsbpen'){openTsb('istighfar',1);return true}
+  if(a==='tt'){tsbTap(1);return true}
+  if(a==='tminus'){tsbTap(-1);return true}
+  if(a==='offhide'){S.offHide=today();save();render();return true}
+  if(a==='offstart'){S.pray='none';S.prayStart=today();save();haptic('heavy');render();toast(t('offStarted'));return true}
+  return false;
+}
+function vZkHome(){
+  const h=new Date().getHours(),k=h>=4&&h<12?'m':h>=15?'e':null;if(!k)return '';
+  const id=k==='m'?'adh_m':'adh_e';if(getDay(today()).done[id])return '';
+  const L=zkList(k),dn=zDone(k);
+  return `<section class="card zcard" data-a="zk" data-v="${k}" role="button"><div style="flex:1"><b>${nm(id)}</b><div class="mut sm" style="margin-top:2px">${dn?`${dn} / ${L.length}`:t('zHomeS').replace('{n}',L.length)}</div></div><span class="zgo">▶</span></section>`;
+}
+function vOffCard(){
+  if(S.pray!=='off'||(S.offHide&&diffD(S.offHide,today())<7))return '';
+  return `<section class="card" style="display:flex;gap:12px;align-items:flex-start"><div style="flex:1"><b>${t('offT')}</b><div class="mut sm" style="margin-top:4px">${t('offS')}</div><button class="btn" style="min-height:44px;font-size:15px;margin-top:10px" data-a="offstart">${t('offBtn')}</button></div><button class="zx" data-a="offhide" aria-label="✕">✕</button></section>`;
 }
 
 /* ---------------- boot ---------------- */

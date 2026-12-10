@@ -24,6 +24,21 @@ function weekRange(ms = now()) {
 }
 
 const clean = (s, n) => String(s || '').replace(/[\u0000-\u001f\u007f<>]/g, '').trim().slice(0, n);
+const BADW=['хуй','хуе','хуё','хуя','пизд','ебат','ебан','ебал','ёбан','ебуч','ебл','заеб','уеб','выеб','бля','сучк','мудак','мудил','пидор','пидар','педик','гандон','шлюх','залуп','дроч','говн','жопа','дерьм','шалав','pidor','pidar','pidr','blya','ebat','eban','ebal','pizd','pisd','mudak','gandon','shluh','zalup','droch','govno','zhopa','jopa','sikim','sikdir','sikis','siktir','amcig','amciq','qehbe','gehbe','qahba','peyser','dalbayov','dolbayob','ogrash','ogras','orospu','yarrak','fuck','shit','bitch','cunt','whore','nigg','slut','porn','pussy','asshole','bastard','nazi','hitler','admin','админ','moderator','модератор','daraja'];
+const BADX=['сука','суки','сучара','лох','чмо','suka','suki','lox','loh','chmo','hui','huy','xuy','xui','xuylo','huilo','gay','sex','секс','gotveren','got'];
+const LAT2C={a:'а',e:'е',o:'о',p:'р',c:'с',x:'х',y:'у',k:'к',m:'м',t:'т',b:'в',h:'н',u:'и'};
+function nameNorm(n){return n.toLowerCase().replace(/ё/g,'е').replace(/[ıİ]/g,'i').replace(/ə/g,'e').replace(/ş/g,'sh').replace(/ç/g,'ch').replace(/[ğ]/g,'g').replace(/[ö]/g,'o').replace(/[ü]/g,'u').replace(/[^a-zа-я]/g,'')}
+function nameNormS(n){return n.toLowerCase().replace(/ё/g,'е').replace(/[ıİ]/g,'i').replace(/ə/g,'e').replace(/ş/g,'sh').replace(/ç/g,'ch').replace(/ğ/g,'g').replace(/ö/g,'o').replace(/ü/g,'u').replace(/[^a-zа-я]/g,'')}
+// names: letters only (no digits/symbols), no profanity or impersonation; a rejected name becomes empty
+function cleanName(v) {
+  const n = clean(v, 24).replace(/[^\p{L}\p{M} '’\-]/gu, '').replace(/\s+/g, ' ').trim();
+  if (n.length < 2) return '';
+  const a = nameNormS(n), c = a.replace(/[a-z]/g, ch => LAT2C[ch] || ch), sh = a.replace(/sh/g, 's').replace(/ch/g, 'c');
+  if (BADW.some(x => a.includes(x) || c.includes(x) || sh.includes(x.replace(/sh/g, 's')))) return '';
+  const ws = n.toLowerCase().split(/[\s'’\-]+/).map(nameNormS);
+  if (ws.some(x => BADX.includes(x) || BADX.includes(x.replace(/[a-z]/g, ch => LAT2C[ch] || ch)))) return '';
+  return n;
+}
 const okDay = d => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d);
 
 async function auth(req, env) {
@@ -178,7 +193,7 @@ async function reg(req, env) {
   const ex = await env.DB.prepare('SELECT kh FROM users WHERE id=?').bind(b.id).first();
   if (ex) return ex.kh === await sha(b.key) ? J({ ok: 1 }) : E('taken', 409);
   const code = await newCode(env), pid = b64u(rnd(9)), t = now();
-  await env.DB.prepare('INSERT INTO users(id,kh,pid,code,name,created,seen) VALUES(?,?,?,?,?,?,?)').bind(b.id, await sha(b.key), pid, code, clean(b.name, 24), t, t).run();
+  await env.DB.prepare('INSERT INTO users(id,kh,pid,code,name,created,seen) VALUES(?,?,?,?,?,?,?)').bind(b.id, await sha(b.key), pid, code, cleanName(b.name), t, t).run();
   const rc = String(b.ref || '').toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/^DRJ/, '');
   if (rc.length === 4) {
     const inv = await env.DB.prepare('SELECT * FROM users WHERE code=?').bind('DRJ-' + rc).first();
@@ -187,7 +202,7 @@ async function reg(req, env) {
         env.DB.prepare('INSERT OR IGNORE INTO refs(b,a,ts,act) VALUES(?,?,?,0)').bind(b.id, inv.id, t),
         env.DB.prepare('INSERT OR IGNORE INTO friends(a,b,st,ts) VALUES(?,?,1,?)').bind(inv.id, b.id, t),
       ]);
-      if (inv.n_on) await notify(env, inv, { title: tx(inv, 'rj', { n: clean(b.name, 24) || 'DARAJA' }), body: tx(inv, 'rjs', { p: REF_PTS }), tag: 'ref', url: '/?tab=top&seg=fr' });
+      if (inv.n_on) await notify(env, inv, { title: tx(inv, 'rj', { n: cleanName(b.name) || 'DARAJA' }), body: tx(inv, 'rjs', { p: REF_PTS }), tag: 'ref', url: '/?tab=top&seg=fr' });
     }
   }
   return J({ ok: 1, code });
@@ -200,7 +215,7 @@ async function sync(req, env, u) {
   const g = p.g === 'f' ? 'f' : 'm';
   const ava = g === 'f' && Number.isInteger(p.a) && p.a >= 0 && p.a < 30 ? p.a : null;
   st.push(env.DB.prepare('UPDATE users SET tier=?,name=?,rank=?,gender=?,ava=?,lang=?,tz=?,streak=?,tday=?,tdone=?,tneed=?,pub=?,seen=?,src=? WHERE id=?')
-    .bind(Math.max(0, Math.min(2, parseInt(p.t) || 0)), clean(p.n, 24), Math.max(0, Math.min(5, parseInt(p.r) || 0)), g, ava, ['az', 'ru', 'en'].includes(p.l) ? p.l : 'az', tz,
+    .bind(Math.max(0, Math.min(2, parseInt(p.t) || 0)), cleanName(p.n), Math.max(0, Math.min(5, parseInt(p.r) || 0)), g, ava, ['az', 'ru', 'en'].includes(p.l) ? p.l : 'az', tz,
       Math.max(0, Math.min(5000, parseInt(p.s) || 0)), okDay(p.td) ? p.td : null, Math.max(0, Math.min(60, parseInt(p.dn) || 0)), Math.max(0, Math.min(60, parseInt(p.nd) || 0)), p.pub === 0 ? 0 : 1, now(), ['tg', 'app', 'web'].includes(p.src) ? p.src : null, u.id));
   // photo (men only): small JPEG data URL, or null to delete
   if (p.ph !== undefined) {

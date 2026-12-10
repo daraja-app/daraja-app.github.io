@@ -193,6 +193,7 @@ button{cursor:pointer;-webkit-user-select:none;user-select:none}
 .shprev img{width:100%;height:100%;object-fit:cover;display:block}
 .invst{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
 .invst div{text-align:center;padding:10px 4px;border-radius:14px;background:var(--inBg);border:1px solid var(--bd)}
+.mday{margin-top:12px}.mday .pills{margin-top:6px}.mch.miss{background:var(--redBg);color:var(--red);border-color:var(--red)}.mch.miss::before{content:'✕ '}.btn[disabled]{opacity:.45}
 .invst b{display:block;font-size:20px}.invst .pend b{color:var(--acc)}.invst .pend{border-style:dashed}.invst small{font-size:12px;color:var(--mut)}
 /* rating & friends */
 .tb{position:relative}
@@ -880,8 +881,36 @@ function toast(msg){const el=document.createElement('div');el.textContent=msg;$(
 function sheet(html){const w=$('#sheetW');w.innerHTML=`<div class="sh" role="dialog"><div class="grab"></div>${html}</div>`;w.hidden=false}
 const closeSheet=()=>{HP=null;const w=$('#sheetW');w.hidden=true;w.innerHTML=''};
 const haptic=(k='light')=>{try{tg&&tg.HapticFeedback&&tg.HapticFeedback.impactOccurred(k)}catch(e){}};
+
+/* several missed days: one quick question */
+let MS=null;
+const mIds=d=>{const day=getDay(d),fi=fastInfo(d);return activeFard(d).concat(witrReq(d)?['witr']:[],fi.k==='ramadan'&&!day.done.fastEx?['fast']:[]).filter(id=>!day.done[id])};
+const mLbl=d=>esc(pd(d).toLocaleDateString(S.lang,{weekday:'short',day:'numeric',month:'short'}));
+function showMissed(){
+  const D=pendQ;MS=null;
+  sheet(`<h2 class="h2" style="font-size:24px">${t('mTitle',D.length)}</h2><p class="mut" style="margin:6px 0 6px">${mLbl(D[0])} – ${mLbl(D[D.length-1])} · ${t('mSub')}</p>
+  <button class="btn" data-a="mall">${t('mNone')}</button><button class="btn ghost" data-a="mpick" data-v="1">${t('mOne')}</button><button class="btn ghost" data-a="mpick" data-v="n">${t('mSome')}</button>`);
+}
+function showPick(){
+  sheet(`<h2 class="h2" style="font-size:22px">${t(MS.one?'mOneT':'mSomeT')}</h2><p class="mut sm" style="margin:6px 0 4px">${t('mTap')}</p>
+  ${pendQ.map(d=>{const L=mIds(d);return L.length?`<div class="mday"><div class="mut sm">${mLbl(d)}</div><div class="pills">${L.map(id=>`<button class="chip mch ${MS.miss.has(d+'|'+id)?'miss':''}" data-a="mtg" data-v="${d}|${id}">${id==='fast'?t('f_ramadan'):nm(id)}</button>`).join('')}</div></div>`:''}).join('')}
+  <button class="btn" data-a="mok" ${MS.one&&!MS.miss.size?'disabled':''}>${t('confirm')}</button><button class="btn ghost" data-a="mback">${t('mBack')}</button>`);
+}
+function finishMissed(){
+  for(const d of pendQ){const ex={};for(const id of mIds(d))if(!(MS&&MS.miss.has(d+'|'+id)))ex[id]=true;finalizeDay(d,ex,true)}
+  pendQ=[];pendingY=null;MS=null;closeSheet();save();haptic();render();
+}
+function missClick(a,v,b){
+  if(a==='mall'){MS=null;finishMissed();return true}
+  if(a==='mpick'){MS={one:v==='1',miss:new Set()};showPick();return true}
+  if(a==='mtg'){if(MS.one){const h=MS.miss.has(v);MS.miss.clear();if(!h)MS.miss.add(v)}else if(MS.miss.has(v))MS.miss.delete(v);else MS.miss.add(v);haptic();document.querySelectorAll('#sheetW .mch').forEach(x=>x.classList.toggle('miss',MS.miss.has(x.dataset.v)));const ok=document.querySelector('#sheetW [data-a="mok"]');if(ok)ok.disabled=MS.one&&!MS.miss.size;return true}
+  if(a==='mok'){if(MS.one&&!MS.miss.size)return true;finishMissed();return true}
+  if(a==='mback'){showMissed();return true}
+  return false;
+}
 function nextPend(){pendQ.shift();pendingY=pendQ[0]||null;save();render();if(pendingY)showYesterday()}
 function showYesterday(){
+  if(pendQ.length>1){showMissed();return}
   const d=pendingY,day=getDay(d);
   const ids=activeFard(d).concat(witrReq(d)?['witr']:[]).filter(id=>!day.done[id]);
   const fi=fastInfo(d);if(fi.k==='ramadan'&&!day.done.fast&&!day.done.fastEx)ids.push('fast');
@@ -895,7 +924,7 @@ function showYesterday(){
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;
   const a=b.dataset.a,id=b.dataset.id,v=b.dataset.v,d=today();
-  if(netClick(a,v,b)||titleClick(a,v))return;
+  if(netClick(a,v,b)||titleClick(a,v)||missClick(a,v,b))return;
   if(a==='tab'){tab=v;render();scrollTo(0,0);return}
   if(a==='seg'){seg=v;render();return}
   if(a==='tg'){const day=getDay(d);day.done[id]=!day.done[id];if(!day.done[id])delete day.done[id];haptic();render();return}
@@ -1234,7 +1263,7 @@ shTx:['Я прокачиваю дисциплину в DARAJA: намаз, Ко�
 shMore:['Поделиться прогрессом','İrəliləyişi paylaş','Share progress'],
 invT:['Пригласите друзей','Dostları dəvət edin','Invite friends'],
 invS:['+{p} очков за каждого друга, когда он продержится 3 дня. Друг получит +{w}. Вы сразу станете друзьями.','Hər dost 3 gün davam etdikdə +{p} xal. Dost +{w} alacaq. Dərhal dost olacaqsınız.','+{p} points for each friend once they keep going for 3 days. Your friend gets +{w}. You become friends right away.'],
-yDay:['Отчёт за день','Günün hesabatı','Day report'],yLeft:['осталось','qalıb','left'],invN:['приглашено','dəvət edilib','invited'],invGot:['получено','alınıb','earned'],invPend:['ожидают','gözləyir','pending'],invPendN:['Ещё не продержались 3 дня: {k}. Поддержите их — и очки ваши.','Hələ 3 gün davam etməyənlər: {k}. Onlara dəstək olun — xallar sizindir.','Not at 3 days yet: {k}. Support them and the points are yours.'],invA:['держатся','davam edir','active'],invBtn:['Пригласить друга','Dostu dəvət et','Invite a friend'],
+mTitle:['Вас не было {n} дн.','{n} gün yox idiniz','You were away {n} days'],mSub:['как было с намазами?','namazlar necə idi?','how were your prayers?'],mNone:['Ни одного не пропустил(а)','Heç birini buraxmamışam','I missed none'],mOne:['Пропустил(а) один намаз','Bir namaz buraxmışam','I missed one prayer'],mSome:['Пропускал(а) несколько','Bir neçəsini buraxmışam','I missed several'],mOneT:['Какой намаз пропущен?','Hansı namaz buraxılıb?','Which prayer did you miss?'],mSomeT:['Отметьте пропущенные','Buraxılanları qeyd edin','Tap the missed ones'],mTap:['Остальные засчитаются как прочитанные. Пропущенные уйдут в каза.','Qalanları qılınmış sayılacaq. Buraxılanlar qəzaya düşəcək.','The rest count as prayed. Missed ones go to qada.'],mBack:['Назад','Geri','Back'],yDay:['Отчёт за день','Günün hesabatı','Day report'],yLeft:['осталось','qalıb','left'],invN:['приглашено','dəvət edilib','invited'],invGot:['получено','alınıb','earned'],invPend:['ожидают','gözləyir','pending'],invPendN:['Ещё не продержались 3 дня: {k}. Поддержите их — и очки ваши.','Hələ 3 gün davam etməyənlər: {k}. Onlara dəstək olun — xallar sizindir.','Not at 3 days yet: {k}. Support them and the points are yours.'],invA:['держатся','davam edir','active'],invBtn:['Пригласить друга','Dostu dəvət et','Invite a friend'],
 invHad:['«Указавший на благо получит награду, как совершивший его» — Муслим 1893','«Xeyrə yol göstərən onu edən kimi savab alır» — Müslim 1893','“Whoever guides to good gets a reward like the one who does it” — Muslim 1893'],
 iosAdd:['Чтобы работали уведомления и сохранялся прогресс, сначала добавьте DARAJA на экран «Домой»: «Поделиться» → «На экран Домой», и откройте оттуда.','Bildirişlər işləsin və irəliləyiş qorunsun deyə əvvəlcə DARAJA-nı «Əsas ekran»a əlavə edin: «Paylaş» → «Əsas ekrana» və oradan açın.','For notifications and saved progress, first add DARAJA to the Home Screen: Share → Add to Home Screen, then open it from there.']
 });

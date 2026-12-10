@@ -659,6 +659,15 @@ function ptCalc(d,P){
   for(const k in t)out[k]=Math.round((t[k]+adj)*60+(off[k]||0));
   return out; // minutes from local midnight
 }
+// for prayer-time notifications: ready times for 10 days (only minutes leave the phone, never the location)
+const PF=['fajr','dhuhr','asr','maghrib','isha'];
+function ptPack(){
+  if(!S.pt||S.pray==='off')return '';const d0=today(),o=[];
+  for(let i=0;i<10;i++){const d=addD(d0,i),P=ptCalc(d);if(!P){o.push('');continue}const af=activeFard(d);
+    o.push(PF.reduce((m,k,j)=>m|(af.includes(k)?1<<j:0),0)+':'+[P.fajr,P.sunrise,P.dhuhr,P.asr,P.maghrib,P.isha].map(x=>Math.max(0,Math.min(1439,x))).join(','))}
+  return d0+'|'+o.join(';');
+}
+function ptDone(){const dn=(S.days[today()]||{done:{}}).done;return PF.reduce((m,k,j)=>m|(dn[k]||(k==='dhuhr'&&dn.jumua)?1<<j:0),0)}
 const ptHM=m=>{m=((m%1440)+1440)%1440;return pad(Math.floor(m/60))+':'+pad(m%60)};
 const ptIn=m=>{const h=Math.floor(m/60),mm=m%60;return h?t('ptInH').replace('{h}',h).replace('{m}',pad(mm)):t('ptInM').replace('{m}',mm)};
 // state of a fard row today: {txt, cls}
@@ -1461,7 +1470,7 @@ reqSent:['Заявка отправлена','Sorğu göndərildi','Request sent
 weekP:['Неделя','Həftə','Week'],fWk:['Очки за эту неделю','Bu həftənin xalları','Points this week'],fAll:['Очки за всё время','Bütün vaxtın xalları','All-time points'],
 ntf:['Уведомления','Bildirişlər','Notifications'],ntfOn:['Включить уведомления','Bildirişləri aç','Turn on notifications'],nAskT:['Не пропускайте свой день','Gününüzü buraxmayın','Don’t miss your day'],nAskS:['Напомним в 21:00, если задания не закрыты, и сообщим о заявках друзей. Выключить можно в профиле.','Tapşırıqlar bağlanmayıbsa 21:00-da xatırladacağıq və dost sorğuları barədə xəbər verəcəyik. Profildə söndürmək olar.','We will remind you at 21:00 if tasks are open and tell you about friend requests. You can turn it off in Profile.'],ntfFr:['Заявки в друзья','Dostluq sorğuları','Friend requests'],
 ntfRem:['Напоминание о заданиях','Tapşırıq xatırlatması','Task reminder'],ntfRemN:['если день ещё не закрыт','gün hələ bağlanmayıbsa','if the day is not closed yet'],
-ntfMorn:['Утреннее напоминание','Səhər xatırlatması','Morning reminder'],ntfWk:['Итоги недели (воскр. 20:00)','Həftənin yekunu (bazar 20:00)','Weekly results (Sun 20:00)'],
+ntfPt:['Время намаза','Namaz vaxtı','Prayer times'],ntfPtr:['Напомнить, если не отмечен','Qeyd olunmayıbsa xatırlat','Remind if not marked'],ntfPtrN:['За 30 мин до конца времени','Vaxtın bitməsinə 30 dəq qalmış','30 min before the time ends'],ntfPtNo:['Укажите город, чтобы получать уведомления','Bildiriş üçün şəhəri seçin','Choose your city to get them'],ptTick:['✓ Отмечено: {p}','✓ Qeyd olundu: {p}','✓ Marked: {p}'],ntfMorn:['Утреннее напоминание','Səhər xatırlatması','Morning reminder'],ntfWk:['Итоги недели (воскр. 20:00)','Həftənin yekunu (bazar 20:00)','Weekly results (Sun 20:00)'],
 ntfTest:['Проверить','Yoxla','Send a test'],ntfOk:['Уведомления включены','Bildirişlər açıldı','Notifications are on'],
 ntfFail:['Не удалось включить уведомления','Bildirişləri açmaq alınmadı','Could not turn on notifications'],
 ntfDenied:['Уведомления запрещены. Разрешите: Настройки iPhone → Уведомления → DARAJA.','Bildirişlər qadağandır. İcazə verin: iPhone Ayarları → Bildirişlər → DARAJA.','Notifications are blocked. Allow them in iPhone Settings → Notifications → DARAJA.'],
@@ -1517,7 +1526,7 @@ async function syncNow(){
   const full=!S.synced,d={},lo=addD(today(),-3);
   for(const k of Object.keys(S.days).sort())if(full||k>=lo)d[k]=rPts(k);
   const [dn,nd]=todayDone();
-  const p={n:S.name,r:S.rank,t:S.tier||0,g:S.gender,a:S.gender==='f'&&S.ava!=null?S.ava:null,l:S.lang,tz:-new Date().getTimezoneOffset(),s:S.streak,td:today(),dn,nd,pub:S.pub===0?0:1,src:tg?'tg':isSA()?'app':'web',mc:(S.ach||[]).length,ml:S.mdPub===0?'':medML(),xp:calc().xp};
+  const p={n:S.name,r:S.rank,t:S.tier||0,g:S.gender,a:S.gender==='f'&&S.ava!=null?S.ava:null,l:S.lang,tz:-new Date().getTimezoneOffset(),s:S.streak,td:today(),dn,nd,pub:S.pub===0?0:1,src:tg?'tg':isSA()?'app':'web',mc:(S.ach||[]).length,ml:S.mdPub===0?'':medML(),xp:calc().xp,pt:ptPack(),pdn:today()+'|'+ptDone()};
   const phK=S.gender==='m'&&S.photo?S.photo.length+':'+S.photo.slice(-40):'';
   const body={p,d},sig=JSON.stringify(body)+'|'+phK+(full?'|F':'');
   if(sig===lastSent)return;
@@ -1647,7 +1656,7 @@ function vInApp(){
   return `<section class="card" style="border:1.5px solid var(--red)"><b>⚠️ ${t('iaT')}</b><p class="sm" style="margin:6px 0 0">${t(isAnd?'iaAnd':'iaIos')}</p><div class="pills" style="margin-top:10px">${isAnd?`<a class="chip zchip" href="intent://daraja-app.github.io/#Intent;scheme=https;package=com.android.chrome;end" style="text-decoration:none;display:inline-flex;align-items:center">${t('iaOpen')}</a>`:''}<button class="chip" data-a="iacopy">🔗 ${t('iaCopy')}</button></div></section>`;
 }
 const isSA=()=>(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
-const nP=()=>S.n||(S.n={on:0,fr:1,rem:'21:00',morn:'',wk:1});
+const nP=()=>{const n=S.n||(S.n={on:0,fr:1,rem:'21:00',morn:'',wk:1});if(n.pt==null){n.pt=1;n.ptr=1}return n};
 const canAsk=()=>{try{return pushOK()&&(!isIOS||isSA())&&Notification.permission==='default'}catch(e){return false}};
 const u8=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
 async function pushOn(){
@@ -1684,6 +1693,8 @@ function vNtf(){
       b+=`<div class="set"><span style="flex:1">${t('ntfFr')}</span>${swB(n.fr,'nsw','fr')}</div>
       <div class="set"><span style="flex:1">${t('ntfRem')}<small class="mut" style="display:block;font-size:12px">${t('ntfRemN')}</small></span>${n.rem?`<input type="time" id="nrem" class="tm" value="${n.rem}">`:''}${swB(n.rem,'ntm','rem')}</div>
       <div class="set"><span style="flex:1">${t('ntfMorn')}</span>${n.morn?`<input type="time" id="nmorn" class="tm" value="${n.morn}">`:''}${swB(n.morn,'ntm','morn')}</div>
+      ${S.pray==='off'?'':S.pt?`<div class="set"><span style="flex:1">🕌 ${t('ntfPt')}<small class="mut" style="display:block;font-size:12px">${ptPlace()} · ${t('ptm_'+ptMeth())}</small></span>${swB(n.pt,'nsw','pt')}</div>
+      <div class="set"><span style="flex:1">${t('ntfPtr')}<small class="mut" style="display:block;font-size:12px">${t('ntfPtrN')}</small></span>${swB(n.ptr,'nsw','ptr')}</div>`:`<div class="set"><span style="flex:1">🕌 ${t('ntfPt')}<small class="mut" style="display:block;font-size:12px">${t('ntfPtNo')}</small></span><button class="chip" data-a="ptcities">📍 ${t('ptCity')}</button></div>`}
       <div class="set"><span style="flex:1">${t('ntfWk')}</span>${swB(n.wk,'nsw','wk')}</div>
       <button class="chip" style="margin:6px 0 10px" data-a="ntest">${t('ntfTest')}</button>`;
     }
@@ -2602,6 +2613,9 @@ catchUp();
  const ri=(q.get('i')||'').toUpperCase().replace(/[^A-Z0-9-]/g,'');
  if(/^DRJ-?[A-Z0-9]{4}$/.test(ri)&&S.refUsed!==ri){S.refUsed=ri;if(S.acc&&S.acc.ok){if(ri.replace('-','')!==(S.code||'').replace('-',''))api('/freq',{code:ri}).then(j=>toast((j.accepted?t('nowFr'):t('reqSent'))+(j.n?' · '+j.n:''))).catch(()=>{})}else S.ref=ri;save()}
  if(q.has('tab'))try{history.replaceState(null,'',location.pathname+(q.has('i')&&!(S.acc&&S.acc.ok)?'?i='+encodeURIComponent(q.get('i')):''))}catch(e){}}
+{const q=new URLSearchParams(location.search),k=q.get('tick');
+ if(k){if(S.onboarded&&FARD.includes(k)&&q.get('d')===today()&&activeFard(today()).includes(k)){const day=getDay(today());if(!day.done[k]){day.done[k]=true;save();setTimeout(()=>{toast(t('ptTick').replace('{p}',nm(k)));sfx('tick')},400)}}
+  try{history.replaceState(null,'',location.pathname)}catch(e){}}}
 render();
 gBoot();
 {const f=new URLSearchParams(location.search).get('ph');if(f==='adm'&&S.onboarded&&S.adm){try{history.replaceState(null,'',location.pathname)}catch(e){}tab='profile';render();openPhAdm()}}

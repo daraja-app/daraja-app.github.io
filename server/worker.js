@@ -128,7 +128,7 @@ export async function encryptPush(p256dh, authS, payload) {
 async function pushOne(env, s, msg) {
   try {
     const body = await encryptPush(s.p256dh, s.auth, JSON.stringify(msg));
-    const r = await fetch(s.ep, { method: 'POST', headers: { authorization: await vapidHeader(env, s.ep), 'content-encoding': 'aes128gcm', 'content-type': 'application/octet-stream', ttl: '86400', urgency: 'normal' }, body });
+    const r = await fetch(s.ep, { method: 'POST', headers: { authorization: await vapidHeader(env, s.ep), 'content-encoding': 'aes128gcm', 'content-type': 'application/octet-stream', ttl: String(msg.ttl || 86400), urgency: msg.ttl ? 'high' : 'normal' }, body });
     if (r.status === 404 || r.status === 410) await env.DB.prepare('DELETE FROM subs WHERE ep=?').bind(s.ep).run();
     return r.status;
   } catch (e) { return 0 }
@@ -171,6 +171,11 @@ const TX = {
   fris: ['Qüsl, «əl-Kəhf» surəsi və çoxlu salavat', 'Гусль, сура «Аль-Кахф» и больше салавата', 'Ghusl, Surah al-Kahf and more salawat'],
   nd: ['{n} xatırladır: bu günün tapşırıqları', '{n} напоминает: задания на сегодня', '{n} reminds you: today’s tasks'],
   nds: ['Birlikdə daha asandır 🤝', 'Вместе легче 🤝', 'It’s easier together 🤝'],
+  ptn: ['🕌 {p} namazının vaxtıdır · {t}', '🕌 Время намаза {p} · {t}', '🕌 {p} time · {t}'],
+  ptns: ['Allahu Əkbər. Qıldıqdan sonra DARAJA-da qeyd edin.', 'Аллаху акбар. Отметьте намаз в DARAJA, когда совершите.', 'Allahu Akbar. Mark it in DARAJA once you have prayed.'],
+  ptr: ['{p} namazı hələ qeyd olunmayıb', 'Намаз {p} ещё не отмечен', '{p} not marked yet'],
+  ptrs: ['Vaxtın çıxmasına {m} dəqiqə qalıb', 'Время выходит через {m} мин', 'Time runs out in {m} min'],
+  ptk: ['✓ Qıldım', '✓ Совершил', '✓ Prayed'],
   test: ['Bildirişlər işləyir ✓', 'Уведомления работают ✓', 'Notifications work ✓'],
 };
 const tx = (u, k, v = {}) => { const a = TX[k], i = { az: 0, ru: 1, en: 2 }[u.lang] ?? 0; return (a[i] || a[1]).replace(/\{(\w)\}/g, (_, x) => v[x] ?? '') };
@@ -242,6 +247,7 @@ async function sync(req, env, u) {
     }
   }
   if (p.mc !== undefined) st.push(env.DB.prepare('UPDATE users SET mc=?,ml=? WHERE id=?').bind(Math.max(0, Math.min(999, parseInt(p.mc) || 0)), mlClean(p.ml), u.id));
+  if (p.pt !== undefined) st.push(env.DB.prepare('UPDATE users SET ptt=?,pdn=? WHERE id=?').bind(typeof p.pt === 'string' && /^\d{4}-\d{2}-\d{2}\|[0-9,:;]{0,700}$/.test(p.pt) ? p.pt : '', typeof p.pdn === 'string' && /^\d{4}-\d{2}-\d{2}\|\d{1,2}$/.test(p.pdn) ? p.pdn : '', u.id));
   if (p.xp !== undefined) st.push(env.DB.prepare('UPDATE users SET xp=? WHERE id=?').bind(Math.max(0, Math.min(1e7, parseInt(p.xp) || 0)), u.id));
   if (g === 'f' && u.phv) { st.push(env.DB.prepare('DELETE FROM photos WHERE uid=?').bind(u.id)); st.push(env.DB.prepare('UPDATE users SET phv=0 WHERE id=?').bind(u.id)) }
   // daily points: capped; after the first sync only recent days are accepted
@@ -392,7 +398,7 @@ async function prefs(req, env, u) {
   }
   if (b.unsub) st.push(env.DB.prepare('DELETE FROM subs WHERE ep=? AND uid=?').bind(String(b.unsub), u.id));
   const n = b.n || {};
-  st.push(env.DB.prepare('UPDATE users SET n_on=?,n_fr=?,n_rem=?,n_morn=?,n_wk=? WHERE id=?').bind(n.on ? 1 : 0, n.fr === 0 ? 0 : 1, hm(n.rem), hm(n.morn), n.wk === 0 ? 0 : 1, u.id));
+  st.push(env.DB.prepare('UPDATE users SET n_on=?,n_fr=?,n_rem=?,n_morn=?,n_wk=?,n_pt=?,n_ptr=? WHERE id=?').bind(n.on ? 1 : 0, n.fr === 0 ? 0 : 1, hm(n.rem), hm(n.morn), n.wk === 0 ? 0 : 1, n.pt === 0 ? 0 : 1, n.ptr === 0 ? 0 : 1, u.id));
   await env.DB.batch(st);
   if (b.test) {
     const fu = await env.DB.prepare('SELECT * FROM users WHERE id=?').bind(u.id).first();
@@ -428,6 +434,7 @@ async function cron(env, at = now()) {
       await env.DB.prepare('UPDATE users SET l_rem2=? WHERE id=?').bind(ld, u.id).run();
       await notify(env, u, { title: tx(u, 'rem2'), body: tx(u, 'rem2s', { s: st, n: left }), tag: 'rem', url: '/' });
     }
+    await ptCron(env, u, ld, m, loc);
     // Friday morning: Jumu'a reminder (men) / Friday sunnahs (everyone)
     if (loc.getUTCDay() === 5 && due('09:30') && u.l_fri !== ld) {
       await env.DB.prepare('UPDATE users SET l_fri=? WHERE id=?').bind(ld, u.id).run();
@@ -446,6 +453,37 @@ async function cron(env, at = now()) {
       }
     }
   }
+}
+
+// prayer times: the phone sends ready times for 7 days ('YYYY-MM-DD|mask:fajr,sunrise,dhuhr,asr,maghrib,isha;...', minutes, local)
+const PK = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'], PI = { fajr: 0, dhuhr: 2, asr: 3, maghrib: 4, isha: 5 };
+const PN = { fajr: ['Sübh', 'Фаджр', 'Fajr'], dhuhr: ['Zöhr', 'Зухр', 'Dhuhr'], asr: ['Əsr', 'Аср', 'Asr'], maghrib: ['Məğrib', 'Магриб', 'Maghrib'], isha: ['İşa', 'Иша', 'Isha'], jum: ['Cümə', 'Джума', 'Jumu’a'] };
+async function ptCron(env, u, ld, m, loc) {
+  if (!u.ptt || (u.n_pt === 0 && u.n_ptr === 0)) return;
+  const [d0, rest] = u.ptt.split('|'), idx = Math.round((Date.parse(ld) - Date.parse(d0)) / 864e5), days = (rest || '').split(';');
+  if (!(idx >= 0 && idx < days.length) || !days[idx]) return;
+  const [mk, ts] = days[idx].split(':'), mask = +mk || 0, T = (ts || '').split(',').map(Number);
+  if (T.length < 6 || T.some(isNaN)) return;
+  let sent = (u.l_pt || '').startsWith(ld + '|') ? u.l_pt.slice(11).split(',').filter(Boolean) : [];
+  const done = (u.pdn || '').startsWith(ld + '|') ? +u.pdn.slice(11) || 0 : 0, n0 = sent.length;
+  const li = { az: 0, ru: 1, en: 2 }[u.lang] ?? 0, fri = loc.getUTCDay() === 5 && u.gender !== 'f';
+  for (let i = 0; i < 5; i++) {
+    const k = PK[i], bit = 1 << i, at = T[PI[k]];
+    if (!(mask & bit)) continue;
+    const nm = (fri && k === 'dhuhr' ? PN.jum : PN[k])[li];
+    const hhmm = String(Math.floor(at / 60) % 24).padStart(2, '0') + ':' + String(at % 60).padStart(2, '0');
+    if (u.n_pt !== 0 && m >= at && m < at + 15 && !sent.includes(k) && !(done & bit)) {
+      sent.push(k);
+      await notify(env, u, { title: tx(u, 'ptn', { p: nm, t: hhmm }), body: tx(u, 'ptns'), tag: 'pt', url: '/', tick: k, d: ld, act: tx(u, 'ptk'), ttl: 900 });
+    }
+    // gentle reminder 30 min before the time runs out, only if it is not marked (Isha: none, the late streak reminder covers the night)
+    const end = k === 'fajr' ? T[1] : k === 'isha' ? null : T[PI[PK[i + 1]]];
+    if (end && u.n_ptr !== 0 && end - at > 45 && m >= end - 30 && m < end - 15 && !sent.includes('r' + k) && !(done & bit)) {
+      sent.push('r' + k);
+      await notify(env, u, { title: tx(u, 'ptr', { p: nm }), body: tx(u, 'ptrs', { m: end - m }), tag: 'pt', url: '/', tick: k, d: ld, act: tx(u, 'ptk'), ttl: 600 });
+    }
+  }
+  if (sent.length !== n0) await env.DB.prepare('UPDATE users SET l_pt=? WHERE id=?').bind(ld + '|' + sent.join(','), u.id).run();
 }
 
 // ---------- backup & recovery code ----------

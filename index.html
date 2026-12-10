@@ -466,6 +466,7 @@ function fresh(){
 }
 let S=load()||fresh();
 if(!S.madhab){S.madhab='hanafi';S.pray='all';S.prayStart=S.created||today();S.v=2}
+if(S.habits)S.habits=S.habits.filter(x=>x!=='salawat');
 if(S.onboarded&&!S.habits){const L=[['water','sleep','quran'],['s_fajr'],['adh_m','steps','read'],['adh_e','workout'],['istighfar','ilm'],['duha']];S.habits=L.slice(0,S.rank+1).flat().concat(S.custom.filter(c=>c.daily).map(c=>c.id));S.hSet=today()}
 let tab='home',seg='ibadah',obStep=0,OBH=null,avMore=false;
 const li=()=>({ru:0,az:1,en:2}[S.lang]||0);
@@ -477,7 +478,7 @@ const FARD=['fajr','dhuhr','asr','maghrib','isha'];
 const COMMON=[
 {id:'quran',g:'quran',s:'iman',p:8,note:'quran'},{id:'q_hifz',g:'quran',s:'iman',p:10,note:'q_hifz'},{id:'q_listen',g:'quran',s:'iman',p:4},
 {id:'adh_m',g:'dhikr',s:'iman',p:4},{id:'adh_e',g:'dhikr',s:'iman',p:4},{id:'istighfar',g:'dhikr',s:'iman',t:'tier',tiers:[[100,5],[1000,30]]},{id:'hamd',g:'dhikr',s:'iman',t:'tier',tiers:[[100,5],[1000,30]]},
-{id:'salawat',g:'dhikr',s:'iman',p:5},{id:'tsb33',g:'dhikr',s:'iman',p:4},{id:'dua',g:'dhikr',s:'iman',p:3},
+{id:'salawat',g:'dhikr',s:'iman',p:5,gone:1},{id:'tsb33',g:'dhikr',s:'iman',p:4},{id:'dua',g:'dhikr',s:'iman',p:3},
 {id:'ilm',g:'ilm',s:'mind',p:10},{id:'l_aqida',g:'ilm',s:'mind',p:8,note:'les'},{id:'l_fiqh',g:'ilm',s:'mind',p:8,note:'les'},{id:'l_hadith',g:'ilm',s:'mind',p:8,note:'les'},{id:'l_tafsir',g:'ilm',s:'mind',p:8,note:'les'},{id:'l_sira',g:'ilm',s:'mind',p:8,note:'les'},{id:'l_arabic',g:'ilm',s:'mind',p:8,note:'les'},
 {id:'sadaqa',g:'good',s:'iman',p:10},{id:'parents',g:'good',s:'iman',p:10},{id:'silat',g:'good',s:'iman',p:10},{id:'helpn',g:'good',s:'iman',p:8},{id:'feed',g:'good',s:'iman',p:10},{id:'tongue',g:'good',s:'iman',p:8,note:'tongue'},
 {id:'water',g:'body',s:'body',p:2},{id:'sleep',g:'body',s:'body',p:5},{id:'early',g:'body',s:'body',p:3},{id:'steps',g:'body',s:'body',t:'tier',tiers:[[8000,3],[12000,6]]},
@@ -515,7 +516,7 @@ const HMIN=[3,4,5,6,7,8];
 const witrReq=d=>S.madhab==='hanafi'&&activeFard(d).length===5;
 function dailyIds(rank,d){
   d=d||today();
-  const hd=isHayd(d);return activeFard(d).concat(witrReq(d)?['witr']:[],(S.habits||[]).filter(id=>{const it=byId(id);return it&&!(id==='witr'&&witrReq(d))&&!(hd&&PRG.includes(it.g))}));
+  const hd=isHayd(d);return activeFard(d).concat(witrReq(d)?['witr']:[],(S.habits||[]).filter(id=>{const it=byId(id);return it&&!it.gone&&!(id==='witr'&&witrReq(d))&&!(hd&&PRG.includes(it.g))}));
 }
 function hPool(){return catalogue().filter(it=>!(S.pray==='off'&&(it.g==='sunnah'||it.g==='nafl'))&&['sunnah','nafl','quran','dhikr','ilm','good','body','mind','dunya','hobby','custom'].includes(it.g)&&visible(it))}
 const hLocked=()=>!!S.hSet&&diffD(S.hSet,today())<7;
@@ -780,7 +781,7 @@ function ring(r,pct,size,tier){
   pct=Math.max(0,Math.min(1,pct||0));
   return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="${t('rank')} ${R.l}" style="flex:none"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--rgA1)"/><stop offset="1" stop-color="${R.c}"/></linearGradient><linearGradient id="${id}t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--rgT1)"/><stop offset="1" ${r===5?'stop-color="#F5C86B"':'style="stop-color:var(--rgT2)"'}/></linearGradient></defs><circle cx="${size/2}" cy="${size/2}" r="${rad}" fill="none" style="stroke:var(--rgTrack)" stroke-width="6"/><circle cx="${size/2}" cy="${size/2}" r="${rad}" fill="none" stroke="url(#${id})" stroke-width="6" stroke-linecap="round" stroke-dasharray="${(c*pct).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 ${size/2} ${size/2})"/><text x="50%" y="${(size/2+size*0.155).toFixed(1)}" text-anchor="middle" font-family="Inter,sans-serif" font-weight="400" font-size="${(size*0.44).toFixed(1)}" fill="url(#${id}t)">${R.l}</text>${tier!=null?[0,1,2].map(i=>{const x0=size/2+(i-1)*size*0.13,y0=size/2+rad*0.7,o=size*0.056,q=o*0.45,P=[];for(let k=0;k<10;k++){const ang=-Math.PI/2+k*Math.PI/5,rr=k%2?q:o;P.push((x0+rr*Math.cos(ang)).toFixed(1)+','+(y0+rr*Math.sin(ang)).toFixed(1))}return `<polygon points="${P.join(' ')}" ${i<=tier?'fill="#F5C86B"':'style="fill:var(--rgTrack)"'}/>`}).join(''):''}</svg>`;
 }
-const visible=it=>!(it.men&&S.gender!=='m');
+const visible=it=>!it.gone&&!(it.men&&S.gender!=='m');
 function rowFor(it,d){
   const day=getDay(d),v=day.done[it.id];
   const act=!FARD.includes(it.id)||activeFard(d).includes(it.id);

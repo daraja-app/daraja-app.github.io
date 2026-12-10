@@ -1160,8 +1160,6 @@ function vNtf(){
       <button class="chip" style="margin:6px 0 10px" data-a="ntest">${t('ntfTest')}</button>`;
     }
   }
-  const iv=(navigator.userAgent.match(/OS (\d+)_(\d+)/)||[]).slice(1).join('.');
-  b+=`<p class="mut" style="font-size:11px;margin:8px 0 0;opacity:.7">v12 · ${tg?'telegram':isSA()?'home':'browser'} · ${iv?'iOS '+iv:navigator.platform} · sw:${'serviceWorker' in navigator?1:0} push:${'PushManager' in window?1:0} ntf:${'Notification' in window?Notification.permission:0}</p>`;
   return card(t('ntf'),'',b)+card(t('tabT'),'',`<div class="set" style="border-top:0"><span style="flex:1">${t('pubT')}</span>${swB(S.pub!==0,'pub')}</div><p class="mut sm" style="margin:4px 0 0">${t('pubN')}</p>`);
 }
 function netClick(a,v,b){

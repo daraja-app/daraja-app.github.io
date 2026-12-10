@@ -290,6 +290,52 @@ button{cursor:pointer;-webkit-user-select:none;user-select:none}
 .sw::after{content:"";position:absolute;left:2px;top:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:left .2s}
 .sw.on{background:#34C759}.sw.on::after{left:22px}
 .tm{min-height:36px;padding:4px 8px;border:1px solid var(--bd);border-radius:10px;background:var(--inBg);color:var(--ink);font-size:15px}
+
+.mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 6px;margin-top:14px}
+.med{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+.med .mc{position:relative;width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(127,150,200,.10);border:2px dashed rgba(127,150,200,.38);transition:transform .2s,filter .2s}
+.med .mc svg.ic{width:50px;height:46px;opacity:.3;color:var(--ink)}
+.med.on .mc{background:radial-gradient(circle at 35% 30%,#FFF1C2,#E8C46A 55%,#A9802A);border:3px solid #F5DC97;box-shadow:0 0 22px rgba(232,196,106,.45)}
+.med.on .mc svg.ic{opacity:.92;color:#5A4210}
+.med.on.mtb .mc{background:radial-gradient(circle at 35% 30%,#FFE2C9,#CD8B5A 55%,#8A5530);border-color:#E9B58E;box-shadow:0 0 18px rgba(205,139,90,.4)}
+.med.on.mts .mc{background:radial-gradient(circle at 35% 30%,#FFFFFF,#C9D3E0 55%,#7D8898);border-color:#E6ECF4;box-shadow:0 0 18px rgba(201,211,224,.4)}
+.med.on.mtd .mc{background:radial-gradient(circle at 35% 30%,#F2FDFF,#9EE7FF 50%,#3F8FC0);border-color:#D2F5FF;box-shadow:0 0 24px rgba(158,231,255,.55)}
+.med.on.mtb .mc svg.ic{color:#4A2A12}.med.on.mts .mc svg.ic{color:#3A4350}.med.on.mtd .mc svg.ic{color:#0F3A55}
+.med .lk{position:absolute;right:-3px;bottom:-3px;width:30px;height:30px;border-radius:50%;background:var(--base);border:1px solid rgba(127,150,200,.45);display:flex;align-items:center;justify-content:center;color:var(--ink)}
+.med .lk .crk{display:none}
+.med .cnt{position:absolute;right:-4px;top:-4px;min-width:26px;height:26px;padding:0 6px;box-sizing:border-box;border-radius:999px;background:var(--base);border:1px solid #E8C46A;color:#E8C46A;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.med b{font-size:13px;line-height:1.2;font-weight:600}
+.med small{font-size:12px;color:var(--mut);font-weight:600}
+.med.on small{color:#C9A445}
+.med.t1 .mc{animation:mshk .35s}
+.med.t2 .mc{animation:mshk .35s;box-shadow:0 0 0 4px rgba(140,192,255,.45)}
+.med.t2 .lk .crk{display:inline}
+.med.pop .mc{animation:mpop .6s ease-out}
+.med.hold .mc{animation:mhold 2s linear forwards}
+@keyframes mshk{0%,100%{transform:rotate(0)}25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
+@keyframes mpop{0%{transform:scale(.7)}55%{transform:scale(1.16)}100%{transform:scale(1)}}
+@keyframes mhold{to{transform:scale(.86);filter:grayscale(1) brightness(.7)}}
+.burst{position:fixed;width:0;height:0;pointer-events:none;z-index:99}
+.burst i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:#F5DC97;box-shadow:0 0 10px #E8C46A;transform:rotate(var(--a));animation:bst .95s ease-out var(--d) forwards;opacity:0}
+@keyframes bst{0%{opacity:1;transform:rotate(var(--a)) translateY(0) scale(1)}100%{opacity:0;transform:rotate(var(--a)) translateY(calc(-1*var(--r))) scale(.3)}}
+:root:not([data-theme=light]) #bg.night::after{content:'';position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1.6px 1.6px at 12% 14%,rgba(255,255,255,.75),transparent),radial-gradient(1.2px 1.2px at 28% 6%,rgba(255,255,255,.6),transparent),radial-gradient(1.4px 1.4px at 46% 18%,rgba(255,255,255,.65),transparent),radial-gradient(1px 1px at 62% 9%,rgba(255,255,255,.55),transparent),radial-gradient(1.6px 1.6px at 78% 16%,rgba(255,255,255,.7),transparent),radial-gradient(1.1px 1.1px at 90% 5%,rgba(255,255,255,.55),transparent),radial-gradient(1.2px 1.2px at 8% 32%,rgba(255,255,255,.45),transparent),radial-gradient(1px 1px at 55% 30%,rgba(255,255,255,.4),transparent),radial-gradient(1.3px 1.3px at 86% 34%,rgba(255,255,255,.5),transparent)}
+#bg.dawn::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(255,170,120,.16),transparent 40%)}
+.lant{display:flex;align-items:center;gap:14px}
+.lant svg{flex:none}
+.lant .ln{font-size:28px;font-weight:800;line-height:1}
+.lant .ln span{font-size:15px;font-weight:600;color:var(--mut)}
+.wk7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:12px}
+.wk7 span{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 0;border-radius:12px;background:var(--card2);font-size:11px;color:var(--mut)}
+.wk7 b{font-size:15px;height:18px;line-height:18px;color:var(--mut)}
+.wk7 .ok b{color:#E8C46A}.wk7 .fz b{color:#7FD6F2}.wk7 .td{outline:2px solid var(--acc);outline-offset:-2px}
+.mcc{display:inline-flex;align-items:center;gap:3px;margin-left:6px;padding:1px 7px 1px 3px;border-radius:999px;background:rgba(232,196,106,.16);color:#D9B24F;font-size:12px;font-weight:700;font-style:normal;vertical-align:middle}
+.mcc svg{width:14px;height:14px}
+.frc{border:1px solid rgba(232,196,106,.45)}
+.rmd{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:rgba(232,196,106,.16);color:#D9B24F;font-weight:600}
+.frk{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center}
+.frk>svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.frk .rb{position:absolute;left:-4px;bottom:-4px;width:30px;height:30px;border-radius:10px;border:2px solid var(--base);color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+.frk .lb2{position:absolute;right:-6px;bottom:-4px;min-width:30px;height:28px;padding:0 6px;box-sizing:border-box;border-radius:999px;background:#fff;border:2px solid var(--base);color:#0B1530;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center}
 </style>
 </head>
 <body>
@@ -342,7 +388,17 @@ msNote:['Помни: очки — это лишь игра для мотивац
 msGo:['Продолжить путь','Yola davam et','Keep going'],
 zcT:['Азкары на каждый день','Hər gün üçün zikrlər','Adhkar for every day'],zcS:['Только из достоверных хадисов: арабский текст, чтение, перевод и хадис с источником. «После намаза» отмечает задание «Тасбих», истигфар ×100 — задание «Истигфар»; за полностью прочитанный раздел «Сон», «Еда», «Трудности» или «Каждый день» — +3 раз в день.','Yalnız səhih hədislərdən: ərəb mətni, oxunuşu, tərcüməsi və mənbəli hədis. «Namazdan sonra» «Təsbeh» tapşırığını, 100 istiğfar «İstiğfar» tapşırığını qeyd edir; «Yuxu», «Yemək», «Çətinlik» və ya «Hər gün» bölməsi tam oxunanda gündə bir dəfə +3.','Only from authentic hadith: Arabic text, reading, translation and the hadith with its source. “After prayer” ticks the Tasbih task, istighfar ×100 ticks Istighfar; a fully read “Sleep”, “Eating”, “Hardship” or “Every day” section gives +3 once a day.'],
 zc_sl:['После намаза','Namazdan sonra','After prayer'],zc_sp:['Сон и пробуждение','Yuxu və oyanış','Sleep and waking'],zc_hm:['Дом, мечеть, туалет','Ev, məscid, ayaqyolu','Home, mosque, toilet'],zc_ea:['Еда','Yemək','Eating'],zc_hd:['Трудности и тревога','Çətinlik və narahatlıq','Hardship and anxiety'],zc_dy:['Каждый день','Hər gün','Every day'],
-zcN:['азкаров: {n}','{n} zikr','{n} adhkar'],zHad:['Хадис:','Hədis:','Hadith:'],zTimes:['Сколько раз','Neçə dəfə','Times'],zcDone:['Все азкары раздела прочитаны — МашаАллах!','Bölmənin bütün zikrləri oxundu — MaşaAllah!','All adhkar in this section done — MashaAllah!'],zcBon:['Раздел азкаров','Zikr bölməsi','Adhkar section'],
+zcN:['азкаров: {n}','{n} zikr','{n} adhkar'],zHad:['Хадис:','Hədis:','Hadith:'],zTimes:['Сколько раз','Neçə dəfə','Times'],zcDone:['Все азкары раздела прочитаны — МашаАллах!','Bölmənin bütün zikrləri oxundu — MaşaAllah!','All adhkar in this section done — MashaAllah!'],zcBon:['Раздел азкаров','Zikr bölməsi','Adhkar section'],mdT:['Медали','Medallar','Medals'],mdPub:['Показывать мои медали','Medallarımı göstər','Show my medals'],mdPubS:['Выключите — другие увидят только количество медалей, но не какие именно.','Söndürsəniz, başqaları yalnız medalların sayını görəcək, hansılar olduğunu yox.','Turn it off and others will only see how many medals you have, not which ones.'],
+mdHint:['Нажми на медаль 3 раза — замок откроется. Открыл по ошибке — удерживай медаль 2 секунды.','Medala 3 dəfə toxun — kilid açılacaq. Səhvən açdınsa, medalı 2 saniyə basıb saxla.','Tap a medal 3 times to unlock it. Opened by mistake? Hold the medal for 2 seconds.'],
+mdMore:['ещё {n}','daha {n}','{n} more'],mdAuto:['Эта медаль откроется сама','Bu medal özü açılacaq','This medal unlocks by itself'],mdHave:['Уже открыто','Artıq açılıb','Already unlocked'],
+mdYear:['В этом году уже отмечено','Bu il artıq qeyd olunub','Already marked this year'],mdGap:['Можно отмечать раз в 30 дней','30 gündə bir dəfə qeyd etmək olar','Can be marked once every 30 days'],
+mdNew:['Новая медаль','Yeni medal','New medal'],mdBack:['Замок возвращён','Kilid geri qaytarıldı','Lock restored'],mdNoPts:['без очков','xalsız','no points'],
+mdCnt:['Медалей: {n}','Medal: {n}','Medals: {n}'],mdHid:['Человек скрыл, какие именно','Hansılar olduğunu gizlədib','They chose to hide which ones'],mdNone:['Пока нет медалей','Hələ medal yoxdur','No medals yet'],
+mdSz:['Какую суру выучил?','Hansı surəni əzbərlədin?','Which surah did you learn?'],
+ndBtn:['🤝 Напомнить о заданиях','🤝 Tapşırıqları xatırlat','🤝 Nudge about today’s tasks'],ndOk:['Напоминание отправлено','Xatırlatma göndərildi','Reminder sent'],ndDone:['Сегодня уже напомнили','Bu gün artıq xatırladılıb','Already reminded today'],
+friT:['Джума мубарак','Cümə mübarək','Jumu’a Mubarak'],friS:['«Лучший день, в который восходило солнце, — пятница» — Муслим, 854','«Günəşin doğduğu ən xeyirli gün cümədir» — Müslim, 854','“The best day on which the sun has risen is Friday” — Muslim, 854'],
+rmd:['Рамадан · день {n}','Ramazan · {n}-ci gün','Ramadan · day {n}'],
+lnT:['дней подряд','gün ardıcıl','days in a row'],lnS0:['Закрой день — фонарь зажжётся','Günü bağla — fənər yanacaq','Close the day and the lantern lights up'],lnS1:['Фонарь горит ярче с каждым днём. 30 дней — золотой фонарь.','Fənər hər gün daha parlaq yanır. 30 gün — qızıl fənər.','The lantern glows brighter every day. 30 days — a golden lantern.'],lnS2:['Золотой фонарь! 66 дней — фонарь с узором.','Qızıl fənər! 66 gün — naxışlı fənər.','Golden lantern! 66 days — a patterned lantern.'],lnS3:['Фонарь с узором — МашаАллах!','Naxışlı fənər — MaşaAllah!','Patterned lantern — MashaAllah!'],
 phOk:['Фото проверено и видно другим','Foto yoxlanılıb və başqalarına görünür','Photo approved and visible to others'],phWait:['Фото на проверке — пока другие видят букву вместо фото','Foto yoxlanılır — hələlik başqaları foto əvəzinə hərf görür','Photo under review — others see a letter for now'],
 phRules:['Фото увидят другие только после проверки. Подходит фото, где видно тебя. Нельзя: 18+, чужие люди, оскорбительное.','Fotonu başqaları yalnız yoxlamadan sonra görəcək. Səni göstərən foto uyğundur. Olmaz: 18+, başqa insanlar, təhqiramiz şeylər.','Others will see your photo only after review. Use a photo of yourself. Not allowed: 18+, other people, anything offensive.'],
 phOwnT:['Своё фото — только для тебя','Öz fotoun — yalnız sənin üçün','Your own photo — just for you'],phOwnS:['Его видишь только ты. В рейтинге и у друзей всегда показывается аватар выше.','Onu yalnız sən görürsən. Reytinqdə və dostlarda həmişə yuxarıdakı avatar görünür.','Only you can see it. In rankings and to friends your avatar above is always shown.'],
@@ -450,10 +506,15 @@ water:['Вода 2 литра','2 litr su','2 litres of water'],sleep:['Сон 7
 steps:['Шаги','Addım','Steps'],workout:['Тренировка, минут','Məşq, dəqiqə','Workout, minutes'],cold:['Холодный душ','Soyuq duş','Cold shower'],nosugar:['День без сахара','Şəkərsiz gün','No-sugar day'],
 read:['Чтение книги, 20 мин','Kitab, 20 dəq','Reading, 20 min'],noshorts:['День без коротких видео','Qısa videosuz gün','No short-video day'],
 deep:['Глубокая работа или учёба, 2 ч','Dərin iş və ya dərs, 2 saat','Deep work or study, 2 h'],skill:['Новый навык, 1 ч','Yeni bacarıq, 1 saat','New skill, 1 h'],budget:['Записал расходы','Xərcləri yazdım','Logged expenses'],
+m_eidf:['Ид аль-Фитр','Ramazan bayramı','Eid al-Fitr'],m_eida:['Ид аль-Адха','Qurban bayramı','Eid al-Adha'],m_qurb:['Курбан','Qurban','Qurbani'],m_zakat:['Выплатил закят','Zəkat verdim','Paid zakat'],m_jum1:['Первая Джума','İlk cümə','First Jumu’a'],
+m_surah:['Выучил суру','Surə əzbərlədim','Learned a surah'],m_juz:['Джуз Амма наизусть','Amma cüzü əzbər','Juz Amma by heart'],m_hafiz:['Хафиз — весь Коран','Hafiz — bütün Quran','Hafiz — the whole Quran'],m_salah:['Выучил намаз','Namazı öyrəndim','Learned the prayer'],
+m_ram:['Весь Рамадан постом','Bütün Ramazan oruc','Fasted all Ramadan'],m_shaw:['6 дней Шавваля','Şəvvalın 6 günü','6 days of Shawwal'],m_tree:['Посадил дерево','Ağac əkdim','Planted a tree'],m_sadj:['Садака джария','Sədəqeyi-cariyə','Sadaqa jariya'],m_teach:['Научил намазу или Корану','Namaz və ya Quran öyrətdim','Taught prayer or Quran'],
+m_s30:['Серия 30 дней','30 gün seriya','30-day streak'],m_s66:['Серия 66 дней','66 gün seriya','66-day streak'],m_s100:['Серия 100 дней','100 gün seriya','100-day streak'],m_s365:['Серия 365 дней','365 gün seriya','365-day streak'],m_qada:['Возместил все каза','Bütün qəzaları ödədim','Made up all qada'],
+jumua:['Джума-намаз','Cümə namazı','Jumu’a prayer'],ghuslF:['Гусль в пятницу','Cümə qüslü','Friday ghusl'],kahf:['Сура «Аль-Кахф»','«əl-Kəhf» surəsi','Surah al-Kahf'],
 hajj:['Хадж','Həcc','Hajj'],umrah:['Умра','Ümrə','Umrah'],khatm:['Хатм Корана','Quranı xətm','Completed the Quran'],
 surah_s:['Выучил короткую суру (до 10 аятов)','Qısa surə əzbərlədim (10 ayəyədək)','Memorized a short surah (up to 10 ayahs)'],surah_m:['Выучил суру средней длины','Orta surə əzbərlədim','Memorized a medium surah'],surah_l:['Выучил длинную суру (100+ аятов)','Uzun surə əzbərlədim (100+ ayə)','Memorized a long surah (100+ ayahs)'],
 };
-const NOTE={hHard:['сложное хобби','çətin hobbi','demanding hobby'],q_hifz:['хоть один аят — с повторением','bir ayə də olsa — təkrarla','even one ayah — with revision'],les:['15+ минут: книга, урок или лекция','15+ dəqiqə: kitab, dərs və ya mühazirə','15+ min: a book, class or lecture'],tongue:['следи за словами весь день','bütün gün sözlərinə diqqət et','watch your words all day'],cold:['не при болезнях сердца','ürək xəstəliyində yox','not with heart conditions'],quran:['любой объём: страница или 5 минут — главное постоянство','istənilən həcm: bir səhifə və ya 5 dəqiqə — əsas olan davamlılıqdır','any amount, a page or 5 minutes: consistency is what counts'],jamaat:['+3 за каждый, до 5','hər biri +3, 5-ə qədər','+3 each, up to 5'],
+const NOTE={jumN:['вместо зухра: зухр отметится сам · пропуск без штрафа','zöhrün yerinə: zöhr özü qeyd olunur · buraxılsa cərimə yoxdur','instead of Dhuhr: Dhuhr is ticked for you · no penalty if missed'],kahfN:['сунна пятницы','cümənin sünnəsi','a Friday sunnah'],hHard:['сложное хобби','çətin hobbi','demanding hobby'],q_hifz:['хоть один аят — с повторением','bir ayə də olsa — təkrarla','even one ayah — with revision'],les:['15+ минут: книга, урок или лекция','15+ dəqiqə: kitab, dərs və ya mühazirə','15+ min: a book, class or lecture'],tongue:['следи за словами весь день','bütün gün sözlərinə diqqət et','watch your words all day'],cold:['не при болезнях сердца','ürək xəstəliyində yox','not with heart conditions'],quran:['любой объём: страница или 5 минут — главное постоянство','istənilən həcm: bir səhifə və ya 5 dəqiqə — əsas olan davamlılıqdır','any amount, a page or 5 minutes: consistency is what counts'],jamaat:['+3 за каждый, до 5','hər biri +3, 5-ə qədər','+3 each, up to 5'],
 witrH:['ваджиб в ханафитском мазхабе','Hənəfi məzhəbində vacib','wajib in the Hanafi school'],witrS:['сунна муаккада','müəkkəd sünnə','sunnah mu\'akkadah'],sasr:['желательная сунна','müstəhəb sünnə','optional sunnah']};
 
 /* ---------------- state ---------------- */
@@ -478,7 +539,7 @@ const FARD=['fajr','dhuhr','asr','maghrib','isha'];
 const COMMON=[
 {id:'quran',g:'quran',s:'iman',p:8,note:'quran'},{id:'q_hifz',g:'quran',s:'iman',p:10,note:'q_hifz'},{id:'q_listen',g:'quran',s:'iman',p:4},
 {id:'adh_m',g:'dhikr',s:'iman',p:4},{id:'adh_e',g:'dhikr',s:'iman',p:4},{id:'istighfar',g:'dhikr',s:'iman',t:'tier',tiers:[[100,5],[1000,30]]},{id:'hamd',g:'dhikr',s:'iman',t:'tier',tiers:[[100,5],[1000,30]]},
-{id:'salawat',g:'dhikr',s:'iman',p:5,gone:1},{id:'tsb33',g:'dhikr',s:'iman',p:4},{id:'dua',g:'dhikr',s:'iman',p:3},
+{id:'salawat',g:'dhikr',s:'iman',p:5,gone:1},{id:'jumua',g:'fri',s:'iman',p:15,men:1,note:'jumN'},{id:'ghuslF',g:'fri',s:'iman',p:3},{id:'kahf',g:'fri',s:'iman',p:5,note:'kahfN'},{id:'tsb33',g:'dhikr',s:'iman',p:4},{id:'dua',g:'dhikr',s:'iman',p:3},
 {id:'ilm',g:'ilm',s:'mind',p:10},{id:'l_aqida',g:'ilm',s:'mind',p:8,note:'les'},{id:'l_fiqh',g:'ilm',s:'mind',p:8,note:'les'},{id:'l_hadith',g:'ilm',s:'mind',p:8,note:'les'},{id:'l_tafsir',g:'ilm',s:'mind',p:8,note:'les'},{id:'l_sira',g:'ilm',s:'mind',p:8,note:'les'},{id:'l_arabic',g:'ilm',s:'mind',p:8,note:'les'},
 {id:'sadaqa',g:'good',s:'iman',p:10},{id:'parents',g:'good',s:'iman',p:10},{id:'silat',g:'good',s:'iman',p:10},{id:'helpn',g:'good',s:'iman',p:8},{id:'feed',g:'good',s:'iman',p:10},{id:'tongue',g:'good',s:'iman',p:8,note:'tongue'},
 {id:'water',g:'body',s:'body',p:2},{id:'sleep',g:'body',s:'body',p:5},{id:'early',g:'body',s:'body',p:3},{id:'steps',g:'body',s:'body',t:'tier',tiers:[[8000,3],[12000,6]]},
@@ -511,7 +572,7 @@ function catalogue(){
 }
 const byId=id=>catalogue().find(x=>x.id===id);
 const nm=id=>{const it=byId(id);if(it&&it.custom){const c=S.custom.find(x=>x.id===id);return c?esc(c.name):''}const k=(it&&it.nk)||id;return L3(NM[k]||[k])};
-const ACH={hajj:5000,umrah:1500,khatm:500,surah_s:20,surah_m:80,surah_l:300};
+const ACH={hajj:5000,umrah:1500,khatm:500,surah_s:20,surah_m:80,surah_l:300,m_eidf:100,m_eida:100,m_qurb:300,m_zakat:300,m_jum1:100,m_juz:500,m_hafiz:10000,m_salah:200,m_ram:500,m_shaw:150,m_tree:100,m_sadj:300,m_teach:300,m_s30:0,m_s66:0,m_s100:0,m_s365:0,m_qada:500};
 const HMIN=[3,4,5,6,7,8];
 const witrReq=d=>S.madhab==='hanafi'&&activeFard(d).length===5;
 function dailyIds(rank,d){
@@ -912,7 +973,7 @@ function vHome(C){
   const dt=new Date();
   let h=vInApp()+`<header style="display:flex;justify-content:space-between;align-items:center;gap:12px">
   <div><div class="mut" style="font-size:15px">${t('salam')}</div><h1 class="h1 grad" style="font-size:30px">${esc(S.name||'—')}</h1></div><button class="av" data-a="tab" data-v="profile" aria-label="${t('tabP')}">${avatar()}</button></header>
-  <div class="mut sm" style="margin-top:4px">${esc(dF(dt,'wdm'))} · ${esc(hijLabel(d))}</div>${canAsk()&&!S.nSkip?`<section class="card" style="display:flex;align-items:center;gap:12px"><div style="flex:1"><b>${t('nAskT')}</b><div class="mut sm" style="margin-top:2px">${t('nAskS')}</div><button class="btn" style="min-height:44px;font-size:15px;margin-top:10px" data-a="ntfask">${t('ntfOn')}</button></div><button class="chip" style="align-self:flex-start" data-a="ntfskip" aria-label="${t('cancel')}">✕</button></section>`:''}
+  <div class="mut sm" style="margin-top:4px">${esc(dF(dt,'wdm'))} · ${esc(hijLabel(d))}${(()=>{const h=hij(d);return h&&h.m===9?`<span class="rmd">🌙 ${t('rmd').replace('{n}',h.d)}</span>`:''})()}</div>${canAsk()&&!S.nSkip?`<section class="card" style="display:flex;align-items:center;gap:12px"><div style="flex:1"><b>${t('nAskT')}</b><div class="mut sm" style="margin-top:2px">${t('nAskS')}</div><button class="btn" style="min-height:44px;font-size:15px;margin-top:10px" data-a="ntfask">${t('ntfOn')}</button></div><button class="chip" style="align-self:flex-start" data-a="ntfskip" aria-label="${t('cancel')}">✕</button></section>`:''}
   <section class="hero"><div class="htop">${ring(S.rank,(C.xp-a)/(b-a),118,S.tier||0)}<div><div class="mut" style="font-size:14px">${t('rank')} ${rlab()} · ${t('r'+S.rank)}</div><div class="lv">${t('level')} ${lv}</div><div class="mut sm">${fmt(b-C.xp)} ${t('pts')} ${t('toLv')} ${lv+1}</div></div></div>
   <div class="trio"><span class="pill">${t('streakP')} <b>${S.streak}</b></span><span class="pill">${t('bonusP')} <b>×${String(curMult()).replace('.',',')}</b></span><span class="pill">${t('frzP')} <b>${S.freezes}</b></span></div></section>`;
   if(penaltyActive()){
@@ -927,7 +988,7 @@ function vHome(C){
   if(activeFard(d).length)foot+=' '+t('penFoot');
   if(S.pray!=='all'&&S.pray!=='off'&&activeFard(d).length<5){const left=7-(diffD(S.prayStart,d)%7);foot+=' '+t('newPrayer',left)}
   if(isHayd(d)){const n=diffD(S.hayd||d,d)+1;h+=`<section class="card hyd"><div style="display:flex;gap:12px;align-items:flex-start"><span style="font-size:28px">🌙</span><div style="flex:1"><b>${t('hydHome')}</b><div class="mut sm" style="margin-top:4px">${t('hydHomeS')}</div>${n>15?`<div class="sm" style="margin-top:6px;color:var(--red)">${t('hydLong',n)}</div>`:`<div class="mut sm" style="margin-top:6px">${t('hydDay',n)}</div>`}<button class="chip" style="margin-top:10px" data-a="hayd">${t('hydEnd')}</button></div></div></section>`}
-  h+=vIntro()+vRcNudge()+vOffCard()+vZkHome();
+  h+=vLantern(d)+vFriHome(d)+vIntro()+vRcNudge()+vOffCard()+vZkHome();
   const need=HMIN[S.rank]-(S.habits||[]).length;
   if(need>0)h+=card(t('hMore',need),'',`<button class="btn" data-a="habits">${t('myH')}</button>`,'pen');
   h+=card(t('daily'),`${dn} / ${ids.length}`,`<div class="bar" style="margin-top:10px"><i style="width:${dn/ids.length*100}%"></i></div>${ids.map(it=>rowFor(it,d)).join('')}<p class="mut sm" style="margin:10px 2px 0">${foot}</p><p class="hon">🤍 ${t('honFoot')}</p><button class="chip" style="margin-top:10px" data-a="habits">${t('myH')} · ${t('hEdit')}</button>`,'sheet');
@@ -960,7 +1021,7 @@ function vQuests(C){
     if(g==='qadaF'){h+=qtCard('f');continue}
     if(hd&&PRG.includes(g))continue;
     if(g==='fast'){h+=card(t('g_fast'),esc(hijLabel(d)),fastRows(d));continue}
-    if(g==='ach'){h+=card(t('g_ach'),'',`<p class="mut sm" style="margin:6px 0 2px">${t('achNote')}</p>`+Object.keys(ACH).map(id=>{const n=S.ach.filter(a=>a.id===id).length;return `<button class="row" data-a="ach" data-id="${id}"><span class="lb"><span>${L3(NM[id])}</span>${n?`<em>× ${n}</em>`:''}</span><span class="pt">+${fmt(ACH[id])}</span></button>`}).join('')+(S.ach.length?`<button class="btn ghost" data-a="achundo">${t('undo')}: ${L3(NM[S.ach[S.ach.length-1].id])}</button>`:''));continue}
+    if(g==='ach'){h+=medGrid();continue}
     if(g==='custom'){h+=card(t('g_custom'),'',(S.custom.length?S.custom.map(c=>rowFor(byId(c.id),d)+`<div class="pills" style="justify-content:flex-end;margin-top:6px"><button class="chip" data-a="habits">${t('myH')}</button><button class="chip" data-a="cdel" data-id="${c.id}">${t('del')}</button></div>`).join(''):`<p class="mut sm" style="margin:6px 0 0">${t('noCustom')}</p>`)+newQuestForm());continue}
     const its=catalogue().filter(it=>it.g===g&&visible(it));
     if(!its.length)continue;
@@ -1096,10 +1157,12 @@ function render(){
   if(!S.onboarded){renderOb();$('#tabs').hidden=true;save();return}
   $('#ob').hidden=true;$('#ob').innerHTML='';$('#tabs').hidden=false;
   rid=0;avid=0;
+  {const hr=new Date().getHours(),bg=$('#bg');if(bg)bg.className=hr>=20||hr<4?'night':hr<7?'dawn':''}
+  checkMed();
   const C=calc(),lv=lvlOf(C.xp);
   if(lastLv!==null&&lv>lastLv){toast(`${t('lvUp')} · ${t('level')} ${lv}`);sfx('up')}
   lastLv=lv;
-  {const ids=dailyIds(S.rank,today()).map(byId).filter(x=>x&&visible(x)),dy=S.days[today()],ad=!!dy&&ids.length>0&&ids.every(it=>satisfied(it,dy.done[it.id]));if(lastAll===false&&ad){sfx('done');haptic('medium');if(S.honD!==today()){S.honD=today();setTimeout(honAsk,900)}}lastAll=ad}
+  {const ids=dailyIds(S.rank,today()).map(byId).filter(x=>x&&visible(x)),dy=S.days[today()],ad=!!dy&&ids.length>0&&ids.every(it=>satisfied(it,dy.done[it.id]));if(lastAll===false&&ad){sfx('done');haptic('medium');setTimeout(()=>burst(document.querySelector('.card.sheet .bar'),22),80);if(S.honD!==today()){S.honD=today();setTimeout(honAsk,900)}}lastAll=ad}
   checkSteps(C);
   $('#view').innerHTML=tab==='home'?vHome(C):tab==='quests'?vQuests(C):tab==='ranks'?vRanks(C):tab==='top'?vTop():vProfile(C);
   $('#tabs').innerHTML=Object.keys(IC).map(k=>`<button class="tb ${tab===k?'on':''}" data-a="tab" data-v="${k}" aria-label="${t(LAB[k])}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>${tab===k?t(LAB[k]):''}</button>`).join('');
@@ -1127,11 +1190,11 @@ function nameErr(n){
 }
 function honAsk(){if(!$('#sheetW').hidden)return;sheet(`<div style="text-align:center;font-size:44px;margin-top:4px">🤲</div><h2 class="h2" style="font-size:22px;text-align:center">${t('honT')}</h2><p class="mut" style="text-align:center">${t('honQ')}</p><p class="sm" style="text-align:center;font-style:italic;margin:8px 0 16px">${t('honAy')}</p><button class="btn" data-a="close">${t('honYes')}</button><button class="btn ghost" style="margin-top:10px" data-a="close">${t('honFix')}</button>`)}
 let UNDO=null;
-function undoToast(msg,snap,after){
+function undoToast(msg,snap,after,ms){
   const w=$('#toast'),el=document.createElement('div');el.className='utst';
   el.innerHTML=`<span>${esc(msg)}</span><button data-a="undo">${t('unBtn')}</button>`;
   w.querySelectorAll('.utst').forEach(x=>x.remove());w.appendChild(el);UNDO={snap,after,el};
-  setTimeout(()=>{if(UNDO&&UNDO.el===el)UNDO=null;el.remove()},6000);
+  setTimeout(()=>{if(UNDO&&UNDO.el===el)UNDO=null;el.remove()},ms||6000);
 }
 function doUndo(){if(!UNDO)return;const f=UNDO.after;S=JSON.parse(UNDO.snap);UNDO.el.remove();UNDO=null;CAT=null;lastLv=null;save();haptic();sfx('untick');toast(t('unDone'));render();if(f)f()}
 function toast(msg){const el=document.createElement('div');el.textContent=msg;$('#toast').appendChild(el);setTimeout(()=>el.remove(),2600)}
@@ -1204,7 +1267,7 @@ document.addEventListener('click',e=>{
   if(a==='seg'){seg=v;render();return}
   if(a==='sub'){sub=v;render();return}
   if(a==='hsub'){hsub=v;render();return}
-  if(a==='tg'){const day=getDay(d);day.done[id]=!day.done[id];if(!day.done[id])delete day.done[id];haptic();sfx(day.done[id]?'tick':'untick');render();return}
+  if(a==='tg'){const day=getDay(d);day.done[id]=!day.done[id];if(!day.done[id])delete day.done[id];if(id==='jumua'){if(day.done.jumua&&!day.done.dhuhr){day.done.dhuhr=true;day.jz=1}else if(!day.done.jumua&&day.jz){delete day.done.dhuhr;delete day.jz}}haptic();sfx(day.done[id]?'tick':'untick');render();return}
   if(a==='inc'||a==='dec'){const it=byId(id),day=getDay(d);let n=(+day.done[id]||0)+(a==='inc'?1:-1);n=Math.max(0,Math.min(it.max,n));if(n)day.done[id]=n;else delete day.done[id];haptic();sfx(a==='inc'?'tick':'untick');render();return}
   if(a==='tier'){const day=getDay(d),n=+v;if(day.done[id]===n)delete day.done[id];else day.done[id]=n;haptic();sfx(day.done[id]?'tick':'untick');render();return}
   if(a==='qada'){const sn=JSON.stringify(S),q=S.qada.splice(+b.dataset.i,1)[0];if(q)S.qadaPts=(S.qadaPts||0)+(q.k==='fast'?5:1);haptic();sfx('tick');render();if(q)undoToast(`✓ ${t('qadaW')}: ${q.k==='fast'?t('fastW'):nm(q.k)}`,sn);return}
@@ -1214,6 +1277,9 @@ document.addEventListener('click',e=>{
     S.ach.push({id,d});toast(`+${ACH[id]} · ${L3(NM[id])}`);render();return}
   if(a==='achok'){S.ach.push({id,d});closeSheet();haptic('heavy');sfx('done');toast(`+${fmt(ACH[id])} · ${L3(NM[id])}`);render();return}
   if(a==='achundo'){S.ach.pop();render();return}
+  if(a==='med'){medTap(v);return}
+  if(a==='medsz'){closeSheet();medAward(MED.find(x=>x.id==='m_surah'),id);return}
+  if(a==='mdpub'){S.mdPub=S.mdPub===0?1:0;save();render();return}
   if(a==='close'){closeSheet();return}
   if(a==='habits'){openHabits();return}
   if(a==='hp'){const P=HP||OBH;if(!P)return;if(P.lock&&P.orig.includes(id))return;const i=P.sel.indexOf(id);if(i>=0)P.sel.splice(i,1);else P.sel.push(id);haptic();if(HP)drawHabits();else renderOb();return}
@@ -1363,7 +1429,7 @@ async function syncNow(){
   const full=!S.synced,d={},lo=addD(today(),-3);
   for(const k of Object.keys(S.days).sort())if(full||k>=lo)d[k]=rPts(k);
   const [dn,nd]=todayDone();
-  const p={n:S.name,r:S.rank,t:S.tier||0,g:S.gender,a:S.gender==='f'&&S.ava!=null?S.ava:null,l:S.lang,tz:-new Date().getTimezoneOffset(),s:S.streak,td:today(),dn,nd,pub:S.pub===0?0:1,src:tg?'tg':isSA()?'app':'web'};
+  const p={n:S.name,r:S.rank,t:S.tier||0,g:S.gender,a:S.gender==='f'&&S.ava!=null?S.ava:null,l:S.lang,tz:-new Date().getTimezoneOffset(),s:S.streak,td:today(),dn,nd,pub:S.pub===0?0:1,src:tg?'tg':isSA()?'app':'web',mc:(S.ach||[]).length,ml:S.mdPub===0?'':medML()};
   const phK=S.gender==='m'&&S.photo?S.photo.length+':'+S.photo.slice(-40):'';
   const body={p,d},sig=JSON.stringify(body)+'|'+phK+(full?'|F':'');
   if(sig===lastSent)return;
@@ -1421,12 +1487,12 @@ function vTop(){
   const tp=x=>x.ph&&!mine(x)?` data-a="tph" data-v="${esc(x.p)}" role="button" style="cursor:pointer"`:'';
   const pod=(x,pl)=>x?`<div class="pd p${pl} ${mine(x)?'mine':''}"${tp(x)}>${pl===1?CROWN:''}<b class="n">${pl}</b><span class="av">${mine(x)?avatar():avFor(x)}</span><b class="pn">${esc(x.n||'—')}</b><span class="ps">${rl(x.r,x.t)} · ${fmt(x.s)}</span></div>`:'<div class="pd"></div>';
   if(L.length)h+=`<div class="pod">${pod(L[1],2)}${pod(L[0],1)}${pod(L[2],3)}</div>`;
-  h+=`<div class="lb">${L.slice(3).map((x,i)=>`<div class="lr ${i+4<=10?'sap':''} ${mine(x)?'mine':''}"${tp(x)}><b class="k">${i+4}</b><span class="av">${mine(x)?avatar():avFor(x)}</span><span class="nm">${esc(x.n||'—')} <i class="rk">${rl(x.r,x.t)}</i></span><b class="pt">${fmt(x.s)}</b></div>`).join('')}</div>`;
+  h+=`<div class="lb">${L.slice(3).map((x,i)=>`<div class="lr ${i+4<=10?'sap':''} ${mine(x)?'mine':''}"${tp(x)}><b class="k">${i+4}</b><span class="av">${mine(x)?avatar():avFor(x)}</span><span class="nm">${esc(x.n||'—')} <i class="rk">${rl(x.r,x.t)}</i>${mcChip(x.mc)}</span><b class="pt">${fmt(x.s)}</b></div>`).join('')}</div>`;
   let ln;
   if(me.pub===0)ln=t('hidden');
   else if(me.s<=0)ln=t('rkStart');
   else{const a=[t('myPlace',me.place)];if(me.place===1)a.push(t('first'));else if(me.up)a.push(t('toNext',me.up).replace('{p}',me.place-1));if(me.top>0)a.push(t('toTop',me.top));ln=a.join(' · ')}
-  h+=`<div style="height:96px"></div><div class="mebar"><div class="t"><b class="k">#${me.pub===0||me.s<=0?'—':me.place}</b><span class="av">${avatar()}</span><span class="nm">${t('you')} <i class="rk">${rlab()}</i></span><b class="pt">${fmt(me.s)}</b></div><div class="l">${ln}</div></div>`;
+  h+=`<div style="height:96px"></div><div class="mebar"><div class="t"><b class="k">#${me.pub===0||me.s<=0?'—':me.place}</b><span class="av">${avatar()}</span><span class="nm">${t('you')} <i class="rk">${rlab()}</i>${mcChip((S.ach||[]).length)}</span><b class="pt">${fmt(me.s)}</b></div><div class="l">${ln}</div></div>`;
   return h;
 }
 function vFriends(F){
@@ -1437,7 +1503,7 @@ function vFriends(F){
   if(F.reqs.length)h+=card(`${t('reqs')} · ${F.reqs.length}`,'',F.reqs.map(x=>fr(x,t('wants'))+`<button class="chip ok" data-a="facc" data-v="${esc(x.p)}">${t('accept')}</button><button class="chip" data-a="fno" data-v="${esc(x.p)}" aria-label="${t('cancel')}">✕</button></div>`).join(''));
   if(F.sent.length)h+=card(t('sentT'),'',F.sent.map(x=>fr(x,t('waiting'))+`<button class="chip" data-a="fcancel" data-v="${esc(x.p)}" aria-label="${t('cancel')}">✕</button></div>`).join(''));
   const L=F.list;
-  h+=card(t('frWeek'),'',(L.length<2?`<p class="mut sm" style="margin:0 0 4px">${t('noFr')}</p>`:'')+`<div class="lb" style="margin:0">${L.map((x,i)=>`<button class="lr ${x.me?'mine':''}" ${x.me?'':`data-a="fsheet" data-v="${esc(x.p)}"`}><b class="k">${i+1}</b><span class="av">${x.me?avatar():avFor(x)}</span><span class="nm">${x.me?t('you'):esc(x.n||'—')} <i class="rk">${rl(x.r,x.t)}</i><small>${t('streakN',x.st)}</small></span><b class="pt">${fmt(x.s)}</b></button>`).join('')}</div>`);
+  h+=card(t('frWeek'),'',(L.length<2?`<p class="mut sm" style="margin:0 0 4px">${t('noFr')}</p>`:'')+`<div class="lb" style="margin:0">${L.map((x,i)=>`<button class="lr ${x.me?'mine':''}" ${x.me?'':`data-a="fsheet" data-v="${esc(x.p)}"`}><b class="k">${i+1}</b><span class="av">${x.me?avatar():avFor(x)}</span><span class="nm">${x.me?t('you'):esc(x.n||'—')} <i class="rk">${rl(x.r,x.t)}</i>${mcChip(x.mc)}<small>${t('streakN',x.st)}</small></span><b class="pt">${fmt(x.s)}</b></button>`).join('')}</div>`);
   return h;
 }
 function errMsg(e){return t('e_'+(e&&e.code))!=='e_'+(e&&e.code)?t('e_'+e.code):t('e_net')}
@@ -1450,10 +1516,22 @@ async function fFind(){
   try{const j=await api('/freq',{code:c});frCode='';toast((j.accepted?t('nowFr'):t('reqSent'))+(j.n?' · '+j.n:''));haptic()}catch(e){toast(errMsg(e))}
   netLoad('fr',true);
 }
+function miniMed(id,n){const m=MED.find(x=>x.id===id);if(!m)return '';
+  const bg=m.tr==='mtb'?'#FFE2C9,#CD8B5A 55%,#8A5530':m.tr==='mts'?'#FFFFFF,#C9D3E0 55%,#7D8898':m.tr==='mtd'?'#F2FDFF,#9EE7FF 50%,#3F8FC0':'#FFF1C2,#E8C46A 55%,#A9802A';
+  return `<span title="${L3(NM[id])}${n>1?' ×'+n:''}" style="position:relative;flex:none;width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,${bg});border:2px solid #F5DC97;color:#5A4210"><svg width="26" height="24" viewBox="0 0 120 110" aria-hidden="true">${MIC[m.ic]}</svg></span>`}
 function fSheet(p){
   const x=NET.fr&&NET.fr.list.find(y=>y.p===p);if(!x)return;
-  sheet(`<div style="display:flex;align-items:center;gap:14px"><span class="av" style="width:64px;height:64px;font-size:26px">${avFor(x)}</span><div><h2 class="h2" style="font-size:22px">${esc(x.n||'—')}</h2><div class="mut sm">${t('rank')} ${rl(x.r,x.t)} · ${t('streakN',x.st)}</div></div></div>
-  <div class="grid2" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px"><div class="row" style="display:block"><div class="mut sm">${t('fWk')}</div><b style="font-size:22px">${fmt(x.s)}</b></div><div class="row" style="display:block"><div class="mut sm">${t('fAll')}</div><b style="font-size:22px">${fmt(x.all)}</b></div></div>
+  const R=RANKS[x.r]||RANKS[0],all=x.all||0,lv=lvlOf(all),a=lvNeed(lv),b=lvNeed(lv+1),pr=Math.max(0,Math.min(1,(all-a)/(b-a))),C=2*Math.PI*46;
+  const ring=`<span class="frk" style="width:92px;height:92px"><svg width="92" height="92" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="rgba(127,150,200,.25)" stroke-width="5"/><circle cx="50" cy="50" r="46" fill="none" stroke="${R.c}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pr)}"/></svg><span class="av" style="width:70px;height:70px;font-size:28px">${avFor(x)}</span><span class="rb" style="background:${R.c}">${R.l}</span><span class="lb2">${lv}</span></span>`;
+  const ML=(x.ml||'').split(',').filter(Boolean).map(q=>q.split(':')).filter(q=>MED.some(m=>m.id===q[0]));
+  let md='';
+  if(!x.mc)md=`<p class="mut sm" style="margin:12px 2px 0">${t('mdNone')}</p>`;
+  else if(!ML.length)md=`<div class="row" style="margin-top:12px">${miniMed('hajj')}<span class="lb"><span>${t('mdCnt').replace('{n}',x.mc)}</span><em>${t('mdHid')}</em></span></div>`;
+  else md=`<div class="row" style="display:block;margin-top:12px"><div style="display:flex;justify-content:space-between"><b>${t('mdT')}</b><span class="mut sm">${x.mc}</span></div><div style="display:flex;gap:8px;margin-top:10px">${ML.slice(0,5).map(q=>miniMed(q[0],+q[1])).join('')}${ML.length>5?`<span style="width:44px;height:44px;border-radius:50%;background:var(--card2);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:13px">+${ML.length-5}</span>`:''}</div></div>`;
+  sheet(`<div style="display:flex;align-items:center;gap:16px">${ring}<div style="min-width:0"><h2 class="h2" style="font-size:22px">${esc(x.n||'—')}</h2><div class="sm" style="font-weight:600;margin-top:2px">${t('r'+x.r)} · ${rl(x.r,x.t)}</div><div class="mut sm">${t('level')} ${lv} · ${t('streakN',x.st)}</div><div style="margin-top:6px">${x.mc?`<i class="mcc" style="margin:0">${medSvg('med','')}${t('mdCnt').replace('{n}',x.mc)}</i>`:''}</div></div></div>
+  ${md}
+  <div class="grid2" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px"><div class="row" style="display:block;margin:0"><div class="mut sm">${t('fWk')}</div><b style="font-size:22px">${fmt(x.s)}</b></div><div class="row" style="display:block;margin:0"><div class="mut sm">${t('fAll')}</div><b style="font-size:22px">${fmt(all)}</b></div></div>
+  <button class="btn" data-a="nudge" data-v="${esc(x.p)}" ${x.nd?'disabled':''}>${t(x.nd?'ndDone':'ndBtn')}</button>
   ${x.ph?`<button class="btn ghost" data-a="phrep" data-v="${esc(x.p)}">🚩 ${t('phRep')}</button>`:''}<button class="btn red" data-a="fdel" data-v="${esc(x.p)}">${t('delFr')}</button><button class="btn ghost" data-a="close">${t('cancel')}</button>`);
 }
 /* push */
@@ -1535,6 +1613,7 @@ function netClick(a,v,b){
   if(a==='fcancel'){fAct(v,'cancel');return true}
   if(a==='fdel'){fAct(v,'del');return true}
   if(a==='fsheet'){fSheet(v);return true}
+  if(a==='nudge'){b.disabled=true;api('/nudge',{p:v}).then(j=>{toast(t(j&&j.dup?'ndDone':'ndOk'));haptic('medium');const x=NET.fr&&NET.fr.list.find(y=>y.p===v);if(x)x.nd=1;b.textContent=t('ndDone')}).catch(()=>{b.disabled=false;toast(t('rkErr'))});return true}
   if(a==='ntfask'){pushOn();return true}
   if(a==='ntfskip'){S.nSkip=1;save();render();return true}
   if(a==='ntf'){if(nP().on&&Notification.permission==='granted')pushOff();else pushOn();return true}
@@ -1922,6 +2001,147 @@ function zkClick(a,v){
   if(a==='offhide'){S.offHide=today();save();render();return true}
   if(a==='offstart'){S.pray='none';S.prayStart=today();save();haptic('heavy');render();toast(t('offStarted'));return true}
   return false;
+}
+/* ---------------- medals ---------------- */
+const MIC={
+ moon:'<path d="M64 12A44 44 0 1 0 100 84A40 40 0 1 1 64 12z" fill="currentColor"/><path d="M96 26l3 7l7 1l-5 5l1 7l-6-3l-6 3l1-7l-5-5l7-1z" fill="currentColor"/>',
+ lamp:'<path d="M60 4v12M46 16h28l8 16H38zM38 32h44l-6 50H44zM44 82h32l-4 12H48z" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>',
+ ram:'<ellipse cx="56" cy="58" rx="34" ry="22" fill="currentColor"/><circle cx="94" cy="46" r="13" fill="currentColor"/><path d="M90 34c-4-12 10-16 14-6" fill="none" stroke="currentColor" stroke-width="5"/><path d="M34 76v20M50 78v20M64 78v20M78 76v20" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>',
+ coin:'<circle cx="60" cy="55" r="40" fill="none" stroke="currentColor" stroke-width="8"/><circle cx="60" cy="55" r="24" fill="currentColor"/>',
+ mosque:'<path d="M30 96V62c0-14 14-22 30-30c16 8 30 16 30 30v34z" fill="currentColor"/><path d="M60 12v18M14 96V44M106 96V44M6 98h108" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>',
+ kaaba:'<path d="M20 40l40-16l40 16v56H20z" fill="currentColor"/><path d="M22 54l38-13l38 13" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="7"/>',
+ umrah:'<path d="M38 50l22-9l22 9v34H38z" fill="currentColor"/><path d="M60 8a47 47 0 1 1-45 34" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><path d="M6 32l9 11l12-6" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>',
+ quran:'<path d="M8 30c18-8 36-8 52 4c16-12 34-12 52-4v60c-18-8-36-8-52 4c-16-12-34-12-52-4z" fill="currentColor"/><path d="M60 36v56" stroke="rgba(255,255,255,.55)" stroke-width="5"/>',
+ book:'<rect x="28" y="10" width="64" height="90" rx="9" fill="currentColor"/><path d="M42 36h36M42 54h36M42 72h22" stroke="rgba(255,255,255,.6)" stroke-width="7" stroke-linecap="round"/>',
+ b30:'<rect x="22" y="8" width="76" height="94" rx="11" fill="currentColor"/><text x="60" y="73" text-anchor="middle" font-size="44" font-weight="800" font-family="Inter,system-ui,sans-serif" fill="rgba(255,255,255,.8)">30</text>',
+ hafiz:'<path d="M8 46c18-8 36-8 52 4c16-12 34-12 52-4v52c-18-8-36-8-52 4c-16-12-34-12-52-4z" fill="currentColor"/><path d="M60 2l6 12l13 2l-9 9l2 13l-12-6l-12 6l2-13l-9-9l13-2z" fill="currentColor"/>',
+ mat:'<path d="M28 102V40a32 32 0 0 1 64 0v62z" fill="currentColor"/><path d="M44 102V50a16 16 0 0 1 32 0v52" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="6"/>',
+ ramz:'<path d="M56 10A46 46 0 1 0 96 86A40 40 0 1 1 56 10z" fill="currentColor"/><circle cx="92" cy="22" r="6" fill="currentColor"/><circle cx="106" cy="46" r="5" fill="currentColor"/><circle cx="80" cy="42" r="4" fill="currentColor"/>',
+ six:'<circle cx="60" cy="55" r="44" fill="none" stroke="currentColor" stroke-width="8"/><text x="60" y="76" text-anchor="middle" font-size="58" font-weight="800" font-family="Inter,system-ui,sans-serif" fill="currentColor">6</text>',
+ tree:'<path d="M60 104V64" stroke="currentColor" stroke-width="10" stroke-linecap="round"/><path d="M60 72c-28 0-40-20-28-40c7-13 20-24 28-24s21 11 28 24c12 20 0 40-28 40z" fill="currentColor"/>',
+ drop:'<path d="M60 6c18 26 36 44 36 64a36 36 0 0 1-72 0c0-20 18-38 36-64z" fill="currentColor"/>',
+ teach:'<circle cx="40" cy="32" r="17" fill="currentColor"/><path d="M10 98c0-24 13-38 30-38s30 14 30 38z" fill="currentColor"/><circle cx="88" cy="44" r="13" fill="currentColor"/><path d="M68 100c2-20 10-30 20-30s20 10 20 30z" fill="currentColor"/>',
+ flame:'<path d="M60 4c22 24 34 42 26 68c-4 14-16 26-26 26s-22-12-26-26c-6-20 6-34 14-44c2 12 8 18 12 18c-6-14-6-28 0-42z" fill="currentColor"/>',
+ check:'<circle cx="60" cy="55" r="46" fill="currentColor"/><path d="M36 56l16 16l31-33" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>',
+ med:'<circle cx="60" cy="56" r="38" fill="none" stroke="currentColor" stroke-width="10"/><path d="M60 32l7 15l16 2l-12 11l3 16l-14-8l-14 8l3-16l-12-11l16-2z" fill="currentColor"/>'};
+const MED=[
+ {id:'m_eidf',ic:'moon',men:1,rep:'year',yr:'fitr'},{id:'m_eida',ic:'lamp',men:1,rep:'year',yr:'adha'},{id:'m_qurb',ic:'ram',rep:'year',yr:'adha'},{id:'m_zakat',ic:'coin',rep:'year',yr:'h'},
+ {id:'m_jum1',ic:'mosque',men:1,auto:1},{id:'hajj',ic:'kaaba'},{id:'umrah',ic:'umrah',rep:'many'},{id:'khatm',ic:'quran',rep:'many'},
+ {id:'m_surah',ic:'book',rep:'many',multi:['surah_s','surah_m','surah_l']},{id:'m_juz',ic:'b30'},{id:'m_hafiz',ic:'hafiz'},{id:'m_salah',ic:'mat'},
+ {id:'m_ram',ic:'ramz',auto:1,rep:'year'},{id:'m_shaw',ic:'six',auto:1,rep:'year'},{id:'m_tree',ic:'tree',rep:'gap'},{id:'m_sadj',ic:'drop',rep:'gap'},{id:'m_teach',ic:'teach',rep:'gap'},
+ {id:'m_s30',ic:'flame',auto:1,tr:'mtb',n:30},{id:'m_s66',ic:'flame',auto:1,tr:'mts',n:66},{id:'m_s100',ic:'flame',auto:1,tr:'mtg',n:100},{id:'m_s365',ic:'flame',auto:1,tr:'mtd',n:365},{id:'m_qada',ic:'check',auto:1}];
+const medIds=m=>m.multi||[m.id];
+const medEnt=m=>{const L=medIds(m);return (S.ach||[]).filter(a=>L.includes(a.id))};
+const medPts=m=>m.multi?'+20…300':ACH[m.id]?'+'+fmt(ACH[m.id]):t('mdNoPts');
+const medSvg=(ic,cls)=>`<svg class="${cls||'ic'}" viewBox="0 0 120 110" aria-hidden="true">${MIC[ic]||MIC.med}</svg>`;
+const medVis=()=>MED.filter(m=>!(m.men&&S.gender!=='m'));
+function medYear(m){
+  const h=hij(today());if(!h)return 'g'+today().slice(0,4);
+  if(m.yr==='fitr')return h.m>=10?h.y:h.y-1;
+  if(m.yr==='adha')return (h.m===12&&h.d>=10)?h.y:h.y-1;
+  return h.y;
+}
+function medBlock(m){
+  const E=medEnt(m);
+  if(m.auto)return t('mdAuto');
+  if(!m.rep&&E.length)return t('mdHave');
+  if(m.rep==='year'&&E.some(e=>e.y===medYear(m)))return t('mdYear');
+  if(m.rep==='gap'&&E.some(e=>diffD(e.d,today())<30))return t('mdGap');
+  return '';
+}
+function medML(){return medVis().map(m=>[m.id,medEnt(m).length]).filter(x=>x[1]>0).map(x=>x[0]+':'+x[1]).join(',').slice(0,400)}
+function medSub(m,E){
+  if(!E.length)return medPts(m);
+  if(m.rep==='year'){const ys=E.map(e=>(e.d||'').slice(0,4)).filter(Boolean);return ys.length>2?'× '+ys.length:ys.join(', ')}
+  if(m.tr)return medPts(m)==='+0'?'':(E[0].d?ddmm(E[0].d):'');
+  return E.length>1?'× '+E.length:(E[0].d?esc(dF(pd(E[0].d),'num')):'');
+}
+const LOCK=`<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/><path class="crk" d="M12 13l-1.5 3l2 1.5l-1 2.5" fill="none" stroke="#8CC0FF" stroke-width="1.6"/></svg>`;
+function medGrid(){
+  const items=medVis().map(m=>{const E=medEnt(m),on=E.length>0;
+    return `<button class="med${on?' on':''}${m.tr?' '+m.tr:''}" data-a="med" data-v="${m.id}" aria-label="${L3(NM[m.id])}${on?'':' 🔒'}"><span class="mc">${medSvg(m.ic)}${on?(E.length>1?`<span class="cnt">×${E.length}</span>`:''):`<span class="lk">${LOCK}</span>`}</span><b>${L3(NM[m.id])}</b><small>${medSub(m,E)}</small></button>`}).join('');
+  const n=(S.ach||[]).length;
+  return card(t('mdT'),t('mdCnt',n).replace('{n}',n),`<div class="set" style="padding:8px 0 2px"><span>${t('mdPub')}</span>${swB(S.mdPub!==0,'mdpub')}</div><p class="mut sm" style="margin:2px 0 8px">${t('mdPubS')}</p><p class="mut sm" style="margin:0">${t('mdHint')}</p><div class="mgrid">${items}</div><p class="mut sm" style="margin:14px 2px 0">${t('achNote')}</p>`);
+}
+function burst(el,n){
+  if(!el)return;const r=el.getBoundingClientRect(),b=document.createElement('div');b.className='burst';
+  b.style.left=(r.left+r.width/2)+'px';b.style.top=(r.top+r.height/2)+'px';
+  b.innerHTML=Array.from({length:n||16},(_,i)=>`<i style="--a:${Math.round(i*360/(n||16))}deg;--d:${(i%3)*.06}s;--r:${50+(i%4)*14}px"></i>`).join('');
+  document.body.appendChild(b);setTimeout(()=>b.remove(),1300);
+}
+let MT={id:null,n:0,t:0},medHeld=0;
+function medTap(id){
+  if(medHeld&&Date.now()-medHeld<600)return;
+  const m=MED.find(x=>x.id===id);if(!m)return;
+  const blk=medBlock(m);if(blk){toast(blk);haptic();return}
+  const now=Date.now();if(MT.id!==id||now-MT.t>4000)MT={id,n:0,t:now};MT.n++;MT.t=now;
+  const el=document.querySelector(`.med[data-v="${id}"]`);
+  if(MT.n<3){haptic(MT.n===1?'light':'medium');if(el){el.classList.remove('t1','t2');void el.offsetWidth;el.classList.add('t'+MT.n);const sm=el.querySelector('small');if(sm)sm.textContent=t('mdMore').replace('{n}',3-MT.n)}return}
+  MT={id:null,n:0,t:0};
+  if(m.multi){sheet(`<h2 class="h2" style="font-size:22px">${t('mdSz')}</h2>`+m.multi.map(x=>`<button class="row" data-a="medsz" data-id="${x}"><span class="lb"><span>${L3(NM[x])}</span></span><span class="pt">+${fmt(ACH[x])}</span></button>`).join('')+`<button class="btn ghost" data-a="close">${t('cancel')}</button>`);return}
+  medAward(m,m.id);
+}
+function medAward(m,aid){
+  const sn=JSON.stringify(S),e={id:aid,d:today()};if(m.rep==='year')e.y=medYear(m);
+  S.ach.push(e);haptic('heavy');sfx('done');render();
+  const el=document.querySelector(`.med[data-v="${m.id}"]`);if(el){el.classList.add('pop');burst(el.querySelector('.mc'),18)}
+  undoToast(`🏅 ${L3(NM[aid]||NM[m.id])}${ACH[aid]?' · +'+fmt(ACH[aid]):''}`,sn,null,10000);
+}
+function medUndo(id){
+  const m=MED.find(x=>x.id===id);if(!m||m.auto)return;
+  const L=medIds(m);let i=-1;for(let k=S.ach.length-1;k>=0;k--)if(L.includes(S.ach[k].id)){i=k;break}
+  if(i<0)return;const sn=JSON.stringify(S);S.ach.splice(i,1);haptic('heavy');sfx('untick');render();undoToast(t('mdBack'),sn);
+}
+(function(){let tm=null,el=null,x0=0,y0=0;
+  const stop=()=>{if(tm)clearTimeout(tm);tm=null;if(el)el.classList.remove('hold');el=null};
+  document.addEventListener('pointerdown',e=>{const b=e.target.closest('.med.on');if(!b)return;const m=MED.find(x=>x.id===b.dataset.v);if(!m||m.auto)return;
+    stop();el=b;x0=e.clientX;y0=e.clientY;b.classList.add('hold');tm=setTimeout(()=>{const id=b.dataset.v;stop();medHeld=Date.now();medUndo(id)},2000)});
+  document.addEventListener('pointermove',e=>{if(el&&Math.hypot(e.clientX-x0,e.clientY-y0)>12)stop()});
+  ['pointerup','pointercancel','pointerleave'].forEach(k=>document.addEventListener(k,stop));
+  document.addEventListener('contextmenu',e=>{if(e.target.closest('.med'))e.preventDefault()});
+})();
+function ramadanDays(y,seed){
+  const out=[];let x=seed;for(let i=0;i<31;i++){const h=hij(addD(x,-1));if(!h||h.m!==9||h.y!==y)break;x=addD(x,-1)}
+  for(let i=0;i<31;i++){const h=hij(x);if(!h||h.m!==9||h.y!==y)break;out.push(x);x=addD(x,1)}
+  return out;
+}
+function checkMed(){
+  if(!S.onboarded)return;S.ach=S.ach||[];
+  const has=(id,y)=>S.ach.some(a=>a.id===id&&(y===undefined||a.y===y)),got=[];
+  const add=(id,d,y)=>{const e={id,d:d||today()};if(y!==undefined)e.y=y;S.ach.push(e);got.push(id)};
+  for(const m of MED)if(m.tr&&!has(m.id)&&(S.bestStreak||0)>=m.n)add(m.id);
+  {const d=Object.keys(S.days).sort().find(k=>S.days[k].done.jumua);if(!has('m_jum1')&&S.gender==='m'&&d)add('m_jum1',d);else if(has('m_jum1')&&!d){S.ach=S.ach.filter(x=>x.id!=='m_jum1');save()}}
+  if(!has('m_qada')&&S.qt&&S.qt.set){const ks=Object.keys(S.qt.set).filter(k=>S.qt.set[k]>0);if(ks.length&&ks.every(k=>(S.qt.done&&S.qt.done[k]||0)>=S.qt.set[k]))add('m_qada')}
+  const th=hij(today());
+  if(th){const R={},W={};
+    for(const k in S.days){const h=hij(k);if(!h)continue;if(h.m===9)R[h.y]=R[h.y]||k;if(h.m===10&&h.d>1&&S.days[k].done.fast)W[h.y]=(W[h.y]||0)+1}
+    for(const y in R){const Y=+y;if(has('m_ram',Y)||!(th.y>Y||(th.y===Y&&th.m>9)))continue;const L=ramadanDays(Y,R[y]);
+      if(L.length>=29&&L.every(k=>{const dy=S.days[k];return dy&&(dy.done.fast||dy.fastEx||dy.hayd)}))add('m_ram',L[L.length-1],Y)}
+    for(const y in W)if(W[y]>=6&&!has('m_shaw',+y))add('m_shaw',null,+y);
+  }
+  if(!got.length)return;
+  if(S.mdInit){const id=got[got.length-1];setTimeout(()=>{toast(`🏅 ${t('mdNew')}: ${L3(NM[id])}`);sfx('up');haptic('heavy')},600)}
+  S.mdInit=1;save();
+}
+function mcChip(n){return n?`<i class="mcc">${medSvg('med','')}${n}</i>`:''}
+/* lantern streak + week strip */
+function vLantern(d){
+  const n=S.streak||0,st=n>=66?3:n>=30?2:n>0?1:0;
+  const gold=st>=2,c=gold?'#E8C46A':'#9FB7E6',fl=st?(st===1?Math.min(1,.45+n/40):1):0;
+  const pat=st===3?'<path d="M30 40l5 6l5-6l5 6l5-6l5 6l5-6" fill="none" stroke="#E8C46A" stroke-width="1.6"/>':'';
+  const svg=`<svg width="58" height="76" viewBox="0 0 70 90" aria-hidden="true">${st?`<circle cx="35" cy="48" r="${18+fl*10}" fill="#FFB547" opacity="${.12+fl*.16}"/>`:''}<path d="M35 2v8M24 10h22l6 12H18zM18 22h34l-5 50H23zM23 72h24l-3 10H26z" fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round"/>${pat}${st?`<path d="M35 ${54-fl*20}c7 8 8 14 4 20c-2 3-6 3-8 0c-4-6-3-12 4-20z" fill="#FFB547" transform="translate(0 ${fl*0})"/><path d="M35 ${62-fl*10}c3 4 3 7 1 9c-1 1-2 1-3 0c-2-2-1-5 2-9z" fill="#FFF1C2"/>`:''}</svg>`;
+  const mo=addD(d,-((pd(d).getDay()+6)%7)),WD=S.lang==='az'?AZWS:null;
+  const days=Array.from({length:7},(_,i)=>{const x=addD(mo,i),dy=S.days[x];let cls='',ic='';
+    if(x<d){if(dy&&dy.ok){cls='ok';ic='✓'}else if(dy&&dy.frozen){cls='fz';ic='❄'}else ic='·'}
+    else if(x===d){cls='td'+(dy&&dy.ok?' ok':'');ic=dy&&dy.ok?'✓':''}
+    const lb=WD?WD[pd(x).getDay()]:pd(x).toLocaleDateString(S.lang,{weekday:'short'}).slice(0,2);
+    return `<span class="${cls}">${esc(lb)}<b>${ic}</b></span>`}).join('');
+  return `<section class="card"><div class="lant">${svg}<div style="flex:1"><div class="ln">${n} <span>${t('lnT')}</span></div><div class="mut sm" style="margin-top:6px">${t('lnS'+st)}</div></div></div><div class="wk7">${days}</div></section>`;
+}
+function vFriHome(d){
+  if(pd(d).getDay()!==5)return '';
+  const ids=(S.gender==='m'?['jumua']:[]).concat(isHayd(d)?[]:['ghuslF','kahf']);if(!ids.length)return '';
+  return card('🕌 '+t('friT'),'',`<p class="mut sm" style="margin:6px 0 2px">${t('friS')}</p>`+ids.map(id=>rowFor(byId(id),d)).join(''),'frc');
 }
 function zLibCard(){
   const row=(k,ttl)=>{const L=zkList(k),dn=zDone(k);return `<button class="row ${dn===L.length?'on':''}" data-a="zk" data-v="${k}"><span class="ck">${CK}</span><span class="lb"><span>${ttl}</span><em>${dn?dn+' / ':''}${t('zcN',L.length)}</em></span><span class="pt">▶</span></button>`};

@@ -58,7 +58,8 @@ async function newCode(env) {
 }
 
 const phOk = u => (u.phv && u.phok === u.phv ? u.phv : 0); // a photo is shown to others only after an admin approved it
-const pub = u => ({ p: u.pid, n: u.name, r: u.rank, t: u.tier || 0, g: u.gender, a: u.ava, ph: phOk(u) });
+const pub = u => ({ p: u.pid, n: u.name, r: u.rank, t: u.tier || 0, g: u.gender, a: u.ava, ph: phOk(u), mc: u.mc || 0 });
+const mlClean = v => typeof v === 'string' && /^[a-z0-9_:,]{0,400}$/.test(v) ? v : '';
 
 async function weekScore(env, uid, w = weekRange()) {
   const r = await env.DB.prepare('SELECT COALESCE(SUM(pts),0) s FROM days WHERE uid=? AND day>=? AND day<=?').bind(uid, w[0], w[1]).first();
@@ -163,6 +164,13 @@ const TX = {
   phr: ['Fotoya şikayət: {n}', 'Жалоба на фото: {n}', 'Photo reported: {n}'],
   phx: ['Foto yoxlamadan keçmədi', 'Фото не прошло проверку', 'Your photo was not approved'],
   phxs: ['Başqa foto seç: üz, 18+ olmadan', 'Выбери другое фото: лицо, без 18+', 'Choose another photo: a face, nothing 18+'],
+  rem2: ['Fənər sönməsin 🏮', 'Не дай фонарю погаснуть 🏮', 'Don’t let the lantern go out 🏮'],
+  rem2s: ['Son saat. Seriya {s} gün, {n} tapşırıq qalıb', 'Последний час. Серия {s} дн., осталось заданий: {n}', 'Last hour. Streak {s} days, {n} tasks left'],
+  fri: ['Cümə mübarək', 'Джума мубарак', 'Jumu’a Mubarak'],
+  frim: ['Qüsl, «əl-Kəhf» surəsi və cümə namazı', 'Гусль, сура «Аль-Кахф» и Джума-намаз', 'Ghusl, Surah al-Kahf and Jumu’a prayer'],
+  fris: ['Qüsl, «əl-Kəhf» surəsi və çoxlu salavat', 'Гусль, сура «Аль-Кахф» и больше салавата', 'Ghusl, Surah al-Kahf and more salawat'],
+  nd: ['{n} xatırladır: bu günün tapşırıqları', '{n} напоминает: задания на сегодня', '{n} reminds you: today’s tasks'],
+  nds: ['Birlikdə daha asandır 🤝', 'Вместе легче 🤝', 'It’s easier together 🤝'],
   test: ['Bildirişlər işləyir ✓', 'Уведомления работают ✓', 'Notifications work ✓'],
 };
 const tx = (u, k, v = {}) => { const a = TX[k], i = { az: 0, ru: 1, en: 2 }[u.lang] ?? 0; return (a[i] || a[1]).replace(/\{(\w)\}/g, (_, x) => v[x] ?? '') };
@@ -233,6 +241,7 @@ async function sync(req, env, u) {
       st.push(env.DB.prepare('UPDATE users SET phv=0 WHERE id=?').bind(u.id));
     }
   }
+  if (p.mc !== undefined) st.push(env.DB.prepare('UPDATE users SET mc=?,ml=? WHERE id=?').bind(Math.max(0, Math.min(999, parseInt(p.mc) || 0)), mlClean(p.ml), u.id));
   if (g === 'f' && u.phv) { st.push(env.DB.prepare('DELETE FROM photos WHERE uid=?').bind(u.id)); st.push(env.DB.prepare('UPDATE users SET phv=0 WHERE id=?').bind(u.id)) }
   // daily points: capped; after the first sync only recent days are accepted
   const loc = dk(now(), tz), lo = addD(loc, -3), hi = addD(loc, 1);
@@ -262,19 +271,19 @@ async function top(url, env, u) {
   const all = url.searchParams.get('w') === 'all', w = weekRange();
   let list, mine;
   if (all) {
-    list = (await env.DB.prepare('SELECT pid,name,rank,tier,gender,ava,phv,phok,total s FROM users WHERE pub=1 AND total>0 ORDER BY total DESC,created ASC LIMIT 100').all()).results;
+    list = (await env.DB.prepare('SELECT pid,name,rank,tier,gender,ava,phv,phok,mc,total s FROM users WHERE pub=1 AND total>0 ORDER BY total DESC,created ASC LIMIT 100').all()).results;
     mine = u.total;
   } else {
-    list = (await env.DB.prepare('SELECT u.pid,u.name,u.rank,u.tier,u.gender,u.ava,u.phv,u.phok,SUM(d.pts) s FROM days d JOIN users u ON u.id=d.uid WHERE u.pub=1 AND d.day>=? AND d.day<=? GROUP BY d.uid HAVING s>0 ORDER BY s DESC,u.created ASC LIMIT 100').bind(w[0], w[1]).all()).results;
+    list = (await env.DB.prepare('SELECT u.pid,u.name,u.rank,u.tier,u.gender,u.ava,u.phv,u.phok,u.mc,SUM(d.pts) s FROM days d JOIN users u ON u.id=d.uid WHERE u.pub=1 AND d.day>=? AND d.day<=? GROUP BY d.uid HAVING s>0 ORDER BY s DESC,u.created ASC LIMIT 100').bind(w[0], w[1]).all()).results;
     mine = await weekScore(env, u.id, w);
   }
   const higher = all
     ? await env.DB.prepare('SELECT COUNT(*) c, MIN(total) m FROM users WHERE pub=1 AND id<>? AND total>0 AND (total>? OR (total=? AND created<?))').bind(u.id, mine, mine, u.created).first()
     : await env.DB.prepare('SELECT COUNT(*) c, MIN(s) m FROM (SELECT d.uid,SUM(d.pts) s,MAX(u.created) cr FROM days d JOIN users u ON u.id=d.uid WHERE u.pub=1 AND d.day>=? AND d.day<=? AND d.uid<>? GROUP BY d.uid HAVING s>0 AND (s>? OR (s=? AND cr<?)))').bind(w[0], w[1], u.id, mine, mine, u.created).first();
   const place = higher.c + 1;
-  const me = { s: mine, place, up: higher.c ? higher.m - mine + 1 : 0, top: 0, pub: u.pub };
+  const me = { s: mine, place, up: higher.c ? higher.m - mine + 1 : 0, top: 0, pub: u.pub, mc: u.mc || 0 };
   if (place > 100 && list.length >= 100) me.top = list[99].s - mine + 1;
-  const ids = list.map(x => ({ p: x.pid, n: x.name, r: x.rank, t: x.tier || 0, g: x.gender, a: x.ava, ph: phOk(x), s: x.s }));
+  const ids = list.map(x => ({ p: x.pid, n: x.name, r: x.rank, t: x.tier || 0, g: x.gender, a: x.ava, ph: phOk(x), mc: x.mc || 0, s: x.s }));
   return J({ list: ids, me, mypid: u.pid, week: w, req: await pendingIn(env, u.id) });
 }
 
@@ -282,10 +291,10 @@ async function friends(env, u) {
   const w = weekRange();
   const reqs = (await env.DB.prepare('SELECT u.pid,u.name,u.rank,u.tier,u.gender,u.ava,u.phv,u.phok FROM friends f JOIN users u ON u.id=f.a WHERE f.b=? AND f.st=0 ORDER BY f.ts DESC LIMIT 50').bind(u.id).all()).results.map(pub);
   const sent = (await env.DB.prepare('SELECT u.pid,u.name,u.rank,u.tier,u.gender,u.ava,u.phv,u.phok FROM friends f JOIN users u ON u.id=f.b WHERE f.a=? AND f.st=0 ORDER BY f.ts DESC LIMIT 50').bind(u.id).all()).results.map(pub);
-  const fl = (await env.DB.prepare(`SELECT u.id,u.pid,u.name,u.rank,u.tier,u.gender,u.ava,u.phv,u.phok,u.streak,u.total,
+  const fl = (await env.DB.prepare(`SELECT u.id,u.pid,u.name,u.rank,u.tier,u.gender,u.ava,u.phv,u.phok,u.streak,u.total,u.mc,u.ml,u.l_nd,
      (SELECT COALESCE(SUM(pts),0) FROM days d WHERE d.uid=u.id AND d.day>=? AND d.day<=?) s
      FROM users u WHERE u.id IN (SELECT b FROM friends WHERE a=? AND st=1 UNION SELECT a FROM friends WHERE b=? AND st=1 UNION SELECT ?)`).bind(w[0], w[1], u.id, u.id, u.id).all()).results
-    .map(x => ({ ...pub(x), s: x.s, all: x.total, st: x.streak, me: x.id === u.id ? 1 : 0 }))
+    .map(x => ({ ...pub(x), s: x.s, all: x.total, st: x.streak, ml: x.ml || '', me: x.id === u.id ? 1 : 0, nd: x.id !== u.id && (x.l_nd || '').startsWith(u.pid + '|' + dk(now(), u.tz)) ? 1 : 0 }))
     .sort((a, b) => b.s - a.s || b.all - a.all);
   return J({ code: u.code, reqs, sent, list: fl, week: w, inv: await invStats(env, u.id) });
 }
@@ -328,6 +337,22 @@ async function fans(req, env, u) {
 }
 
 const hm = s => typeof s === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(s) ? s : '';
+async function nudge(req, env, u) {
+  const b = await req.json().catch(() => ({}));
+  const f = await env.DB.prepare('SELECT * FROM users WHERE pid=?').bind(String(b.p || '')).first();
+  if (!f || f.id === u.id) return E('nf', 404);
+  const ok = await env.DB.prepare('SELECT 1 FROM friends WHERE st=1 AND ((a=? AND b=?) OR (a=? AND b=?))').bind(u.id, f.id, f.id, u.id).first();
+  if (!ok) return E('nf', 404);
+  const key = u.pid + '|' + dk(now(), u.tz);
+  if ((f.l_nd || '').startsWith(key)) return J({ ok: 1, dup: 1 });
+  // one reminder per friend per day, and a friend gets at most 3 a day from everyone
+  const fd = dk(now(), f.tz), cnt = (f.l_ndc || '').startsWith(fd + ':') ? +f.l_ndc.split(':')[1] : 0;
+  if (cnt >= 3) return J({ ok: 1, cap: 1 });
+  await env.DB.prepare('UPDATE users SET l_nd=?,l_ndc=? WHERE id=?').bind(key, fd + ':' + (cnt + 1), f.id).run();
+  const sent = f.n_on && f.n_fr !== 0 ? await notify(env, f, { title: tx(f, 'nd', { n: u.name || u.code }), body: tx(f, 'nds'), tag: 'nd', url: '/' }) : false;
+  return J({ ok: 1, sent: sent ? 1 : 0 });
+}
+
 async function prefs(req, env, u) {
   const b = await req.json().catch(() => ({}));
   const st = [];
@@ -367,6 +392,16 @@ async function cron(env, at = now()) {
     if (due(u.n_rem) && u.l_rem !== ld) {
       await env.DB.prepare('UPDATE users SET l_rem=? WHERE id=?').bind(ld, u.id).run();
       if (left > 0 && u.tneed > 0) await notify(env, u, { title: tx(u, 'rem', { n: left }), body: st > 0 ? tx(u, 'rems', { s: st }) : tx(u, 'rems0'), tag: 'rem', url: '/' });
+    }
+    // second, firmer reminder in the last hour of the day, only to keep a streak alive
+    if (u.n_rem && m >= 23 * 60 && m < 23 * 60 + 20 && u.l_rem2 !== ld && mins(u.n_rem) < 23 * 60 && left > 0 && u.tneed > 0 && st > 0) {
+      await env.DB.prepare('UPDATE users SET l_rem2=? WHERE id=?').bind(ld, u.id).run();
+      await notify(env, u, { title: tx(u, 'rem2'), body: tx(u, 'rem2s', { s: st, n: left }), tag: 'rem', url: '/' });
+    }
+    // Friday morning: Jumu'a reminder (men) / Friday sunnahs (everyone)
+    if (loc.getUTCDay() === 5 && due('09:30') && u.l_fri !== ld) {
+      await env.DB.prepare('UPDATE users SET l_fri=? WHERE id=?').bind(ld, u.id).run();
+      await notify(env, u, { title: tx(u, 'fri'), body: tx(u, u.gender === 'f' ? 'fris' : 'frim'), tag: 'fri', url: '/' });
     }
     if (due(u.n_morn) && u.l_morn !== ld) {
       await env.DB.prepare('UPDATE users SET l_morn=? WHERE id=?').bind(ld, u.id).run();
@@ -629,6 +664,7 @@ export default {
       if (p === '/fbadm') return isAdm(env, u) ? fbAdm(req, env) : E('nf', 404);
       if (p === '/stats') return isAdm(env, u) ? stats(env) : E('nf', 404);
       if (p === '/prefs' && req.method === 'POST') return prefs(req, env, u);
+      if (p === '/nudge' && req.method === 'POST') return nudge(req, env, u);
       return E('nf', 404);
     } catch (e) { return J({ error: 'server', m: String(e && e.message || e) }, 500) }
   },

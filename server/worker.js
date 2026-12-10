@@ -42,7 +42,7 @@ async function newCode(env) {
   throw new Error('code');
 }
 
-const pub = u => ({ p: u.pid, n: u.name, r: u.rank, g: u.gender, a: u.ava, ph: u.phv || 0 });
+const pub = u => ({ p: u.pid, n: u.name, r: u.rank, t: u.tier || 0, g: u.gender, a: u.ava, ph: u.phv || 0 });
 
 async function weekScore(env, uid, w = weekRange()) {
   const r = await env.DB.prepare('SELECT COALESCE(SUM(pts),0) s FROM days WHERE uid=? AND day>=? AND day<=?').bind(uid, w[0], w[1]).first();
@@ -197,8 +197,8 @@ async function sync(req, env, u) {
   const tz = Math.max(-720, Math.min(840, parseInt(p.tz) || 0));
   const g = p.g === 'f' ? 'f' : 'm';
   const ava = g === 'f' && Number.isInteger(p.a) && p.a >= 0 && p.a < 30 ? p.a : null;
-  st.push(env.DB.prepare('UPDATE users SET name=?,rank=?,gender=?,ava=?,lang=?,tz=?,streak=?,tday=?,tdone=?,tneed=?,pub=?,seen=? WHERE id=?')
-    .bind(clean(p.n, 24), Math.max(0, Math.min(5, parseInt(p.r) || 0)), g, ava, ['az', 'ru', 'en'].includes(p.l) ? p.l : 'az', tz,
+  st.push(env.DB.prepare('UPDATE users SET tier=?,name=?,rank=?,gender=?,ava=?,lang=?,tz=?,streak=?,tday=?,tdone=?,tneed=?,pub=?,seen=? WHERE id=?')
+    .bind(Math.max(0, Math.min(2, parseInt(p.t) || 0)), clean(p.n, 24), Math.max(0, Math.min(5, parseInt(p.r) || 0)), g, ava, ['az', 'ru', 'en'].includes(p.l) ? p.l : 'az', tz,
       Math.max(0, Math.min(5000, parseInt(p.s) || 0)), okDay(p.td) ? p.td : null, Math.max(0, Math.min(60, parseInt(p.dn) || 0)), Math.max(0, Math.min(60, parseInt(p.nd) || 0)), p.pub === 0 ? 0 : 1, now(), u.id));
   // photo (men only): small JPEG data URL, or null to delete
   if (p.ph !== undefined) {
@@ -233,10 +233,10 @@ async function top(url, env, u) {
   const all = url.searchParams.get('w') === 'all', w = weekRange();
   let list, mine;
   if (all) {
-    list = (await env.DB.prepare('SELECT pid,name,rank,gender,ava,phv,total s FROM users WHERE pub=1 AND total>0 ORDER BY total DESC,created ASC LIMIT 100').all()).results;
+    list = (await env.DB.prepare('SELECT pid,name,rank,tier,gender,ava,phv,total s FROM users WHERE pub=1 AND total>0 ORDER BY total DESC,created ASC LIMIT 100').all()).results;
     mine = u.total;
   } else {
-    list = (await env.DB.prepare('SELECT u.pid,u.name,u.rank,u.gender,u.ava,u.phv,SUM(d.pts) s FROM days d JOIN users u ON u.id=d.uid WHERE u.pub=1 AND d.day>=? AND d.day<=? GROUP BY d.uid HAVING s>0 ORDER BY s DESC,u.created ASC LIMIT 100').bind(w[0], w[1]).all()).results;
+    list = (await env.DB.prepare('SELECT u.pid,u.name,u.rank,u.tier,u.gender,u.ava,u.phv,SUM(d.pts) s FROM days d JOIN users u ON u.id=d.uid WHERE u.pub=1 AND d.day>=? AND d.day<=? GROUP BY d.uid HAVING s>0 ORDER BY s DESC,u.created ASC LIMIT 100').bind(w[0], w[1]).all()).results;
     mine = await weekScore(env, u.id, w);
   }
   const higher = all
@@ -245,15 +245,15 @@ async function top(url, env, u) {
   const place = higher.c + 1;
   const me = { s: mine, place, up: higher.c ? higher.m - mine + 1 : 0, top: 0, pub: u.pub };
   if (place > 100 && list.length >= 100) me.top = list[99].s - mine + 1;
-  const ids = list.map(x => ({ p: x.pid, n: x.name, r: x.rank, g: x.gender, a: x.ava, ph: x.phv || 0, s: x.s }));
+  const ids = list.map(x => ({ p: x.pid, n: x.name, r: x.rank, t: x.tier || 0, g: x.gender, a: x.ava, ph: x.phv || 0, s: x.s }));
   return J({ list: ids, me, mypid: u.pid, week: w, req: await pendingIn(env, u.id) });
 }
 
 async function friends(env, u) {
   const w = weekRange();
-  const reqs = (await env.DB.prepare('SELECT u.pid,u.name,u.rank,u.gender,u.ava,u.phv FROM friends f JOIN users u ON u.id=f.a WHERE f.b=? AND f.st=0 ORDER BY f.ts DESC LIMIT 50').bind(u.id).all()).results.map(pub);
-  const sent = (await env.DB.prepare('SELECT u.pid,u.name,u.rank,u.gender,u.ava,u.phv FROM friends f JOIN users u ON u.id=f.b WHERE f.a=? AND f.st=0 ORDER BY f.ts DESC LIMIT 50').bind(u.id).all()).results.map(pub);
-  const fl = (await env.DB.prepare(`SELECT u.id,u.pid,u.name,u.rank,u.gender,u.ava,u.phv,u.streak,u.total,
+  const reqs = (await env.DB.prepare('SELECT u.pid,u.name,u.rank,u.tier,u.gender,u.ava,u.phv FROM friends f JOIN users u ON u.id=f.a WHERE f.b=? AND f.st=0 ORDER BY f.ts DESC LIMIT 50').bind(u.id).all()).results.map(pub);
+  const sent = (await env.DB.prepare('SELECT u.pid,u.name,u.rank,u.tier,u.gender,u.ava,u.phv FROM friends f JOIN users u ON u.id=f.b WHERE f.a=? AND f.st=0 ORDER BY f.ts DESC LIMIT 50').bind(u.id).all()).results.map(pub);
+  const fl = (await env.DB.prepare(`SELECT u.id,u.pid,u.name,u.rank,u.tier,u.gender,u.ava,u.phv,u.streak,u.total,
      (SELECT COALESCE(SUM(pts),0) FROM days d WHERE d.uid=u.id AND d.day>=? AND d.day<=?) s
      FROM users u WHERE u.id IN (SELECT b FROM friends WHERE a=? AND st=1 UNION SELECT a FROM friends WHERE b=? AND st=1 UNION SELECT ?)`).bind(w[0], w[1], u.id, u.id, u.id).all()).results
     .map(x => ({ ...pub(x), s: x.s, all: x.total, st: x.streak, me: x.id === u.id ? 1 : 0 }))

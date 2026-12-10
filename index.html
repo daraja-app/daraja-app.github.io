@@ -1102,7 +1102,7 @@ async function syncNow(){
   const full=!S.synced,d={},lo=addD(today(),-3);
   for(const k of Object.keys(S.days).sort())if(full||k>=lo)d[k]=rPts(k);
   const [dn,nd]=todayDone();
-  const p={n:S.name,r:S.rank,g:S.gender,a:S.gender==='f'&&S.ava!=null?S.ava:null,l:S.lang,tz:-new Date().getTimezoneOffset(),s:S.streak,td:today(),dn,nd,pub:S.pub===0?0:1};
+  const p={n:S.name,r:S.rank,t:S.tier||0,g:S.gender,a:S.gender==='f'&&S.ava!=null?S.ava:null,l:S.lang,tz:-new Date().getTimezoneOffset(),s:S.streak,td:today(),dn,nd,pub:S.pub===0?0:1};
   const phK=S.gender==='m'&&S.photo?S.photo.length+':'+S.photo.slice(-40):'';
   const body={p,d},sig=JSON.stringify(body)+'|'+phK+(full?'|F':'');
   if(sig===lastSent)return;
@@ -1136,7 +1136,7 @@ function updBadge(){
   if(b){const o=b.querySelector('.bdg');if(o)o.remove();if(NET.req)b.insertAdjacentHTML('beforeend',`<span class="bdg">${NET.req}</span>`)}
   try{if('setAppBadge' in navigator){NET.req?navigator.setAppBadge(NET.req):navigator.clearAppBadge()}}catch(e){}
 }
-const rl=r=>(RANKS[r]||RANKS[0]).l;
+const rl=(r,tr)=>(RANKS[r]||RANKS[0]).l+(tr!=null?' '+TIERS[Math.max(0,Math.min(2,tr))]:'');
 function avFor(x){
   if(x.ph)return `<img src="${API}/ph/${encodeURIComponent(x.p)}?v=${x.ph}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`;
   if(x.g==='f'&&x.a!=null&&AVA[x.a])return avSvg(x.a);
@@ -1155,25 +1155,25 @@ function vTop(){
   if(topSeg==='fr')return h+vFriends(D);
   const L=D.list,me=D.me,mine=x=>x.p===D.mypid;
   if(!L.length)h+=`<section class="card" style="text-align:center"><p class="mut" style="margin:6px 0">${t('rkEmpty')}</p></section>`;
-  const pod=(x,pl)=>x?`<div class="pd p${pl} ${mine(x)?'mine':''}">${pl===1?CROWN:''}<b class="n">${pl}</b><span class="av">${mine(x)?avatar():avFor(x)}</span><b class="pn">${esc(x.n||'—')}</b><span class="ps">${rl(x.r)} · ${fmt(x.s)}</span></div>`:'<div class="pd"></div>';
+  const pod=(x,pl)=>x?`<div class="pd p${pl} ${mine(x)?'mine':''}">${pl===1?CROWN:''}<b class="n">${pl}</b><span class="av">${mine(x)?avatar():avFor(x)}</span><b class="pn">${esc(x.n||'—')}</b><span class="ps">${rl(x.r,x.t)} · ${fmt(x.s)}</span></div>`:'<div class="pd"></div>';
   if(L.length)h+=`<div class="pod">${pod(L[1],2)}${pod(L[0],1)}${pod(L[2],3)}</div>`;
-  h+=`<div class="lb">${L.slice(3).map((x,i)=>`<div class="lr ${i+4<=10?'sap':''} ${mine(x)?'mine':''}"><b class="k">${i+4}</b><span class="av">${mine(x)?avatar():avFor(x)}</span><span class="nm">${esc(x.n||'—')} <i class="rk">${rl(x.r)}</i></span><b class="pt">${fmt(x.s)}</b></div>`).join('')}</div>`;
+  h+=`<div class="lb">${L.slice(3).map((x,i)=>`<div class="lr ${i+4<=10?'sap':''} ${mine(x)?'mine':''}"><b class="k">${i+4}</b><span class="av">${mine(x)?avatar():avFor(x)}</span><span class="nm">${esc(x.n||'—')} <i class="rk">${rl(x.r,x.t)}</i></span><b class="pt">${fmt(x.s)}</b></div>`).join('')}</div>`;
   let ln;
   if(me.pub===0)ln=t('hidden');
   else if(me.s<=0)ln=t('rkStart');
   else{const a=[t('myPlace',me.place)];if(me.place===1)a.push(t('first'));else if(me.up)a.push(t('toNext',me.up).replace('{p}',me.place-1));if(me.top>0)a.push(t('toTop',me.top));ln=a.join(' · ')}
-  h+=`<div style="height:96px"></div><div class="mebar"><div class="t"><b class="k">#${me.pub===0||me.s<=0?'—':me.place}</b><span class="av">${avatar()}</span><span class="nm">${t('you')} <i class="rk">${rl(S.rank)}</i></span><b class="pt">${fmt(me.s)}</b></div><div class="l">${ln}</div></div>`;
+  h+=`<div style="height:96px"></div><div class="mebar"><div class="t"><b class="k">#${me.pub===0||me.s<=0?'—':me.place}</b><span class="av">${avatar()}</span><span class="nm">${t('you')} <i class="rk">${rlab()}</i></span><b class="pt">${fmt(me.s)}</b></div><div class="l">${ln}</div></div>`;
   return h;
 }
 function vFriends(F){
   let h=vInvite(F)+`<section class="card"><div class="mut sm" style="text-transform:uppercase;letter-spacing:.06em;font-weight:600">${t('myCode')}</div><div class="fcode">${esc(F.code||S.code||'')}</div>
   <div class="pills"><button class="chip" data-a="fcopy">${t('copy')}</button>${navigator.share?`<button class="chip" data-a="fshare">${t('share')}</button>`:''}</div>
   <form id="ff" class="ffind"><input id="fcode" placeholder="${t('codePh')}" aria-label="${t('findF')}" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" value="${esc(frCode)}"><button class="btn" type="submit">${t('findF')}</button></form></section>`;
-  const fr=(x,extra)=>`<div class="lr"><span class="av">${avFor(x)}</span><span class="nm">${esc(x.n||'—')} <i class="rk">${rl(x.r)}</i><small>${extra}</small></span>`;
+  const fr=(x,extra)=>`<div class="lr"><span class="av">${avFor(x)}</span><span class="nm">${esc(x.n||'—')} <i class="rk">${rl(x.r,x.t)}</i><small>${extra}</small></span>`;
   if(F.reqs.length)h+=card(`${t('reqs')} · ${F.reqs.length}`,'',F.reqs.map(x=>fr(x,t('wants'))+`<button class="chip ok" data-a="facc" data-v="${esc(x.p)}">${t('accept')}</button><button class="chip" data-a="fno" data-v="${esc(x.p)}" aria-label="${t('cancel')}">✕</button></div>`).join(''));
   if(F.sent.length)h+=card(t('sentT'),'',F.sent.map(x=>fr(x,t('waiting'))+`<button class="chip" data-a="fcancel" data-v="${esc(x.p)}" aria-label="${t('cancel')}">✕</button></div>`).join(''));
   const L=F.list;
-  h+=card(t('frWeek'),'',(L.length<2?`<p class="mut sm" style="margin:0 0 4px">${t('noFr')}</p>`:'')+`<div class="lb" style="margin:0">${L.map((x,i)=>`<button class="lr ${x.me?'mine':''}" ${x.me?'':`data-a="fsheet" data-v="${esc(x.p)}"`}><b class="k">${i+1}</b><span class="av">${x.me?avatar():avFor(x)}</span><span class="nm">${x.me?t('you'):esc(x.n||'—')} <i class="rk">${rl(x.r)}</i><small>${t('streakN',x.st)}</small></span><b class="pt">${fmt(x.s)}</b></button>`).join('')}</div>`);
+  h+=card(t('frWeek'),'',(L.length<2?`<p class="mut sm" style="margin:0 0 4px">${t('noFr')}</p>`:'')+`<div class="lb" style="margin:0">${L.map((x,i)=>`<button class="lr ${x.me?'mine':''}" ${x.me?'':`data-a="fsheet" data-v="${esc(x.p)}"`}><b class="k">${i+1}</b><span class="av">${x.me?avatar():avFor(x)}</span><span class="nm">${x.me?t('you'):esc(x.n||'—')} <i class="rk">${rl(x.r,x.t)}</i><small>${t('streakN',x.st)}</small></span><b class="pt">${fmt(x.s)}</b></button>`).join('')}</div>`);
   return h;
 }
 function errMsg(e){return t('e_'+(e&&e.code))!=='e_'+(e&&e.code)?t('e_'+e.code):t('e_net')}
@@ -1188,7 +1188,7 @@ async function fFind(){
 }
 function fSheet(p){
   const x=NET.fr&&NET.fr.list.find(y=>y.p===p);if(!x)return;
-  sheet(`<div style="display:flex;align-items:center;gap:14px"><span class="av" style="width:64px;height:64px;font-size:26px">${avFor(x)}</span><div><h2 class="h2" style="font-size:22px">${esc(x.n||'—')}</h2><div class="mut sm">${t('rank')} ${rl(x.r)} · ${t('streakN',x.st)}</div></div></div>
+  sheet(`<div style="display:flex;align-items:center;gap:14px"><span class="av" style="width:64px;height:64px;font-size:26px">${avFor(x)}</span><div><h2 class="h2" style="font-size:22px">${esc(x.n||'—')}</h2><div class="mut sm">${t('rank')} ${rl(x.r,x.t)} · ${t('streakN',x.st)}</div></div></div>
   <div class="grid2" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px"><div class="row" style="display:block"><div class="mut sm">${t('weekP')}</div><b style="font-size:22px">${fmt(x.s)}</b></div><div class="row" style="display:block"><div class="mut sm">${t('rkAll')}</div><b style="font-size:22px">${fmt(x.all)}</b></div></div>
   <button class="btn red" data-a="fdel" data-v="${esc(x.p)}">${t('delFr')}</button><button class="btn ghost" data-a="close">${t('cancel')}</button>`);
 }

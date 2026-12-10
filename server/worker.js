@@ -45,7 +45,7 @@ async function newCode(env) {
 const pub = u => ({ p: u.pid, n: u.name, r: u.rank, g: u.gender, a: u.ava, ph: u.phv || 0 });
 
 async function weekScore(env, uid, w = weekRange()) {
-  const r = await env.DB.prepare('SELECT COALESCE(SUM(pts),0) s FROM pts WHERE uid=? AND day>=? AND day<=?').bind(uid, w[0], w[1]).first();
+  const r = await env.DB.prepare('SELECT COALESCE(SUM(pts),0) s FROM days WHERE uid=? AND day>=? AND day<=?').bind(uid, w[0], w[1]).first();
   return r.s;
 }
 async function pendingIn(env, uid) {
@@ -236,12 +236,12 @@ async function top(url, env, u) {
     list = (await env.DB.prepare('SELECT pid,name,rank,gender,ava,phv,total s FROM users WHERE pub=1 AND total>0 ORDER BY total DESC,created ASC LIMIT 100').all()).results;
     mine = u.total;
   } else {
-    list = (await env.DB.prepare('SELECT u.pid,u.name,u.rank,u.gender,u.ava,u.phv,SUM(d.pts) s FROM pts d JOIN users u ON u.id=d.uid WHERE u.pub=1 AND d.day>=? AND d.day<=? GROUP BY d.uid HAVING s>0 ORDER BY s DESC,u.created ASC LIMIT 100').bind(w[0], w[1]).all()).results;
+    list = (await env.DB.prepare('SELECT u.pid,u.name,u.rank,u.gender,u.ava,u.phv,SUM(d.pts) s FROM days d JOIN users u ON u.id=d.uid WHERE u.pub=1 AND d.day>=? AND d.day<=? GROUP BY d.uid HAVING s>0 ORDER BY s DESC,u.created ASC LIMIT 100').bind(w[0], w[1]).all()).results;
     mine = await weekScore(env, u.id, w);
   }
   const higher = all
     ? await env.DB.prepare('SELECT COUNT(*) c, MIN(total) m FROM users WHERE pub=1 AND id<>? AND total>0 AND (total>? OR (total=? AND created<?))').bind(u.id, mine, mine, u.created).first()
-    : await env.DB.prepare('SELECT COUNT(*) c, MIN(s) m FROM (SELECT d.uid,SUM(d.pts) s,MAX(u.created) cr FROM pts d JOIN users u ON u.id=d.uid WHERE u.pub=1 AND d.day>=? AND d.day<=? AND d.uid<>? GROUP BY d.uid HAVING s>0 AND (s>? OR (s=? AND cr<?)))').bind(w[0], w[1], u.id, mine, mine, u.created).first();
+    : await env.DB.prepare('SELECT COUNT(*) c, MIN(s) m FROM (SELECT d.uid,SUM(d.pts) s,MAX(u.created) cr FROM days d JOIN users u ON u.id=d.uid WHERE u.pub=1 AND d.day>=? AND d.day<=? AND d.uid<>? GROUP BY d.uid HAVING s>0 AND (s>? OR (s=? AND cr<?)))').bind(w[0], w[1], u.id, mine, mine, u.created).first();
   const place = higher.c + 1;
   const me = { s: mine, place, up: higher.c ? higher.m - mine + 1 : 0, top: 0, pub: u.pub };
   if (place > 100 && list.length >= 100) me.top = list[99].s - mine + 1;
@@ -254,7 +254,7 @@ async function friends(env, u) {
   const reqs = (await env.DB.prepare('SELECT u.pid,u.name,u.rank,u.gender,u.ava,u.phv FROM friends f JOIN users u ON u.id=f.a WHERE f.b=? AND f.st=0 ORDER BY f.ts DESC LIMIT 50').bind(u.id).all()).results.map(pub);
   const sent = (await env.DB.prepare('SELECT u.pid,u.name,u.rank,u.gender,u.ava,u.phv FROM friends f JOIN users u ON u.id=f.b WHERE f.a=? AND f.st=0 ORDER BY f.ts DESC LIMIT 50').bind(u.id).all()).results.map(pub);
   const fl = (await env.DB.prepare(`SELECT u.id,u.pid,u.name,u.rank,u.gender,u.ava,u.phv,u.streak,u.total,
-     (SELECT COALESCE(SUM(pts),0) FROM pts d WHERE d.uid=u.id AND d.day>=? AND d.day<=?) s
+     (SELECT COALESCE(SUM(pts),0) FROM days d WHERE d.uid=u.id AND d.day>=? AND d.day<=?) s
      FROM users u WHERE u.id IN (SELECT b FROM friends WHERE a=? AND st=1 UNION SELECT a FROM friends WHERE b=? AND st=1 UNION SELECT ?)`).bind(w[0], w[1], u.id, u.id, u.id).all()).results
     .map(x => ({ ...pub(x), s: x.s, all: x.total, st: x.streak, me: x.id === u.id ? 1 : 0 }))
     .sort((a, b) => b.s - a.s || b.all - a.all);
@@ -346,7 +346,7 @@ async function cron(env, at = now()) {
       await env.DB.prepare('UPDATE users SET l_wk=? WHERE id=?').bind(ld, u.id).run();
       const s = await weekScore(env, u.id, w);
       if (s > 0) {
-        const c = (await env.DB.prepare('SELECT COUNT(*) c FROM (SELECT d.uid,SUM(d.pts) s FROM pts d JOIN users x ON x.id=d.uid WHERE x.pub=1 AND d.day>=? AND d.day<=? AND d.uid<>? GROUP BY d.uid HAVING s>?)').bind(w[0], w[1], u.id, s).first()).c;
+        const c = (await env.DB.prepare('SELECT COUNT(*) c FROM (SELECT d.uid,SUM(d.pts) s FROM days d JOIN users x ON x.id=d.uid WHERE x.pub=1 AND d.day>=? AND d.day<=? AND d.uid<>? GROUP BY d.uid HAVING s>?)').bind(w[0], w[1], u.id, s).first()).c;
         await notify(env, u, { title: tx(u, 'wk', { p: c + 1 }), body: tx(u, 'wks', { s }), tag: 'wk', url: '/?tab=top' });
       }
     }

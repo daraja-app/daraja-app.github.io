@@ -456,7 +456,7 @@ function dailyIds(rank,d){
 }
 function hPool(){return catalogue().filter(it=>['sunnah','nafl','quran','dhikr','body','mind','dunya','custom'].includes(it.g)&&visible(it))}
 const hLocked=()=>!!S.hSet&&diffD(S.hSet,today())<7;
-const hUnlockDate=()=>{const x=pd(S.hSet);x.setDate(x.getDate()+7);return x.toLocaleDateString(S.lang,{day:'numeric',month:'long'})};
+const hUnlockDate=()=>{const x=pd(S.hSet);x.setDate(x.getDate()+7);return dF(x,'dm')};
 const ptsOf=it=>it.t==='tier'?it.tiers.map(x=>x[1]).join('/'):it.t==='count'?it.p+'×':it.p;
 function hPicker(sel,orig,lock){
   const pool=hPool(),groups=[...new Set(pool.map(i=>i.g))];
@@ -499,7 +499,15 @@ function hij(d){
   if(HF){try{const dt=pd(d);dt.setDate(dt.getDate()+(S.hOff||0));const p=HF.formatToParts(dt);const g=ty=>parseInt((p.find(x=>x.type===ty)||{}).value);r={d:g('day'),m:g('month'),y:g('year')||g('relatedYear')};if(!r.d||!r.m)r=null}catch(e){r=null}}
   return hcache[key]=r;
 }
-function hijLabel(d){try{const dt=pd(d);dt.setDate(dt.getDate()+(S.hOff||0));return new Intl.DateTimeFormat(S.lang+'-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(dt)}catch(e){return ''}}
+const AZM=['yanvar','fevral','mart','aprel','may','iyun','iyul','avqust','sentyabr','oktyabr','noyabr','dekabr'],AZW=['bazar','bazar ertəsi','çərşənbə axşamı','çərşənbə','cümə axşamı','cümə','şənbə'],AZWS=['B.','B.e.','Ç.a.','Ç.','C.a.','C.','Ş.'];
+const AZH=['Məhərrəm','Səfər','Rəbiüləvvəl','Rəbiülaxır','Cəmadiyələvvəl','Cəmadiyəlaxır','Rəcəb','Şaban','Ramazan','Şəvval','Zilqədə','Zilhiccə'];
+function dF(dt,k){
+  const p=n=>String(n).padStart(2,'0');
+  if(S.lang!=='az'){const O={dm:{day:'numeric',month:'long'},wdm:{weekday:'long',day:'numeric',month:'long'},num:{},swdm:{weekday:'short',day:'numeric',month:'short'},dmt:{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}}[k];try{return k==='dmt'?dt.toLocaleString(S.lang,O):dt.toLocaleDateString(S.lang,O)}catch(e){return p(dt.getDate())+'.'+p(dt.getMonth()+1)+'.'+dt.getFullYear()}}
+  const d=dt.getDate(),m=dt.getMonth(),w=dt.getDay();
+  return k==='dm'?d+' '+AZM[m]:k==='wdm'?AZW[w]+', '+d+' '+AZM[m]:k==='swdm'?AZWS[w]+' '+d+' '+AZM[m].slice(0,3):k==='dmt'?d+' '+AZM[m].slice(0,3)+', '+p(dt.getHours())+':'+p(dt.getMinutes()):p(d)+'.'+p(m+1)+'.'+dt.getFullYear();
+}
+function hijLabel(d){if(S.lang==='az'){const h=hij(d);return h?h.d+' '+AZH[h.m-1]+' '+h.y:''}try{const dt=pd(d);dt.setDate(dt.getDate()+(S.hOff||0));return new Intl.DateTimeFormat(S.lang+'-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(dt)}catch(e){return ''}}
 function fastInfo(d){
   const h=hij(d),wd=pd(d).getDay(),J=S.madhab==='jafari';
   if(!h)return {k:'vol',p:20};
@@ -761,14 +769,14 @@ function reqList(R,C){
 function vHome(C){
   const d=today(),day=getDay(d),R=RANKS[S.rank],lv=lvlOf(C.xp),a=lvNeed(lv),b=lvNeed(lv+1);
   const dt=new Date();
-  let h=`<header style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+  let h=vInApp()+`<header style="display:flex;justify-content:space-between;align-items:center;gap:12px">
   <div><div class="mut" style="font-size:15px">${t('salam')}</div><h1 class="h1 grad" style="font-size:30px">${esc(S.name||'—')}</h1></div><button class="av" data-a="tab" data-v="profile" aria-label="${t('tabP')}">${avatar()}</button></header>
-  <div class="mut sm" style="margin-top:4px">${esc(dt.toLocaleDateString(S.lang,{weekday:'long',day:'numeric',month:'long'}))} · ${esc(hijLabel(d))}</div>${canAsk()&&!S.nSkip?`<section class="card" style="display:flex;align-items:center;gap:12px"><div style="flex:1"><b>${t('nAskT')}</b><div class="mut sm" style="margin-top:2px">${t('nAskS')}</div><button class="btn" style="min-height:44px;font-size:15px;margin-top:10px" data-a="ntfask">${t('ntfOn')}</button></div><button class="chip" style="align-self:flex-start" data-a="ntfskip" aria-label="${t('cancel')}">✕</button></section>`:''}
+  <div class="mut sm" style="margin-top:4px">${esc(dF(dt,'wdm'))} · ${esc(hijLabel(d))}</div>${canAsk()&&!S.nSkip?`<section class="card" style="display:flex;align-items:center;gap:12px"><div style="flex:1"><b>${t('nAskT')}</b><div class="mut sm" style="margin-top:2px">${t('nAskS')}</div><button class="btn" style="min-height:44px;font-size:15px;margin-top:10px" data-a="ntfask">${t('ntfOn')}</button></div><button class="chip" style="align-self:flex-start" data-a="ntfskip" aria-label="${t('cancel')}">✕</button></section>`:''}
   <section class="hero"><div class="htop">${ring(S.rank,(C.xp-a)/(b-a),118,S.tier||0)}<div><div class="mut" style="font-size:14px">${t('rank')} ${rlab()} · ${t('r'+S.rank)}</div><div class="lv">${t('level')} ${lv}</div><div class="mut sm">${fmt(b-C.xp)} ${t('pts')} ${t('toLv')} ${lv+1}</div></div></div>
   <div class="trio"><span class="pill">${t('streakP')} <b>${S.streak}</b></span><span class="pill">${t('bonusP')} <b>×${String(curMult()).replace('.',',')}</b></span><span class="pill">${t('frzP')} <b>${S.freezes}</b></span></div></section>`;
   if(penaltyActive()){
     let body='';
-    S.qada.forEach((q,i)=>{body+=`<div class="row"><span class="lb"><span>${t('qadaW')}: ${q.k==='fast'?t('fastW'):nm(q.k)}</span><em>${esc(pd(q.d).toLocaleDateString(S.lang))}</em></span><button class="chip" data-a="qada" data-i="${i}">${t('qadaBtn')}</button></div>`});
+    S.qada.forEach((q,i)=>{body+=`<div class="row"><span class="lb"><span>${t('qadaW')}: ${q.k==='fast'?t('fastW'):nm(q.k)}</span><em>${esc(dF(pd(q.d),'num'))}</em></span><button class="chip" data-a="qada" data-i="${i}">${t('qadaBtn')}</button></div>`});
     if(S.penIst>0)body+=`<div class="row"><span class="lb"><span>${t('istPen')}${S.penIst>100?` × ${S.penIst/100}`:''}</span></span><span class="pills"><button class="chip zchip" data-a="tsbpen">${t('zCnt')}</button><button class="chip" data-a="penist">${t('done')}</button></span></div>`;
     h+=card(t('pen'),'',body+`<p class="sm" style="color:var(--red);margin:10px 0 0">${t('penNote')}</p>`,'pen');
   }
@@ -879,8 +887,9 @@ function renderOb(){
   let body='',btn='';
   if(obStep===0){
     body=`<div style="margin-top:auto"></div><h1 class="big grad" style="white-space:pre-line">${t('ob0t')}</h1><p class="mut" style="font-size:16px;margin:12px 0 0">${t('ob0s')}</p>
-    <div class="pills" style="margin-top:18px">${[['az','Azərbaycan'],['ru','Русский'],['en','English']].map(x=>`<button class="pill ${S.lang===x[0]?'on':''}" data-a="oblang" data-v="${x[0]}">${x[1]}</button>`).join('')}</div>${S.gml||S.gtk?'':`<div style="margin-top:18px">${gButton(t('gBtn'))}</div>`}<button class="chip" style="margin-top:14px;white-space:normal;text-align:left;height:auto;min-height:38px;padding:8px 14px;line-height:1.3" data-a="rsopen">🔑 ${t('rsOb')}</button>`;
-    if(isIOS&&!tg&&!isSA())body+=`<p class="sm" style="margin:16px 0 0;padding:12px 14px;border-radius:14px;background:var(--inBg);border:1px solid var(--bd)">📲 ${t('iosAdd')}</p>`;
+    <div class="pills" style="margin-top:18px">${[['az','Azərbaycan'],['ru','Русский'],['en','English']].map(x=>`<button class="pill ${S.lang===x[0]?'on':''}" data-a="oblang" data-v="${x[0]}">${x[1]}</button>`).join('')}</div>${S.gml||S.gtk?`<p class="sm" style="margin:18px 0 0;display:flex;gap:8px;align-items:center">${gIco}<span>${t('gOn').replace('{e}',esc(S.gml||S.gtkE||'✓'))}</span></p>`:`<div style="margin-top:18px">${gButton(t('gBtn'))}</div>`}<button class="chip" style="margin-top:14px;white-space:normal;text-align:left;height:auto;min-height:38px;padding:8px 14px;line-height:1.3" data-a="rsopen">🔑 ${t('rsOb')}</button>`;
+    body+=vInApp();
+    if(isIOS&&!tg&&!isSA()&&!inApp)body+=`<p class="sm" style="margin:16px 0 0;padding:12px 14px;border-radius:14px;background:var(--inBg);border:1px solid var(--bd)">📲 ${t('iosAdd')}</p>`;
     btn=t('begin');
   } else if(obStep===1){
     body=`<div style="margin-top:72px"></div><h1 class="h1 grad">${t('ob1t')}</h1>
@@ -961,7 +970,7 @@ function sfx(k){if(k!=='tick'&&k!=='untick'){if(Date.now()-sfxLock<700)return;sf
 /* several missed days: one quick question */
 let MS=null;
 const mIds=d=>{const day=getDay(d),fi=fastInfo(d);return activeFard(d).concat(witrReq(d)?['witr']:[],fi.k==='ramadan'&&!day.done.fastEx?['fast']:[]).filter(id=>!day.done[id])};
-const mLbl=d=>esc(pd(d).toLocaleDateString(S.lang,{weekday:'short',day:'numeric',month:'short'}));
+const mLbl=d=>esc(dF(pd(d),'swdm'));
 function showMissed(){
   const D=pendQ;MS=null;
   sheet(`<h2 class="h2" style="font-size:24px">${t('mTitle',D.length)}</h2><p class="mut" style="margin:6px 0 6px">${mLbl(D[0])} – ${mLbl(D[D.length-1])} · ${t('mSub')}</p>
@@ -991,7 +1000,7 @@ function showYesterday(){
   const ids=activeFard(d).concat(witrReq(d)?['witr']:[]).filter(id=>!day.done[id]);
   const fi=fastInfo(d);if(fi.k==='ramadan'&&!day.done.fast&&!day.done.fastEx)ids.push('fast');
   if(!ids.length){finalizeDay(d,null,true);nextPend();return}
-  sheet(`<div class="hd"><h2 class="h2" style="font-size:22px">${d===addD(today(),-1)?t('yTitle'):t('yDay')}${pendQ.length>1?` · ${t('yLeft')} ${pendQ.length}`:''}</h2><small>${esc(pd(d).toLocaleDateString(S.lang))}</small></div><p class="mut sm" style="margin:6px 0 4px">${t('yTxt')}</p>
+  sheet(`<div class="hd"><h2 class="h2" style="font-size:22px">${d===addD(today(),-1)?t('yTitle'):t('yDay')}${pendQ.length>1?` · ${t('yLeft')} ${pendQ.length}`:''}</h2><small>${esc(dF(pd(d),'num'))}</small></div><p class="mut sm" style="margin:6px 0 4px">${t('yTxt')}</p>
   ${ids.map(id=>`<button class="row" data-a="ytg" data-id="${id}"><span class="ck">${CK}</span><span class="lb"><span>${id==='fast'?t('f_ramadan'):nm(id)}</span></span></button>`).join('')}
   <button class="btn" data-a="yok">${t('confirm')}</button>`);
 }
@@ -1125,7 +1134,7 @@ function ensureAcc(){
     if(!S.acc){S.acc={id:rb64(16),key:rb64(32)};save()}
     const r=await fetch(API+'/reg',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:S.acc.id,key:S.acc.key,name:S.name,ref:S.ref})});
     const j=await r.json().catch(()=>({}));
-    if(r.status===409){S.acc=null;save();throw Object.assign(new Error('taken'),{code:'net'})}
+    if(r.status===409){S.acc=null;S.rc='';S.gml='';S.bkTs=0;save();throw Object.assign(new Error('taken'),{code:'net'})}
     if(!r.ok)throw Object.assign(new Error('net'),{code:'net'});
     S.acc.ok=1;if(j.code)S.code=j.code;save();
     if(S.gtk)setTimeout(()=>gClaim(S.gtk),300);
@@ -1254,6 +1263,12 @@ function fSheet(p){
 /* push */
 const pushOK=()=>!tg&&'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&location.protocol==='https:';
 const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent);
+const inApp=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|TikTok|musical_ly|Bytedance|Snapchat|Threads|LinkedInApp|\bLine\//i.test(navigator.userAgent);
+const isAnd=/Android/i.test(navigator.userAgent);
+function vInApp(){
+  if(!inApp||tg)return '';
+  return `<section class="card" style="border:1.5px solid var(--red)"><b>⚠️ ${t('iaT')}</b><p class="sm" style="margin:6px 0 0">${t(isAnd?'iaAnd':'iaIos')}</p><div class="pills" style="margin-top:10px">${isAnd?`<a class="chip zchip" href="intent://daraja-app.github.io/#Intent;scheme=https;package=com.android.chrome;end" style="text-decoration:none;display:inline-flex;align-items:center">${t('iaOpen')}</a>`:''}<button class="chip" data-a="iacopy">🔗 ${t('iaCopy')}</button></div></section>`;
+}
 const isSA=()=>(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
 const nP=()=>S.n||(S.n={on:0,fr:1,rem:'21:00',morn:'',wk:1});
 const canAsk=()=>{try{return pushOK()&&(!isIOS||isSA())&&Notification.permission==='default'}catch(e){return false}};
@@ -1763,7 +1778,7 @@ async function backupNow(){
 }
 function backupSoon(){clearTimeout(bkT);bkT=setTimeout(()=>backupNow().catch(()=>{}),4000)}
 async function getRc(){if(S.rc)return S.rc;const j=await api('/rcode',{});S.rc=j.rc;save();backupSoon();return S.rc}
-const tsLbl=ts=>{try{return new Date(ts).toLocaleString(S.lang,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}catch(e){return ''}};
+const tsLbl=ts=>{return dF(new Date(ts),'dmt')};
 function vBackup(){
   const g=!gOK()?'':S.gml?`<p class="sm" style="margin:0 0 10px;display:flex;gap:8px;align-items:center">${gIco}<span style="overflow:hidden;text-overflow:ellipsis">${esc(t('gOn').replace('{e}',S.gml))}</span></p>`:`<p class="mut sm" style="margin:0 0 10px">${t('gSub')}</p>${gButton(t('gBtn'))}<div style="height:12px"></div>`;
   return card(t('bkT'),'',`${g}<p class="mut sm" style="margin:0">${t('bkS')}</p><p class="sm" style="margin:8px 0 0;color:${S.bkTs?'var(--acc)':'var(--mut)'}">${S.bkTs?'✓ '+t('bkAt').replace('{t}',esc(tsLbl(S.bkTs))):t('bkNot')}</p>
@@ -1818,6 +1833,10 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)backupNow()
 
 /* ---------------- feedback ---------------- */
 Object.assign(T,{
+iaT:['Откройте DARAJA в браузере','DARAJA-nı brauzerdə aç','Open DARAJA in your browser'],
+iaIos:['Сейчас приложение открыто внутри Instagram/TikTok — здесь прогресс может потеряться. Нажмите ⋯ вверху справа → «Открыть в Safari» (или в системном браузере), затем добавьте на экран «Домой».','Tətbiq indi Instagram/TikTok daxilində açılıb — burada irəliləyiş itə bilər. Yuxarı sağda ⋯ → «Safari-də aç» (və ya sistem brauzerində) bas, sonra «Əsas ekrana» əlavə et.','The app is open inside Instagram/TikTok — progress can get lost here. Tap ⋯ at the top right → “Open in Safari” (or your system browser), then add it to your Home Screen.'],
+iaAnd:['Сейчас приложение открыто внутри Instagram/TikTok — здесь прогресс может потеряться. Откройте его в Chrome и добавьте на главный экран.','Tətbiq indi Instagram/TikTok daxilində açılıb — burada irəliləyiş itə bilər. Onu Chrome-da aç və əsas ekrana əlavə et.','The app is open inside Instagram/TikTok — progress can get lost here. Open it in Chrome and add it to your home screen.'],
+iaOpen:['Открыть в Chrome','Chrome-da aç','Open in Chrome'],iaCopy:['Скопировать ссылку','Linki kopyala','Copy link'],
 fbT:['Отзыв и идеи','Rəy və təkliflər','Feedback & ideas'],
 fbS:['Нашли ошибку, что-то неудобно или есть идея? Напишите — мы читаем каждое сообщение.','Səhv tapdın, nəsə narahatdır və ya ideyan var? Yaz — hər mesajı oxuyuruq.','Found a bug, something awkward, or have an idea? Write to us — we read every message.'],
 fbBtn:['Написать отзыв','Rəy yaz','Write feedback'],fbMy:['Мои сообщения','Mesajlarım','My messages'],
@@ -1833,7 +1852,7 @@ function vFb(){
   const nw=(S.fbr||0)>(S.fbSeen||0);
   return card(t('fbT'),'',`<p class="mut sm" style="margin:0">${t('fbS')}</p><div class="pills" style="margin-top:10px"><button class="chip zchip" data-a="fbopen">💬 ${t('fbBtn')}</button>${S.fbr||S.fbAny?`<button class="chip" data-a="fbopen" data-v="list">${t('fbMy')}${nw?` <span class="bdg" style="position:static;margin-left:6px">${t('fbNew')}</span>`:''}</button>`:''}</div>`);
 }
-const fbDt=ts=>{try{return new Date(ts).toLocaleString(S.lang,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}catch(e){return ''}};
+const fbDt=ts=>{return dF(new Date(ts),'dmt')};
 const fbTx=x=>esc(x||'').replace(/\n/g,'<br>');
 function fbItem(f){return `<div class="fbi"><div class="mut" style="font-size:12px">${esc(fbDt(f.ts))}</div><div>${fbTx(f.txt)}</div>${f.reply?`<div class="fbr"><b>${t('fbAns')}</b><div>${fbTx(f.reply)}</div></div>`:`<div class="mut" style="font-size:12px;margin-top:4px">⏳ ${t('fbWait')}</div>`}</div>`}
 async function openFb(listOnly){
@@ -1900,7 +1919,7 @@ gLoad:['Загрузить','Yüklə','Load'],
 });
 const GCID='639491197891-nd7bkrckqkfebs234h3f17vfi7nf62p9.apps.googleusercontent.com';
 const gIco='<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
-const gOK=()=>!tg;
+const gOK=()=>!tg&&!inApp;
 const gButton=lbl=>gOK()?`<button class="gbtn" data-a="glogin">${gIco}<span>${lbl}</span></button>`:'';
 function gStart(){
   const st=rb64(18);try{localStorage.setItem('daraja_gs',st)}catch(e){}
@@ -1917,8 +1936,8 @@ async function gClaim(tk,take){
     const j=await r.json().catch(()=>({}));
     if(r.status===404){if(S.gtk===tk){S.gtk='';save()}if(!take)toast(t('gErr'));return}
     if(!r.ok)throw 0;
-    if(j.linked){S.gml=j.email||'';S.gtk='';S.rcSeen=1;save();render();toast(t('gOk'));haptic('heavy');sfx('done');backupSoon();return}
-    if(j.none){S.gtk=tk;save();render();toast(t('gPend'));return}
+    if(j.linked){S.gml=j.email||'';S.gtk='';S.gtkE='';S.rcSeen=1;save();render();toast(t('gOk'));haptic('heavy');sfx('done');backupSoon();return}
+    if(j.none){if(S.onboarded){toast(t('rkErr'));return}S.gtk=tk;S.gtkE=j.email||'';save();render();toast(t('gPend'));return}
     if(j.other){sheet(`<h2 class="h2" style="font-size:22px">${t('gOthT')}</h2><p class="mut" style="margin:8px 0 0">${esc(t('gOthS').replace('{n}',j.name||'—'))}</p><button class="btn" data-a="gtake" data-v="${esc(tk)}">${t('gLoad')}</button><button class="btn ghost" data-a="close">${t('cancel')}</button>`);return}
     if(j.id){S.gtk='';applyAcc(j);return}
   }catch(e){toast(t('rkErr'))}
@@ -1926,6 +1945,7 @@ async function gClaim(tk,take){
 }
 function gClick(a,v){
   if(a==='glogin'){gStart();return true}
+  if(a==='iacopy'){const c='https://daraja-app.github.io/';try{navigator.clipboard.writeText(c).then(()=>toast(t('copied')),()=>toast(c))}catch(e){toast(c)}return true}
   if(a==='gtake'){closeSheet();gClaim(v,1);return true}
   return false;
 }

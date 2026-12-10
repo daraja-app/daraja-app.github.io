@@ -303,8 +303,9 @@ async function freq(req, env, u) {
   const b = await req.json().catch(() => ({}));
   let c = String(b.code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
   if (c.startsWith('DRJ')) c = c.slice(3);
-  if (c.length !== 4) return E('notfound', 404);
-  const t = await env.DB.prepare('SELECT * FROM users WHERE code=?').bind('DRJ-' + c).first();
+  // from the public ranking a request can be sent by pid, only to someone who is public
+  const t = b.p ? await env.DB.prepare('SELECT * FROM users WHERE pid=? AND pub=1').bind(String(b.p)).first()
+    : c.length === 4 ? await env.DB.prepare('SELECT * FROM users WHERE code=?').bind('DRJ-' + c).first() : null;
   if (!t) return E('notfound', 404);
   if (t.id === u.id) return E('self');
   const ex = await env.DB.prepare('SELECT * FROM friends WHERE (a=? AND b=?) OR (a=? AND b=?)').bind(u.id, t.id, t.id, u.id).first();
@@ -320,6 +321,18 @@ async function freq(req, env, u) {
   await env.DB.prepare('INSERT INTO friends(a,b,st,ts) VALUES(?,?,0,?)').bind(u.id, t.id, now()).run();
   if (t.n_on && t.n_fr) await notify(env, t, { title: tx(t, 'fr', { n: u.name || 'DARAJA' }), body: tx(t, 'frs'), tag: 'fr', url: '/?tab=top&seg=fr' });
   return J({ ok: 1, n: t.name });
+}
+
+// public profile card: anyone in the ranking (pub=1), a friend, or yourself
+async function pubProfile(url, env, u) {
+  const x = await env.DB.prepare('SELECT * FROM users WHERE pid=?').bind(String(url.searchParams.get('p') || '')).first();
+  if (!x) return E('nf', 404);
+  const f = x.id === u.id ? null : await env.DB.prepare('SELECT * FROM friends WHERE (a=? AND b=?) OR (a=? AND b=?)').bind(u.id, x.id, x.id, u.id).first();
+  const fr = x.id === u.id ? 9 : !f ? 0 : f.st === 1 ? 1 : f.a === u.id ? 2 : 3;
+  if (!x.pub && fr !== 1 && fr !== 9) return E('nf', 404);
+  const ld = dk(now(), x.tz), st = x.tday === ld || x.tday === addD(ld, -1) ? x.streak : 0;
+  const nd = fr === 1 && (x.l_nd || '').startsWith(u.pid + '|' + dk(now(), u.tz)) ? 1 : 0;
+  return J({ ...pub(x), ml: x.ml || '', all: x.total, st, s: await weekScore(env, x.id), fr, nd });
 }
 
 async function fans(req, env, u) {
@@ -654,6 +667,7 @@ export default {
       if (p === '/sync' && req.method === 'POST') return sync(req, env, u);
       if (p === '/top') return top(url, env, u);
       if (p === '/friends') return friends(env, u);
+      if (p === '/pub') return pubProfile(url, env, u);
       if (p === '/freq' && req.method === 'POST') return freq(req, env, u);
       if (p === '/fans' && req.method === 'POST') return fans(req, env, u);
       if (p === '/backup') return req.method === 'POST' ? backupPut(req, env, u) : backupGet(env, u);

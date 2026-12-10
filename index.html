@@ -395,6 +395,7 @@ mdYear:['В этом году уже отмечено','Bu il artıq qeyd olunub
 mdNew:['Новая медаль','Yeni medal','New medal'],mdBack:['Замок возвращён','Kilid geri qaytarıldı','Lock restored'],mdNoPts:['без очков','xalsız','no points'],
 mdCnt:['Медалей: {n}','Medal: {n}','Medals: {n}'],mdHid:['Человек скрыл, какие именно','Hansılar olduğunu gizlədib','They chose to hide which ones'],mdNone:['Пока нет медалей','Hələ medal yoxdur','No medals yet'],
 mdSz:['Какую суру выучил?','Hansı surəni əzbərlədin?','Which surah did you learn?'],
+frAdd:['👋 Добавить в друзья','👋 Dostlara əlavə et','👋 Add friend'],frSent:['Заявка отправлена','Sorğu göndərildi','Request sent'],frAcc:['Принять заявку в друзья','Dostluq sorğusunu qəbul et','Accept friend request'],frAcc2:['Вы теперь друзья','Artıq dostsunuz','You are friends now'],
 ndBtn:['🤝 Напомнить о заданиях','🤝 Tapşırıqları xatırlat','🤝 Nudge about today’s tasks'],ndOk:['Напоминание отправлено','Xatırlatma göndərildi','Reminder sent'],ndDone:['Сегодня уже напомнили','Bu gün artıq xatırladılıb','Already reminded today'],
 friT:['Джума мубарак','Cümə mübarək','Jumu’a Mubarak'],friS:['«Лучший день, в который восходило солнце, — пятница» — Муслим, 854','«Günəşin doğduğu ən xeyirli gün cümədir» — Müslim, 854','“The best day on which the sun has risen is Friday” — Muslim, 854'],
 rmd:['Рамадан · день {n}','Ramazan · {n}-ci gün','Ramadan · day {n}'],
@@ -1484,7 +1485,7 @@ function vTop(){
   if(topSeg==='fr')return h+vFriends(D);
   const L=D.list,me=D.me,mine=x=>x.p===D.mypid;
   if(!L.length)h+=`<section class="card" style="text-align:center"><p class="mut" style="margin:6px 0">${t('rkEmpty')}</p></section>`;
-  const tp=x=>x.ph&&!mine(x)?` data-a="tph" data-v="${esc(x.p)}" role="button" style="cursor:pointer"`:'';
+  const tp=x=>!mine(x)?` data-a="tpub" data-v="${esc(x.p)}" role="button" style="cursor:pointer"`:'';
   const pod=(x,pl)=>x?`<div class="pd p${pl} ${mine(x)?'mine':''}"${tp(x)}>${pl===1?CROWN:''}<b class="n">${pl}</b><span class="av">${mine(x)?avatar():avFor(x)}</span><b class="pn">${esc(x.n||'—')}</b><span class="ps">${rl(x.r,x.t)} · ${fmt(x.s)}</span></div>`:'<div class="pd"></div>';
   if(L.length)h+=`<div class="pod">${pod(L[1],2)}${pod(L[0],1)}${pod(L[2],3)}</div>`;
   h+=`<div class="lb">${L.slice(3).map((x,i)=>`<div class="lr ${i+4<=10?'sap':''} ${mine(x)?'mine':''}"${tp(x)}><b class="k">${i+4}</b><span class="av">${mine(x)?avatar():avFor(x)}</span><span class="nm">${esc(x.n||'—')} <i class="rk">${rl(x.r,x.t)}</i>${mcChip(x.mc)}</span><b class="pt">${fmt(x.s)}</b></div>`).join('')}</div>`;
@@ -1521,6 +1522,9 @@ function miniMed(id,n){const m=MED.find(x=>x.id===id);if(!m)return '';
   return `<span title="${L3(NM[id])}${n>1?' ×'+n:''}" style="position:relative;flex:none;width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,${bg});border:2px solid #F5DC97;color:#5A4210"><svg width="26" height="24" viewBox="0 0 120 110" aria-hidden="true">${MIC[m.ic]}</svg></span>`}
 function fSheet(p){
   const x=NET.fr&&NET.fr.list.find(y=>y.p===p);if(!x)return;
+  sheet(profHtml({...x,fr:1}));
+}
+function profHtml(x){
   const R=RANKS[x.r]||RANKS[0],all=x.all||0,lv=lvlOf(all),a=lvNeed(lv),b=lvNeed(lv+1),pr=Math.max(0,Math.min(1,(all-a)/(b-a))),C=2*Math.PI*46;
   const ring=`<span class="frk" style="width:92px;height:92px"><svg width="92" height="92" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="rgba(127,150,200,.25)" stroke-width="5"/><circle cx="50" cy="50" r="46" fill="none" stroke="${R.c}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pr)}"/></svg><span class="av" style="width:70px;height:70px;font-size:28px">${avFor(x)}</span><span class="rb" style="background:${R.c}">${R.l}</span><span class="lb2">${lv}</span></span>`;
   const ML=(x.ml||'').split(',').filter(Boolean).map(q=>q.split(':')).filter(q=>MED.some(m=>m.id===q[0]));
@@ -1528,11 +1532,22 @@ function fSheet(p){
   if(!x.mc)md=`<p class="mut sm" style="margin:12px 2px 0">${t('mdNone')}</p>`;
   else if(!ML.length)md=`<div class="row" style="margin-top:12px">${miniMed('hajj')}<span class="lb"><span>${t('mdCnt').replace('{n}',x.mc)}</span><em>${t('mdHid')}</em></span></div>`;
   else md=`<div class="row" style="display:block;margin-top:12px"><div style="display:flex;justify-content:space-between"><b>${t('mdT')}</b><span class="mut sm">${x.mc}</span></div><div style="display:flex;gap:8px;margin-top:10px">${ML.slice(0,5).map(q=>miniMed(q[0],+q[1])).join('')}${ML.length>5?`<span style="width:44px;height:44px;border-radius:50%;background:var(--card2);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:13px">+${ML.length-5}</span>`:''}</div></div>`;
-  sheet(`<div style="display:flex;align-items:center;gap:16px">${ring}<div style="min-width:0"><h2 class="h2" style="font-size:22px">${esc(x.n||'—')}</h2><div class="sm" style="font-weight:600;margin-top:2px">${t('r'+x.r)} · ${rl(x.r,x.t)}</div><div class="mut sm">${t('level')} ${lv} · ${t('streakN',x.st)}</div><div style="margin-top:6px">${x.mc?`<i class="mcc" style="margin:0">${medSvg('med','')}${t('mdCnt').replace('{n}',x.mc)}</i>`:''}</div></div></div>
+  const acts=x.fr===1?`<button class="btn" data-a="nudge" data-v="${esc(x.p)}" ${x.nd?'disabled':''}>${t(x.nd?'ndDone':'ndBtn')}</button>`
+    :x.fr===0?`<button class="btn" data-a="fradd" data-v="${esc(x.p)}">${t('frAdd')}</button>`
+    :x.fr===2?`<button class="btn" disabled>${t('frSent')}</button>`
+    :x.fr===3?`<button class="btn" data-a="facc" data-v="${esc(x.p)}">${t('frAcc')}</button>`:'';
+  return `<div style="display:flex;align-items:center;gap:16px">${ring}<div style="min-width:0"><h2 class="h2" style="font-size:22px">${esc(x.n||'—')}</h2><div class="sm" style="font-weight:600;margin-top:2px">${t('r'+x.r)} · ${rl(x.r,x.t)}</div><div class="mut sm">${t('level')} ${lv} · ${t('streakN',x.st)}</div><div style="margin-top:6px">${x.mc?`<i class="mcc" style="margin:0">${medSvg('med','')}${t('mdCnt').replace('{n}',x.mc)}</i>`:''}</div></div></div>
   ${md}
   <div class="grid2" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px"><div class="row" style="display:block;margin:0"><div class="mut sm">${t('fWk')}</div><b style="font-size:22px">${fmt(x.s)}</b></div><div class="row" style="display:block;margin:0"><div class="mut sm">${t('fAll')}</div><b style="font-size:22px">${fmt(all)}</b></div></div>
-  <button class="btn" data-a="nudge" data-v="${esc(x.p)}" ${x.nd?'disabled':''}>${t(x.nd?'ndDone':'ndBtn')}</button>
-  ${x.ph?`<button class="btn ghost" data-a="phrep" data-v="${esc(x.p)}">🚩 ${t('phRep')}</button>`:''}<button class="btn red" data-a="fdel" data-v="${esc(x.p)}">${t('delFr')}</button><button class="btn ghost" data-a="close">${t('cancel')}</button>`);
+  ${acts}
+  ${x.ph?`<button class="btn ghost" data-a="phrep" data-v="${esc(x.p)}">🚩 ${t('phRep')}</button>`:''}${x.fr===1?`<button class="btn red" data-a="fdel" data-v="${esc(x.p)}">${t('delFr')}</button>`:''}<button class="btn ghost" data-a="close">${t('cancel')}</button>`;
+}
+async function pubSheet(p){
+  const tok=Symbol();pubSheet.tok=tok;
+  sheet(`<p class="mut" style="text-align:center;margin:40px 0">${t('rkLoad')}</p><button class="btn ghost" data-a="close">${t('cancel')}</button>`);
+  let x;try{x=await api('/pub?p='+encodeURIComponent(p))}catch(e){if(pubSheet.tok===tok&&!$('#sheetW').hidden)sheetIn(`<p class="mut" style="text-align:center;margin:40px 0">${t('rkErr')}</p><button class="btn ghost" data-a="close">${t('cancel')}</button>`);return}
+  if(pubSheet.tok!==tok||$('#sheetW').hidden)return;
+  sheetIn(profHtml(x));
 }
 /* push */
 const pushOK=()=>!tg&&'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&location.protocol==='https:';
@@ -1613,6 +1628,8 @@ function netClick(a,v,b){
   if(a==='fcancel'){fAct(v,'cancel');return true}
   if(a==='fdel'){fAct(v,'del');return true}
   if(a==='fsheet'){fSheet(v);return true}
+  if(a==='tpub'){pubSheet(v);return true}
+  if(a==='fradd'){b.disabled=true;api('/freq',{p:v}).then(j=>{haptic('medium');toast(t(j&&j.accepted?'frAcc2':'frSent'));b.textContent=t(j&&j.accepted?'frAcc2':'frSent');netLoad('fr',true)}).catch(e=>{if(e.code==='sent'||e.code==='already'){b.textContent=t(e.code==='sent'?'frSent':'frAcc2');return}b.disabled=false;toast(t('rkErr'))});return true}
   if(a==='nudge'){b.disabled=true;api('/nudge',{p:v}).then(j=>{toast(t(j&&j.dup?'ndDone':'ndOk'));haptic('medium');const x=NET.fr&&NET.fr.list.find(y=>y.p===v);if(x)x.nd=1;b.textContent=t('ndDone')}).catch(()=>{b.disabled=false;toast(t('rkErr'))});return true}
   if(a==='ntfask'){pushOn();return true}
   if(a==='ntfskip'){S.nSkip=1;save();render();return true}

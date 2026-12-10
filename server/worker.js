@@ -385,6 +385,59 @@ async function restore(req, env) {
   return J({ id: u.id, key, code: u.code, data: r ? r.data : null, ts: r ? r.ts : 0 });
 }
 
+// ---------- Sign in with Google (OIDC implicit, form_post to /glogin) ----------
+const GCID = '639491197891-nd7bkrckqkfebs234h3f17vfi7nf62p9.apps.googleusercontent.com';
+const APP = 'https://daraja-app.github.io/';
+const redir = u => new Response(null, { status: 303, headers: { location: u, 'cache-control': 'no-store' } });
+async function gVerify(tok, nonce) {
+  const [h, p, sig] = String(tok || '').split('.');
+  if (!sig) return null;
+  const hd = JSON.parse(new TextDecoder().decode(ub64(h))), pl = JSON.parse(new TextDecoder().decode(ub64(p)));
+  if (hd.alg !== 'RS256') return null;
+  const ks = await (await fetch('https://www.googleapis.com/oauth2/v3/certs', { cf: { cacheTtl: 3600 } })).json();
+  const jwk = (ks.keys || []).find(k => k.kid === hd.kid);
+  if (!jwk) return null;
+  const key = await crypto.subtle.importKey('jwk', jwk, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
+  if (!await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, ub64(sig), enc.encode(h + '.' + p))) return null;
+  if (pl.aud !== GCID || !['accounts.google.com', 'https://accounts.google.com'].includes(pl.iss)) return null;
+  if (!(pl.exp * 1000 > now() - 60000) || !pl.sub || pl.nonce !== nonce) return null;
+  return pl;
+}
+async function glogin(req, env) {
+  let f = new URL(req.url).searchParams;
+  if (req.method === 'POST') f = new URLSearchParams(await req.text());
+  const st = String(f.get('state') || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 64);
+  if (!f.get('id_token') || !st) return redir(APP + '#gerr=' + (f.get('error') === 'access_denied' ? 'cancel' : '1'));
+  const pl = await gVerify(f.get('id_token'), st).catch(() => null);
+  if (!pl) return redir(APP + '#gerr=1');
+  const t = b64u(rnd(24));
+  await env.DB.prepare('DELETE FROM gtk WHERE ts<?').bind(now() - 864e5).run();
+  await env.DB.prepare('INSERT INTO gtk(t,sub,email,name,ts) VALUES(?,?,?,?,?)').bind(await sha('gt:' + t), String(pl.sub), clean(pl.email, 120), clean(pl.name, 40), now()).run();
+  return redir(APP + '#g=' + t + '&s=' + st);
+}
+async function gclaim(req, env) {
+  const b = await req.json().catch(() => ({}));
+  const th = await sha('gt:' + String(b.t || ''));
+  const g = await env.DB.prepare('SELECT * FROM gtk WHERE t=? AND ts>?').bind(th, now() - 864e5).first();
+  if (!g) return E('gt', 404);
+  const me = await auth(req, env);
+  const own = await env.DB.prepare('SELECT id,code,name FROM users WHERE gsub=?').bind(g.sub).first();
+  const done = () => env.DB.prepare('DELETE FROM gtk WHERE t=?').bind(th).run();
+  if (own && me && own.id === me.id) { await done(); return J({ linked: 1, email: g.email }) }
+  if (own) {
+    if (me && !b.take) return J({ other: 1, name: own.name });
+    const key = b64u(rnd(32));
+    await env.DB.prepare('UPDATE users SET kh=?,seen=?,gmail=? WHERE id=?').bind(await sha(key), now(), g.email, own.id).run();
+    const r = await env.DB.prepare('SELECT data,ts FROM backups WHERE uid=?').bind(own.id).first();
+    await done();
+    return J({ id: own.id, key, code: own.code, data: r ? r.data : null, ts: r ? r.ts : 0, email: g.email });
+  }
+  if (!me) return J({ none: 1, email: g.email });
+  await env.DB.prepare('UPDATE users SET gsub=?,gmail=? WHERE id=?').bind(g.sub, g.email, me.id).run();
+  await done();
+  return J({ linked: 1, email: g.email });
+}
+
 const isAdm = (env, u) => String(env.ADMINS || '').split(',').map(x => x.trim()).filter(Boolean).includes(u.code);
 async function stats(env) {
   const D = env.DB, t = now(), td = dk(t, 240), from = addD(td, -29);
@@ -417,6 +470,8 @@ export default {
       if (p.startsWith('/ph/')) return photo(p.slice(4), env);
       if (p === '/reg' && req.method === 'POST') return reg(req, env);
       if (p === '/restore' && req.method === 'POST') return restore(req, env);
+      if (p === '/glogin') return glogin(req, env);
+      if (p === '/gclaim' && req.method === 'POST') return gclaim(req, env);
       const u = await auth(req, env);
       if (!u) return E('auth', 401);
       if (p === '/sync' && req.method === 'POST') return sync(req, env, u);

@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
 <title>DARAJA</title>
-<meta name="claude:search" content="A premium self-improvement app in deep navy blue with frosted glass cards. The user ticks off daily Islamic worship by madhab and healthy habits, earns points, climbs ranks from E to S over a year, keeps streaks and clears penalty quests. Russian, Azerbaijani and English; an RPG-style habit tracker.">
+<meta name="claude:search" content="A premium self-improvement app in deep navy blue with frosted glass cards. The user ticks off daily Islamic worship by madhab and healthy habits, earns points, climbs ranks from E to S over a year, keeps streaks and makes up missed prayers. Russian, Azerbaijani and English; an RPG-style habit tracker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -291,6 +291,7 @@ button{cursor:pointer;-webkit-user-select:none;user-select:none}
 .sw.on{background:#34C759}.sw.on::after{left:22px}
 .tm{min-height:36px;padding:4px 8px;border:1px solid var(--bd);border-radius:10px;background:var(--inBg);color:var(--ink);font-size:15px}
 
+.msec{display:block;font-style:normal;font-size:10.5px;color:var(--mut);margin-top:2px;line-height:1.2}
 .mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 6px;margin-top:14px}
 .med{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
 .med .mc{position:relative;width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(127,150,200,.10);border:2px dashed rgba(127,150,200,.38);transition:transform .2s,filter .2s}
@@ -388,12 +389,12 @@ msNote:['Помни: очки — это лишь игра для мотивац
 msGo:['Продолжить путь','Yola davam et','Keep going'],
 zcT:['Азкары на каждый день','Hər gün üçün zikrlər','Adhkar for every day'],zcS:['Только из достоверных хадисов: арабский текст, чтение, перевод и хадис с источником. «После намаза» отмечает задание «Тасбих», истигфар ×100 — задание «Истигфар»; за полностью прочитанный раздел «Сон», «Еда», «Трудности» или «Каждый день» — +3 раз в день.','Yalnız səhih hədislərdən: ərəb mətni, oxunuşu, tərcüməsi və mənbəli hədis. «Namazdan sonra» «Təsbeh» tapşırığını, 100 istiğfar «İstiğfar» tapşırığını qeyd edir; «Yuxu», «Yemək», «Çətinlik» və ya «Hər gün» bölməsi tam oxunanda gündə bir dəfə +3.','Only from authentic hadith: Arabic text, reading, translation and the hadith with its source. “After prayer” ticks the Tasbih task, istighfar ×100 ticks Istighfar; a fully read “Sleep”, “Eating”, “Hardship” or “Every day” section gives +3 once a day.'],
 zc_sl:['После намаза','Namazdan sonra','After prayer'],zc_sp:['Сон и пробуждение','Yuxu və oyanış','Sleep and waking'],zc_hm:['Дом, мечеть, туалет','Ev, məscid, ayaqyolu','Home, mosque, toilet'],zc_ea:['Еда','Yemək','Eating'],zc_hd:['Трудности и тревога','Çətinlik və narahatlıq','Hardship and anxiety'],zc_dy:['Каждый день','Hər gün','Every day'],
-zcN:['азкаров: {n}','{n} zikr','{n} adhkar'],zHad:['Хадис:','Hədis:','Hadith:'],zTimes:['Сколько раз','Neçə dəfə','Times'],zcDone:['Все азкары раздела прочитаны — МашаАллах!','Bölmənin bütün zikrləri oxundu — MaşaAllah!','All adhkar in this section done — MashaAllah!'],zcBon:['Раздел азкаров','Zikr bölməsi','Adhkar section'],mdT:['Медали','Medallar','Medals'],mdPub:['Показывать мои медали','Medallarımı göstər','Show my medals'],mdPubS:['Выключите — другие увидят только количество медалей, но не какие именно.','Söndürsəniz, başqaları yalnız medalların sayını görəcək, hansılar olduğunu yox.','Turn it off and others will only see how many medals you have, not which ones.'],
+zcN:['азкаров: {n}','{n} zikr','{n} adhkar'],zHad:['Хадис:','Hədis:','Hadith:'],zTimes:['Сколько раз','Neçə dəfə','Times'],zcDone:['Все азкары раздела прочитаны — МашаАллах!','Bölmənin bütün zikrləri oxundu — MaşaAllah!','All adhkar in this section done — MashaAllah!'],zcBon:['Раздел азкаров','Zikr bölməsi','Adhkar section'],mdT:['Медали','Medallar','Medals'],mdPub:['Показывать мои медали','Medallarımı göstər','Show my medals'],mdPubS:['Выключите — другие увидят только количество медалей, но не какие именно. Закят, садака джария и курбан не видны другим никогда: лучшая милостыня — тайная.','Söndürsəniz, başqaları yalnız medalların sayını görəcək, hansılar olduğunu yox. Zəkat, sədəqeyi-cariyə və qurban heç vaxt başqalarına görünmür: ən yaxşı sədəqə gizli veriləndir.','Turn it off and others will only see how many medals you have, not which ones. Zakat, sadaqa jariya and qurbani are never shown to others: the best charity is given in secret.'],
 mdHint:['Нажми на медаль 3 раза — замок откроется. Открыл по ошибке — удерживай медаль 2 секунды.','Medala 3 dəfə toxun — kilid açılacaq. Səhvən açdınsa, medalı 2 saniyə basıb saxla.','Tap a medal 3 times to unlock it. Opened by mistake? Hold the medal for 2 seconds.'],
 mdMore:['ещё {n}','daha {n}','{n} more'],mdAuto:['Эта медаль откроется сама','Bu medal özü açılacaq','This medal unlocks by itself'],mdHave:['Уже открыто','Artıq açılıb','Already unlocked'],
 mdYear:['В этом году уже отмечено','Bu il artıq qeyd olunub','Already marked this year'],mdGap:['Можно отмечать раз в 30 дней','30 gündə bir dəfə qeyd etmək olar','Can be marked once every 30 days'],
 mdNew:['Новая медаль','Yeni medal','New medal'],mdBack:['Замок возвращён','Kilid geri qaytarıldı','Lock restored'],mdNoPts:['без очков','xalsız','no points'],
-mdCnt:['Медалей: {n}','Medal: {n}','Medals: {n}'],mdHid:['Человек скрыл, какие именно','Hansılar olduğunu gizlədib','They chose to hide which ones'],mdNone:['Пока нет медалей','Hələ medal yoxdur','No medals yet'],
+mdCnt:['Медалей: {n}','Medal: {n}','Medals: {n}'],shNy:['Делись как приглашением к благу, а не ради похвалы. «Кто указал на благо, получит награду, как совершивший его» (Муслим № 1893).','Xeyrə dəvət kimi paylaş, tərif üçün yox. «Kim xeyrə yol göstərsə, onu edən kimi savab alar» (Müslim № 1893).','Share it as an invitation to good, not for praise. “Whoever guides to good gets a reward like the one who does it” (Muslim 1893).'],nyT:['Обнови намерение','Niyyətini təzələ','Renew your intention'],nyH:['«Поистине, дела оцениваются только по намерениям, и каждому человеку — лишь то, что он намеревался».','«Əməllər yalnız niyyətlərə görədir və hər kəsə yalnız niyyət etdiyi şey çatar».','“Actions are judged only by intentions, and everyone gets only what they intended.”'],nySrc:['аль-Бухари № 1, Муслим № 1907','əl-Buxari № 1, Müslim № 1907','al-Bukhari 1, Muslim 1907'],nyS:['Очки и рейтинг — лишь инструмент дисциплины, а не мера награды от Аллаха. Делай ради Него, а не ради места в рейтинге.','Xallar və reytinq yalnız intizam alətidir, Allahın mükafatının ölçüsü deyil. Onun rizası üçün et, reytinqdə yer üçün yox.','Points and the ranking are only a tool for discipline, not a measure of reward from Allah. Do it for His sake, not for a place in the ranking.'],nyBtn:['Иншаллах, ради Аллаха','İnşallah, Allah rizası üçün','In sha Allah, for Allah’s sake'],mdSec:['видно только вам','yalnız sizə görünür','only you see it'],mdHid:['Человек скрыл, какие именно','Hansılar olduğunu gizlədib','They chose to hide which ones'],mdNone:['Пока нет медалей','Hələ medal yoxdur','No medals yet'],
 mdSz:['Какую суру выучил?','Hansı surəni əzbərlədin?','Which surah did you learn?'],
 frAdd:['👋 Добавить в друзья','👋 Dostlara əlavə et','👋 Add friend'],frSent:['Заявка отправлена','Sorğu göndərildi','Request sent'],frAcc:['Принять заявку в друзья','Dostluq sorğusunu qəbul et','Accept friend request'],frAcc2:['Вы теперь друзья','Artıq dostsunuz','You are friends now'],
 ndBtn:['🤝 Напомнить о заданиях','🤝 Tapşırıqları xatırlat','🤝 Nudge about today’s tasks'],ndOk:['Напоминание отправлено','Xatırlatma göndərildi','Reminder sent'],ndDone:['Сегодня уже напомнили','Bu gün artıq xatırladılıb','Already reminded today'],
@@ -415,7 +416,7 @@ honYes:['Да, всё честно','Bəli, hər şey dürüstdür','Yes, all ho
 honFix:['Исправлю отметки','Qeydləri düzəldəcəyəm','I\'ll fix my marks'],
 dailyNote:['Не выполнишь до конца дня — серия сгорит, если нет заморозки.','Gün bitənə qədər etməsən, dondurma yoxdursa seriya yanacaq.','Miss it by the end of the day and the streak burns unless you have a freeze.'],
 newPrayer:['Следующий намаз добавится в задание через {n} дн.','Növbəti namaz {n} gün sonra tapşırığa əlavə olunacaq.','The next prayer joins your quest in {n} days.'],
-pen:['Штрафное задание','Cəza tapşırığı','Penalty quest'],penNote:['Пока штраф не закрыт, бонус серии не действует.','Cəza bağlanana qədər seriya bonusu işləmir.','Until the penalty is cleared, the streak bonus is off.'],
+pen:['Каза намазы','Qəza namazları','Qada prayers'],penNote:['Пропущенный фард остаётся долгом. Совершите его, когда сможете, и нажмите «Возместил».','Buraxılmış fərz borc olaraq qalır. İmkan olanda qılın və «Qəza etdim» düyməsini basın.','A missed fard stays a debt. Make it up when you can and tap “Made up”.'],
 qadaBtn:['Возместил','Qəza etdim','Made up'],istPen:['100 истигфаров','100 istiğfar','100 × istighfar'],done:['Готово','Hazır','Done'],qadaW:['Каза','Qəza','Qada'],fastW:['пост','oruc','fast'],
 stats:['Характеристики','Xüsusiyyətlər','Stats'],iman:['Иман','İman','Iman'],body:['Тело','Bədən','Body'],mind:['Разум','Ağıl','Mind'],disc:['Дисциплина','İntizam','Discipline'],dunya:['Дунья','Dünya','Dunya'],
 nextRank:['Следующий ранг','Növbəti rütbə','Next rank'],exam:['Пройти экзамен на ранг','Rütbə imtahanından keç','Take the rank exam'],missPen:['пропуск −','buraxsan −','miss −'],
@@ -470,14 +471,14 @@ discl:['Очки — только инструмент дисциплины. Н�
 local:['Данные пока хранятся только на этом устройстве.','Məlumatlar hələlik yalnız bu cihazda saxlanılır.','For now, data is stored only on this device.'],
 reset2T:['Вы точно уверены?','Tam əminsiniz?','Are you absolutely sure?'],reset2Q:['Будут стёрты ранг, очки, серия, история и все отметки. Вернуть их будет нельзя.','Rütbə, xallar, seriya, tarixçə və bütün qeydlər silinəcək. Onları qaytarmaq olmayacaq.','Your rank, points, streak, history and all marks will be erased. They cannot be restored.'],reset2No:['Нет, оставить всё','Xeyr, hər şey qalsın','No, keep everything'],reset2Yes:['Да, стереть навсегда','Bəli, həmişəlik sil','Yes, erase forever'],
 reset:['Сбросить все данные','Bütün məlumatları sil','Reset all data'],resetQ:['Удалить весь прогресс? Это нельзя отменить.','Bütün irəliləyiş silinsin? Bu geri qaytarılmır.','Delete all progress? This cannot be undone.'],
-yTitle:['Отчёт за вчера','Dünənin hesabatı','Yesterday\'s report'],yTxt:['Отметь, что ты совершил вчера. Неотмеченное станет долгом (каза) и штрафом.','Dünən etdiklərini qeyd et. Qeyd olunmayan borc (qəza) və cəza olacaq.','Mark what you did yesterday. Anything unmarked becomes a debt (qada) and a penalty.'],confirm:['Подтвердить','Təsdiqlə','Confirm'],
+yTitle:['Отчёт за вчера','Dünənin hesabatı','Yesterday\'s report'],yTxt:['Отметь, что ты совершил вчера. Неотмеченный намаз станет долгом (каза).','Dünən etdiklərini qeyd et. Qeyd olunmayan namaz borc (qəza) olacaq.','Mark what you did yesterday. An unmarked prayer becomes a debt (qada).'],confirm:['Подтвердить','Təsdiqlə','Confirm'],
 ob0t:['Поднимись\nот E до S','E-dən S-ə\nyüksəl','Rise\nfrom E to S'],ob0s:['Каждый день Система даёт задание: намаз, Коран, тело, разум, цели. Выполняй — и расти в ранге.','Sistem hər gün tapşırıq verir: namaz, Quran, bədən, ağıl, məqsədlər. Yerinə yetir və rütbədə yüksəl.','Every day the System gives you a quest: prayer, Quran, body, mind, goals. Complete it and rise in rank.'],
 begin:['Начать','Başla','Begin'],next:['Продолжить','Davam et','Continue'],back:['Назад','Geri','Back'],
 ob1t:['Как тебя зовут?','Adın nədir?','What is your name?'],ob2t:['Совершаешь ли ты намаз?','Namaz qılırsan?','Do you pray?'],ob3t:['Твой мазхаб','Məzhəbin','Your madhab'],
 ob2s:['Система подстроит задания под тебя.','Sistem tapşırıqları sənə uyğunlaşdıracaq.','The System adapts the quests to you.'],ob3s:['От него зависят сунна-намазы, витр и дни поста. Можно поменять в профиле.','Sünnə namazlar, vitr və oruc günləri ondan asılıdır. Profildə dəyişmək olar.','It sets the sunnah prayers, witr and fasting days. You can change it in your profile.'],
 p_all:['Да, все 5 каждый день','Bəli, hər gün 5 vaxt','Yes, all 5 every day'],p_some:['Иногда, не все','Bəzən, hamısını yox','Sometimes, not all'],p_none:['Пока нет, хочу начать','Hələ yox, başlamaq istəyirəm','Not yet, I want to start'],p_off:['Нет, не совершаю','Xeyr, qılmıram','No, I don\'t pray'],p_none2:['Начинаю: 1 намаз, +1 в неделю','Başlayıram: 1 namaz, həftədə +1','Starting: 1 prayer, +1 a week'],p_offN:['Хорошо. Намазы не будут отмечаться и штрафов за них не будет. Когда будете готовы — начните с одного намаза в Профиле или на Главной.','Yaxşı. Namazlar qeyd olunmayacaq və onlara görə cərimə olmayacaq. Hazır olanda Profildə və ya Ana səhifədə bir namazla başlayın.','OK. Prayers won\'t be tracked and there are no penalties for them. When you\'re ready, start with one prayer from Profile or Home.'],
 p_someN:['Начнём с 3 намазов, каждую неделю +1.','3 namazla başlayırıq, hər həftə +1.','We start with 3 prayers, +1 each week.'],p_noneN:['Начнём с одного намаза, каждую неделю +1. Все пять — фард, Система поможет дойти до них.','Bir namazla başlayırıq, hər həftə +1. Beşi də fərzdir, Sistem çatmağa kömək edəcək.','We start with one prayer, +1 each week. All five are fard; the System helps you get there.'],
-ob4t:['Система\nактивирована','Sistem\naktivləşdi','System\nactivated'],ob4s:['Ты стал Игроком. Ранг E. Самый быстрый путь до S — один год.','Sən Oyunçu oldun. Rütbə E. S-ə ən sürətli yol — bir il.','You are now a Player. Rank E. The fastest path to S is one year.'],accept:['Принять','Qəbul et','Accept'],
+ob4t:['Система\nактивирована','Sistem\naktivləşdi','System\nactivated'],ob4s:['Бисмиллях — ты начал путь. Ранг E. До ранга S — минимум один год.','Bismillah — yola başladın. Rütbə E. S rütbəsinə ən azı bir il.','Bismillah — your path has begun. Rank E. Rank S takes at least a year.'],accept:['Принять','Qəbul et','Accept'],
 lvUp:['Уровень повышен','Səviyyə yüksəldi','Level up'],rankUp:['Повышение ранга','Rütbə yüksəldi','Rank up'],
 };
 const MZ={hanafi:['Ханафитский','Hənəfi','Hanafi'],shafii:['Шафиитский','Şafii','Shafi\'i'],maliki:['Маликитский','Maliki','Maliki'],hanbali:['Ханбалитский','Hənbəli','Hanbali'],jafari:['Шиитский','Şiə','Shia']};
@@ -529,6 +530,7 @@ function fresh(){
 let S=load()||fresh();
 if(!S.madhab){S.madhab='hanafi';S.pray='all';S.prayStart=S.created||today();S.v=2}
 if(S.habits)S.habits=S.habits.filter(x=>x!=='salawat');
+if(S.penIst)S.penIst=0;
 if(S.onboarded&&!S.habits){const L=[['water','sleep','quran'],['s_fajr'],['adh_m','steps','read'],['adh_e','workout'],['istighfar','ilm'],['duha']];S.habits=L.slice(0,S.rank+1).flat().concat(S.custom.filter(c=>c.daily).map(c=>c.id));S.hSet=today()}
 let tab='home',seg='ibadah',obStep=0,OBH=null,avMore=false;
 const li=()=>({ru:0,az:1,en:2}[S.lang]||0);
@@ -666,9 +668,9 @@ function rawPts(it,v){
   return it.p;
 }
 function satisfied(it,v){if(!it)return true;if(it.t==='count')return (+v||0)>=1;if(it.t==='tier')return (+v||0)>=it.tiers[0][0];return !!v}
-const penaltyActive=()=>S.qada.length>0||S.penIst>0;
+const penaltyActive=()=>S.qada.length>0;
 const multFor=s=>s>=66?1.5:s>=30?1.25:s>=7?1.1:1;
-const curMult=()=>penaltyActive()?1:multFor(S.streak);
+const curMult=()=>multFor(S.streak);
 function getDay(d){if(!S.days[d]){S.days[d]={done:{},mult:curMult()};if(S.gender==='f'&&S.hayd&&d>=S.hayd)S.days[d].hayd=1}return S.days[d]}
 function dayEarn(d){
   const day=S.days[d],m=day.mult||1,st={iman:0,body:0,mind:0,dunya:0};let pts=0;
@@ -741,7 +743,6 @@ function finalizeDay(d,extra,asked){
   }
   day.pen=pen;
   missed.forEach(k=>S.qada.push({d,k}));
-  if(missed.length)S.penIst+=100;
   day.ok=has&&dailyIds(S.rank,d).every(id=>{const it=byId(id);return !it||(it.men&&S.gender!=='m')||(day.hEnd&&(PRG.includes(it.g)))||satisfied(it,day.done[id])});
   if(day.ok){S.streak++;if(S.streak%7===0&&S.freezes<2)S.freezes++}
   else if(S.streak>0&&S.freezes>0){S.freezes--;day.frozen=true}
@@ -980,8 +981,7 @@ function vHome(C){
   if(penaltyActive()){
     let body='';
     S.qada.forEach((q,i)=>{body+=`<div class="row"><span class="lb"><span>${t('qadaW')}: ${q.k==='fast'?t('fastW'):nm(q.k)}</span><em>${esc(dF(pd(q.d),'num'))}</em></span><button class="chip" data-a="qada" data-i="${i}">${t('qadaBtn')}</button></div>`});
-    if(S.penIst>0)body+=`<div class="row"><span class="lb"><span>${t('istPen')}${S.penIst>100?` × ${S.penIst/100}`:''}</span></span><span class="pills"><button class="chip zchip" data-a="tsbpen">${t('zCnt')}</button><button class="chip" data-a="penist">${t('done')}</button></span></div>`;
-    h+=card(t('pen'),'',body+`<p class="sm" style="color:var(--red);margin:10px 0 0">${t('penNote')}</p>`,'pen');
+    h+=card(t('pen'),String(S.qada.length),body+`<p class="mut sm" style="margin:10px 2px 0">${t('penNote')}</p>`);
   }
   const ids=dailyIds(S.rank,d).map(byId).filter(x=>x&&visible(x));
   const dn=ids.filter(it=>satisfied(it,day.done[it.id])).length,all=dn===ids.length;
@@ -1200,7 +1200,7 @@ function undoToast(msg,snap,after,ms){
 function doUndo(){if(!UNDO)return;const f=UNDO.after;S=JSON.parse(UNDO.snap);UNDO.el.remove();UNDO=null;CAT=null;lastLv=null;save();haptic();sfx('untick');toast(t('unDone'));render();if(f)f()}
 function toast(msg){const el=document.createElement('div');el.textContent=msg;$('#toast').appendChild(el);setTimeout(()=>el.remove(),2600)}
 function sheet(html){const w=$('#sheetW');w.innerHTML=`<div class="sh" role="dialog"><div class="grab"></div>${html}</div>`;w.hidden=false}
-const closeSheet=()=>{HP=null;const w=$('#sheetW');w.hidden=true;w.innerHTML=''};
+const closeSheet=()=>{HP=null;const w=$('#sheetW');w.hidden=true;w.innerHTML='';if(typeof niyAsk==='function')setTimeout(niyAsk,900)};
 /* haptics: Telegram API, Android vibrate, iOS 18 switch-tick trick */
 let HSW=null;
 function iosTick(){try{if(!HSW){const l=document.createElement('label');l.setAttribute('aria-hidden','true');l.style.cssText='position:fixed;left:-200px;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none';const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.tabIndex=-1;l.appendChild(i);document.body.appendChild(l);HSW=l}HSW.click()}catch(e){}}
@@ -1370,7 +1370,7 @@ frWeek:['Друзья · неделя','Dostlar · həftə','Friends · week'],
 noFr:['Добавьте друга по коду — вместе легче дойти до конца.','Dostu kodla əlavə edin — birlikdə sona çatmaq asandır.','Add a friend by code. It is easier to go the distance together.'],
 streakN:['серия {n} дн.','seriya {n} gün','streak {n} d'],
 e_notfound:['Код не найден','Kod tapılmadı','Code not found'],e_self:['Это ваш код','Bu sizin kodunuzdur','That is your own code'],e_already:['Вы уже друзья','Siz artıq dostsunuz','You are already friends'],
-e_sent:['Заявка уже отправлена','Sorğu artıq göndərilib','Request already sent'],e_limit:['Слишком много заявок','Həddən çox sorğu','Too many requests'],e_pairlim:['Этому человеку можно отправить не больше 3 заявок за 30 дней','Bu şəxsə 30 gündə 3-dən çox sorğu göndərmək olmaz','You can send this person at most 3 requests in 30 days'],e_net:['Нет связи с сервером','Serverlə əlaqə yoxdur','No connection to the server'],
+e_sent:['Заявка уже отправлена','Sorğu artıq göndərilib','Request already sent'],e_limit:['Слишком много заявок','Həddən çox sorğu','Too many requests'],e_blocked:['Этому человеку нельзя отправить заявку','Bu şəxsə sorğu göndərmək olmur','You can’t send this person a request'],frNo:['Отклонить','İmtina et','Decline'],blk:['Заблокировать','Blokla','Block'],blkQ:['Заблокировать {n}?','{n} bloklansın?','Block {n}?'],blkS:['Этот человек больше не сможет отправлять вам заявки в друзья. Он об этом не узнает. Разблокировать можно в Профиле → Рейтинг.','Bu şəxs sizə bir daha dostluq sorğusu göndərə bilməyəcək. O bunu bilməyəcək. Bloku Profil → Reytinq bölməsində açmaq olar.','This person will no longer be able to send you friend requests. They won’t be told. You can unblock them in Profile → Ranking.'],blkOk:['Заблокирован(а)','Bloklandı','Blocked'],unblk:['Разблокировать','Bloku aç','Unblock'],unblkOk:['Разблокирован(а)','Blok açıldı','Unblocked'],blkList:['Заблокированные','Bloklananlar','Blocked'],blkNone:['Вы никого не блокировали','Heç kimi bloklamamısınız','You haven’t blocked anyone'],e_pairlim:['Этому человеку можно отправить не больше 3 заявок за 30 дней','Bu şəxsə 30 gündə 3-dən çox sorğu göndərmək olmaz','You can send this person at most 3 requests in 30 days'],e_net:['Нет связи с сервером','Serverlə əlaqə yoxdur','No connection to the server'],
 reqSent:['Заявка отправлена','Sorğu göndərildi','Request sent'],nowFr:['Теперь вы друзья','İndi dostsunuz','You are friends now'],delFr:['Удалить из друзей','Dostlardan sil','Remove friend'],
 weekP:['Неделя','Həftə','Week'],fWk:['Очки за эту неделю','Bu həftənin xalları','Points this week'],fAll:['Очки за всё время','Bütün vaxtın xalları','All-time points'],
 ntf:['Уведомления','Bildirişlər','Notifications'],ntfOn:['Включить уведомления','Bildirişləri aç','Turn on notifications'],nAskT:['Не пропускайте свой день','Gününüzü buraxmayın','Don’t miss your day'],nAskS:['Напомним в 21:00, если задания не закрыты, и сообщим о заявках друзей. Выключить можно в профиле.','Tapşırıqlar bağlanmayıbsa 21:00-da xatırladacağıq və dost sorğuları barədə xəbər verəcəyik. Profildə söndürmək olar.','We will remind you at 21:00 if tasks are open and tell you about friend requests. You can turn it off in Profile.'],ntfFr:['Заявки в друзья','Dostluq sorğuları','Friend requests'],
@@ -1502,7 +1502,7 @@ function vFriends(F){
   <div class="pills"><button class="chip" data-a="fcopy">${t('copy')}</button>${navigator.share?`<button class="chip" data-a="fshare">${t('share')}</button>`:''}</div>
   <form id="ff" class="ffind"><input id="fcode" placeholder="${t('codePh')}" aria-label="${t('findF')}" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" value="${esc(frCode)}"><button class="btn" type="submit">${t('findF')}</button></form></section>`;
   const fr=(x,extra)=>`<div class="lr"><span class="av">${avFor(x)}</span><span class="nm">${esc(x.n||'—')} <i class="rk">${rl(x.r,x.t)}</i><small>${extra}</small></span>`;
-  if(F.reqs.length)h+=card(`${t('reqs')} · ${F.reqs.length}`,'',F.reqs.map(x=>fr(x,t('wants'))+`<button class="chip ok" data-a="facc" data-v="${esc(x.p)}">${t('accept')}</button><button class="chip" data-a="fno" data-v="${esc(x.p)}" aria-label="${t('cancel')}">✕</button></div>`).join(''));
+  if(F.reqs.length)h+=card(`${t('reqs')} · ${F.reqs.length}`,'',F.reqs.map(x=>fr(x,t('wants'))+`<button class="chip ok" data-a="facc" data-v="${esc(x.p)}">${t('accept')}</button><button class="chip" data-a="fno" data-v="${esc(x.p)}" aria-label="${t('frNo')}">✕</button><button class="chip" data-a="fblk" data-v="${esc(x.p)}" data-n="${esc(x.n||'')}" aria-label="${t('blk')}">🚫</button></div>`).join(''));
   if(F.sent.length)h+=card(t('sentT'),'',F.sent.map(x=>fr(x,t('waiting'))+`<button class="chip" data-a="fcancel" data-v="${esc(x.p)}" aria-label="${t('cancel')}">✕</button></div>`).join(''));
   const L=F.list;
   h+=card(t('frWeek'),'',(L.length<2?`<p class="mut sm" style="margin:0 0 4px">${t('noFr')}</p>`:'')+`<div class="lb" style="margin:0">${L.map((x,i)=>`<button class="lr ${x.me?'mine':''}" ${x.me?'':`data-a="fsheet" data-v="${esc(x.p)}"`}><b class="k">${i+1}</b><span class="av">${x.me?avatar():avFor(x)}</span><span class="nm">${x.me?t('you'):esc(x.n||'—')} <i class="rk">${rl(x.r,x.t)}</i>${mcChip(x.mc)}<small>${t('streakN',x.st)}</small></span><b class="pt">${fmt(x.s)}</b></button>`).join('')}</div>`);
@@ -1528,12 +1528,13 @@ function fSheet(p){
 function profHtml(x){
   const R=RANKS[x.r]||RANKS[0],all=x.all||0,xp=x.xp||all,lv=lvlOf(xp),a=lvNeed(lv),b=lvNeed(lv+1),pr=Math.max(0,Math.min(1,(xp-a)/(b-a))),C=2*Math.PI*46;
   const ring=`<span class="frk" style="width:92px;height:92px"><svg width="92" height="92" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="rgba(127,150,200,.25)" stroke-width="5"/><circle cx="50" cy="50" r="46" fill="none" stroke="${R.c}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pr)}"/></svg><span class="av" style="width:70px;height:70px;font-size:28px">${avFor(x)}</span><span class="rb" style="background:${R.c}">${R.l}</span><span class="lb2">${lv}</span></span>`;
-  const ML=(x.ml||'').split(',').filter(Boolean).map(q=>q.split(':')).filter(q=>MED.some(m=>m.id===q[0]));
+  const ML=(x.ml||'').split(',').filter(Boolean).map(q=>q.split(':')).filter(q=>MED.some(m=>m.id===q[0]&&!m.sec));
   let md='';
   if(!x.mc)md=`<p class="mut sm" style="margin:12px 2px 0">${t('mdNone')}</p>`;
   else if(!ML.length)md=`<div class="row" style="margin-top:12px">${miniMed('hajj')}<span class="lb"><span>${t('mdCnt').replace('{n}',x.mc)}</span><em>${t('mdHid')}</em></span></div>`;
   else md=`<div class="row" style="display:block;margin-top:12px"><div style="display:flex;justify-content:space-between"><b>${t('mdT')}</b><span class="mut sm">${x.mc}</span></div><div style="display:flex;gap:8px;margin-top:10px">${ML.slice(0,5).map(q=>miniMed(q[0],+q[1])).join('')}${ML.length>5?`<span style="width:44px;height:44px;border-radius:50%;background:var(--card2);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:13px">+${ML.length-5}</span>`:''}</div></div>`;
   const acts=x.fr===1?`<button class="btn" data-a="nudge" data-v="${esc(x.p)}" ${x.nd?'disabled':''}>${t(x.nd?'ndDone':'ndBtn')}</button>`
+    :x.bl?`<button class="btn ghost" data-a="funblk" data-v="${esc(x.p)}">${t('unblk')}</button>`
     :x.fr===0?`<button class="btn" data-a="fradd" data-v="${esc(x.p)}">${t('frAdd')}</button>`
     :x.fr===2?`<button class="btn" disabled>${t('frSent')}</button>`
     :x.fr===3?`<button class="btn" data-a="facc" data-v="${esc(x.p)}">${t('frAcc')}</button>`:'';
@@ -1541,7 +1542,7 @@ function profHtml(x){
   ${md}
   <div class="grid2" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px"><div class="row" style="display:block;margin:0"><div class="mut sm">${t('fWk')}</div><b style="font-size:22px">${fmt(x.s)}</b></div><div class="row" style="display:block;margin:0"><div class="mut sm">${t('fAll')}</div><b style="font-size:22px">${fmt(all)}</b></div></div>
   ${acts}
-  ${x.ph?`<button class="btn ghost" data-a="phrep" data-v="${esc(x.p)}">🚩 ${t('phRep')}</button>`:''}${x.fr===1?`<button class="btn red" data-a="fdel" data-v="${esc(x.p)}">${t('delFr')}</button>`:''}<button class="btn ghost" data-a="close">${t('cancel')}</button>`;
+  ${x.ph?`<button class="btn ghost" data-a="phrep" data-v="${esc(x.p)}">🚩 ${t('phRep')}</button>`:''}${x.fr===1?`<button class="btn red" data-a="fdel" data-v="${esc(x.p)}">${t('delFr')}</button>`:''}${[0,2,3].includes(x.fr)&&!x.bl?`<button class="btn ghost" data-a="fblk" data-v="${esc(x.p)}" data-n="${esc(x.n||'')}">🚫 ${t('blk')}</button>`:''}<button class="btn ghost" data-a="close">${t('cancel')}</button>`;
 }
 async function pubSheet(p){
   const tok=Symbol();pubSheet.tok=tok;
@@ -1601,7 +1602,7 @@ function vNtf(){
       <button class="chip" style="margin:6px 0 10px" data-a="ntest">${t('ntfTest')}</button>`;
     }
   }
-  return card(t('ntf'),'',b)+card(t('tabT'),'',`<div class="set" style="border-top:0"><span style="flex:1">${t('pubT')}</span>${swB(S.pub!==0,'pub')}</div><p class="mut sm" style="margin:4px 0 0">${t('pubN')}</p>`);
+  return card(t('ntf'),'',b)+card(t('tabT'),'',`<div class="set" style="border-top:0"><span style="flex:1">${t('pubT')}</span>${swB(S.pub!==0,'pub')}</div><p class="mut sm" style="margin:4px 0 0">${t('pubN')}</p><button class="chip" style="margin-top:10px" data-a="fblist">🚫 ${t('blkList')}</button>`);
 }
 async function openStats(){
   sheet(`<h2 class="h2" style="font-size:22px;text-align:center">${t('stT')}</h2><div id="stb"><p class="mut" style="text-align:center">${t('rkLoad')}</p></div><button class="btn ghost" data-a="close">${t('cancel')}</button>`);
@@ -1628,9 +1629,13 @@ function netClick(a,v,b){
   if(a==='fno'){fAct(v,'no');return true}
   if(a==='fcancel'){fAct(v,'cancel');return true}
   if(a==='fdel'){fAct(v,'del');return true}
+  if(a==='fblk'){const n=b&&b.dataset.n||'';sheet(`<div style="text-align:center;font-size:40px;margin-top:4px">🚫</div><h2 class="h2" style="font-size:21px;text-align:center">${t('blkQ').replace('{n}',esc(n||'—'))}</h2><p class="mut" style="text-align:center">${t('blkS')}</p><button class="btn" style="background:var(--red)" data-a="fblkok" data-v="${esc(v)}">${t('blk')}</button><button class="btn ghost" data-a="close">${t('cancel')}</button>`);return true}
+  if(a==='fblkok'){api('/fans',{p:v,act:'block'}).then(j=>{NET.req=j.req||0;toast(t('blkOk'));haptic('medium')}).catch(e=>toast(errMsg(e))).finally(()=>{closeSheet();netLoad('fr',true)});return true}
+  if(a==='funblk'){b.disabled=true;api('/fans',{p:v,act:'unblock'}).then(()=>{toast(t('unblkOk'));haptic();const r=b.closest('.lr');if(r)r.remove();else closeSheet()}).catch(e=>{b.disabled=false;toast(errMsg(e))});return true}
+  if(a==='fblist'){sheet(`<h2 class="h2" style="font-size:22px">${t('blkList')}</h2><div id="blkl"><p class="mut">${t('rkLoad')}</p></div><button class="btn ghost" data-a="close">${t('cancel')}</button>`);api('/blocks').then(j=>{const e=$('#blkl');if(!e)return;e.innerHTML=j.list.length?`<div class="lb" style="margin:0">${j.list.map(x=>`<div class="lr"><span class="av">${avFor(x)}</span><span class="nm">${esc(x.n||'—')} <i class="rk">${rl(x.r,x.t)}</i></span><button class="chip" data-a="funblk" data-v="${esc(x.p)}">${t('unblk')}</button></div>`).join('')}</div>`:`<p class="mut">${t('blkNone')}</p>`}).catch(()=>{const e=$('#blkl');if(e)e.innerHTML=`<p class="mut">${t('rkErr')}</p>`});return true}
   if(a==='fsheet'){fSheet(v);return true}
   if(a==='tpub'){pubSheet(v);return true}
-  if(a==='fradd'){b.disabled=true;api('/freq',{p:v}).then(j=>{haptic('medium');toast(t(j&&j.accepted?'frAcc2':'frSent'));b.textContent=t(j&&j.accepted?'frAcc2':'frSent');netLoad('fr',true)}).catch(e=>{if(e.code==='sent'||e.code==='already'){b.textContent=t(e.code==='sent'?'frSent':'frAcc2');return}if(e.code==='pairlim'){toast(t('e_pairlim'));return}b.disabled=false;toast(t('rkErr'))});return true}
+  if(a==='fradd'){b.disabled=true;api('/freq',{p:v}).then(j=>{haptic('medium');toast(t(j&&j.accepted?'frAcc2':'frSent'));b.textContent=t(j&&j.accepted?'frAcc2':'frSent');netLoad('fr',true)}).catch(e=>{if(e.code==='sent'||e.code==='already'){b.textContent=t(e.code==='sent'?'frSent':'frAcc2');return}if(e.code==='pairlim'){toast(t('e_pairlim'));return}if(e.code==='blocked'){toast(t('e_blocked'));return}b.disabled=false;toast(t('rkErr'))});return true}
   if(a==='nudge'){b.disabled=true;api('/nudge',{p:v}).then(j=>{toast(t(j&&j.dup?'ndDone':'ndOk'));haptic('medium');const x=NET.fr&&NET.fr.list.find(y=>y.p===v);if(x)x.nd=1;b.textContent=t('ndDone')}).catch(()=>{b.disabled=false;toast(t('rkErr'))});return true}
   if(a==='ntfask'){pushOn();return true}
   if(a==='ntfskip'){S.nSkip=1;save();render();return true}
@@ -1663,7 +1668,7 @@ shInvM:['Стань дисциплинированным вместе со мн�
 shInvS:['Намаз, Коран, тело и рост — каждый день','Namaz, Quran, bədən və inkişaf — hər gün','Prayer, Quran, body and growth, every day'],
 shSt:['дней подряд','gün ardıcıl','day streak'],shLv:['уровень','səviyyə','level'],shPts:['очков','xal','points'],
 shJoin:['Присоединяйся по моему коду {c}','Kodumla qoşul: {c}','Join with my code {c}'],
-shTx:['Я прокачиваю дисциплину в DARAJA: намаз, Коран, тело и рост каждый день. Присоединяйся по моей ссылке — будем соревноваться!','DARAJA-da nizamımı inkişaf etdirirəm: namaz, Quran, bədən və inkişaf hər gün. Linkimlə qoşul — yarışaq!','I am building discipline in DARAJA: prayer, Quran, body and growth every day. Join with my link and let’s compete!'],
+shTx:['Я прокачиваю дисциплину в DARAJA: намаз, Коран, тело и рост каждый день. Присоединяйся по моей ссылке — будем вместе стремиться к благому!','DARAJA-da nizamımı inkişaf etdirirəm: namaz, Quran, bədən və inkişaf hər gün. Linkimlə qoşul — birlikdə xeyirə can ataq!','I am building discipline in DARAJA: prayer, Quran, body and growth every day. Join with my link and let’s strive for good together!'],
 stepUp:['Новая ступень','Yeni pillə','New step'],nextStep:['Следующая ступень','Növbəti pillə','Next step'],step:['Ступень','Pillə','Step'],nowAt:['Сейчас','İndi','Now'],autoStep:['Ступень откроется сама, когда все требования выполнены.','Bütün tələblər yerinə yetiriləndə pillə özü açılacaq.','The step unlocks by itself once every requirement is met.'],copyLink:['Скопировать ссылку','Linki kopyala','Copy link'],sndT:['Звуки','Səslər','Sounds'],vibT:['Вибрация','Vibrasiya','Vibration'],zTap:['Нажимайте на экран — каждое нажатие засчитывается','Ekrana toxunun — hər toxunuş sayılır','Tap the screen — every tap counts'],zPrev:['Назад','Geri','Back'],zNext:['Дальше','İrəli','Next'],zMan:['Я прочитал(а) все азкары','Bütün zikrləri oxudum','I read all the adhkar'],zDoneT:['Азкары прочитаны ✓','Zikrlər oxundu ✓','Adhkar completed ✓'],zPenS:['Сделайте 100 — и отработка закроется','100 edin — cərimə bağlanacaq','Do 100 and the penalty is cleared'],zHomeS:['{n} азкаров · нажмите, чтобы читать','{n} zikr · oxumaq üçün toxunun','{n} adhkar · tap to read'],zCnt:['Счётчик','Sayğac','Counter'],zOpen:['Читать','Oxu','Read'],offT:['Попробуете один намаз?','Bir namazı sınayaq?','Try one prayer?'],offS:['Начните с одного намаза в день, а каждую неделю добавляйте ещё один. Мы поможем не сбиться.','Gündə bir namazla başlayın, hər həftə bir namaz əlavə edin. Sistem kömək edəcək.','Start with one prayer a day and add another each week. We\'ll help you keep going.'],offBtn:['Начать с одного намаза','Bir namazla başla','Start with one prayer'],offStarted:['Отлично! Начинаем с одного намаза','Əla! Bir namazla başlayırıq','Great! Starting with one prayer'],stT:['Статистика приложения','Tətbiq statistikası','App statistics'],stAll:['Участники','İştirakçılar','Members'],stTot:['всего','cəmi','total'],stNew1:['новых за 24 ч','24 saatda yeni','new in 24h'],stNew7:['новых за 7 дн.','7 gündə yeni','new in 7 days'],stActH:['Активные (отметили хотя бы одно дело)','Aktiv (ən azı bir iş qeyd edən)','Active (marked at least one task)'],stA1:['сегодня','bu gün','today'],stA3:['за 3 дня','3 gündə','3 days'],stA7:['за 7 дней','7 gündə','7 days'],stA30:['за 30 дней','30 gündə','30 days'],stAvg7:['в среднем в день (7 дн.)','gündə orta (7 gün)','avg per day (7d)'],stAvg30:['в среднем в день (30 дн.)','gündə orta (30 gün)','avg per day (30d)'],stOpen:['открыли за сутки','gün ərzində açıb','opened today'],stDau:['Активных по дням','Günlər üzrə aktivlər','Active per day'],stMore:['Ещё','Daha','More'],stPush:['с уведомлениями','bildirişli','with push'],stFr:['пар друзей','dost cütü','friend pairs'],stInv:['приглашений засчитано','dəvət sayılıb','invites counted'],stApp:['На экране «Домой»','Ana ekranda','Home Screen'],stWeb:['Браузер','Brauzer','Browser'],stOld:['ещё не обновились','hələ yenilənməyib','not updated yet'],stNote:['Видно только вам. Дни считаются по времени Баку.','Yalnız sizə görünür. Günlər Bakı vaxtı ilə sayılır.','Only you can see this. Days use Baku time.'],shPost:['Пост','Post','Post'],shStory:['Сторис','Stories','Story'],shStL:['Ссылка — в стикере','Link stikerdədir','Link in the sticker'],shStT:['Ссылка скопирована — добавьте стикер «Ссылка» в сторис','Link kopyalandı — hekayəyə «Link» stikeri əlavə edin','Link copied — add a “Link” sticker to your story'],shMore:['Поделиться прогрессом','İrəliləyişi paylaş','Share progress'],
 invT:['Пригласите друзей','Dostları dəvət edin','Invite friends'],
 invS:['+{p} очков за каждого друга, когда он продержится 3 дня. Друг получит +{w}. Вы сразу станете друзьями.','Hər dost 3 gün davam etdikdə +{p} xal. Dost +{w} alacaq. Dərhal dost olacaqsınız.','+{p} points for each friend once they keep going for 3 days. Your friend gets +{w}. You become friends right away.'],
@@ -1794,7 +1799,7 @@ async function makeCard(I,story){
 let SHF=null,SHK=null;
 async function openShare(kind,id){
   const I=shareInfo(kind,id),st=S.shFmt==='story';SHF=null;SHK=[kind,id];
-  sheet(`<h2 class="h2" style="font-size:22px;text-align:center">${I.head}</h2>${kind==='title'?`<p class="mut" style="text-align:center;margin:4px 0 0">${t(id)}</p>`:''}<div class="shfmt"><button class="pill ${st?'':'on'}" data-a="shfmt" data-v="post">${t('shPost')}</button><button class="pill ${st?'on':''}" data-a="shfmt" data-v="story">${t('shStory')}</button></div><div class="shprev ${st?'st':''}" id="shp"><span class="mut sm">${t('rkLoad')}</span></div><button class="btn" data-a="shgo">${t('share')}</button><button class="btn ghost" data-a="shcopy">${t('copyLink')}</button><button class="btn ghost" data-a="close">${t('cancel')}</button>`);
+  sheet(`<h2 class="h2" style="font-size:22px;text-align:center">${I.head}</h2>${kind==='title'?`<p class="mut" style="text-align:center;margin:4px 0 0">${t(id)}</p>`:''}<div class="shfmt"><button class="pill ${st?'':'on'}" data-a="shfmt" data-v="post">${t('shPost')}</button><button class="pill ${st?'on':''}" data-a="shfmt" data-v="story">${t('shStory')}</button></div><div class="shprev ${st?'st':''}" id="shp"><span class="mut sm">${t('rkLoad')}</span></div><p class="mut sm" style="text-align:center;margin:10px 6px 0">🤍 ${t('shNy')}</p><button class="btn" data-a="shgo">${t('share')}</button><button class="btn ghost" data-a="shcopy">${t('copyLink')}</button><button class="btn ghost" data-a="close">${t('cancel')}</button>`);
   try{await ensureAcc().catch(()=>{});const bl=await makeCard(I,st);SHF=new File([bl],'daraja.png',{type:'image/png'});const p=$('#shp');if(p)p.innerHTML=`<img src="${URL.createObjectURL(bl)}" alt="${esc(I.main)}">`}catch(e){}
 }
 function shareGo(){
@@ -2043,10 +2048,10 @@ const MIC={
  check:'<circle cx="60" cy="55" r="46" fill="currentColor"/><path d="M36 56l16 16l31-33" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>',
  med:'<circle cx="60" cy="56" r="38" fill="none" stroke="currentColor" stroke-width="10"/><path d="M60 32l7 15l16 2l-12 11l3 16l-14-8l-14 8l3-16l-12-11l16-2z" fill="currentColor"/>'};
 const MED=[
- {id:'m_eidf',ic:'moon',men:1,rep:'year',yr:'fitr'},{id:'m_eida',ic:'lamp',men:1,rep:'year',yr:'adha'},{id:'m_qurb',ic:'ram',rep:'year',yr:'adha'},{id:'m_zakat',ic:'coin',rep:'year',yr:'h'},
+ {id:'m_eidf',ic:'moon',men:1,rep:'year',yr:'fitr'},{id:'m_eida',ic:'lamp',men:1,rep:'year',yr:'adha'},{id:'m_qurb',ic:'ram',rep:'year',yr:'adha',sec:1},{id:'m_zakat',ic:'coin',rep:'year',yr:'h',sec:1},
  {id:'m_jum1',ic:'mosque',men:1,auto:1},{id:'hajj',ic:'kaaba'},{id:'umrah',ic:'umrah',rep:'many'},{id:'khatm',ic:'quran',rep:'many'},
  {id:'m_surah',ic:'book',rep:'many',multi:['surah_s','surah_m','surah_l']},{id:'m_juz',ic:'b30'},{id:'m_hafiz',ic:'hafiz'},{id:'m_salah',ic:'mat'},
- {id:'m_ram',ic:'ramz',auto:1,rep:'year'},{id:'m_shaw',ic:'six',auto:1,rep:'year'},{id:'m_tree',ic:'tree',rep:'gap'},{id:'m_sadj',ic:'drop',rep:'gap'},{id:'m_teach',ic:'teach',rep:'gap'},
+ {id:'m_ram',ic:'ramz',auto:1,rep:'year'},{id:'m_shaw',ic:'six',auto:1,rep:'year'},{id:'m_tree',ic:'tree',rep:'gap'},{id:'m_sadj',ic:'drop',rep:'gap',sec:1},{id:'m_teach',ic:'teach',rep:'gap'},
  {id:'m_s30',ic:'flame',auto:1,tr:'mtb',n:30},{id:'m_s66',ic:'flame',auto:1,tr:'mts',n:66},{id:'m_s100',ic:'flame',auto:1,tr:'mtg',n:100},{id:'m_s365',ic:'flame',auto:1,tr:'mtd',n:365},{id:'m_qada',ic:'check',auto:1}];
 const medIds=m=>m.multi||[m.id];
 const medEnt=m=>{const L=medIds(m);return (S.ach||[]).filter(a=>L.includes(a.id))};
@@ -2067,7 +2072,7 @@ function medBlock(m){
   if(m.rep==='gap'&&E.some(e=>diffD(e.d,today())<30))return t('mdGap');
   return '';
 }
-function medML(){return medVis().map(m=>[m.id,medEnt(m).length]).filter(x=>x[1]>0).map(x=>x[0]+':'+x[1]).join(',').slice(0,400)}
+function medML(){return medVis().filter(m=>!m.sec).map(m=>[m.id,medEnt(m).length]).filter(x=>x[1]>0).map(x=>x[0]+':'+x[1]).join(',').slice(0,400)}
 function medSub(m,E){
   if(!E.length)return medPts(m);
   if(m.rep==='year'){const ys=E.map(e=>(e.d||'').slice(0,4)).filter(Boolean);return ys.length>2?'× '+ys.length:ys.join(', ')}
@@ -2077,7 +2082,7 @@ function medSub(m,E){
 const LOCK=`<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/><path class="crk" d="M12 13l-1.5 3l2 1.5l-1 2.5" fill="none" stroke="#8CC0FF" stroke-width="1.6"/></svg>`;
 function medGrid(){
   const items=medVis().map(m=>{const E=medEnt(m),on=E.length>0;
-    return `<button class="med${on?' on':''}${m.tr?' '+m.tr:''}" data-a="med" data-v="${m.id}" aria-label="${L3(NM[m.id])}${on?'':' 🔒'}"><span class="mc">${medSvg(m.ic)}${on?(E.length>1?`<span class="cnt">×${E.length}</span>`:''):`<span class="lk">${LOCK}</span>`}</span><b>${L3(NM[m.id])}</b><small>${medSub(m,E)}</small></button>`}).join('');
+    return `<button class="med${on?' on':''}${m.tr?' '+m.tr:''}" data-a="med" data-v="${m.id}" aria-label="${L3(NM[m.id])}${on?'':' 🔒'}"><span class="mc">${medSvg(m.ic)}${on?(E.length>1?`<span class="cnt">×${E.length}</span>`:''):`<span class="lk">${LOCK}</span>`}</span><b>${L3(NM[m.id])}</b><small>${medSub(m,E)}</small>${m.sec?`<i class="msec">🔒 ${t('mdSec')}</i>`:''}</button>`}).join('');
   const n=(S.ach||[]).length;
   return card(t('mdT'),t('mdCnt',n).replace('{n}',n),`<div class="set" style="padding:8px 0 2px"><span>${t('mdPub')}</span>${swB(S.mdPub!==0,'mdpub')}</div><p class="mut sm" style="margin:2px 0 8px">${t('mdPubS')}</p><p class="mut sm" style="margin:0">${t('mdHint')}</p><div class="mgrid">${items}</div><p class="mut sm" style="margin:14px 2px 0">${t('achNote')}</p>`);
 }
@@ -2198,7 +2203,7 @@ const FAQ=[
 [['Что такое серия и заморозка?','Seriya və dondurma nədir?','What are the streak and freezes?'],
  ['Серия — сколько дней подряд вы выполнили всё задание дня. Каждые 7 дней серии дают 1 заморозку (максимум 2): она спасает серию, если один день не получился. С серией от 7 дней очки ×1,1, от 30 — ×1,25, от 66 — ×1,5.','Seriya — günün tapşırığını ardıcıl neçə gün tam yerinə yetirdiyindir. Seriyanın hər 7 günü 1 dondurma verir (ən çox 2): bir gün alınmasa, seriyanı qoruyur. 7 gündən seriyada xallar ×1,1, 30 gündən ×1,25, 66 gündən ×1,5.','The streak is how many days in a row you completed the whole daily quest. Every 7 streak days give 1 freeze (max 2), which saves the streak if one day goes wrong. From 7 days points are ×1.1, from 30 ×1.25, from 66 ×1.5.']],
 [['Что будет, если пропустить намаз?','Namazı buraxsam nə olur?','What if I miss a prayer?'],
- ['−15 очков, намаз попадает в список «Каза», и появляется задание «100 истигфаров» (есть счётчик). Совершили каза-намаз — нажмите «Возместил». Пока штраф не закрыт, бонус серии не действует.','−15 xal, namaz «Qəza» siyahısına düşür və «100 istiğfar» tapşırığı yaranır (sayğac var). Qəzasını qıldıqda «Qəza etdim» düyməsini bas. Cəza bağlanana qədər seriya bonusu işləmir.','−15 points, the prayer goes to the Qada list and a “100 × istighfar” task appears (with a counter). When you make it up, tap “Made up”. Until the penalty is cleared, the streak bonus is off.']],
+ ['−15 очков, и намаз попадает в список «Каза намазы» на главной. Совершили каза-намаз — нажмите «Возместил» и получите очки.','−15 xal və namaz əsas ekrandakı «Qəza namazları» siyahısına düşür. Qəzasını qıldıqda «Qəza etdim» düyməsini bas və xal al.','−15 points, and the prayer goes to the Qada prayers list on the home screen. When you make it up, tap “Made up” to earn points.']],
 [['Забыл(а) отметить вчера — что делать?','Dünən qeyd etməyi unutdum — nə edim?','I forgot to mark yesterday — what now?'],
  ['Ничего страшного. При следующем открытии приложение спросит, какие намазы вы совершили. Ответьте честно — это пара секунд. Если пропущено несколько дней, будет один короткий вопрос.','Narahat olma. Növbəti dəfə açanda tətbiq hansı namazları qıldığını soruşacaq. Düzgün cavab ver — bir neçə saniyədir. Bir neçə gün buraxılıbsa, bir qısa sual olacaq.','No problem. Next time you open the app it asks which prayers you performed. Answer honestly — it takes seconds. If several days were missed, there is one short question.']],
 [['Как поднять ранг?','Rütbəni necə qaldırmaq olar?','How do I rank up?'],
@@ -2510,6 +2515,8 @@ gBoot();
 {const f=new URLSearchParams(location.search).get('fb');if(f&&S.onboarded){try{history.replaceState(null,'',location.pathname)}catch(e){}tab='profile';render();if(f==='adm'&&S.adm)openFbAdm();else openFb(true)}}
 pushRefresh();
 if(pendingY)showYesterday();
+function niyAsk(){if(!S.onboarded||pendingY||pd(today()).getDay()!==5||S.nyD===today()||S.created===today()||!$('#sheetW').hidden)return;S.nyD=today();save();sheet(`<div style="text-align:center;font-size:44px;margin-top:4px">🤍</div><h2 class="h2" style="font-size:22px;text-align:center">${t('nyT')}</h2><p style="text-align:center;font-style:italic;margin:10px 4px 4px">${t('nyH')}</p><p class="mut sm" style="text-align:center;margin:0 0 12px">📖 ${t('nySrc')}</p><p class="mut" style="text-align:center;margin:0 0 16px">${t('nyS')}</p><button class="btn" data-a="close">${t('nyBtn')}</button>`)}
+setTimeout(niyAsk,1500);setInterval(niyAsk,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(niyAsk,1500)});
 if(!tg&&'serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!rl&&navigator.serviceWorker.controller){rl=true;location.reload()}})}catch(e){}}
 }
 </script>

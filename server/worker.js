@@ -309,6 +309,7 @@ async function freq(req, env, u) {
     : c.length === 4 ? await env.DB.prepare('SELECT * FROM users WHERE code=?').bind('DRJ-' + c).first() : null;
   if (!t) return E('notfound', 404);
   if (t.id === u.id) return E('self');
+  if (await env.DB.prepare('SELECT 1 FROM blocks WHERE a=? AND b=?').bind(t.id, u.id).first()) return E('blocked', 403);
   const ex = await env.DB.prepare('SELECT * FROM friends WHERE (a=? AND b=?) OR (a=? AND b=?)').bind(u.id, t.id, t.id, u.id).first();
   if (ex && ex.st === 1) return E('already');
   if (ex && ex.a === u.id) return E('sent');
@@ -340,7 +341,8 @@ async function pubProfile(url, env, u) {
   if (!x.pub && fr !== 1 && fr !== 9) return E('nf', 404);
   const ld = dk(now(), x.tz), st = x.tday === ld || x.tday === addD(ld, -1) ? x.streak : 0;
   const nd = fr === 1 && (x.l_nd || '').startsWith(u.pid + '|' + dk(now(), u.tz)) ? 1 : 0;
-  return J({ ...pub(x), ml: x.ml || '', all: x.total, st, s: await weekScore(env, x.id), fr, nd });
+  const bl = fr !== 9 && await env.DB.prepare('SELECT 1 FROM blocks WHERE a=? AND b=?').bind(u.id, x.id).first() ? 1 : 0;
+  return J({ ...pub(x), ml: x.ml || '', all: x.total, st, s: await weekScore(env, x.id), fr, nd, bl });
 }
 
 async function fans(req, env, u) {
@@ -353,6 +355,13 @@ async function fans(req, env, u) {
   } else if (b.act === 'no') await env.DB.prepare('DELETE FROM friends WHERE a=? AND b=? AND st=0').bind(o.id, u.id).run();
   else if (b.act === 'cancel') await env.DB.prepare('DELETE FROM friends WHERE a=? AND b=? AND st=0').bind(u.id, o.id).run();
   else if (b.act === 'del') await env.DB.prepare('DELETE FROM friends WHERE st=1 AND ((a=? AND b=?) OR (a=? AND b=?))').bind(u.id, o.id, o.id, u.id).run();
+  else if (b.act === 'block') { // they can never send me a request again; they are not told
+    if (o.id === u.id) return E('self');
+    await env.DB.batch([
+      env.DB.prepare('DELETE FROM friends WHERE (a=? AND b=?) OR (a=? AND b=?)').bind(u.id, o.id, o.id, u.id),
+      env.DB.prepare('INSERT OR IGNORE INTO blocks(a,b,ts) VALUES(?,?,?)').bind(u.id, o.id, now()),
+    ]);
+  } else if (b.act === 'unblock') await env.DB.prepare('DELETE FROM blocks WHERE a=? AND b=?').bind(u.id, o.id).run();
   else return E('bad');
   return J({ ok: 1, req: await pendingIn(env, u.id) });
 }
@@ -476,6 +485,8 @@ async function absorb(env, oldId, newId) {
     P('INSERT OR IGNORE INTO friends(a,b,st,ts) SELECT CASE WHEN a=?1 THEN ?2 ELSE a END, CASE WHEN b=?1 THEN ?2 ELSE b END, st, ts FROM friends WHERE (a=?1 OR b=?1) AND a<>?2 AND b<>?2', oldId, newId),
     P('DELETE FROM friends WHERE a=? OR b=?', oldId, oldId),
     P('DELETE FROM freqlog WHERE a=? OR b=?', oldId, oldId),
+    P('INSERT OR IGNORE INTO blocks(a,b,ts) SELECT ?,b,ts FROM blocks WHERE a=? AND b<>?', newId, oldId, newId),
+    P('DELETE FROM blocks WHERE a=? OR b=?', oldId, oldId),
     P('UPDATE OR IGNORE refs SET b=? WHERE b=? AND a<>?', newId, oldId, newId),
     P('UPDATE refs SET a=? WHERE a=? AND b<>?', newId, oldId, newId),
     P('DELETE FROM refs WHERE a=? OR b=? OR (a=? AND b=?)', oldId, oldId, newId, newId),
@@ -684,6 +695,7 @@ export default {
       if (p === '/pub') return pubProfile(url, env, u);
       if (p === '/freq' && req.method === 'POST') return freq(req, env, u);
       if (p === '/fans' && req.method === 'POST') return fans(req, env, u);
+      if (p === '/blocks') return J({ list: (await env.DB.prepare('SELECT u.pid,u.name,u.rank,u.tier,u.gender,u.ava,u.phv,u.phok,u.mc FROM blocks k JOIN users u ON u.id=k.b WHERE k.a=? ORDER BY k.ts DESC LIMIT 200').bind(u.id).all()).results.map(pub) });
       if (p === '/backup') return req.method === 'POST' ? backupPut(req, env, u) : backupGet(env, u);
       if (p === '/rcode' && req.method === 'POST') return rcode(env, u);
       if (p === '/fb') return req.method === 'POST' ? fbPost(req, env, u) : fbMine(env, u);

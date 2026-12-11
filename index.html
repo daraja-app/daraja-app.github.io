@@ -429,9 +429,18 @@ body.krdk #app{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))}
 .krrg{width:50px;height:50px;border-radius:50%;background:conic-gradient(#8CC0FF var(--p),rgba(255,255,255,.15) 0);display:grid;place-items:center}
 .krrg b{width:41px;height:41px;border-radius:50%;background:#0F264D;display:grid;place-items:center;font-size:11.5px;font-weight:700}
 .krpm{margin-top:6px}.krpm .krav{margin:0 auto;box-shadow:0 10px 30px rgba(0,0,0,.35)}.krpm h2{font-size:22px;margin:14px 0 2px;font-weight:700}.krpm h2 .krar{color:#c9d6f0}.krpm>div{opacity:.72}
-.kray{margin-top:16px;font-family:"Sch",serif;font-size:27px;line-height:2.05;max-height:36vh;overflow-y:auto;padding:4px}
-.kray>span{background:rgba(140,192,255,.16);border-radius:12px;padding:3px 8px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.krdg{color:#8CC0FF}.kray.krwh{font-size:24px;line-height:2;text-align:justify}.krldt{opacity:.5}
+.krdg{color:#8CC0FF}.krldt{opacity:.5}
+.krayw{position:relative;margin-top:12px}
+.kray{--kh:clamp(200px,30vh,270px);position:relative;height:var(--kh);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;font-family:"Sch",serif;line-height:2.1;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent);mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent)}
+.kray::-webkit-scrollbar{display:none}
+.kray .ls{padding:calc(var(--kh)/2) 6px}
+.kray p{margin:0;padding:7px 0;font-size:19px;opacity:.3;transition:opacity .45s;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.kray p.cur{opacity:1;cursor:default}
+.kray p.cur[data-l="0"]{font-size:30px}.kray p.cur[data-l="1"]{font-size:27px}.kray p.cur[data-l="2"]{font-size:25px}.kray p.cur[data-l="3"]{font-size:23px}
+.kray.krbg p{font-size:22px}.kray.krbg p.cur[data-l="0"]{font-size:35px}.kray.krbg p.cur[data-l="1"]{font-size:32px}.kray.krbg p.cur[data-l="2"]{font-size:29px}.kray.krbg p.cur[data-l="3"]{font-size:27px}
+.kray.krwh{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 12%,#000 88%,transparent);mask-image:linear-gradient(180deg,transparent 0,#000 12%,#000 88%,transparent)}.kray.krwh .ls{padding:24px 6px}.kray.krwh p{opacity:.92;font-size:23px;cursor:default}.kray.krwh.krbg p{font-size:27px}
+.krpt{display:grid!important;grid-template-columns:1fr auto 1fr}.krpl2{display:flex;align-items:center;gap:2px}.krpt .krrg{justify-self:end}.krpt .krsz{width:auto;height:30px;opacity:1;margin-left:2px;background:rgba(255,255,255,.1);color:#8CC0FF}.krpt .krsz.on{background:rgba(140,192,255,.28);color:#fff}.krsz{height:30px;min-width:40px;padding:0 9px;border-radius:15px;border:0;background:rgba(255,255,255,.1);color:#8CC0FF;font:inherit;font-weight:700;font-size:14px;cursor:pointer}.krsz.on{background:rgba(140,192,255,.25);color:#fff}
+@media (prefers-reduced-motion:reduce){.kray p{transition:none}}
 .krsb{position:relative;margin-top:6px;padding:12px 0;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none}.krsb>b{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.35);transition:transform .15s,left .3s;pointer-events:none}.krsb.dr>b{transform:scale(1.35);transition:transform .15s}.krsb.dr .krpb i{transition:none}
 .krpb{height:5px;border-radius:3px;background:rgba(255,255,255,.15);overflow:hidden}.krpb i{display:block;height:100%;background:#8CC0FF;border-radius:3px;transition:width .3s}
 .krpx{display:flex;justify-content:space-between;font-size:12px;opacity:.6;margin-top:-4px}
@@ -470,7 +479,7 @@ const fmt=n=>Math.round(n).toLocaleString('ru-RU');
 const tg=(()=>{const w=window.Telegram&&window.Telegram.WebApp;return w&&(w.initData||(w.platform&&w.platform!=='unknown'))?w:null})();
 
 /* ---------------- texts [ru, az, en] ---------------- */
-const T={krSlow:['Звук не загружается. Проверьте интернет или выберите другого чтеца','Səs yüklənmir. İnterneti yoxlayın və ya başqa qari seçin','Audio is not loading. Check your connection or pick another reciter'],krTap:['Телефон не дал включить звук — нажмите ▶ ещё раз','Telefon səsi açmağa icazə vermədi — ▶ düyməsini yenə basın','Your phone blocked playback — tap ▶ again'],krSeek:['Перемотка','İrəli-geri çək','Seek'],krStop:['Закрыть плеер','Pleyeri bağla','Close player'],krWhole:['Сура целиком','Bütöv surə','Full surah'],krPrevS:['Предыдущая сура','Əvvəlki surə','Previous surah'],krNextS:['Следующая сура','Növbəti surə','Next surah'],krAll:['Все чтецы','Bütün qarilər','All reciters'],krRecN:['чтецов','qari','reciters'],krMin:['мин','dəq','min'],krNow:['Сейчас звучит','İndi səslənir','Now playing'],krCont:['Продолжить','Davam et','Continue'],krStart:['Начать слушать','Dinləməyə başla','Start listening'],krPick:['Выберите чтеца и суру','Qari və surə seçin','Choose a reciter and a surah'],krTd:['сегодня','bu gün','today'],krRecT:['Чтецы','Qarilər','Reciters'],krSearch:['Поиск чтеца','Qari axtar','Search reciters'],krYou:['Вы слушаете','Siz dinləyirsiniz','You are listening'],krTop:['Рекомендуем','Tövsiyə edirik','Recommended'],krSurN:['сур','surə','surahs'],krNone:['Ничего не найдено','Heç nə tapılmadı','Nothing found'],krMur:['муратталь','mürəttəl','murattal'],krShuf:['Случайная сура','Təsadüfi surə','Random surah'],krListen:['Слушать','Dinlə','Listen'],krFav:['В избранное','Seçilmişlərə','Favourite'],krMore:['Ещё','Daha','More'],krRecd:['Записано 114 сур','114 surə yazılıb','114 surahs recorded'],krAyS:['аят','ayə','ayah'],krAyOf:['Аят {a} из {b}','{b} ayədən {a}','Ayah {a} of {b}'],krBism:['Басмала','Bəsmələ','Basmala'],krMinz:['Свернуть','Kiçilt','Minimise'],krPrev:['Предыдущий аят','Əvvəlki ayə','Previous ayah'],krNext:['Следующий аят','Növbəti ayə','Next ayah'],krTdL:['Сегодня послушано {a} из {b} минут','Bu gün {b} dəqiqədən {a} dinlənilib','Listened today: {a} of {b} minutes'],duaFL:['перед магрибом','məğribdən əvvəl','before Maghrib'],
+const T={krSlow:['Звук не загружается. Проверьте интернет или выберите другого чтеца','Səs yüklənmir. İnterneti yoxlayın və ya başqa qari seçin','Audio is not loading. Check your connection or pick another reciter'],krTap:['Телефон не дал включить звук — нажмите ▶ ещё раз','Telefon səsi açmağa icazə vermədi — ▶ düyməsini yenə basın','Your phone blocked playback — tap ▶ again'],krSize:['Размер текста','Mətn ölçüsü','Text size'],krSeek:['Перемотка','İrəli-geri çək','Seek'],krStop:['Закрыть плеер','Pleyeri bağla','Close player'],krWhole:['Сура целиком','Bütöv surə','Full surah'],krPrevS:['Предыдущая сура','Əvvəlki surə','Previous surah'],krNextS:['Следующая сура','Növbəti surə','Next surah'],krAll:['Все чтецы','Bütün qarilər','All reciters'],krRecN:['чтецов','qari','reciters'],krMin:['мин','dəq','min'],krNow:['Сейчас звучит','İndi səslənir','Now playing'],krCont:['Продолжить','Davam et','Continue'],krStart:['Начать слушать','Dinləməyə başla','Start listening'],krPick:['Выберите чтеца и суру','Qari və surə seçin','Choose a reciter and a surah'],krTd:['сегодня','bu gün','today'],krRecT:['Чтецы','Qarilər','Reciters'],krSearch:['Поиск чтеца','Qari axtar','Search reciters'],krYou:['Вы слушаете','Siz dinləyirsiniz','You are listening'],krTop:['Рекомендуем','Tövsiyə edirik','Recommended'],krSurN:['сур','surə','surahs'],krNone:['Ничего не найдено','Heç nə tapılmadı','Nothing found'],krMur:['муратталь','mürəttəl','murattal'],krShuf:['Случайная сура','Təsadüfi surə','Random surah'],krListen:['Слушать','Dinlə','Listen'],krFav:['В избранное','Seçilmişlərə','Favourite'],krMore:['Ещё','Daha','More'],krRecd:['Записано 114 сур','114 surə yazılıb','114 surahs recorded'],krAyS:['аят','ayə','ayah'],krAyOf:['Аят {a} из {b}','{b} ayədən {a}','Ayah {a} of {b}'],krBism:['Басмала','Bəsmələ','Basmala'],krMinz:['Свернуть','Kiçilt','Minimise'],krPrev:['Предыдущий аят','Əvvəlki ayə','Previous ayah'],krNext:['Следующий аят','Növbəti ayə','Next ayah'],krTdL:['Сегодня послушано {a} из {b} минут','Bu gün {b} dəqiqədən {a} dinlənilib','Listened today: {a} of {b} minutes'],duaFL:['перед магрибом','məğribdən əvvəl','before Maghrib'],
 tabHome:['Статус','Status','Status'],tabQ:['Задания','Tapşırıqlar','Quests'],tabR:['Ранги','Rütbələr','Ranks'],tabP:['Профиль','Profil','Profile'],
 salam:['Ас-саляму алейкум,','Əssəlamu aleykum,','Assalamu alaikum,'],
 rank:['Ранг','Rütbə','Rank'],pts:['очков','xal','pts'],
@@ -2693,8 +2702,8 @@ function krErr(e){if(e&&e.name==='AbortError')return;if(e&&e.name==='NotAllowedE
 function krEnd(){if(!KP)return;try{KP.el.pause()}catch(_){}S.kp={r:KP.r,s:1,a:1};save();krSync()}
 function krPP(on){if(!KP){const p=S.kp||{r:'hus',s:1,a:1};krStart(p.r,p.s,p.a,p.t);return}if(on===undefined)on=KP.el.paused;if(on){if(typeof auStop==='function')auStop();if(!KP.el.src)krLoad();else{const p=KP.el.play();if(p)p.catch(krErr)}}else KP.el.pause();krSync()}
 function krStep(dir){if(!KP)return;
-  if(KP.f){const el=KP.el;if(KP.tm){const i=KP.tm.findIndex(x=>x[0]===KP.a),j=i<0?(dir>0?0:-1):i+dir;if(j>=0&&j<KP.tm.length){el.currentTime=KP.tm[j][1]+.01;krAy();krSync();return}if(j<0&&i<0){el.currentTime=0;return}}
-    if(dir<0&&el.currentTime>5&&!KP.tm){el.currentTime=0;return}const s=KP.s+dir;if(s<1||s>114)return;KP.s=s;KP.a=krFirst(s);krLoad();return}let s=KP.s,a=KP.a+dir;if(a<krFirst(s)){if(s<=1)a=krFirst(s);else{s--;a=krN(s)}}else if(a>krN(s)){if(s>=114)return;s++;a=krFirst(s)}KP.s=s;KP.a=a;krLoad()}
+  if(KP.f){const el=KP.el;if(dir<0&&(el.currentTime>3||KP.s<=1)){el.currentTime=0;KP.lt=0;krAy();krPos();save();if(KV)KV.man=0;krSync();return}
+    const s=KP.s+dir;if(s<1||s>114)return;KP.s=s;KP.a=krFirst(s);krLoad();return}let s=KP.s,a=KP.a+dir;if(a<krFirst(s)){if(s<=1)a=krFirst(s);else{s--;a=krN(s)}}else if(a>krN(s)){if(s>=114)return;s++;a=krFirst(s)}KP.s=s;KP.a=a;krLoad()}
 const krOn=()=>!!(KP&&!KP.el.paused);
 function krAy(){if(!KP||!KP.f||!KP.tm)return;const c=KP.el.currentTime;let a=krFirst(KP.s);for(const [n,st] of KP.tm){if(st<=c+.05)a=n;else break}if(a!==KP.a){KP.a=a;krMeta()}}
 /* views */
@@ -2710,7 +2719,7 @@ function krCard(d){
 }
 function krMini(){
   if(!KP)return '';const r=krR(KP.r),on=krOn();
-  return `<div class="krmi"><button class="krmt" data-a="krpl">${krAv(r.k,40)}<span><b>${KP.s}. ${esc(krSur(KP.s))} <span class="krar" lang="ar">(${esc(KRS[KP.s-1][0])})</span></b><small>${esc(L3(r.sh))} · ${t('krTd')} ${krMinTxt()} / 15 ${t('krMin')}</small></span></button><button class="krmb" data-a="krpp" aria-label="${t(on?'auPause':'auPlay')}">${on?KI.pause:KI.play}</button><button class="krmn" data-a="krnx" aria-label="${t(krWh()?'krNextS':'krNext')}">${KI.next}</button><button class="krmx" data-a="krx" aria-label="${t('krStop')}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`;
+  return `<div class="krmi"><button class="krmt" data-a="krpl">${krAv(r.k,40)}<span><b>${KP.s}. ${esc(krSur(KP.s))} <span class="krar" lang="ar">(${esc(KRS[KP.s-1][0])})</span></b><small>${esc(L3(r.sh))} · ${t('krTd')} ${krMinTxt()} / 15 ${t('krMin')}</small></span></button><button class="krmb" data-a="krpp" aria-label="${t(on?'auPause':'auPlay')}">${on?KI.pause:KI.play}</button><button class="krmn" data-a="krnx" aria-label="${t(KP&&KP.f?'krNextS':'krNext')}">${KI.next}</button><button class="krmx" data-a="krx" aria-label="${t('krStop')}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`;
 }
 /* close the player completely: stop sound, keep the place for «Продолжить» */
 function krStop(){if(!KP)return;krPos();clearTimeout(KP.wd);const el=KP.el;KP=null;KPRE=null;try{el.pause();el.removeAttribute('src');el.load()}catch(_){}
@@ -2740,19 +2749,32 @@ function krPlayer(){
   const r=krR(KP.r),n=krN(KP.s),sec=krSec(),pc=Math.min(100,sec/KGOAL*100),on=krOn(),rate=S.krRate||1;
   const wh=krWh(),el=KP.el,du=el.duration||0,ct=el.currentTime||0;
   const ar=krArH(),pg=KP.f?(du?ct/du*100:0):Math.max(KP.a,0)/n*100;
-  sheetIn(`<div class="krp"><div class="krpt"><button data-a="close" aria-label="${t('krMinz')}">${KI.down}</button><span class="krhdt">${krHead()}</span><span class="krrg" style="--p:${pc}%"><b>${krMinTxt()}/15</b></span></div>
+  sheetIn(`<div class="krp"><div class="krpt"><span class="krpl2"><button data-a="close" aria-label="${t('krMinz')}">${KI.down}</button><button class="krsz${S.krBig?' on':''}" data-a="krsz" aria-pressed="${!!S.krBig}" aria-label="${t('krSize')}">Aa</button></span><span class="krhdt">${krHead()}</span><span class="krrg" style="--p:${pc}%"><b>${krMinTxt()}/15</b></span></div>
   <div class="krpm">${krAv(r.k,124)}<h2>${KP.s}. ${esc(krSur(KP.s))} <span class="krar" lang="ar">(${esc(KRS[KP.s-1][0])})</span></h2><div>${esc(L3(r.n))}</div></div>
-  <div class="kray${wh?' krwh':''}" dir="rtl" lang="ar">${ar}</div>
+  <div class="krayw"><div class="kray${wh?' krwh':''}${S.krBig?' krbg':''}" dir="rtl" lang="ar">${ar}</div></div>
   <div class="krsb" role="slider" aria-label="${t('krSeek')}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pg|0}"><div class="krpb"><i style="width:${pg.toFixed(1)}%"></i></div><b style="left:${pg.toFixed(1)}%"></b></div><div class="krpx"><span>${KP.f?krTime(ct):KP.a}</span><span>${KP.f?(du?krTime(du):'–:––'):n}</span></div>
-  <div class="krct"><button class="${S.krRep?'on':''}" data-a="krrep" aria-pressed="${!!S.krRep}" aria-label="${t('auRep')}">${KI.rep}</button><button data-a="krpv" aria-label="${t(krWh()?'krPrevS':'krPrev')}">${KI.prev}</button><button class="krbig${KP.ld&&!KP.el.paused?' ld':''}" data-a="krpp" aria-label="${t(on?'auPause':'auPlay')}">${on?KI.pause:KI.play}</button><button data-a="krnx" aria-label="${t(krWh()?'krNextS':'krNext')}">${KI.next}</button><button class="krrt" data-a="krrt">${rate}×</button></div>
+  <div class="krct"><button class="${S.krRep?'on':''}" data-a="krrep" aria-pressed="${!!S.krRep}" aria-label="${t('auRep')}">${KI.rep}</button><button data-a="krpv" aria-label="${t(KP.f?'krPrevS':'krPrev')}">${KI.prev}</button><button class="krbig${KP.ld&&!KP.el.paused?' ld':''}" data-a="krpp" aria-label="${t(on?'auPause':'auPlay')}">${on?KI.pause:KI.play}</button><button data-a="krnx" aria-label="${t(KP&&KP.f?'krNextS':'krNext')}">${KI.next}</button><button class="krrt" data-a="krrt">${rate}×</button></div>
   <p class="krtd">${t('krTdL').replace('{a}',krMinTxt()).replace('{b}',15)}</p></div>`);
-  krCls('krsh');KV.key=krKey();KV.a=KP.a;KV.on=on;KV.ld=KP.ld;
+  krCls('krsh');KV.key=krKey();KV.a=KP.a;KV.on=on;KV.ld=KP.ld;KV.man=0;
+  const box=$('#sheetW .kray');if(box){const m=()=>{if(KV)KV.man=Date.now()};['touchstart','touchmove','wheel','pointerdown'].forEach(ev=>box.addEventListener(ev,m,{passive:true}))}
+  requestAnimationFrame(()=>krLyr(true));
 }
-function krArH(){const wh=krWh();return !KAR?'<span class="krldt">…</span>':wh?(krFirst(KP.s)?'':esc(krAr(KP.s,0))+'<br>')+KAR[KP.s-1].map((x,i)=>esc(x)+` <span class="krdg">﴿${krDig(i+1)}﴾</span>`).join(' '):`<span>${esc(krAr(KP.s,KP.a))+(KP.a?` <span class="krdg">﴿${krDig(KP.a)}﴾</span>`:'')}</span>`}
+const KRM=matchMedia('(prefers-reduced-motion: reduce)');
+const krLen=x=>x.length<=60?0:x.length<=140?1:x.length<=300?2:3;
+/* ribbon: keep the current ayah in view; long ayahs scroll along with the recitation */
+function krLyr(now){const w=$('#sheetW');if(!KV||KV.v!=='pl'||!KP||w.hidden)return;const box=w.querySelector('.kray');if(!box||box.classList.contains('krwh'))return;
+  const cur=box.querySelector('p.cur');if(!cur)return;if(!now&&Date.now()-(KV.man||0)<4000)return;
+  const bh=box.clientHeight,ch=cur.offsetHeight,top=cur.offsetTop;let y;
+  if(ch<=bh*.72)y=top+ch/2-bh/2;else{y=top-bh*.13;const ex=ch-bh*.72;let f=0;if(KP.tm){const i=KP.tm.findIndex(x=>x[0]===KP.a);if(i>=0){const st=KP.tm[i][1],en=i+1<KP.tm.length?KP.tm[i+1][1]:(KP.el.duration||st+1);f=Math.min(1,Math.max(0,((KP.el.currentTime-st)/Math.max(1,en-st)-.12)/.8))}}y+=f*ex}
+  if(Math.abs(box.scrollTop-y)>2)box.scrollTo({top:y,behavior:now||KRM.matches?'auto':'smooth'})}
+function krArH(){if(!KAR)return '<div class="ls"><p class="cur krldt" data-l="0">…</p></div>';const wh=krWh(),ids=(krFirst(KP.s)?[]:[0]).concat(KAR[KP.s-1].map((_,i)=>i+1));
+  return '<div class="ls">'+ids.map(i=>{const x=krAr(KP.s,i);return `<p data-a="kraj" data-v="${i}" data-l="${krLen(x)}"${!wh&&i===KP.a?' class="cur"':''}>${esc(x)}${i?` <span class="krdg">﴿${krDig(i)}﴾</span>`:''}</p>`}).join('')+'</div>'}
 function krHead(){return krWh()?t('krWhole'):KP.a?t('krAyOf').replace('{a}',KP.a).replace('{b}',krN(KP.s)):t('krBism')}
 /* light update of the open player: no re-render, so the photo never blinks */
 function krPlUpd(w){
-  if(KV.a!==KP.a){KV.a=KP.a;const h=w.querySelector('.krhdt'),y=w.querySelector('.kray');if(h)h.textContent=krHead();if(y){y.innerHTML=krArH();y.scrollTop=0}}
+  if(KV.a!==KP.a){KV.a=KP.a;const h=w.querySelector('.krhdt'),y=w.querySelector('.kray');if(h)h.textContent=krHead();if(y&&!y.classList.contains('krwh')){y.querySelectorAll('p.cur').forEach(p=>p.classList.remove('cur'));const p=y.querySelector(`p[data-v="${KP.a}"]`);if(p)p.classList.add('cur');KV.man=0}}
+  krLyr();
+  {const rp=w.querySelector('[data-a="krrep"]'),rt=w.querySelector('.krrt');if(rp){rp.classList.toggle('on',!!S.krRep);rp.setAttribute('aria-pressed',!!S.krRep)}if(rt)rt.textContent=(S.krRate||1)+'×'}
   const on=krOn(),bg=w.querySelector('.krbig');if(bg){if(KV.on!==on){KV.on=on;bg.innerHTML=on?KI.pause:KI.play;bg.setAttribute('aria-label',t(on?'auPause':'auPlay'))}bg.classList.toggle('ld',!!(KP.ld&&!KP.el.paused))}
   if(KV.drag)return;const el=KP.el,du=el.duration||0,pg=KP.f?(du?el.currentTime/du*100:0):Math.max(KP.a,0)/krN(KP.s)*100,pb=w.querySelector('.krpb i'),kb=w.querySelector('.krsb>b'),sb=w.querySelector('.krsb'),px=w.querySelectorAll('.krpx span');
   if(pb)pb.style.width=pg.toFixed(1)+'%';if(kb)kb.style.left=pg.toFixed(1)+'%';if(sb)sb.setAttribute('aria-valuenow',pg|0);
@@ -2765,7 +2787,7 @@ document.addEventListener('pointerdown',e=>{const sb=e.target.closest&&e.target.
   document.addEventListener('pointermove',mv);document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up)});
 function krSeekTo(f){if(!KP)return;const el=KP.el,du=el.duration;if(KP.f){if(!du)return;try{el.currentTime=Math.min(du-.3,f*du)}catch(_){}KP.lt=0;krAy();krPos();save()}else{const n=krN(KP.s);KP.a=Math.max(krFirst(KP.s),Math.min(n,Math.round(f*n)));krLoad()}krSync()}
 const krCls=c=>{const sh=$('#sheetW .sh');if(!sh)return;sh.classList.remove('krsh','krsx');if(c)sh.classList.add(c)};
-const krKey=()=>KP?[KP.r,KP.s,S.krRep,S.krRate,!!KAR,krWh(),!!KP.f].join():'';
+const krKey=()=>KP?[KP.r,KP.s,!!KAR,krWh(),!!KP.f].join():'';
 function krSync(){
   const w=$('#sheetW');
   if(!w.hidden&&KV){if(KV.v==='pl'&&w.querySelector('.krp')){const key=krKey();if(key!==KV.key){const sc=w.querySelector('.sh').scrollTop;krPlayer();w.querySelector('.sh').scrollTop=sc}else{krPlUpd(w);const g=w.querySelector('.krrg'),td=w.querySelector('.krtd');if(g){g.style.setProperty('--p',Math.min(100,krSec()/KGOAL*100)+'%');g.firstChild.textContent=krMinTxt()+'/15'}if(td)td.textContent=t('krTdL').replace('{a}',krMinTxt()).replace('{b}',15)}}else if((KV.v==='all'||KV.v==='rec')){const m=w.querySelector('.krmiw');if(m){const h=krMini();if(m.dataset.h!==h){m.dataset.h=h;m.innerHTML=h}}}}
@@ -2784,6 +2806,8 @@ function krClick(a,v,b){
   if(a==='krpp'){krPP();if(KV&&KV.v==='pl'&&!$('#sheetW').hidden)krSync();return true}
   if(a==='krnx'){if(!KP)krPP();else krStep(1);return true}
   if(a==='krpv'){krStep(-1);return true}
+  if(a==='kraj'){if(KP&&KP.f&&KP.tm){const n=+v,e=KP.tm.find(x=>x[0]===n);if(e){KP.el.currentTime=e[1]+.01;KP.lt=0;krAy();if(KV)KV.man=0;krSync();if(KP.el.paused)krPP(true)}}return true}
+  if(a==='krsz'){S.krBig=S.krBig?0:1;if(!S.krBig)delete S.krBig;save();const y=$('#sheetW .kray'),z=$('#sheetW .krsz');if(y)y.classList.toggle('krbg',!!S.krBig);if(z){z.classList.toggle('on',!!S.krBig);z.setAttribute('aria-pressed',!!S.krBig)}if(KV)KV.man=0;krLyr(true);return true}
   if(a==='krrep'){S.krRep=S.krRep?0:1;save();krSync();return true}
   if(a==='krrt'){const R=[1,1.25,0.75],i=R.indexOf(S.krRate||1);S.krRate=R[(i+1)%R.length];if(S.krRate===1)delete S.krRate;if(KP){KP.el.playbackRate=S.krRate||1;KP.el.defaultPlaybackRate=S.krRate||1}save();krSync();return true}
   if(a==='krls'){const p=(KP&&KP.r===v)?null:(S.kp&&S.kp.r===v?S.kp:null);if(KP&&KP.r===v){krPP(true)}else if(p)krStart(v,p.s,p.a,p.t);else krStart(v,1);krPlayer();return true}

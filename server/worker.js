@@ -166,7 +166,7 @@ const TX = {
   phxs: ['Başqa foto seç: üz, 18+ olmadan', 'Выбери другое фото: лицо, без 18+', 'Choose another photo: a face, nothing 18+'],
   rem2: ['Fənər sönməsin 🏮', 'Не дай фонарю погаснуть 🏮', 'Don’t let the lantern go out 🏮'],
   rem2s: ['Son saat. Seriya {s} gün, {n} tapşırıq qalıb', 'Последний час. Серия {s} дн., осталось заданий: {n}', 'Last hour. Streak {s} days, {n} tasks left'],
-  fri: ['Cümə mübarək', 'Джума мубарак', 'Jumu’a Mubarak'],
+  fri: ['Bu gün cümədir', 'Сегодня Джума', 'Today is Jumu’a'],
   frim: ['Qüsl, «əl-Kəhf» surəsi və cümə namazı', 'Гусль, сура «Аль-Кахф» и Джума-намаз', 'Ghusl, Surah al-Kahf and Jumu’a prayer'],
   fris: ['Qüsl, «əl-Kəhf» surəsi və çoxlu salavat', 'Гусль, сура «Аль-Кахф» и больше салавата', 'Ghusl, Surah al-Kahf and more salawat'],
   nd: ['{n} xatırladır: bu günün tapşırıqları', '{n} напоминает: задания на сегодня', '{n} reminds you: today’s tasks'],

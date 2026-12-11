@@ -469,7 +469,7 @@ const fmt=n=>Math.round(n).toLocaleString('ru-RU');
 const tg=(()=>{const w=window.Telegram&&window.Telegram.WebApp;return w&&(w.initData||(w.platform&&w.platform!=='unknown'))?w:null})();
 
 /* ---------------- texts [ru, az, en] ---------------- */
-const T={krWhole:['Сура целиком','Bütöv surə','Full surah'],krPrevS:['Предыдущая сура','Əvvəlki surə','Previous surah'],krNextS:['Следующая сура','Növbəti surə','Next surah'],krAll:['Все чтецы','Bütün qarilər','All reciters'],krRecN:['чтецов','qari','reciters'],krMin:['мин','dəq','min'],krNow:['Сейчас звучит','İndi səslənir','Now playing'],krCont:['Продолжить','Davam et','Continue'],krStart:['Начать слушать','Dinləməyə başla','Start listening'],krPick:['Выберите чтеца и суру','Qari və surə seçin','Choose a reciter and a surah'],krTd:['сегодня','bu gün','today'],krRecT:['Чтецы','Qarilər','Reciters'],krSearch:['Поиск чтеца','Qari axtar','Search reciters'],krYou:['Вы слушаете','Siz dinləyirsiniz','You are listening'],krTop:['Рекомендуем','Tövsiyə edirik','Recommended'],krSurN:['сур','surə','surahs'],krNone:['Ничего не найдено','Heç nə tapılmadı','Nothing found'],krMur:['муратталь','mürəttəl','murattal'],krShuf:['Случайная сура','Təsadüfi surə','Random surah'],krListen:['Слушать','Dinlə','Listen'],krFav:['В избранное','Seçilmişlərə','Favourite'],krMore:['Ещё','Daha','More'],krRecd:['Записано 114 сур','114 surə yazılıb','114 surahs recorded'],krAyS:['аят','ayə','ayah'],krAyOf:['Аят {a} из {b}','{b} ayədən {a}','Ayah {a} of {b}'],krBism:['Басмала','Bəsmələ','Basmala'],krMinz:['Свернуть','Kiçilt','Minimise'],krPrev:['Предыдущий аят','Əvvəlki ayə','Previous ayah'],krNext:['Следующий аят','Növbəti ayə','Next ayah'],krTdL:['Сегодня послушано {a} из {b} минут','Bu gün {b} dəqiqədən {a} dinlənilib','Listened today: {a} of {b} minutes'],duaFL:['перед магрибом','məğribdən əvvəl','before Maghrib'],
+const T={krSlow:['Звук не загружается. Проверьте интернет или выберите другого чтеца','Səs yüklənmir. İnterneti yoxlayın və ya başqa qari seçin','Audio is not loading. Check your connection or pick another reciter'],krTap:['Телефон не дал включить звук — нажмите ▶ ещё раз','Telefon səsi açmağa icazə vermədi — ▶ düyməsini yenə basın','Your phone blocked playback — tap ▶ again'],krWhole:['Сура целиком','Bütöv surə','Full surah'],krPrevS:['Предыдущая сура','Əvvəlki surə','Previous surah'],krNextS:['Следующая сура','Növbəti surə','Next surah'],krAll:['Все чтецы','Bütün qarilər','All reciters'],krRecN:['чтецов','qari','reciters'],krMin:['мин','dəq','min'],krNow:['Сейчас звучит','İndi səslənir','Now playing'],krCont:['Продолжить','Davam et','Continue'],krStart:['Начать слушать','Dinləməyə başla','Start listening'],krPick:['Выберите чтеца и суру','Qari və surə seçin','Choose a reciter and a surah'],krTd:['сегодня','bu gün','today'],krRecT:['Чтецы','Qarilər','Reciters'],krSearch:['Поиск чтеца','Qari axtar','Search reciters'],krYou:['Вы слушаете','Siz dinləyirsiniz','You are listening'],krTop:['Рекомендуем','Tövsiyə edirik','Recommended'],krSurN:['сур','surə','surahs'],krNone:['Ничего не найдено','Heç nə tapılmadı','Nothing found'],krMur:['муратталь','mürəttəl','murattal'],krShuf:['Случайная сура','Təsadüfi surə','Random surah'],krListen:['Слушать','Dinlə','Listen'],krFav:['В избранное','Seçilmişlərə','Favourite'],krMore:['Ещё','Daha','More'],krRecd:['Записано 114 сур','114 surə yazılıb','114 surahs recorded'],krAyS:['аят','ayə','ayah'],krAyOf:['Аят {a} из {b}','{b} ayədən {a}','Ayah {a} of {b}'],krBism:['Басмала','Bəsmələ','Basmala'],krMinz:['Свернуть','Kiçilt','Minimise'],krPrev:['Предыдущий аят','Əvvəlki ayə','Previous ayah'],krNext:['Следующий аят','Növbəti ayə','Next ayah'],krTdL:['Сегодня послушано {a} из {b} минут','Bu gün {b} dəqiqədən {a} dinlənilib','Listened today: {a} of {b} minutes'],duaFL:['перед магрибом','məğribdən əvvəl','before Maghrib'],
 tabHome:['Статус','Status','Status'],tabQ:['Задания','Tapşırıqlar','Quests'],tabR:['Ранги','Rütbələr','Ranks'],tabP:['Профиль','Profil','Profile'],
 salam:['Ас-саляму алейкум,','Əssəlamu aleykum,','Assalamu alaikum,'],
 rank:['Ранг','Rütbə','Rank'],pts:['очков','xal','pts'],
@@ -2656,8 +2656,12 @@ function krLoad(){
   if(KP.f){const u=krUrl(KP.r,KP.s);KP.tm=null;const r=KP.r,s=KP.s;krTm(r,s).then(tm=>{if(KP&&KP.r===r&&KP.s===s&&tm){KP.tm=tm;krAy();krSync()}});
     if(el.src!==u){el.src=u;if(KP.t0){const t0=KP.t0;el.addEventListener('loadedmetadata',()=>{try{el.currentTime=t0}catch(_){}},{once:true})}}KP.t0=0;}
   else el.src=krUrl(KP.r,KP.s,KP.a);el.playbackRate=S.krRate||1;el.defaultPlaybackRate=S.krRate||1;
-  const p=el.play();if(p)p.catch(krErr);krPos();krMeta();krPre();krSync();
+  const p=el.play();if(p)p.catch(krErr);krPos();krMeta();krPre();krSync();krWd(0);
 }
+/* watchdog: if sound has not started in 12 s, retry once, then tell the user instead of spinning forever */
+function krWd(n){if(!KP)return;clearTimeout(KP.wd);const tok=KP.el.src;KP.wd=setTimeout(()=>{if(!KP||KP.el.src!==tok||KP.el.paused&&!KP.ld||!KP.ld)return;
+  if(!n){const ct=KP.el.currentTime;try{KP.el.load();if(ct)KP.el.currentTime=ct}catch(_){}const p=KP.el.play();if(p)p.catch(krErr);krWd(1);return}
+  try{KP.el.pause()}catch(_){}KP.ld=0;krSync();toast(t(navigator.onLine?'krSlow':'auOff'))},12000)}
 function krPre(){if(KP.f){KPRE=null;return}const n=krNextPos(KP.s,KP.a);if(!n){KPRE=null;return}const u=krUrl(KP.r,n[0],n[1]);if(KPRE&&KPRE.src===u)return;KPRE=new Audio();KPRE.preload='auto';KPRE.src=u}
 function krNextPos(s,a){if(a<krN(s))return [s,a+1];if(s>=114)return null;return [s+1,krFirst(s+1)]}
 function krStart(r,s,a,t0){
@@ -2670,9 +2674,9 @@ function krStart(r,s,a,t0){
 }
 function krBind(el){
   const me=()=>KP&&KP.el===el;
-  el.addEventListener('playing',()=>{if(!me())return;KP.ld=0;KP.lt=performance.now();el.playbackRate=S.krRate||1;if('mediaSession' in navigator)try{navigator.mediaSession.playbackState='playing'}catch(_){}krSync()});
+  el.addEventListener('playing',()=>{if(!me())return;clearTimeout(KP.wd);KP.ld=0;KP.lt=performance.now();el.playbackRate=S.krRate||1;if('mediaSession' in navigator)try{navigator.mediaSession.playbackState='playing'}catch(_){}krSync()});
   el.addEventListener('pause',()=>{if(!me())return;KP.lt=0;if('mediaSession' in navigator)try{navigator.mediaSession.playbackState='paused'}catch(_){}save();krSync()});
-  el.addEventListener('waiting',()=>{if(me()){KP.ld=1;KP.lt=0;krSync()}});
+  el.addEventListener('waiting',()=>{if(me()){KP.ld=1;KP.lt=0;krSync();krWd(1)}});
   el.addEventListener('timeupdate',()=>{if(!me())return;if(KP.f){krAy();if(Date.now()-(KP.ps||0)>5000){KP.ps=Date.now();krPos()}}if(el.paused){if(KP.f)krSync();return}const n=performance.now();if(KP.lt){const dt=(n-KP.lt)/1000;if(dt>0&&dt<4)krAdd(dt)}KP.lt=n});
   el.addEventListener('ended',()=>{if(!me())return;KP.lt=0;if(S.krRep){el.currentTime=0;const p=el.play();if(p)p.catch(krErr);return}if(KP.f){if(KP.s>=114){krEnd();return}KP.s++;KP.a=krFirst(KP.s);krLoad();return}const n=krNextPos(KP.s,KP.a);if(!n){krEnd();return}KP.s=n[0];KP.a=n[1];krLoad()});
   el.addEventListener('error',()=>{if(me())krErr()});
@@ -2683,7 +2687,7 @@ function krBind(el){
     navigator.mediaSession.setActionHandler('previoustrack',()=>krStep(-1));
   }catch(_){}
 }
-function krErr(e){if(e&&e.name==='AbortError')return;if(e&&e.name==='NotAllowedError'){if(KP){KP.ld=0;krSync()}return}if(!KP)return;KP.ld=0;try{KP.el.pause()}catch(_){}krSync();toast(t(navigator.onLine?'auFail':'auOff'))}
+function krErr(e){if(e&&e.name==='AbortError')return;if(e&&e.name==='NotAllowedError'){if(KP){KP.ld=0;clearTimeout(KP.wd);krSync()}toast(t('krTap'));return}if(!KP)return;KP.ld=0;try{KP.el.pause()}catch(_){}krSync();toast(t(navigator.onLine?'auFail':'auOff'))}
 function krEnd(){if(!KP)return;try{KP.el.pause()}catch(_){}S.kp={r:KP.r,s:1,a:1};save();krSync()}
 function krPP(on){if(!KP){const p=S.kp||{r:'hus',s:1,a:1};krStart(p.r,p.s,p.a,p.t);return}if(on===undefined)on=KP.el.paused;if(on){if(typeof auStop==='function')auStop();if(!KP.el.src)krLoad();else{const p=KP.el.play();if(p)p.catch(krErr)}}else KP.el.pause();krSync()}
 function krStep(dir){if(!KP)return;

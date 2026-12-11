@@ -117,7 +117,7 @@ button{cursor:pointer;-webkit-user-select:none;user-select:none}
 .hero .pill{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.16);color:var(--heroInk);padding:0 8px;font-size:13px}
 .htop{display:flex;gap:16px;align-items:center}
 .lv{font-size:30px;font-weight:600;letter-spacing:-.03em;line-height:1.15}
-.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.trio{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
 .sheet{background:var(--shBg);color:var(--shInk);border-color:var(--shBd)}
 .sheet .mut,.sheet .hd small,.sheet .lb em{color:var(--shMut)}
 .sheet .row{background:var(--shRow);border-color:var(--shBd)}
@@ -1285,7 +1285,7 @@ function vHome(C){
   <div><div class="mut" style="font-size:15px">${t('salam')}</div><h1 class="h1 grad" style="font-size:30px">${esc(S.name||'—')}</h1></div><button class="av" data-a="tab" data-v="profile" aria-label="${t('tabP')}">${avatar()}</button></header>
   <div class="mut sm" style="margin-top:4px">${esc(dF(dt,'wdm'))}${(()=>{const h=hij(d);return h&&h.m===9?`<span class="rmd">🌙 ${t('rmd').replace('{n}',h.d)}</span>`:''})()}</div>${canAsk()&&!S.nSkip?`<section class="card" style="display:flex;align-items:center;gap:12px"><div style="flex:1"><b>${t('nAskT')}</b><div class="mut sm" style="margin-top:2px">${t('nAskS')}</div><button class="btn" style="min-height:44px;font-size:15px;margin-top:10px" data-a="ntfask">${t('ntfOn')}</button></div><button class="chip" style="align-self:flex-start" data-a="ntfskip" aria-label="${t('cancel')}">✕</button></section>`:''}
   <section class="hero"><div class="htop">${ring(S.rank,stepPct(C),118,S.tier||0)}<div><div class="mut" style="font-size:14px">${t('rank')} · ${t('r'+S.rank)}</div><div class="lv">${rlab()}</div><div class="mut sm">${fmt(C.xp)} ${t('pts')}</div></div></div>
-  <div class="trio"><span class="pill">${t('streakP')} <b>${S.streak}</b></span><span class="pill">${t('bonusP')} <b>×${String(curMult()).replace('.',',')}</b></span><span class="pill">${t('frzP')} <b>${S.freezes}</b></span></div></section>`+vCalHome();
+  <div class="trio"><span class="pill">${t('bonusP')} <b>×${String(curMult()).replace('.',',')}</b></span><span class="pill">${t('frzP')} <b>${S.freezes}</b></span></div></section>`+vCalHome();
   let qh='';
   if(penaltyActive()){
     let body='';
@@ -1313,6 +1313,22 @@ function vHome(C){
 const SUBS={namaz:['fard','wajib','sunnah','nafl','qada'],quran:['quran'],zikr:['dhikr','zlib'],fast:['fast','qadaF'],good:['good'],ilm:['ilm']};let sub='namaz';
 const HSUBS=['art','sport','home','skill','care'];let hsub='art';
 const SEGS={ibadah:[],hobby:[],body:['body'],mind:['mind'],dunya:['dunya'],mine:['custom'],ach:['ach']};
+function vWeight(C){
+  const w=S.w,wi=C.wi;
+  let wb='';
+  if(w&&wi){
+    const dl=(wi.loss?-1:1)*wi.prog;
+    wb+=`<div style="display:flex;align-items:baseline;gap:8px;margin-top:8px;flex-wrap:wrap"><span style="font-size:30px;font-weight:600;letter-spacing:-.03em">${dl>0?'+':dl<0?'−':''}${Math.abs(dl).toFixed(1).replace('.',',')} ${t('kg')}</span><span class="mut" style="font-size:14px">${w.start} → ${wi.cur} → ${w.goal} ${t('kg')}</span></div>
+    <div class="bar" style="margin-top:10px"><i style="width:${wi.total?Math.min(100,wi.prog/wi.total*100):0}%"></i></div>
+    <div class="mut sm" style="margin-top:6px">${t('earned')} ${fmt(wi.pts)} ${t('pts')}</div>
+    ${wi.fast?`<p class="sm" style="color:var(--red);margin:8px 0 0">${t('wFast')}</p>`:''}
+    <form id="wl" style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end"><label class="fld">${t('curW')}<input id="wlv" type="number" step="0.1" inputmode="decimal" required></label><button class="btn" style="width:auto;padding:0 22px;min-height:48px" type="submit">${t('logW')}</button></form>
+    <div class="h2" style="font-size:15px;margin-top:16px">${t('newGoal')}</div>`;
+  }
+  wb+=`<form id="wf"><div class="grid3"><label class="fld">${t('height')}<input id="wh" type="number" inputmode="decimal" value="${w?w.h:''}" required></label><label class="fld">${t('curW')}<input id="wc" type="number" step="0.1" inputmode="decimal" value="${wi?wi.cur:''}" required></label><label class="fld">${t('goalW')}<input id="wg" type="number" step="0.1" inputmode="decimal" required></label></div>
+  <p class="sm" id="werr" style="color:var(--red);margin:6px 0 0"></p><button class="btn" type="submit">${t('setGoal')}</button></form><p class="mut sm" style="margin:10px 0 0">${t('wRule')}</p>`;
+  return `<details class="card dt" ${w?'open':''}><summary><span class="h2">${t('weight')}</span>${wi?`<small class="mut">+${fmt(wi.pts)}</small>`:''}</summary>${wb}</details>`;
+}
 function vQuests(C){
   const d=today();
   if(!SEGS[seg])seg='ibadah';
@@ -1327,6 +1343,7 @@ function vQuests(C){
     h+=card(t('hc_'+hsub),'',its.map(it=>rowFor(it,d)).join('')+`<button class="chip" style="margin-top:10px" data-a="habits">${t('myH')} · ${t('hEdit')}</button>`);
     return h;
   }
+  if(seg==='body')h+=vWeight(C);
   for(const g of (seg==='ibadah'?SUBS[sub]:SEGS[seg])){
     if(g==='qada'){h+=qtCard('p');continue}
     if(g==='zlib'){h+=zLibCard();continue}
@@ -1369,7 +1386,6 @@ function vRanks(C){
 }
 let pMore=false;
 function vProfile(C){
-  const w=S.w,wi=C.wi;
   let h=`<header style="display:flex;align-items:center;gap:14px"><div class="av" style="width:64px;height:64px;font-size:26px">${avatar()}</div><div><h1 class="h1 grad" style="font-size:28px">${esc(S.name||'—')}</h1><div class="mut" style="font-size:14px">${L3(MZ[S.madhab])} · ${t('rank')} ${rlab()}</div></div></header>`;
   const phBtns=`<div style="display:flex;gap:8px;flex-wrap:wrap"><label class="chip" style="display:inline-flex;align-items:center;cursor:pointer">${t('upPhoto')}<input id="ph" type="file" accept="image/*" hidden></label>${S.photo?`<button class="chip" data-a="delphoto">${t('delPhoto')}</button>`:''}</div>`;
   const phSt=S.gender==='m'&&S.photo?`<p class="sm" style="margin:10px 0 0;color:${S.phs==='ok'?'var(--acc)':'var(--mut)'}">${S.phs==='ok'?'✓ '+t('phOk'):'⏳ '+t('phWait')}</p>`:'';
@@ -1395,19 +1411,6 @@ function vProfile(C){
   <div class="set" style="flex-wrap:wrap;padding:8px 0"><span>${t('hOff')}<span class="mut sm" style="display:block">${t('hOffNote')}</span></span><span class="pills">${[-1,0,1].map(n=>`<button class="chip ${(S.hOff||0)===n?'sel':''}" data-a="hoff" data-v="${n}">${n>0?'+':''}${n}</button>`).join('')}</span></div>
   </section>`;
   h+=setC+vBackup()+avC;
-  let wb='';
-  if(w&&wi){
-    const dl=(wi.loss?-1:1)*wi.prog;
-    wb+=`<div style="display:flex;align-items:baseline;gap:8px;margin-top:8px;flex-wrap:wrap"><span style="font-size:30px;font-weight:600;letter-spacing:-.03em">${dl>0?'+':dl<0?'−':''}${Math.abs(dl).toFixed(1).replace('.',',')} ${t('kg')}</span><span class="mut" style="font-size:14px">${w.start} → ${wi.cur} → ${w.goal} ${t('kg')}</span></div>
-    <div class="bar" style="margin-top:10px"><i style="width:${wi.total?Math.min(100,wi.prog/wi.total*100):0}%"></i></div>
-    <div class="mut sm" style="margin-top:6px">${t('earned')} ${fmt(wi.pts)} ${t('pts')}</div>
-    ${wi.fast?`<p class="sm" style="color:var(--red);margin:8px 0 0">${t('wFast')}</p>`:''}
-    <form id="wl" style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end"><label class="fld">${t('curW')}<input id="wlv" type="number" step="0.1" inputmode="decimal" required></label><button class="btn" style="width:auto;padding:0 22px;min-height:48px" type="submit">${t('logW')}</button></form>
-    <div class="h2" style="font-size:15px;margin-top:16px">${t('newGoal')}</div>`;
-  }
-  wb+=`<form id="wf"><div class="grid3"><label class="fld">${t('height')}<input id="wh" type="number" inputmode="decimal" value="${w?w.h:''}" required></label><label class="fld">${t('curW')}<input id="wc" type="number" step="0.1" inputmode="decimal" value="${wi?wi.cur:''}" required></label><label class="fld">${t('goalW')}<input id="wg" type="number" step="0.1" inputmode="decimal" required></label></div>
-  <p class="sm" id="werr" style="color:var(--red);margin:6px 0 0"></p><button class="btn" type="submit">${t('setGoal')}</button></form><p class="mut sm" style="margin:10px 0 0">${t('wRule')}</p>`;
-  h+=`<details class="card dt" ${w?'open':''}><summary><span class="h2">${t('weight')}</span>${wi?`<small class="mut">+${fmt(wi.pts)}</small>`:''}</summary>${wb}</details>`;
   h+=`<button class="card pmore" data-a="pmore" aria-expanded="${pMore}"><span class="h2" style="font-size:17px">${t('pMore')}</span><span class="mut sm" style="flex:1;text-align:right">${t('pMoreS')}</span><b class="mut">${pMore?'⌃':'⌄'}</b></button>`;
   if(pMore){
     h+=`<section class="card" style="padding:6px 16px">${moreSet}</section>`;

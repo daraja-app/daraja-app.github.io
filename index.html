@@ -431,7 +431,7 @@ body.krdk #app{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))}
 .krpm{margin-top:6px}.krpm .krav{margin:0 auto;box-shadow:0 10px 30px rgba(0,0,0,.35)}.krpm h2{font-size:22px;margin:14px 0 2px;font-weight:700}.krpm h2 .krar{color:#c9d6f0}.krpm>div{opacity:.72}
 .kray{margin-top:16px;font-family:"Sch",serif;font-size:27px;line-height:2.05;max-height:36vh;overflow-y:auto;padding:4px}
 .kray>span{background:rgba(140,192,255,.16);border-radius:12px;padding:3px 8px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.krdg{color:#8CC0FF}.krldt{opacity:.5}
+.krdg{color:#8CC0FF}.kray.krwh{font-size:24px;line-height:2;text-align:justify}.krldt{opacity:.5}
 .krpb{height:5px;border-radius:3px;background:rgba(255,255,255,.15);margin-top:16px;overflow:hidden}.krpb i{display:block;height:100%;background:#8CC0FF;border-radius:3px;transition:width .3s}
 .krpx{display:flex;justify-content:space-between;font-size:12px;opacity:.6;margin-top:5px}
 .krct{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding:0 4px}
@@ -469,7 +469,7 @@ const fmt=n=>Math.round(n).toLocaleString('ru-RU');
 const tg=(()=>{const w=window.Telegram&&window.Telegram.WebApp;return w&&(w.initData||(w.platform&&w.platform!=='unknown'))?w:null})();
 
 /* ---------------- texts [ru, az, en] ---------------- */
-const T={krAll:['Все чтецы','Bütün qarilər','All reciters'],krRecN:['чтецов','qari','reciters'],krMin:['мин','dəq','min'],krNow:['Сейчас звучит','İndi səslənir','Now playing'],krCont:['Продолжить','Davam et','Continue'],krStart:['Начать слушать','Dinləməyə başla','Start listening'],krPick:['Выберите чтеца и суру','Qari və surə seçin','Choose a reciter and a surah'],krTd:['сегодня','bu gün','today'],krRecT:['Чтецы','Qarilər','Reciters'],krSearch:['Поиск чтеца','Qari axtar','Search reciters'],krYou:['Вы слушаете','Siz dinləyirsiniz','You are listening'],krTop:['Рекомендуем','Tövsiyə edirik','Recommended'],krSurN:['сур','surə','surahs'],krNone:['Ничего не найдено','Heç nə tapılmadı','Nothing found'],krMur:['муратталь','mürəttəl','murattal'],krShuf:['Случайная сура','Təsadüfi surə','Random surah'],krListen:['Слушать','Dinlə','Listen'],krFav:['В избранное','Seçilmişlərə','Favourite'],krMore:['Ещё','Daha','More'],krRecd:['Записано 114 сур','114 surə yazılıb','114 surahs recorded'],krAyS:['аят','ayə','ayah'],krAyOf:['Аят {a} из {b}','{b} ayədən {a}','Ayah {a} of {b}'],krBism:['Басмала','Bəsmələ','Basmala'],krMinz:['Свернуть','Kiçilt','Minimise'],krPrev:['Предыдущий аят','Əvvəlki ayə','Previous ayah'],krNext:['Следующий аят','Növbəti ayə','Next ayah'],krTdL:['Сегодня послушано {a} из {b} минут','Bu gün {b} dəqiqədən {a} dinlənilib','Listened today: {a} of {b} minutes'],duaFL:['перед магрибом','məğribdən əvvəl','before Maghrib'],
+const T={krWhole:['Сура целиком','Bütöv surə','Full surah'],krPrevS:['Предыдущая сура','Əvvəlki surə','Previous surah'],krNextS:['Следующая сура','Növbəti surə','Next surah'],krAll:['Все чтецы','Bütün qarilər','All reciters'],krRecN:['чтецов','qari','reciters'],krMin:['мин','dəq','min'],krNow:['Сейчас звучит','İndi səslənir','Now playing'],krCont:['Продолжить','Davam et','Continue'],krStart:['Начать слушать','Dinləməyə başla','Start listening'],krPick:['Выберите чтеца и суру','Qari və surə seçin','Choose a reciter and a surah'],krTd:['сегодня','bu gün','today'],krRecT:['Чтецы','Qarilər','Reciters'],krSearch:['Поиск чтеца','Qari axtar','Search reciters'],krYou:['Вы слушаете','Siz dinləyirsiniz','You are listening'],krTop:['Рекомендуем','Tövsiyə edirik','Recommended'],krSurN:['сур','surə','surahs'],krNone:['Ничего не найдено','Heç nə tapılmadı','Nothing found'],krMur:['муратталь','mürəttəl','murattal'],krShuf:['Случайная сура','Təsadüfi surə','Random surah'],krListen:['Слушать','Dinlə','Listen'],krFav:['В избранное','Seçilmişlərə','Favourite'],krMore:['Ещё','Daha','More'],krRecd:['Записано 114 сур','114 surə yazılıb','114 surahs recorded'],krAyS:['аят','ayə','ayah'],krAyOf:['Аят {a} из {b}','{b} ayədən {a}','Ayah {a} of {b}'],krBism:['Басмала','Bəsmələ','Basmala'],krMinz:['Свернуть','Kiçilt','Minimise'],krPrev:['Предыдущий аят','Əvvəlki ayə','Previous ayah'],krNext:['Следующий аят','Növbəti ayə','Next ayah'],krTdL:['Сегодня послушано {a} из {b} минут','Bu gün {b} dəqiqədən {a} dinlənilib','Listened today: {a} of {b} minutes'],duaFL:['перед магрибом','məğribdən əvvəl','before Maghrib'],
 tabHome:['Статус','Status','Status'],tabQ:['Задания','Tapşırıqlar','Quests'],tabR:['Ранги','Rütbələr','Ranks'],tabP:['Профиль','Profil','Profile'],
 salam:['Ас-саляму алейкум,','Əssəlamu aleykum,','Assalamu alaikum,'],
 rank:['Ранг','Rütbə','Rank'],pts:['очков','xal','pts'],
@@ -2604,7 +2604,13 @@ const KRR=[
  {k:'sud',cr:'Photo: Government of India (GODL-India), via Wikimedia Commons',f:'Abdurrahmaan_As-Sudais_192kbps',c:'sa',n:['Абдуррахман ас-Судайс','Əbdürrəhman əs-Sudeys','Abdul Rahman Al-Sudais'],sh:['ас-Судайс','əs-Sudeys','Al-Sudais'],
   b:['Саудовский чтец (род. 1960), имам и хатиб Запретной мечети в Мекке.','Səudiyyəli qari (1960), Məkkədəki Məscidül-Həramın imamı və xətibi.','Saudi reciter (born 1960), imam and khatib of the Grand Mosque in Makkah.']},
  {k:'shu',f:'Saood_ash-Shuraym_128kbps',c:'sa',n:['Сауд аш-Шурайм','Səud əş-Şureym','Saud Al-Shuraim'],sh:['аш-Шурайм','əş-Şureym','Al-Shuraim'],
-  b:['Саудовский чтец (род. 1964), долгие годы был имамом Запретной мечети в Мекке.','Səudiyyəli qari (1964), uzun illər Məkkədəki Məscidül-Həramın imamı olub.','Saudi reciter (born 1964), for many years an imam of the Grand Mosque in Makkah.']}
+  b:['Саудовский чтец (род. 1964), долгие годы был имамом Запретной мечети в Мекке.','Səudiyyəli qari (1964), uzun illər Məkkədəki Məscidül-Həramın imamı olub.','Saudi reciter (born 1964), for many years an imam of the Grand Mosque in Makkah.']},
+ {k:'tur',m:'badr-turki',c:'sa',n:['Бадр ат-Турки','Bədr ət-Türki','Badr Al-Turki'],sh:['ат-Турки','ət-Türki','Al-Turki'],
+  b:['Саудовский чтец Корана. Запись всего Корана в чтении муратталь, сура звучит целиком.','Səudiyyəli Quran qarisi. Bütün Quranın mürəttəl qiraəti, surə bütöv səslənir.','Saudi Quran reciter. A complete murattal recording; each surah plays in full.']},
+ {k:'luh',m:'muhammad-luhaidan',c:'sa',n:['Мухаммад аль-Люхайдан','Məhəmməd əl-Luheydan','Muhammad Al-Luhaidan'],sh:['аль-Люхайдан','əl-Luheydan','Al-Luhaidan'],
+  b:['Саудовский чтец Корана, известный проникновенным, печальным голосом. Сура звучит целиком.','Kədərli, qəlbə toxunan səsi ilə tanınan səudiyyəli qari. Surə bütöv səslənir.','Saudi Quran reciter known for his moving, sorrowful voice. Each surah plays in full.']},
+ {k:'sal',m:'mansour-salimi',tm:245,c:'sa',n:['Мансур ас-Салими','Mənsur əs-Salimi','Mansour Al-Salimi'],sh:['ас-Салими','əs-Salimi','Al-Salimi'],
+  b:['Саудовский чтец Корана. Запись всего Корана в чтении муратталь.','Səudiyyəli Quran qarisi. Bütün Quranın mürəttəl qiraəti.','Saudi Quran reciter. A complete murattal recording.']}
 ];
 const krR=k=>KRR.find(r=>r.k===k)||KRR[0];
 const krSur=s=>KRS[s-1][1+li()];
@@ -2614,7 +2620,10 @@ const krAyW=n=>{if(li()===1)return 'ayə';if(li()===2)return n===1?'ayah':'ayahs
 const krSub=s=>{const m=li()===0?KRS[s-1][5]:li()===2?KRS[s-1][6]:'',n=krN(s);return (m?m+' · ':'')+n+' '+krAyW(n)};
 const krImg=(k,h)=>'qr/'+k+(h?'_h':'')+'.jpg';
 const krPad=x=>String(x).padStart(3,'0');
-const krUrl=(r,s,a)=>KRB+krR(r).f+'/'+(a===0?'001001':krPad(s)+krPad(a))+'.mp3';
+const krUrl=(r,s,a)=>{const R=krR(r);return R.m?'https://cdn.mp3quran.net/audio/'+R.m+'/r1/'+krPad(s)+'.mp3':KRB+R.f+'/'+(a===0?'001001':krPad(s)+krPad(a))+'.mp3'};
+const krFull=r=>!!krR(r).m,krWh=()=>!!(KP&&KP.f&&!KP.tm);const KTM={};
+function krTm(r,s){const R=krR(r);if(!R.tm)return Promise.resolve(null);const k=r+s;if(KTM[k])return KTM[k];KTM[k]=fetch('https://www.mp3quran.net/api/v3/ayat_timing?surah='+s+'&read='+R.tm).then(x=>x.json()).then(d=>Array.isArray(d)&&d.length?d.map(x=>[+x.ayah,x.start_time/1000]):null).catch(()=>{delete KTM[k];return null});return KTM[k]}
+const krTime=x=>{x=Math.max(0,x|0);return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
 let KAR=null,KARp=null,KP=null,KPRE=null,KV=null,krSaveT=0,krQ='';
 function krText(){if(KAR)return Promise.resolve(KAR);if(!KARp)KARp=fetch('qr/ar.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{KAR=j;return j}).catch(e=>{KARp=null;throw e});return KARp}
 const krAr=(s,a)=>KAR?(a===0?KAR[0][0]:KAR[s-1][a-1]):'';
@@ -2641,17 +2650,21 @@ function krAdd(sec){
 /* engine */
 function krMeta(){if(!KP||!('mediaSession' in navigator))return;const r=krR(KP.r);
   try{navigator.mediaSession.metadata=new MediaMetadata({title:krSur(KP.s)+(KP.a?' · '+t('krAyS')+' '+KP.a:''),artist:'DARAJA · '+L3(r.sh),album:t('u_quran'),artwork:[{src:new URL(krImg(r.k),location.href).href,sizes:'240x240',type:'image/jpeg'}]})}catch(_){}}
-function krPos(){S.kp={r:KP.r,s:KP.s,a:Math.max(KP.a,krFirst(KP.s))}}
+function krPos(){S.kp={r:KP.r,s:KP.s,a:Math.max(KP.a,krFirst(KP.s))};if(KP.f)S.kp.t=Math.floor(KP.el.currentTime||KP.t0||0)}
 function krLoad(){
-  const el=KP.el;KP.ld=1;el.src=krUrl(KP.r,KP.s,KP.a);el.playbackRate=S.krRate||1;el.defaultPlaybackRate=S.krRate||1;
+  const el=KP.el;KP.ld=1;KP.f=krFull(KP.r);
+  if(KP.f){const u=krUrl(KP.r,KP.s);KP.tm=null;const r=KP.r,s=KP.s;krTm(r,s).then(tm=>{if(KP&&KP.r===r&&KP.s===s&&tm){KP.tm=tm;krAy();krSync()}});
+    if(el.src!==u){el.src=u;if(KP.t0){const t0=KP.t0;el.addEventListener('loadedmetadata',()=>{try{el.currentTime=t0}catch(_){}},{once:true})}}KP.t0=0;}
+  else el.src=krUrl(KP.r,KP.s,KP.a);el.playbackRate=S.krRate||1;el.defaultPlaybackRate=S.krRate||1;
   const p=el.play();if(p)p.catch(krErr);krPos();krMeta();krPre();krSync();
 }
-function krPre(){const n=krNextPos(KP.s,KP.a);if(!n){KPRE=null;return}const u=krUrl(KP.r,n[0],n[1]);if(KPRE&&KPRE.src===u)return;KPRE=new Audio();KPRE.preload='auto';KPRE.src=u}
+function krPre(){if(KP.f){KPRE=null;return}const n=krNextPos(KP.s,KP.a);if(!n){KPRE=null;return}const u=krUrl(KP.r,n[0],n[1]);if(KPRE&&KPRE.src===u)return;KPRE=new Audio();KPRE.preload='auto';KPRE.src=u}
 function krNextPos(s,a){if(a<krN(s))return [s,a+1];if(s>=114)return null;return [s+1,krFirst(s+1)]}
-function krStart(r,s,a){
+function krStart(r,s,a,t0){
   if(typeof auStop==='function')auStop();
   if(a==null)a=krFirst(s);
-  if(!KP){const el=new Audio();el.preload='auto';KP={el,r,s,a,ld:1,lt:0};krBind(el)}else{KP.r=r;KP.s=s;KP.a=a}
+  if(!KP){const el=new Audio();el.preload='auto';KP={el,r,s,a,ld:1,lt:0};krBind(el)}else{if(KP.r!==r||KP.s!==s)KP.el.removeAttribute('src');KP.r=r;KP.s=s;KP.a=a}
+  KP.t0=krFull(r)&&t0?t0:0;if(krFull(r)&&!KP.t0)KP.a=krFirst(s);
   krText().then(()=>krSync()).catch(()=>{});
   krLoad();
 }
@@ -2660,8 +2673,8 @@ function krBind(el){
   el.addEventListener('playing',()=>{if(!me())return;KP.ld=0;KP.lt=performance.now();el.playbackRate=S.krRate||1;if('mediaSession' in navigator)try{navigator.mediaSession.playbackState='playing'}catch(_){}krSync()});
   el.addEventListener('pause',()=>{if(!me())return;KP.lt=0;if('mediaSession' in navigator)try{navigator.mediaSession.playbackState='paused'}catch(_){}save();krSync()});
   el.addEventListener('waiting',()=>{if(me()){KP.ld=1;KP.lt=0;krSync()}});
-  el.addEventListener('timeupdate',()=>{if(!me()||el.paused)return;const n=performance.now();if(KP.lt){const dt=(n-KP.lt)/1000;if(dt>0&&dt<4)krAdd(dt)}KP.lt=n});
-  el.addEventListener('ended',()=>{if(!me())return;KP.lt=0;if(S.krRep){el.currentTime=0;const p=el.play();if(p)p.catch(krErr);return}const n=krNextPos(KP.s,KP.a);if(!n){krEnd();return}KP.s=n[0];KP.a=n[1];krLoad()});
+  el.addEventListener('timeupdate',()=>{if(!me())return;if(KP.f){krAy();if(Date.now()-(KP.ps||0)>5000){KP.ps=Date.now();krPos()}}if(el.paused){if(KP.f)krSync();return}const n=performance.now();if(KP.lt){const dt=(n-KP.lt)/1000;if(dt>0&&dt<4)krAdd(dt)}KP.lt=n});
+  el.addEventListener('ended',()=>{if(!me())return;KP.lt=0;if(S.krRep){el.currentTime=0;const p=el.play();if(p)p.catch(krErr);return}if(KP.f){if(KP.s>=114){krEnd();return}KP.s++;KP.a=krFirst(KP.s);krLoad();return}const n=krNextPos(KP.s,KP.a);if(!n){krEnd();return}KP.s=n[0];KP.a=n[1];krLoad()});
   el.addEventListener('error',()=>{if(me())krErr()});
   if('mediaSession' in navigator)try{
     navigator.mediaSession.setActionHandler('play',()=>krPP(true));
@@ -2672,12 +2685,15 @@ function krBind(el){
 }
 function krErr(e){if(e&&e.name==='AbortError')return;if(e&&e.name==='NotAllowedError'){if(KP){KP.ld=0;krSync()}return}if(!KP)return;KP.ld=0;try{KP.el.pause()}catch(_){}krSync();toast(t(navigator.onLine?'auFail':'auOff'))}
 function krEnd(){if(!KP)return;try{KP.el.pause()}catch(_){}S.kp={r:KP.r,s:1,a:1};save();krSync()}
-function krPP(on){if(!KP){const p=S.kp||{r:'hus',s:1,a:1};krStart(p.r,p.s,p.a);return}if(on===undefined)on=KP.el.paused;if(on){if(typeof auStop==='function')auStop();if(!KP.el.src)krLoad();else{const p=KP.el.play();if(p)p.catch(krErr)}}else KP.el.pause();krSync()}
-function krStep(dir){if(!KP)return;let s=KP.s,a=KP.a+dir;if(a<krFirst(s)){if(s<=1)a=krFirst(s);else{s--;a=krN(s)}}else if(a>krN(s)){if(s>=114)return;s++;a=krFirst(s)}KP.s=s;KP.a=a;krLoad()}
+function krPP(on){if(!KP){const p=S.kp||{r:'hus',s:1,a:1};krStart(p.r,p.s,p.a,p.t);return}if(on===undefined)on=KP.el.paused;if(on){if(typeof auStop==='function')auStop();if(!KP.el.src)krLoad();else{const p=KP.el.play();if(p)p.catch(krErr)}}else KP.el.pause();krSync()}
+function krStep(dir){if(!KP)return;
+  if(KP.f){const el=KP.el;if(KP.tm){const i=KP.tm.findIndex(x=>x[0]===KP.a),j=i<0?(dir>0?0:-1):i+dir;if(j>=0&&j<KP.tm.length){el.currentTime=KP.tm[j][1]+.01;krAy();krSync();return}if(j<0&&i<0){el.currentTime=0;return}}
+    if(dir<0&&el.currentTime>5&&!KP.tm){el.currentTime=0;return}const s=KP.s+dir;if(s<1||s>114)return;KP.s=s;KP.a=krFirst(s);krLoad();return}let s=KP.s,a=KP.a+dir;if(a<krFirst(s)){if(s<=1)a=krFirst(s);else{s--;a=krN(s)}}else if(a>krN(s)){if(s>=114)return;s++;a=krFirst(s)}KP.s=s;KP.a=a;krLoad()}
 const krOn=()=>!!(KP&&!KP.el.paused);
+function krAy(){if(!KP||!KP.f||!KP.tm)return;const c=KP.el.currentTime;let a=krFirst(KP.s);for(const [n,st] of KP.tm){if(st<=c+.05)a=n;else break}if(a!==KP.a){KP.a=a;krMeta()}}
 /* views */
 const krAv=(k,sz,cls='')=>`<img class="krav ${cls}" src="${krImg(k)}" alt="" width="${sz}" height="${sz}" style="width:${sz}px;height:${sz}px" loading="lazy">`;
-function krPosTxt(p){return `${esc(krSur(p.s))} · ${t('krAyS')} ${Math.max(p.a,1)} · ${esc(L3(krR(p.r).sh))}`}
+function krPosTxt(p){const R=krR(p.r);return `${esc(krSur(p.s))} · ${R.m&&!R.tm?(p.t?krTime(p.t):t('krWhole')):t('krAyS')+' '+Math.max(p.a,1)} · ${esc(L3(R.sh))}`}
 function krCard(d){
   const day=getDay(d),v=day.done.q_listen,sec=krSec(d),m=krMinTxt(d),pc=Math.min(100,sec/KGOAL*100),p=KP?{r:KP.r,s:KP.s,a:KP.a}:S.kp,on=krOn();
   const stack=KRR.slice(0,4).map(r=>krAv(r.k,40)).join('');
@@ -2688,7 +2704,7 @@ function krCard(d){
 }
 function krMini(){
   if(!KP)return '';const r=krR(KP.r),on=krOn();
-  return `<div class="krmi"><button class="krmt" data-a="krpl">${krAv(r.k,40)}<span><b>${KP.s}. ${esc(krSur(KP.s))} <span class="krar" lang="ar">(${esc(KRS[KP.s-1][0])})</span></b><small>${esc(L3(r.sh))} · ${t('krTd')} ${krMinTxt()} / 15 ${t('krMin')}</small></span></button><button class="krmb" data-a="krpp" aria-label="${t(on?'auPause':'auPlay')}">${on?KI.pause:KI.play}</button><button class="krmn" data-a="krnx" aria-label="${t('krNext')}">${KI.next}</button></div>`;
+  return `<div class="krmi"><button class="krmt" data-a="krpl">${krAv(r.k,40)}<span><b>${KP.s}. ${esc(krSur(KP.s))} <span class="krar" lang="ar">(${esc(KRS[KP.s-1][0])})</span></b><small>${esc(L3(r.sh))} · ${t('krTd')} ${krMinTxt()} / 15 ${t('krMin')}</small></span></button><button class="krmb" data-a="krpp" aria-label="${t(on?'auPause':'auPlay')}">${on?KI.pause:KI.play}</button><button class="krmn" data-a="krnx" aria-label="${t(krWh()?'krNextS':'krNext')}">${KI.next}</button></div>`;
 }
 function krAll(){
   KV={v:'all'};const cur=KP?KP.r:(S.kp&&S.kp.r)||'hus',c=krR(cur),q=krQ.trim().toLowerCase();
@@ -2710,22 +2726,24 @@ function krRec(k,more){
   krCls('krsx');
 }
 function krPlayer(){
-  KV={v:'pl'};if(!KP){const p=S.kp||{r:'hus',s:1,a:1};krStart(p.r,p.s,p.a)}
+  KV={v:'pl'};if(!KP){const p=S.kp||{r:'hus',s:1,a:1};krStart(p.r,p.s,p.a,p.t)}
   const r=krR(KP.r),n=krN(KP.s),sec=krSec(),pc=Math.min(100,sec/KGOAL*100),on=krOn(),rate=S.krRate||1;
-  const ar=KAR?esc(krAr(KP.s,KP.a))+(KP.a?` <span class="krdg">﴿${krDig(KP.a)}﴾</span>`:''):'<span class="krldt">…</span>';
-  sheetIn(`<div class="krp"><div class="krpt"><button data-a="close" aria-label="${t('krMinz')}">${KI.down}</button><span>${KP.a?t('krAyOf').replace('{a}',KP.a).replace('{b}',n):t('krBism')}</span><span class="krrg" style="--p:${pc}%"><b>${krMinTxt()}/15</b></span></div>
+  const wh=krWh(),el=KP.el,du=el.duration||0,ct=el.currentTime||0;
+  const ar=!KAR?'<span class="krldt">…</span>':wh?(krFirst(KP.s)?'':esc(krAr(KP.s,0))+'<br>')+KAR[KP.s-1].map((x,i)=>esc(x)+` <span class="krdg">﴿${krDig(i+1)}﴾</span>`).join(' '):`<span>${esc(krAr(KP.s,KP.a))+(KP.a?` <span class="krdg">﴿${krDig(KP.a)}﴾</span>`:'')}</span>`;
+  const pg=KP.f?(du?ct/du*100:0):Math.max(KP.a,0)/n*100;
+  sheetIn(`<div class="krp"><div class="krpt"><button data-a="close" aria-label="${t('krMinz')}">${KI.down}</button><span>${wh?t('krWhole'):KP.a?t('krAyOf').replace('{a}',KP.a).replace('{b}',n):t('krBism')}</span><span class="krrg" style="--p:${pc}%"><b>${krMinTxt()}/15</b></span></div>
   <div class="krpm">${krAv(r.k,124)}<h2>${KP.s}. ${esc(krSur(KP.s))} <span class="krar" lang="ar">(${esc(KRS[KP.s-1][0])})</span></h2><div>${esc(L3(r.n))}</div></div>
-  <div class="kray" dir="rtl" lang="ar"><span>${ar}</span></div>
-  <div class="krpb"><i style="width:${(Math.max(KP.a,0)/n*100).toFixed(1)}%"></i></div><div class="krpx"><span>${KP.a}</span><span>${n}</span></div>
-  <div class="krct"><button class="${S.krRep?'on':''}" data-a="krrep" aria-pressed="${!!S.krRep}" aria-label="${t('auRep')}">${KI.rep}</button><button data-a="krpv" aria-label="${t('krPrev')}">${KI.prev}</button><button class="krbig${KP.ld&&!KP.el.paused?' ld':''}" data-a="krpp" aria-label="${t(on?'auPause':'auPlay')}">${on?KI.pause:KI.play}</button><button data-a="krnx" aria-label="${t('krNext')}">${KI.next}</button><button class="krrt" data-a="krrt">${rate}×</button></div>
+  <div class="kray${wh?' krwh':''}" dir="rtl" lang="ar">${ar}</div>
+  <div class="krpb"><i style="width:${pg.toFixed(1)}%"></i></div><div class="krpx"><span>${KP.f?krTime(ct):KP.a}</span><span>${KP.f?(du?krTime(du):'–:––'):n}</span></div>
+  <div class="krct"><button class="${S.krRep?'on':''}" data-a="krrep" aria-pressed="${!!S.krRep}" aria-label="${t('auRep')}">${KI.rep}</button><button data-a="krpv" aria-label="${t(krWh()?'krPrevS':'krPrev')}">${KI.prev}</button><button class="krbig${KP.ld&&!KP.el.paused?' ld':''}" data-a="krpp" aria-label="${t(on?'auPause':'auPlay')}">${on?KI.pause:KI.play}</button><button data-a="krnx" aria-label="${t(krWh()?'krNextS':'krNext')}">${KI.next}</button><button class="krrt" data-a="krrt">${rate}×</button></div>
   <p class="krtd">${t('krTdL').replace('{a}',krMinTxt()).replace('{b}',15)}</p></div>`);
   krCls('krsh');KV.key=krKey();
 }
 const krCls=c=>{const sh=$('#sheetW .sh');if(!sh)return;sh.classList.remove('krsh','krsx');if(c)sh.classList.add(c)};
-const krKey=()=>KP?[KP.r,KP.s,KP.a,krOn(),KP.ld,S.krRep,S.krRate,!!KAR].join():'';
+const krKey=()=>KP?[KP.r,KP.s,KP.a,krOn(),KP.ld,S.krRep,S.krRate,!!KAR,!!KP.tm,!!(KP.el.duration)].join():'';
 function krSync(){
   const w=$('#sheetW');
-  if(!w.hidden&&KV){if(KV.v==='pl'&&w.querySelector('.krp')){const key=krKey();if(key!==KV.key){const sc=w.querySelector('.sh').scrollTop;krPlayer();w.querySelector('.sh').scrollTop=sc}else{const g=w.querySelector('.krrg'),td=w.querySelector('.krtd');if(g){g.style.setProperty('--p',Math.min(100,krSec()/KGOAL*100)+'%');g.firstChild.textContent=krMinTxt()+'/15'}if(td)td.textContent=t('krTdL').replace('{a}',krMinTxt()).replace('{b}',15)}}else if((KV.v==='all'||KV.v==='rec')){const m=w.querySelector('.krmiw');if(m)m.innerHTML=krMini()}}
+  if(!w.hidden&&KV){if(KV.v==='pl'&&w.querySelector('.krp')){const key=krKey();if(key!==KV.key){const sc=w.querySelector('.sh').scrollTop;krPlayer();w.querySelector('.sh').scrollTop=sc}else{const g=w.querySelector('.krrg'),td=w.querySelector('.krtd');if(g){g.style.setProperty('--p',Math.min(100,krSec()/KGOAL*100)+'%');g.firstChild.textContent=krMinTxt()+'/15'}if(td)td.textContent=t('krTdL').replace('{a}',krMinTxt()).replace('{b}',15);if(KP.f){const el=KP.el,du=el.duration||0,pb=w.querySelector('.krpb i'),px=w.querySelectorAll('.krpx span');if(pb)pb.style.width=(du?el.currentTime/du*100:0).toFixed(1)+'%';if(px.length===2){px[0].textContent=krTime(el.currentTime);px[1].textContent=du?krTime(du):'–:––'}}}}else if((KV.v==='all'||KV.v==='rec')){const m=w.querySelector('.krmiw');if(m)m.innerHTML=krMini()}}
   krDock();
   const c=document.querySelector('#view .krc');if(c&&tab==='quests'){const d=today(),day=getDay(d),sec=krSec(d),v=day.done.q_listen,b=c.querySelector('.krbar b'),mm=c.querySelector('.krmin'),gb=c.querySelector('.krgb');if(b)b.style.width=(v?100:Math.min(100,sec/KGOAL*100))+'%';if(mm)mm.textContent=(v&&sec<KGOAL?'15':krMinTxt(d))+' / 15 '+t('krMin');if(gb){const on=krOn();gb.innerHTML=on?KI.pause:KI.play;const tt=c.querySelector('.krgt');if(tt&&KP){tt.dataset.a='krpl';tt.innerHTML=`<b>${t(on?'krNow':'krCont')}</b><small>${krPosTxt(KP)}</small>`}}}
 }
@@ -2742,7 +2760,7 @@ function krClick(a,v,b){
   if(a==='krpv'){krStep(-1);return true}
   if(a==='krrep'){S.krRep=S.krRep?0:1;save();krSync();return true}
   if(a==='krrt'){const R=[1,1.25,0.75],i=R.indexOf(S.krRate||1);S.krRate=R[(i+1)%R.length];if(S.krRate===1)delete S.krRate;if(KP){KP.el.playbackRate=S.krRate||1;KP.el.defaultPlaybackRate=S.krRate||1}save();krSync();return true}
-  if(a==='krls'){const p=(KP&&KP.r===v)?null:(S.kp&&S.kp.r===v?S.kp:null);if(KP&&KP.r===v){krPP(true)}else if(p)krStart(v,p.s,p.a);else krStart(v,1);krPlayer();return true}
+  if(a==='krls'){const p=(KP&&KP.r===v)?null:(S.kp&&S.kp.r===v?S.kp:null);if(KP&&KP.r===v){krPP(true)}else if(p)krStart(v,p.s,p.a,p.t);else krStart(v,1);krPlayer();return true}
   if(a==='krsu'){const [k,s]=v.split(':');krStart(k,+s);krPlayer();return true}
   if(a==='krsh'){krStart(v,1+Math.floor(Math.random()*114));krPlayer();return true}
   if(a==='krfv'){const f=S.krFav||(S.krFav=[]),i=f.indexOf(v);if(i<0)f.push(v);else f.splice(i,1);save();b.classList.toggle('on',i<0);b.setAttribute('aria-pressed',i<0);haptic();return true}

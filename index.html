@@ -204,6 +204,7 @@ button{cursor:pointer;-webkit-user-select:none;user-select:none}
 .ztap:active{transform:scale(.995)}
 @font-face{font-family:"Sch";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/sch-ar.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFC}
 .zar{font-family:"Sch","Geeza Pro","Noto Naskh Arabic","Amiri","Traditional Arabic",serif;font-size:34px;line-height:2.05;text-align:right}
+@media (max-height:700px){.zar{font-size:28px;line-height:1.95}.zla{font-size:16px}}
 .zla{margin-top:8px;color:var(--acc);font-size:18px;line-height:1.75;font-weight:500}.zla b{font-weight:800}.zla i{font-style:normal;opacity:.45;padding:0 1px}
 .zleg{font-size:12px;color:var(--mut);margin-top:2px}.zleg b{color:var(--acc);font-weight:800}
 .ztr{margin-top:8px;font-size:15px;line-height:1.5}
@@ -2295,7 +2296,7 @@ const MAP={
 function rend(sy,lang){
   const M=MAP[lang];let o='';const seq=sy.seq;
   sy.ps.forEach((p,k)=>{const gi=sy.idx+k,pr=seq[gi-1],nx=seq[gi+1];
-    if(p.c){let c=M[p.c]??'';if((p.c==='ʔ'||p.c==='ع')&&!(nx&&nx.v)&&k>0)c='’';
+    if(p.c){let c=M[p.c]??'';if((p.c==='ʔ'||p.c==='ع')&&((!(nx&&nx.v)&&k>0)||(nx&&nx.v&&k===0&&pr&&pr.c&&pr.c!=='ل')))c='’';
       if(lang==='ru'&&p.c==='ل'&&!(nx&&nx.v)){c=(nx&&nx.c==='ل')||p.al?'л':'ль'}
       if(lang==='ru'&&p.c==='ي'&&nx&&nx.v){c=''}
       if(p.dip&&lang==='ru')c=p.c==='w'?'у':'й';
@@ -2307,7 +2308,7 @@ function rend(sy,lang){
         else if(pc==='ل'&&!pr.al){r={a:'я',i:'и',u:'ю'}[v]}
         else if(pc==='ل'&&pr.al){const bef=seq.slice(0,gi-1).reverse().find(x=>x.v);r=bef&&bef.v==='i'&&v==='a'?'я':r}
         if(v==='i'&&pc&&EMPH.includes(pc)&&pc!=='غ'&&pc!=='خ')r='ы'}
-      if(lang==='az'){if(v==='a'){r=(p.L||(pc&&EMPH.includes(pc))||p.al||pr&&pr.al)?'a':'ə';
+      if(lang==='az'){if(v==='a'){r=(p.L||(pc&&EMPH.includes(pc))||p.al||pr&&pr.al||(nx&&nx.al&&(!pc||pc==='ʔ')))?'a':'ə';
           if(nx&&nx.dip&&pc&&EMPH.includes(pc))r='a'}}
       o+=r}});
   return o;

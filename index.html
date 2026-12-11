@@ -158,6 +158,7 @@ button{cursor:pointer;-webkit-user-select:none;user-select:none}
 .tb{height:50px;min-width:50px;border:0;border-radius:25px;display:flex;align-items:center;justify-content:center;gap:8px;background:none;color:var(--mut);padding:0 12px;font-size:15px;font-weight:600}
 .tb.on{background:var(--tabOn);color:var(--tabOnInk);padding:0 18px}
 .tb svg{width:22px;height:22px;flex:none}
+@media (max-width:360px){.tb{padding:0 9px;min-width:44px}.tb.on{padding:0 12px;font-size:13.5px;gap:6px}}
 #ob{position:fixed;top:0;left:0;right:0;bottom:-160px;padding-bottom:160px;z-index:30;overflow:auto;background:var(--base)}
 #ob::before{content:"";position:fixed;top:0;left:0;right:0;bottom:-160px;background:var(--bgimg)}
 #ob[hidden]{display:none}
@@ -488,10 +489,10 @@ wLow:['Цель ниже здорового веса (ИМТ 18,5). Выбери
 wHigh:['Цель выше здорового веса (ИМТ 25). Выбери цель ниже.','Məqsəd sağlam çəkidən yuxarıdır (BKİ 25). Daha aşağı seç.','Goal is above a healthy weight (BMI 25). Choose a lower one.'],
 wFast:['Вес меняется быстрее безопасного темпа. Это вредно: ешь достаточно. Очки за лишнее не начисляются.','Çəki təhlükəsiz tempdən sürətli dəyişir. Bu zərərlidir: kifayət qədər ye. Artıq üçün xal verilmir.','Your weight is changing faster than the safe pace. That is harmful: eat enough. No points for the excess.'],
 wBad:['Проверь числа.','Rəqəmləri yoxla.','Check the numbers.'],kg:['кг','kq','kg'],earned:['заработано','qazanılıb','earned'],
-home:['Иконка на экране телефона','Telefon ekranında ikon','Icon on your phone screen'],homeTxt:['iPhone: открой ссылку в Safari → «Поделиться» → «На экран „Домой“».','iPhone: linki Safari-də aç → «Paylaş» → «Ana ekrana əlavə et».','iPhone: open the link in Safari → Share → Add to Home Screen.'],homeBtn:['Добавить на главный экран','Ana ekrana əlavə et','Add to home screen'],
+home:['Иконка на экране телефона','Telefon ekranında ikon','Icon on your phone screen'],instBtn:['Установить DARAJA','DARAJA-nı quraşdır','Install DARAJA'],homeTxtA:['Android: в Chrome нажмите ⋮ → «Установить приложение» или «Добавить на главный экран».','Android: Chrome-da ⋮ → «Tətbiqi quraşdır» və ya «Ana ekrana əlavə et».','Android: in Chrome tap ⋮ → “Install app” or “Add to Home screen”.'],ntfIos2:['На iPhone уведомления заработают, когда вы добавите DARAJA на экран «Домой» (как — в карточке выше) и откроете её оттуда.','iPhone-da bildirişlər DARAJA-nı «Ana ekran»a əlavə edib (necə — yuxarıdakı kartda) oradan açanda işləyəcək.','On iPhone, notifications work once you add DARAJA to the Home Screen (see the card above) and open it from there.'],homeTxt:['iPhone: открой ссылку в Safari → «Поделиться» → «На экран „Домой“».','iPhone: linki Safari-də aç → «Paylaş» → «Ana ekrana əlavə et».','iPhone: open the link in Safari → Share → Add to Home Screen.'],homeBtn:['Добавить на главный экран','Ana ekrana əlavə et','Add to home screen'],
 about:['Почему так устроено','Niyə belə qurulub','Why it works this way'],
 discl:['Очки — только инструмент дисциплины. Награда за поклонение — у Аллаха, и её не измерить очками. Списки по каждому мазхабу стоит показать знающему человеку.','Xallar yalnız intizam alətidir. İbadətin mükafatı Allahın yanındadır və xalla ölçülmür. Hər məzhəb üzrə siyahıları bilikli bir insana göstərmək yaxşıdır.','Points are only a discipline tool. The reward for worship is with Allah and cannot be measured in points. Have someone knowledgeable review the lists for each madhab.'],
-local:['Данные пока хранятся только на этом устройстве.','Məlumatlar hələlik yalnız bu cihazda saxlanılır.','For now, data is stored only on this device.'],
+
 reset2T:['Вы точно уверены?','Tam əminsiniz?','Are you absolutely sure?'],reset2Q:['Будут стёрты ранг, очки, серия, история и все отметки. Вернуть их будет нельзя.','Rütbə, xallar, seriya, tarixçə və bütün qeydlər silinəcək. Onları qaytarmaq olmayacaq.','Your rank, points, streak, history and all marks will be erased. They cannot be restored.'],reset2No:['Нет, оставить всё','Xeyr, hər şey qalsın','No, keep everything'],reset2Yes:['Да, стереть навсегда','Bəli, həmişəlik sil','Yes, erase forever'],
 reset:['Сбросить все данные','Bütün məlumatları sil','Reset all data'],resetQ:['Удалить весь прогресс? Это нельзя отменить.','Bütün irəliləyiş silinsin? Bu geri qaytarılmır.','Delete all progress? This cannot be undone.'],
 yTitle:['Отчёт за вчера','Dünənin hesabatı','Yesterday\'s report'],yTxt:['Отметь, что ты совершил вчера. Неотмеченный намаз станет долгом (каза).','Dünən etdiklərini qeyd et. Qeyd olunmayan namaz borc (qəza) olacaq.','Mark what you did yesterday. An unmarked prayer becomes a debt (qada).'],confirm:['Подтвердить','Təsdiqlə','Confirm'],
@@ -787,18 +788,18 @@ function qbSun(d,P,qb){
     if(c.alt>3&&p.alt>3){const a=((p.az-target+540)%360)-180,b=((c.az-target+540)%360)-180;if(a<=0&&b>0&&b-a<40)return m}p=c}return null};
   const f=find(qb);if(f!=null)return {m:f,back:0};const k=find((qb+180)%360);return k!=null?{m:k,back:1}:null;
 }
-function qbSvg(head,ok){
+function qbSvg(head,ok,still){
   const c=150,R=118,q=QB?QB.q.b:0,rot=-(head||0),diff=((q-(head||0)+540)%360)-180,tt=diff*Math.PI/180,L=QNESW[li()];
   const kb=(x,y,s)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-11" y="-11" width="22" height="22" rx="3" fill="#121722"/><rect x="-11" y="-5" width="22" height="3.2" fill="#D6AA4A"/><rect x="2" y="1" width="5" height="10" rx="1" fill="#D6AA4A"/></g>`;
   let h=`<svg viewBox="0 0 300 300" width="290" height="290" aria-hidden="true"><defs><radialGradient id="qgk"><stop offset="0" stop-color="#3DDC97"/><stop offset="1" stop-color="#14A05A"/></radialGradient><linearGradient id="qga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5B9BFF"/><stop offset="1" stop-color="#2F6BFF"/></linearGradient></defs>`;
   if(ok)h+=`<circle cx="${c}" cy="${c}" r="${R+20}" fill="none" stroke="rgba(61,220,151,.32)" stroke-width="8"/>`;
   h+=`<circle cx="${c}" cy="${c}" r="${R}" fill="${ok?'url(#qgk)':'var(--card2)'}" stroke="${ok?'none':'var(--bd)'}" stroke-width="2"/>`;
-  if(head!=null)h+=`<path d="M${c-9},6 L${c+9},6 L${c},20 Z" fill="${ok?'#14A05A':'var(--ink)'}"/>`;
+  if(head!=null&&!still)h+=`<path d="M${c-9},6 L${c+9},6 L${c},20 Z" fill="${ok?'#14A05A':'var(--ink)'}"/>`;
   [0,90,180,270].forEach((a,i)=>{const r=(a+rot)*Math.PI/180,rr=R-20;h+=`<text x="${(c+rr*Math.sin(r)).toFixed(1)}" y="${(c-rr*Math.cos(r)+5).toFixed(1)}" text-anchor="middle" font-size="14" font-weight="700" fill="${ok?'rgba(255,255,255,.8)':i===0?'#E5484D':'var(--mut)'}">${L[i]}</text>`});
   if(ok){h+=kb(c,c,3)+`<circle cx="${c}" cy="${c-R}" r="23" fill="#fff" stroke="#14A05A" stroke-width="2.5"/>`+kb(c,c-R,1.1)}
   else{
     const ex=c+R*Math.sin(tt),ey=c-R*Math.cos(tt);
-    if(head!=null&&Math.abs(diff)>2)h+=`<path d="M ${c} ${c-R} A ${R} ${R} 0 0 ${diff>0?1:0} ${ex.toFixed(1)} ${ey.toFixed(1)}" fill="none" stroke="#2F6BFF" stroke-width="5" stroke-linecap="round" opacity=".3"/>`;
+    if(head!=null&&!still&&Math.abs(diff)>2)h+=`<path d="M ${c} ${c-R} A ${R} ${R} 0 0 ${diff>0?1:0} ${ex.toFixed(1)} ${ey.toFixed(1)}" fill="none" stroke="#2F6BFF" stroke-width="5" stroke-linecap="round" opacity=".3"/>`;
     h+=`<g transform="rotate(${diff.toFixed(1)} ${c} ${c})"><path d="M${c},${c-80} L${c+28},${c-30} L${c+10},${c-35} L${c+10},${c+42} L${c-10},${c+42} L${c-10},${c-35} L${c-28},${c-30} Z" fill="url(#qga)" stroke="var(--card2)" stroke-width="3" stroke-linejoin="round"/></g>`;
     h+=`<circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="23" fill="#fff" stroke="rgba(214,170,74,.95)" stroke-width="2.5"/>`+kb(ex.toFixed(1),ey.toFixed(1),1.1);
   }
@@ -819,7 +820,7 @@ function openQibla(){
 }
 function qbStop(){if(!QB)return;try{if(QB.ev)window.removeEventListener(QB.ev,QB.fn,true)}catch(e){}try{if(QB.tg){tg.offEvent('deviceOrientationChanged',QB.tg);tg.DeviceOrientation.stop()}}catch(e){}cancelAnimationFrame(QB.raf);clearTimeout(QB.to);QB=null}
 function qbNo(perm){
-  if(!QB)return;QB.no=1;const d=$('#qbd'),h=$('#qbh');if(d)d.innerHTML=qbSvg(0,false);
+  if(!QB)return;QB.no=1;const d=$('#qbd'),h=$('#qbh');if(d)d.innerHTML=qbSvg(0,false,1);
   if(h)h.innerHTML=perm?`<div class="mut sm" style="margin-bottom:8px">${t('qbPermS')}</div><button class="btn" data-a="qbperm">🧭 ${t('qbPerm')}</button>`:`<div class="mut" style="font-size:15px;line-height:1.4">${t('qbNo').replace('{n}',Math.round(QB.q.b))}</div>`;
   const m=$('#qbm');if(m&&!perm)m.textContent='';
 }
@@ -1377,7 +1378,7 @@ function vProfile(C){
    :card(t('avaF'),t('avaNote'),`<div class="avs">${AVA.slice(0,avMore?30:10).map((_,i)=>`<div><button class="${S.ava===i?'sel':''}" data-a="ava" data-v="${i}" aria-label="${L3(AVN[i])}">${avSvg(i)}</button><small>${L3(AVN[i])}</small></div>`).join('')}</div><button class="chip" style="margin-top:12px;margin-right:6px" data-a="avmore">${avMore?'▲ '+t('avLess'):'▼ '+t('avMore')}</button>${S.ava!=null?`<button class="chip" style="margin-top:12px" data-a="ava" data-v="-1">${t('noAva')}</button>`:''}
    <div class="h2" style="font-size:15px;margin:16px 0 4px">${t('phOwnT')}</div><p class="mut sm" style="margin:0 0 10px">🔒 ${t('phOwnS')}</p>${phBtns}`);
   const canTg=tg&&typeof tg.addToHomeScreen==='function';
-  if(!isSA()&&(canTg||!tg))h+=card(t('home'),'',`${canTg?`<button class="btn" data-a="tghome">${t('homeBtn')}</button>`:''}<p class="mut sm" style="margin:8px 0 0">${t('homeTxt')}</p>`);
+  if(!isSA()&&(canTg||!tg))h+=card(t('home'),'',`${canTg?`<button class="btn" data-a="tghome">${t('homeBtn')}</button>`:!isIOS&&BIP?`<button class="btn" data-a="inst">📲 ${t('instBtn')}</button>`:''}<p class="mut sm" style="margin:8px 0 0">${t(canTg||isIOS?'homeTxt':'homeTxtA')}</p>`);
   h+=vNtf();
   h+=vBackup();
   if(S.adm)h+=`<section class="card"><button class="btn ghost" style="margin:0" data-a="stats">📊 ${t('stT')}</button><button class="btn ghost" style="margin:10px 0 0" data-a="fbadm">💬 ${t('faT')}${S.fbn?` <span class="bdg" style="position:static;margin-left:6px">${S.fbn}</span>`:''}</button><button class="btn ghost" style="margin:10px 0 0" data-a="phadm">📷 ${t('paT')}${S.phn?` <span class="bdg" style="position:static;margin-left:6px">${S.phn}</span>`:''}</button></section>`;
@@ -1597,7 +1598,7 @@ document.addEventListener('click',e=>{
   if(a==='hpsave'){if(HP.sel.length<HMIN[S.rank]){toast(t('hNeed',HMIN[S.rank]));return}
     const removed=HP.orig.some(x=>!HP.sel.includes(x));S.habits=HP.sel.slice();if(removed||!S.hSet)S.hSet=today();HP=null;closeSheet();render();return}
   if(a==='cdaily'){const c=S.custom.find(x=>x.id===id);if(c)c.daily=!c.daily;render();return}
-  if(a==='cdel'){const sn=JSON.stringify(S),c=S.custom.find(x=>x.id===id);S.custom=S.custom.filter(x=>x.id!==id);render();undoToast(`${t('del')}: ${c?c.name:''}`,sn);return}
+  if(a==='cdel'){const sn=JSON.stringify(S),c=S.custom.find(x=>x.id===id);S.custom=S.custom.filter(x=>x.id!==id);render();undoToast(`${t('del')}: ${c?esc(c.name):''}`,sn);return}
   if(a==='lang'){S.lang=v;render();return}
   if(a==='gender'){S.gender=v;if(v!=='f')S.hayd=null;render();return}
   if(a==='ava'){S.ava=+v<0?null:+v;haptic();render();return}
@@ -1674,7 +1675,7 @@ hidden:['Вы скрыты из мирового рейтинга (Профил�
 myCode:['Ваш код','Kodunuz','Your code'],copy:['Скопировать','Kopyala','Copy'],copied:['Скопировано','Kopyalandı','Copied'],share:['Поделиться','Paylaş','Share'],
 shareTx:['Добавь меня в друзья в DARAJA: {c}','DARAJA-da məni dost əlavə et: {c}','Add me as a friend in DARAJA: {c}'],
 findF:['Найти друга','Dost tap','Find a friend'],codePh:['DRJ-XXXX','DRJ-XXXX','DRJ-XXXX'],send:['Отправить','Göndər','Send'],
-reqs:['Заявки','Sorğular','Requests'],wants:['хочет добавить вас','sizi əlavə etmək istəyir','wants to add you'],accept:['Принять','Qəbul et','Accept'],
+reqs:['Заявки','Sorğular','Requests'],wants:['хочет добавить вас','sizi əlavə etmək istəyir','wants to add you'],
 sentT:['Отправленные','Göndərilənlər','Sent'],waiting:['ждёт ответа','cavab gözlənilir','waiting'],
 frWeek:['Друзья · неделя','Dostlar · həftə','Friends · week'],
 noFr:['Добавьте друга по коду — вместе легче дойти до конца.','Dostu kodla əlavə edin — birlikdə sona çatmaq asandır.','Add a friend by code. It is easier to go the distance together.'],
@@ -1693,7 +1694,7 @@ ntfIos:['На iPhone уведомления работают, когда DARAJA 
 ntfTg:['В Telegram уведомления не приходят. Добавьте DARAJA на экран «Домой» из Safari и включите их там.','Telegram-da bildirişlər gəlmir. DARAJA-nı Safari-dən «Əsas ekran»a əlavə edin və orada açın.','Notifications do not work inside Telegram. Add DARAJA to the Home Screen from Safari and turn them on there.'],
 ntfNo:['Этот браузер не поддерживает уведомления','Bu brauzer bildirişləri dəstəkləmir','This browser does not support notifications'],
 pubT:['Показывать меня в мировом рейтинге','Məni dünya reytinqində göstər','Show me in the world ranking'],
-pubN:['В рейтинге видны имя, ранг, уровень, серия, аватар и медали — любой может открыть ваш профиль. Друзья видят вас всегда. «Эта неделя» — только очки за задания дня (кроме своих заданий, не больше 450 в день); «За всё время» — плюс очки за приглашения.','Reytinqdə ad, rütbə, səviyyə, seriya, avatar və medallar görünür — hər kəs profilinizi aça bilər. Dostlar sizi həmişə görür. Günün tapşırıqlarının xalları sayılır (öz tapşırıqlarınız istisna), gündə 450-dən çox deyil.','The ranking shows your name, rank, level, streak, avatar and medals, and anyone can open your profile. Friends always see you. Points from daily tasks count, except your own custom tasks, up to 450 a day.']
+
 });
 let topSeg='week',frCode='',prT=null,syncT=null,lastSent='',accP=null;
 const NET={week:null,all:null,fr:null,err:{},at:{},req:0};
@@ -1864,6 +1865,7 @@ async function pubSheet(p){
 /* push */
 const pushOK=()=>!tg&&'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&location.protocol==='https:';
 const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent);
+let BIP=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();BIP=e;if(tab==='profile'&&$('#sheetW').hidden)render()});
 const inApp=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|TikTok|musical_ly|Bytedance|Snapchat|Threads|LinkedInApp|\bLine\//i.test(navigator.userAgent);
 const isAnd=/Android/i.test(navigator.userAgent);
 function vInApp(){
@@ -1901,7 +1903,7 @@ const swB=(on,a,v)=>`<button class="sw ${on?'on':''}" role="switch" aria-checked
 function vNtf(){
   const n=nP();let b='';
   if(tg)b=`<p class="mut sm" style="margin:0">${t('ntfTg')}</p>`;
-  else if(!pushOK()||(isIOS&&!isSA()))b=`<p class="mut sm" style="margin:0">${isIOS?t('ntfIos'):t('ntfNo')}</p>`;
+  else if(!pushOK()||(isIOS&&!isSA()))b=`<p class="mut sm" style="margin:0">${isIOS?t(isSA()?'ntfIos':'ntfIos2'):t('ntfNo')}</p>`;
   else{
     b=`<div class="set" style="border-top:0"><span style="flex:1">${t('ntfOn')}</span>${swB(n.on&&Notification.permission==='granted','ntf')}</div>`;
     if(n.on&&Notification.permission==='granted'){
@@ -2336,6 +2338,7 @@ function zkClick(a,v,b){
   if(a==='tminus'){tsbTap(-1);return true}
   if(a==='offhide'){S.offHide=today();save();render();return true}
   if(a==='qibla'){openQibla();return true}
+  if(a==='inst'){if(BIP){BIP.prompt();BIP.userChoice.finally(()=>{BIP=null;render()})}return true}
   if(a==='qbgeo'){qbAfter=1;ptGeo();return true}
   if(a==='qbperm'){const h=$('#qbh');if(h)h.innerHTML=`<div class="mut">${t('qbWait')}</div>`;qbStart(1);return true}
   if(a==='cal'){openCal();return true}
@@ -2497,7 +2500,7 @@ function zLibCard(){
 }
 function vZkHome(){
   const h=new Date().getHours(),k=h>=4&&h<12?'m':h>=15?'e':null;if(!k)return '';
-  const id=k==='m'?'adh_m':'adh_e';if(getDay(today()).done[id])return '';
+  const id=k==='m'?'adh_m':'adh_e';if(getDay(today()).done[id]||dailyIds(S.rank,today()).includes(id))return '';
   const L=zkList(k),dn=zDone(k);
   return `<section class="card zcard" data-a="zk" data-v="${k}" role="button"><div style="flex:1"><b>${nm(id)}</b><div class="mut sm" style="margin-top:2px">${dn?`${dn} / ${L.length}`:t('zHomeS').replace('{n}',L.length)}</div></div><span class="zgo">▶</span></section>`;
 }

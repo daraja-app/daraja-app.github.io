@@ -202,8 +202,10 @@ button{cursor:pointer;-webkit-user-select:none;user-select:none}
 .zx{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--bd);background:var(--card2);font-size:15px;color:var(--mut)}
 .ztap{margin-top:12px;padding:16px;border-radius:22px;background:var(--card2);border:1px solid var(--bd);cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 .ztap:active{transform:scale(.995)}
-.zar{font-family:"Geeza Pro","Noto Naskh Arabic","Amiri","Traditional Arabic",serif;font-size:24px;line-height:2;text-align:right}
-.zla{margin-top:10px;font-style:italic;color:var(--mut);font-size:14px;line-height:1.5}
+@font-face{font-family:"Sch";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/sch-ar.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFC}
+.zar{font-family:"Sch","Geeza Pro","Noto Naskh Arabic","Amiri","Traditional Arabic",serif;font-size:34px;line-height:2.05;text-align:right}
+.zla{margin-top:8px;color:var(--acc);font-size:18px;line-height:1.75;font-weight:500}.zla b{font-weight:800}.zla i{font-style:normal;opacity:.45;padding:0 1px}
+.zleg{font-size:12px;color:var(--mut);margin-top:2px}.zleg b{color:var(--acc);font-weight:800}
 .ztr{margin-top:8px;font-size:15px;line-height:1.5}
 .zmeta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;font-size:12px;font-weight:600;color:var(--acc)}.zmeta .zn{margin-left:auto;padding:3px 10px;border-radius:999px;background:var(--inBg);color:var(--ink)}.zh{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--inBg);font-size:13px;line-height:1.5;color:var(--ink)}.zh b{color:var(--acc)}
 .zdots{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.zd{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--bd);background:var(--inBg);color:var(--mut);font:600 11px/1 inherit;display:grid;place-items:center;padding:0;cursor:pointer}.zd.ok{background:#34C77B;border-color:#34C77B;color:#fff;font-size:13px}.zd.cur{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
@@ -2036,7 +2038,7 @@ invT:['Пригласите друзей','Dostları dəvət edin','Invite frien
 invS:['+{p} очков за каждого друга, когда он продержится 3 дня. Друг получит +{w}. Вы сразу станете друзьями.','Hər dost 3 gün davam etdikdə +{p} xal. Dost +{w} alacaq. Dərhal dost olacaqsınız.','+{p} points for each friend once they keep going for 3 days. Your friend gets +{w}. You become friends right away.'],
 mTitle:['Вас не было {n} дн.','{n} gün yox idiniz','You were away {n} days'],mSub:['как было с намазами?','namazlar necə idi?','how were your prayers?'],mNone:['Ни одного не пропустил(а)','Heç birini buraxmamışam','I missed none'],mOne:['Пропустил(а) один намаз','Bir namaz buraxmışam','I missed one prayer'],mSome:['Пропускал(а) несколько','Bir neçəsini buraxmışam','I missed several'],mOneT:['Какой намаз пропущен?','Hansı namaz buraxılıb?','Which prayer did you miss?'],mSomeT:['Отметьте пропущенные','Buraxılanları qeyd edin','Tap the missed ones'],mTap:['Остальные засчитаются как прочитанные. Пропущенные уйдут в каза.','Qalanları qılınmış sayılacaq. Buraxılanlar qəzaya düşəcək.','The rest count as prayed. Missed ones go to qada.'],mBack:['Назад','Geri','Back'],yDay:['Отчёт за день','Günün hesabatı','Day report'],yLeft:['осталось','qalıb','left'],invN:['приглашено','dəvət edilib','invited'],invGot:['получено','alınıb','earned'],invPend:['ожидают','gözləyir','pending'],invPendN:['Ещё не продержались 3 дня: {k}. Поддержите их — и очки ваши.','Hələ 3 gün davam etməyənlər: {k}. Onlara dəstək olun — xallar sizindir.','Not at 3 days yet: {k}. Support them and the points are yours.'],invA:['держатся','davam edir','active'],invBtn:['Пригласить друга','Dostu dəvət et','Invite a friend'],
 invHad:['«Указавший на благо получит награду, как совершивший его» — Муслим 1893','«Xeyrə yol göstərən onu edən kimi savab alır» — Müslim 1893','“Whoever guides to good gets a reward like the one who does it” — Muslim 1893'],
-icApp:['Приложение','Tətbiq','App'],icBtn:['Установить бесплатно','Pulsuz quraşdır','Install for free'],
+zLegB:['жирный','qalın','bold'],zLeg:['тяните звук дольше','səsi uzadın','hold the sound longer'],icApp:['Приложение','Tətbiq','App'],icBtn:['Установить бесплатно','Pulsuz quraşdır','Install for free'],
 igT:['Установка на iPhone — 2 шага','iPhone-a quraşdırma — 2 addım','Install on iPhone — 2 steps'],igS:['Apple не разрешает сайтам ставить приложение одной кнопкой, поэтому так — 10 секунд. Потом открывайте DARAJA с иконки: заработают уведомления и прогресс будет в сохранности.','Apple saytlara tətbiqi bir düymə ilə quraşdırmağa icazə vermir, ona görə belə — 10 saniyə. Sonra DARAJA-nı ikondan açın: bildirişlər işləyəcək, irəliləyiş qorunacaq.','Apple doesn’t let websites install apps with one button, so it’s this — 10 seconds. Then open DARAJA from the icon: notifications will work and your progress stays safe.'],
 ig1:['Нажмите <b>«Поделиться»</b> {i} (в Safari — внизу экрана)','<b>«Paylaş»</b> {i} düyməsinə toxunun (Safari-də — ekranın aşağısında)','Tap <b>Share</b> {i} (in Safari — at the bottom)'],ig1p:['Нажмите <b>«Поделиться»</b> {i} вверху справа','Yuxarı sağda <b>«Paylaş»</b> {i} düyməsinə toxunun','Tap <b>Share</b> {i} at the top right'],ig2:['Выберите {i} <b>«На экран „Домой“»</b> → <b>«Добавить»</b>','{i} <b>«Əsas ekrana»</b> → <b>«Əlavə et»</b> seçin','Choose {i} <b>Add to Home Screen</b> → <b>Add</b>'],
 igTa:['Установка на Android — 2 шага','Android-ə quraşdırma — 2 addım','Install on Android — 2 steps'],igSa:['Если DARAJA уже установлена — просто откройте её с иконки на экране.','DARAJA artıq quraşdırılıbsa — sadəcə ekrandakı ikondan açın.','If DARAJA is already installed, just open it from the icon on your screen.'],
@@ -2198,6 +2200,129 @@ function titleClick(a,v){
 }
 
 /* ---------------- adhkar & tasbih counters ---------------- */
+// Arabic (fully vocalised) -> syllables for learners. Returns [{t:'s',p:[phon..],long},{t:'sep',v:' '|'-'|'·'},{t:'pause',v:','|'.'}]
+function arParse(ar){
+  const FA='َ',KA='ِ',DA='ُ',SU='ْ',SH='ّ',TF='ً',TK='ٍ',TD='ٌ',DAG='ٰ';
+  // split into utterances by pauses
+  let s=ar.replace(/﴿[^﴾]*﴾/g,' . ').replace(/[ۖ-ۜ]/g,' , ').replace(/،/g,' , ').replace(/\n+/g,' . ').replace(/[.]/g,' . ');
+  const toks=s.split(/\s+/).filter(Boolean);
+  const out=[];// list of utterances: {words:[[units]], end:',' or '.'}
+  let cur=[];
+  const flush=e=>{if(cur.length)out.push({words:cur,end:e});else if(out.length&&e==='.')out[out.length-1].end='.';cur=[]};
+  for(const tk of toks){if(tk===','||tk==='.'){flush(tk);continue}cur.push(tk)}
+  flush('.');
+  // phonemes: {c:'b'} consonant (letter), {v:'a'|'i'|'u',L:bool}; word boundary {wb:1}
+  const res=[];
+  for(const U of out){
+    const ph=[];
+    U.words.forEach((w,wi)=>{
+      // units
+      const un=[];for(const ch of w){if(/[ً-ْٰ]/.test(ch)){if(un.length)un[un.length-1].m+=ch}else if(/[ء-ي]/.test(ch))un.push({l:ch,m:''})}
+      if(wi>0)ph.push({wb:1});
+      const lastV=()=>{for(let k=ph.length-1;k>=0;k--){if(ph[k].v)return ph[k];if(ph[k].c)return null}return null};
+      const endsCons=()=>{for(let k=ph.length-1;k>=0;k--){if(ph[k].wb)continue;return !!ph[k].c}return true};
+      for(let i=0;i<un.length;i++){
+        const u=un[i],L=u.l,m=u.m,prev=un[i-1],next=un[i+1];
+        const vow=m.includes(FA)?'a':m.includes(KA)?'i':m.includes(DA)?'u':null;
+        const tan=m.includes(TF)?'a':m.includes(TK)?'i':m.includes(TD)?'u':null;
+        if(L==='ا'&&!m){
+          if(i===0||(next&&((next.l==='ل'&&(!next.m||next.m===SU))||next.m===SU))){
+            // hamzat al-wasl
+            if(ph.filter(x=>!x.wb).length===0){ph.push({c:'ʔ'});ph.push({v:next&&next.l==='ل'?'a':'i'})}
+            else if(endsCons()){ph.push({v:'i',helper:1})}else{const lv=lastV();if(lv)lv.L=0}
+            continue}
+          if(prev&&(prev.m.includes(TF)))continue; // tanween alif
+          if(prev&&prev.l==='و'&&i===un.length-1&&prev.m.includes(DA)===false)continue; // plural alif
+          const lv=lastV();if(lv&&lv.v==='a'){lv.L=1;continue}
+          continue}
+        if(L==='ى'){const lv=lastV();if(lv)lv.L=1;continue}
+        if(m.includes(DAG)&&!vow&&(L==='ى')){continue}
+        if(L==='آ'){ph.push({c:'ʔ'});ph.push({v:'a',L:1});continue}
+        // weak letters as vowels
+        if((L==='و'||L==='ي')&&!vow&&!tan&&!m.includes(SH)){
+          const lv=lastV();
+          if(lv&&!m.includes(SU)&&((L==='و'&&lv.v==='u')||(L==='ي'&&lv.v==='i'))){lv.L=1;continue}
+          if(lv&&(m.includes(SU)||lv.v==='a')){ph.push({c:L==='و'?'w':'y',dip:1});continue}
+          if(L==='و'&&i===un.length-1&&!lv){continue}
+        }
+        // article lam: silent before shadda (sun letter)
+        if(L==='ل'&&!m&&next&&next.m.includes(SH))continue; // sun letter assimilation
+        const cmap={'ء':'ʔ','أ':'ʔ','إ':'ʔ','ؤ':'ʔ','ئ':'ʔ','ة':'t'};
+        const c=cmap[L]||L;
+        const isAllah=L==='ل'&&m.includes(SH)&&next&&next.l==='ه'&&prev&&prev.l==='ل';
+        if(m.includes(SH))ph.push({c,al:isAllah});
+        ph.push({c,al:isAllah,ta:L==='ة'});
+        let v=vow||(L==='إ'?'i':L==='أ'&&!m.includes(SU)?null:null);
+        if(isAllah&&v==='a'){ph.push({v:'a',L:1,al:1});continue}
+        if(v)ph.push({v});
+        if(tan){ph.push({v:tan});ph.push({c:'n',tn:1})}
+        if(m.includes(DAG)){const lv=lastV();if(lv)lv.L=1}
+      }
+    });
+    // pause at end of sentence: drop final short vowel / tanween
+    let k=ph.length-1;if(U.end==='.'){
+    if(ph[k]&&ph[k].tn){const tv=ph[k-1];ph.splice(k,1);if(tv.v==='a')tv.L=1;else ph.splice(k-1,1)}
+    else if(ph[k]&&ph[k].v&&!ph[k].L){ph.splice(k,1)}
+    const lc=ph[ph.length-1];if(lc&&lc.ta)lc.c='h';}
+    res.push({ph,end:U.end});
+  }
+  return res;
+}
+function arSyll(ph){
+  // returns syllables: arrays of phoneme indices, with flags
+  const syl=[];let i=0;const P=ph.map((x,ix)=>({...x,ix}));
+  const seq=P.filter(x=>!x.wb);
+  // mark word boundary positions by index in seq
+  const wbBefore=new Set();let n=0;for(const x of P){if(x.wb)wbBefore.add(n);else n++}
+  const vi=seq.map((x,ix)=>x.v?ix:-1).filter(x=>x>=0);
+  let start=0;const S=[];
+  for(let j=0;j<vi.length;j++){
+    const v=vi[j],nv=vi[j+1];
+    let end;
+    if(nv==null)end=seq.length;else{const cs=nv-v-1;end=cs<=1?v+1:v+1+(cs-1)}
+    S.push({a:start,b:end});start=end}
+  return S.map(o=>{const ps=seq.slice(o.a,o.b);let sep='·';
+    // separator before this syllable
+    if(o.a>0){for(let q=o.a;q>=o.a-1&&q>=0;q--){}
+      if(wbBefore.has(o.a))sep=' ';else{for(let q=o.a-1;q>o.a-4&&q>0;q--){if(wbBefore.has(q)&&!seq.slice(q,o.a).some(x=>x.v)){sep='-';break}}}}
+    return {ps,sep,long:ps.some(x=>x.L),idx:o.a,seq}});
+}
+const EMPH='صضطظقغخ';
+const MAP={
+ en:{'ب':'b','ت':'t','ث':'th','ج':'j','ح':'h','خ':'kh','د':'d','ذ':'dh','ر':'r','ز':'z','س':'s','ش':'sh','ص':'s','ض':'d','ط':'t','ظ':'z','ع':'','غ':'gh','ف':'f','ق':'q','ك':'k','ل':'l','م':'m','ن':'n','ه':'h','و':'w','ي':'y','ʔ':'','t':'t','h':'h','n':'n','w':'w','y':'y'},
+ az:{'ب':'b','ت':'t','ث':'s','ج':'c','ح':'h','خ':'x','د':'d','ذ':'z','ر':'r','ز':'z','س':'s','ش':'ş','ص':'s','ض':'z','ط':'t','ظ':'z','ع':'','غ':'ğ','ف':'f','ق':'q','ك':'k','ل':'l','م':'m','ن':'n','ه':'h','و':'v','ي':'y','ʔ':'','t':'t','h':'h','n':'n','w':'v','y':'y'},
+ ru:{'ب':'б','ت':'т','ث':'с','ج':'дж','ح':'х','خ':'х','د':'д','ذ':'з','ر':'р','ز':'з','س':'с','ش':'ш','ص':'с','ض':'д','ط':'т','ظ':'з','ع':'','غ':'г','ف':'ф','ق':'к','ك':'к','ل':'л','م':'м','ن':'н','ه':'х','و':'в','ي':'й','ʔ':'','t':'т','h':'х','n':'н','w':'в','y':'й'}};
+function rend(sy,lang){
+  const M=MAP[lang];let o='';const seq=sy.seq;
+  sy.ps.forEach((p,k)=>{const gi=sy.idx+k,pr=seq[gi-1],nx=seq[gi+1];
+    if(p.c){let c=M[p.c]??'';if((p.c==='ʔ'||p.c==='ع')&&!(nx&&nx.v)&&k>0)c='’';
+      if(lang==='ru'&&p.c==='ل'&&!(nx&&nx.v)){c=(nx&&nx.c==='ل')||p.al?'л':'ль'}
+      if(lang==='ru'&&p.c==='ي'&&nx&&nx.v){c=''}
+      if(p.dip&&lang==='ru')c=p.c==='w'?'у':'й';
+      if(p.dip&&lang==='az')c=p.c==='w'?'v':'y';
+      o+=c}
+    else{const v=p.v;let r=v;const pc=pr&&pr.c;
+      if(lang==='ru'){r={a:'а',i:'и',u:'у'}[v];
+        if(pc==='ي'){r={a:'я',i:'йи',u:'ю'}[v]}
+        else if(pc==='ل'&&!pr.al){r={a:'я',i:'и',u:'ю'}[v]}
+        else if(pc==='ل'&&pr.al){const bef=seq.slice(0,gi-1).reverse().find(x=>x.v);r=bef&&bef.v==='i'&&v==='a'?'я':r}
+        if(v==='i'&&pc&&EMPH.includes(pc)&&pc!=='غ'&&pc!=='خ')r='ы'}
+      if(lang==='az'){if(v==='a'){r=(p.L||(pc&&EMPH.includes(pc))||p.al||pr&&pr.al)?'a':'ə';
+          if(nx&&nx.dip&&pc&&EMPH.includes(pc))r='a'}}
+      o+=r}});
+  return o;
+}
+function arRead(ar,lang){
+  const U=arParse(ar);
+  let cap=1;return U.map(u=>{const S=arSyll(u.ph);let h='';S.forEach((sy,j)=>{let t=rend(sy,lang);if(j===0&&cap)t=t.charAt(0).toUpperCase()+t.slice(1);h+=(j?(sy.sep):'')+(sy.long?'*'+t+'*':t)});const r=h+u.end;cap=u.end==='.';return r}).join(' ').replace(/,\./g,'.');
+}
+
+/* reading aid: syllables with long vowels in bold, generated from the vocalised Arabic */
+function zRead(ar,lat,c){let r;try{r=arRead(ar,S.lang==='ru'?'ru':S.lang==='az'?'az':'en')}catch(e){r=null}
+  if(!r)return `<div class="zla"${c?' style="text-align:center"':''}>${esc(lat||'')}</div>`;
+  const h=esc(r).replace(/\*([^*]+)\*/g,'<b>$1</b>').replace(/·/g,'<i>·</i>');
+  return `<div class="zla"${c?' style="text-align:center"':''}>${h}</div><div class="zleg"${c?' style="text-align:center"':''}><b>${t('zLegB')}</b> — ${t('zLeg')}</div>`}
+
 const ZSRC={bu:['аль-Бухари','əl-Buxari','al-Bukhari'],mu:['Муслим','Müslim','Muslim'],ad:['Абу Дауд','Əbu Davud','Abu Dawud'],ti:['ат-Тирмизи','ət-Tirmizi','at-Tirmidhi'],na:['ан-Насаи','ən-Nəsai','an-Nasa\'i'],ha:['аль-Хаким','əl-Hakim','al-Hakim'],nak:['ан-Насаи, «ас-Сунан аль-кубра»','ən-Nəsai, «əs-Sünən əl-Kübra»','an-Nasa\'i, as-Sunan al-Kubra']};
 // each: n = times, o = only 'm' | 'e', ar/la/cy/tr may be [morning, evening]
 const ZK=[
@@ -2310,7 +2435,7 @@ function drawZk(){
   <div class="ztap" data-a="zt" role="button" aria-label="${t('zTap')}">
     <div class="zmeta">${z.w?`<span>${esc(L3(z.w))}</span>`:''}<span class="zn">${t('zTimes')}: ${z.n}</span></div>
     <div class="zar" dir="rtl" lang="ar">${esc(zPick(z.ar,k)).replace(/\n/g,'<br>')}</div>
-    <div class="zla">${esc(lat)}</div>
+    ${zRead(zPick(z.ar,k),lat)}
     <div class="ztr">${esc(tr)}</div>
     ${z.h?`<div class="zh"><b>${t('zHad')}</b> ${esc(L3(z.h))}</div>`:''}
     <div class="mut" style="font-size:12px;margin-top:8px">📖 ${esc(zSrc(z))}</div>
@@ -2356,8 +2481,8 @@ function drawTsb(){
   const {id}=TV,X=TSB[id],c=TV.pen?(zState().t.pen||0):(zState().t[id]||0),g=tsbTarget(c),it=byId(id);
   sheetIn(`<div class="zhd"><div><h2 class="h2" style="font-size:20px">${TV.pen?t('istPen'):nm(id)}</h2><div class="mut sm">${TV.pen?t('zPenS'):it&&it.tiers?it.tiers.map(x=>`${fmt(x[0])} → +${x[1]}`).join(' · '):''}</div></div><button class="zx" data-a="close" aria-label="${t('cancel')}">✕</button></div>
   <div class="ztap tsb" data-a="tt" role="button" aria-label="${t('zTap')}">
-    <div class="zar" dir="rtl" lang="ar" style="text-align:center;font-size:30px">${X.ar}</div>
-    <div class="zla" style="text-align:center">${S.lang==='ru'?X.cy:X.la}</div>
+    <div class="zar" dir="rtl" lang="ar" style="text-align:center;font-size:36px">${X.ar}</div>
+    ${zRead(X.ar,S.lang==='ru'?X.cy:X.la,1)}
     <div class="ztr" style="text-align:center">${L3(X.tr)}</div>
     <div class="tring"><svg viewBox="0 0 200 200" width="200" height="200" aria-hidden="true"><circle cx="100" cy="100" r="88" fill="none" style="stroke:var(--rgTrack)" stroke-width="10"/><circle id="tc" cx="100" cy="100" r="88" fill="none" stroke="url(#tg1)" stroke-width="10" stroke-linecap="round" transform="rotate(-90 100 100)" stroke-dasharray="${2*Math.PI*88}" stroke-dashoffset="${2*Math.PI*88*(1-Math.min(1,c/g))}"/><defs><linearGradient id="tg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9CC3FF"/><stop offset="1" stop-color="#2F6BFF"/></linearGradient></defs></svg><div class="zcnt"><b id="zc">${fmt(c)}</b><span id="zg">/ ${fmt(g)}</span></div></div>
     <div class="mut sm" style="text-align:center">${t('zTap')}</div>

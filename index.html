@@ -352,7 +352,6 @@ button{cursor:pointer;-webkit-user-select:none;user-select:none}
 .frk{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center}
 .frk>svg{position:absolute;inset:0;transform:rotate(-90deg)}
 .frk .rb{position:absolute;left:-4px;bottom:-4px;width:30px;height:30px;border-radius:10px;border:2px solid var(--base);color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
-.frk .lb2{position:absolute;right:-6px;bottom:-4px;min-width:30px;height:28px;padding:0 6px;box-sizing:border-box;border-radius:999px;background:#fff;border:2px solid var(--base);color:#0B1530;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center}
 </style>
 </head>
 <body>
@@ -1840,7 +1839,7 @@ function fSheet(p){
 }
 function profHtml(x){
   const R=RANKS[x.r]||RANKS[0],all=x.all||0,xp=x.xp||all,pr=1,C=2*Math.PI*46;
-  const ring=`<span class="frk" style="width:92px;height:92px"><svg width="92" height="92" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="rgba(127,150,200,.25)" stroke-width="5"/><circle cx="50" cy="50" r="46" fill="none" stroke="${R.c}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pr)}"/></svg><span class="av" style="width:70px;height:70px;font-size:28px">${avFor(x)}</span><span class="rb" style="background:${R.c}">${R.l}</span><span class="lb2">${lv}</span></span>`;
+  const ring=`<span class="frk" style="width:92px;height:92px"><svg width="92" height="92" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="rgba(127,150,200,.25)" stroke-width="5"/><circle cx="50" cy="50" r="46" fill="none" stroke="${R.c}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pr)}"/></svg><span class="av" style="width:70px;height:70px;font-size:28px">${avFor(x)}</span><span class="rb" style="background:${R.c}">${R.l}</span></span>`;
   const ML=(x.ml||'').split(',').filter(Boolean).map(q=>q.split(':')).filter(q=>MED.some(m=>m.id===q[0]&&!m.sec));
   let md='';
   if(!x.mc)md=`<p class="mut sm" style="margin:12px 2px 0">${t('mdNone')}</p>`;

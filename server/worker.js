@@ -299,10 +299,10 @@ async function friends(env, u) {
   const w = weekRange();
   const reqs = (await env.DB.prepare('SELECT u.pid,u.name,u.rank,u.tier,u.gender,u.ava,u.phv,u.phok FROM friends f JOIN users u ON u.id=f.a WHERE f.b=? AND f.st=0 ORDER BY f.ts DESC LIMIT 50').bind(u.id).all()).results.map(pub);
   const sent = (await env.DB.prepare('SELECT u.pid,u.name,u.rank,u.tier,u.gender,u.ava,u.phv,u.phok FROM friends f JOIN users u ON u.id=f.b WHERE f.a=? AND f.st=0 ORDER BY f.ts DESC LIMIT 50').bind(u.id).all()).results.map(pub);
-  const fl = (await env.DB.prepare(`SELECT u.id,u.pid,u.name,u.rank,u.tier,u.gender,u.ava,u.phv,u.phok,u.streak,u.total,u.mc,u.ml,u.l_nd,u.xp,
+  const fl = (await env.DB.prepare(`SELECT u.id,u.pid,u.name,u.rank,u.tier,u.gender,u.ava,u.phv,u.phok,u.streak,u.total,u.mc,u.ml,u.l_nd,u.tz,u.xp,
      (SELECT COALESCE(SUM(pts),0) FROM days d WHERE d.uid=u.id AND d.day>=? AND d.day<=?) s
      FROM users u WHERE u.id IN (SELECT b FROM friends WHERE a=? AND st=1 UNION SELECT a FROM friends WHERE b=? AND st=1 UNION SELECT ?)`).bind(w[0], w[1], u.id, u.id, u.id).all()).results
-    .map(x => ({ ...pub(x), s: x.s, all: x.total, st: x.streak, ml: x.ml || '', me: x.id === u.id ? 1 : 0, nd: x.id !== u.id && (x.l_nd || '').startsWith(u.pid + '|' + dk(now(), u.tz)) ? 1 : 0 }))
+    .map(x => ({ ...pub(x), s: x.s, all: x.total, st: x.streak, ml: x.ml || '', me: x.id === u.id ? 1 : 0, nd: x.id !== u.id && ndWho(x).includes(u.pid) ? 1 : 0 }))
     .sort((a, b) => b.s - a.s || b.all - a.all);
   return J({ code: u.code, reqs, sent, list: fl, week: w, inv: await invStats(env, u.id) });
 }
@@ -347,7 +347,7 @@ async function pubProfile(url, env, u) {
   const fr = x.id === u.id ? 9 : !f ? 0 : f.st === 1 ? 1 : f.a === u.id ? 2 : 3;
   if (!x.pub && fr !== 1 && fr !== 9) return E('nf', 404);
   const ld = dk(now(), x.tz), st = x.tday === ld || x.tday === addD(ld, -1) ? x.streak : 0;
-  const nd = fr === 1 && (x.l_nd || '').startsWith(u.pid + '|' + dk(now(), u.tz)) ? 1 : 0;
+  const nd = fr === 1 && ndWho(x).includes(u.pid) ? 1 : 0;
   const bl = fr !== 9 && await env.DB.prepare('SELECT 1 FROM blocks WHERE a=? AND b=?').bind(u.id, x.id).first() ? 1 : 0;
   return J({ ...pub(x), ml: x.ml || '', all: x.total, st, s: await weekScore(env, x.id), fr, nd, bl });
 }
@@ -373,6 +373,8 @@ async function fans(req, env, u) {
   return J({ ok: 1, req: await pendingIn(env, u.id) });
 }
 
+// who has already nudged this person today: l_nd = 'YYYY-MM-DD|pid,pid'
+const ndWho = (x, d = dk(now(), x.tz)) => (x.l_nd || '').startsWith(d + '|') ? x.l_nd.slice(11).split(',').filter(Boolean) : [];
 const hm = s => typeof s === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(s) ? s : '';
 async function nudge(req, env, u) {
   const b = await req.json().catch(() => ({}));
@@ -380,12 +382,12 @@ async function nudge(req, env, u) {
   if (!f || f.id === u.id) return E('nf', 404);
   const ok = await env.DB.prepare('SELECT 1 FROM friends WHERE st=1 AND ((a=? AND b=?) OR (a=? AND b=?))').bind(u.id, f.id, f.id, u.id).first();
   if (!ok) return E('nf', 404);
-  const key = u.pid + '|' + dk(now(), u.tz);
-  if ((f.l_nd || '').startsWith(key)) return J({ ok: 1, dup: 1 });
-  // one reminder per friend per day, and a friend gets at most 3 a day from everyone
-  const fd = dk(now(), f.tz), cnt = (f.l_ndc || '').startsWith(fd + ':') ? +f.l_ndc.split(':')[1] : 0;
+  // one reminder per friend per day, and a friend gets at most 3 a day from everyone (by the friend's local date)
+  const fd = dk(now(), f.tz), who = ndWho(f, fd);
+  if (who.includes(u.pid)) return J({ ok: 1, dup: 1 });
+  const cnt = (f.l_ndc || '').startsWith(fd + ':') ? +f.l_ndc.split(':')[1] : 0;
   if (cnt >= 3) return J({ ok: 1, cap: 1 });
-  await env.DB.prepare('UPDATE users SET l_nd=?,l_ndc=? WHERE id=?').bind(key, fd + ':' + (cnt + 1), f.id).run();
+  await env.DB.prepare('UPDATE users SET l_nd=?,l_ndc=? WHERE id=?').bind(fd + '|' + who.concat(u.pid).join(','), fd + ':' + (cnt + 1), f.id).run();
   const sent = f.n_on && f.n_fr !== 0 ? await notify(env, f, { title: tx(f, 'nd', { n: u.name || u.code }), body: tx(f, 'nds'), tag: 'nd', url: '/' }) : false;
   return J({ ok: 1, sent: sent ? 1 : 0 });
 }

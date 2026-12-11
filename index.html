@@ -143,7 +143,7 @@ button{cursor:pointer;-webkit-user-select:none;user-select:none}
 .set{display:flex;align-items:center;gap:12px;min-height:50px;border-top:1px solid var(--bd)}
 .set:first-child{border-top:0}
 .set>span:first-child{flex:1}
-.set select,.set input{border:0;background:none;font-size:16px;color:var(--mut);text-align:right;max-width:60%}
+.set select,.set input{border:0;background:none;font-size:16px;color:var(--mut);text-align:right;max-width:60%;min-height:44px}
 .fld{display:grid;gap:4px;margin-top:10px;font-size:14px;color:var(--mut)}
 .fld input,.fld select{width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--bd);border-radius:14px;background:var(--inBg);font-size:16px;color:var(--ink)}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -185,7 +185,7 @@ button{cursor:pointer;-webkit-user-select:none;user-select:none}
 .cev{display:flex;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--bd);cursor:pointer}.cev:first-child{border-top:0}
 .cico{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:21px;flex:none}.cicof{background:rgba(20,160,90,.13)}.cicoy{background:rgba(214,170,74,.2)}.cicob{background:rgba(47,107,255,.12)}
 .cb1{flex:1;min-width:0}.cb1 b{display:block}.cb1 .sm{display:block}.cr{text-align:right;flex:none;max-width:110px}.cr b{display:block;font-size:13px;color:var(--acc)}
-.cbell{border:0;background:none;font-size:18px;padding:4px 0 0;cursor:pointer}.cbell.off{opacity:.45}
+.cbell{border:0;background:none;font-size:18px;padding:4px 0 0;cursor:pointer;min-width:44px;min-height:44px;margin:-7px -11px -7px 0}.cbell.off{opacity:.45}
 .ctag{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:99px;margin-top:4px}.ctag.cf{background:rgba(20,160,90,.13);color:#14A05A}.ctag.cy{background:rgba(214,170,74,.2);color:#A67A1E}.ctag.cb{background:rgba(47,107,255,.12);color:var(--acc)}
 .calul{margin:6px 0 0 20px;line-height:1.7}
 #sheetW .sh{width:100%;max-width:520px;max-height:88vh;overflow:auto;background:var(--sheetBg);-webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px);border:1px solid var(--bd);border-radius:28px 28px 0 0;padding:10px 18px calc(24px + env(safe-area-inset-bottom,0px));animation:up .3s ease-out}
@@ -927,7 +927,7 @@ function openCalEv(i){
   <h2 class="h2" style="font-size:24px;margin:12px 0 2px">${ctx(k,'n')}</h2><div class="mut">${esc(calDate(x))} · ${calWhen(x)}</div>
   <p style="margin:14px 0 0;line-height:1.5">${ctx(k,'s')}</p>
   ${r.length?`<div style="margin-top:14px;font-weight:700">${t('calWhat')}</div><ul class="calul">${r.map(y=>`<li>${y[li()]}</li>`).join('')}</ul>`:''}
-  ${x.e.x?'':`<div class="set" style="margin-top:12px"><span style="flex:1">🔔 ${t('calRem')}<small class="mut" style="display:block;font-size:12px">${t('calRemN')}</small></span>${swB(calOn(k),'calbell',k)}</div>`}`);
+  ${x.e.x?'':`<div class="set" style="margin-top:12px"><span style="flex:1">🔔 ${t('calRem')}<small class="mut" style="display:block;font-size:12px">${t('calRemN')}</small></span>${swB(calOn(k),'calbell',k,t('calRem'))}</div>`}`);
 }
 function vCalHome(){
   const d=today(),h=hij(d);if(!h)return '';const x=calUp().find(y=>!y.e.x);
@@ -1303,13 +1303,14 @@ function reqList(R,C){
   return reqRows(R).map(r=>{const v=reqVal(r[0],C),ok=v>=r[1];return `<div class="req ${ok?'ok':''}"><span>${ok?'✓ ':''}${t('rq_'+r[0],r[1])}</span><span style="white-space:nowrap">${fmt(Math.min(v,r[1]))} / ${fmt(r[1])}</span></div>`}).join('');
 }
 function vHome(C){
+  const fresh3=diffD(S.created||today(),today())<3&&!S.introOk;
   const d=today(),day=getDay(d),R=RANKS[S.rank];
   const dt=new Date();
   let h=vInApp()+`<header style="display:flex;justify-content:space-between;align-items:center;gap:12px">
   <div><div class="mut" style="font-size:15px">${t('salam')}</div><h1 class="h1 grad" style="font-size:30px">${esc(S.name||'—')}</h1></div><button class="av" data-a="tab" data-v="profile" aria-label="${t('tabP')}">${avatar()}</button></header>
   <div class="mut sm" style="margin-top:4px">${esc(dF(dt,'wdm'))}${(()=>{const h=hij(d);return h&&h.m===9?`<span class="rmd">🌙 ${t('rmd').replace('{n}',h.d)}</span>`:''})()}</div>${canAsk()&&!S.nSkip?`<section class="card" style="display:flex;align-items:center;gap:12px"><div style="flex:1"><b>${t('nAskT')}</b><div class="mut sm" style="margin-top:2px">${t('nAskS')}</div><button class="btn" style="min-height:44px;font-size:15px;margin-top:10px" data-a="ntfask">${t('ntfOn')}</button></div><button class="chip" style="align-self:flex-start" data-a="ntfskip" aria-label="${t('cancel')}">✕</button></section>`:''}
   <section class="hero"><div class="htop">${ring(S.rank,stepPct(C),118,S.tier||0)}<div><div class="mut" style="font-size:14px">${t('rank')} ${rlab()}</div><div class="lv">${t('r'+S.rank)}</div></div></div>
-  <div class="trio">${[[fmt(C.xp),t('pts')],['×'+String(curMult()).replace('.',','),t('bonusP')],[S.freezes,t('frzP')]].map(x=>`<div class="tl"><b>${x[0]}</b><span>${x[1].toLowerCase()}</span></div>`).join('')}</div></section>`+vNews()+vCalHome();
+  <div class="trio">${[[fmt(C.xp),t('pts')],['×'+String(curMult()).replace('.',','),t('bonusP')],[S.freezes,t('frzP')]].map(x=>`<div class="tl"><b>${x[0]}</b><span>${x[1].toLowerCase()}</span></div>`).join('')}</div></section>`+vNews()+(fresh3?vIntro():vCalHome());
   let qh='';
   if(penaltyActive()){
     let body='';
@@ -1327,7 +1328,7 @@ function vHome(C){
   if(need>0)h+=card(t('hMore',need),'',`<button class="btn" data-a="habits">${t('myH')}</button>`,'pen');
   h+=vPtAsk()+vFriHome(d);
   h+=card(t('daily'),`${dn} / ${ids.length}`,`<div class="bar" style="margin-top:10px"><i style="width:${dn/ids.length*100}%"></i></div>${ids.map(it=>rowFor(it,d)).join('')}${foot.trim()?`<p class="mut sm" style="margin:10px 2px 0">${foot.trim()}</p>`:''}${nb?`<p class="hon">🤍 ${t('honFoot')}</p>`:''}<button class="chip" style="margin-top:10px" data-a="habits">${t('myH')} · ${t('hEdit')}</button>${S.pray!=='off'?`<button class="chip" style="margin:10px 0 0 6px" data-a="qibla">🧭 ${t('qbT')}</button>`:''}`,'sheet');
-  h+=qh+vLantern(d)+vIntro()+vRcNudge()+vOffCard()+vZkHome();
+  h+=vOffCard()+qh+(fresh3?vCalHome():'')+vLantern(d)+(fresh3?'':vIntro())+vRcNudge()+vZkHome();
   h+=qtHome();
   const ns=nextStep();
   if(ns&&ns.main&&canPromote(C))h+=card(`${t('nextRank')}: ${rlab(ns.rank,ns.tier)}`,t('r'+ns.rank),reqList(ns.R,C)+`<button class="btn" data-a="exam">${t('exam')}</button>`);
@@ -1425,12 +1426,12 @@ function vProfile(C){
   <div class="set" style="flex-wrap:wrap;padding:8px 0"><span>${t('thm')}</span><span class="pills">${['auto','light','dark'].map(k=>`<button class="chip ${(S.theme||'auto')===k?'sel':''}" data-a="theme" data-v="${k}">${t('th_'+k)}</button>`).join('')}</span></div>
   </section>`;
   const moreSet=`<div class="set" style="flex-wrap:wrap;padding:8px 0"><span>${t('sty')}</span><span class="pills">${['std','glass'].map(k=>`<button class="chip ${(S.style||'std')===k?'sel':''}" data-a="style" data-v="${k}">${t('sy_'+k)}</button>`).join('')}</span></div>
-  <div class="set" style="padding:8px 0"><span>${t('sndT')}</span>${swB(S.snd!==0,'snd')}</div>
-  <div class="set" style="padding:8px 0"><span>${t('vibT')}</span>${swB(S.vib!==0,'vib')}</div>`;
+  <div class="set" style="padding:8px 0"><span>${t('sndT')}</span>${swB(S.snd!==0,'snd','',t('sndT'))}</div>
+  <div class="set" style="padding:8px 0"><span>${t('vibT')}</span>${swB(S.vib!==0,'vib','',t('vibT'))}</div>`;
   h+=`<section class="card" style="padding:6px 16px"><div class="h2" style="font-size:17px;margin:10px 0 2px">${t('prayT')}</div>
   <div class="set"><span>${t('prayMode')}</span><select id="pp" aria-label="${t('prayMode')}">${['all','some','off'].concat(S.pray==='none'?['none']:[]).map(k=>`<option value="${k}" ${S.pray===k?'selected':''}>${t('ps_'+k)}</option>`).join('')}</select></div>
   ${S.pray==='off'?'':`<div class="set"><span>${t('madhab')}</span><select id="pm" aria-label="${t('madhab')}">${Object.keys(MZ).map(k=>`<option value="${k}" ${S.madhab===k?'selected':''}>${L3(MZ[k])}</option>`).join('')}</select></div>`}${vPtSet()}
-  <div class="set" style="flex-wrap:wrap;padding:8px 0"><span>${t('gender')}</span><span class="pills"><button class="chip ${S.gender==='m'?'sel':''}" data-a="gender" data-v="m">${t('male')}</button><button class="chip ${S.gender==='f'?'sel':''}" data-a="gender" data-v="f">${t('female')}</button></span></div>${S.gender==='f'?`<div class="set" style="padding:8px 0"><span>🌙 ${t('hydT')}<span class="mut sm" style="display:block">${t('hydS')}</span></span>${swB(!!S.hayd,'hayd')}</div>`:''}
+  <div class="set" style="flex-wrap:wrap;padding:8px 0"><span>${t('gender')}</span><span class="pills"><button class="chip ${S.gender==='m'?'sel':''}" data-a="gender" data-v="m">${t('male')}</button><button class="chip ${S.gender==='f'?'sel':''}" data-a="gender" data-v="f">${t('female')}</button></span></div>${S.gender==='f'?`<div class="set" style="padding:8px 0"><span>🌙 ${t('hydT')}<span class="mut sm" style="display:block">${t('hydS')}</span></span>${swB(!!S.hayd,'hayd','',t('hydT'))}</div>`:''}
   <div class="set" style="flex-wrap:wrap;padding:8px 0"><span>${t('hOff')}<span class="mut sm" style="display:block">${t('hOffNote')}</span></span><span class="pills">${[-1,0,1].map(n=>`<button class="chip ${(S.hOff||0)===n?'sel':''}" data-a="hoff" data-v="${n}">${n>0?'+':''}${n}</button>`).join('')}</span></div>
   </section>`;
   h+=setC+vBackup()+avC;
@@ -1470,9 +1471,9 @@ function renderOb(){
     ${Object.keys(MZ).map(k=>`<button class="row ${S.madhab===k?'on':''}" data-a="obm" data-v="${k}"><span class="lb"><span>${L3(MZ[k])}</span></span><span class="ck">${CK}</span></button>`).join('')}`;
     btn=t('next');
   } else if(obStep===4){
-    if(!OBH)OBH={sel:S.habits&&S.habits.length?S.habits:['quran','adh_m','water'],orig:[],lock:false};S.habits=OBH.sel;
+    if(!OBH)OBH={sel:S.habits&&S.habits.length?S.habits:S.pray==='off'?['water','sleep','read','istighfar']:['quran','adh_m','water'],orig:[],lock:false};S.habits=OBH.sel;
     const n=OBH.sel.length;
-    body=`<div style="margin-top:72px"></div><h1 class="h1 grad">${t('obHt')}</h1><p class="mut" style="margin:8px 0 4px">${t('obHs')}</p>
+    body=`<div style="margin-top:72px"></div><h1 class="h1 grad">${t('obHt')}</h1><p class="mut" style="margin:8px 0 4px">${t(S.pray==='off'?'obHsOff':'obHs')}</p>
     <p class="sm" style="margin:6px 0 0;padding:10px 12px;border-radius:14px;background:var(--card);border:1px solid var(--bd)">🔒 ${t('hLock')}</p>
     <div class="sm" style="margin-top:10px;font-weight:600;color:${n<3?'var(--red)':'var(--acc)'}">${t('hSel',n)} · ${t('hMin',3)}</div>
     ${hPicker(OBH.sel,[],false)}`;
@@ -1927,25 +1928,25 @@ function pushRefresh(){
   if(!S.n||!S.n.on||!pushOK()||S.nDay===today()||Notification.permission!=='granted')return;
   navigator.serviceWorker.ready.then(r=>r.pushManager.getSubscription()).then(s=>{if(s)return api('/prefs',{sub:s.toJSON(),n:S.n}).then(()=>{S.nDay=today();save()})}).catch(()=>{});
 }
-const swB=(on,a,v)=>`<button class="sw ${on?'on':''}" role="switch" aria-checked="${on?'true':'false'}" data-a="${a}" ${v?`data-v="${v}"`:''}></button>`;
+const swB=(on,a,v,lb)=>`<button class="sw ${on?'on':''}" role="switch" aria-checked="${on?'true':'false'}" data-a="${a}" ${v?`data-v="${v}"`:''} ${lb?`aria-label="${esc(lb)}"`:''}></button>`;
 function vNtf(){
   const n=nP();let b='';
   if(tg)b=`<p class="mut sm" style="margin:0">${t('ntfTg')}</p>`;
   else if(!pushOK()||(isIOS&&!isSA()))b=`<p class="mut sm" style="margin:0">${isIOS?t(isSA()?'ntfIos':'ntfIos2'):t('ntfNo')}</p>`;
   else{
-    b=`<div class="set" style="border-top:0"><span style="flex:1">${t('ntfOn')}</span>${swB(n.on&&Notification.permission==='granted','ntf')}</div>`;
+    b=`<div class="set" style="border-top:0"><span style="flex:1">${t('ntfOn')}</span>${swB(n.on&&Notification.permission==='granted','ntf','',t('ntfOn'))}</div>`;
     if(n.on&&Notification.permission==='granted'){
-      b+=`<div class="set"><span style="flex:1">${t('ntfFr')}</span>${swB(n.fr,'nsw','fr')}</div>
-      <div class="set"><span style="flex:1">${t('ntfRem')}<small class="mut" style="display:block;font-size:12px">${t('ntfRemN')}</small></span>${n.rem?`<input type="time" id="nrem" class="tm" value="${n.rem}">`:''}${swB(n.rem,'ntm','rem')}</div>
-      <div class="set"><span style="flex:1">${t('ntfMorn')}</span>${n.morn?`<input type="time" id="nmorn" class="tm" value="${n.morn}">`:''}${swB(n.morn,'ntm','morn')}</div>
-      ${S.pray==='off'?'':S.pt?`<div class="set"><span style="flex:1">🕌 ${t('ntfPt')}<small class="mut" style="display:block;font-size:12px">${ptPlace()} · ${t('ptm_'+ptMeth())}</small></span>${swB(n.pt,'nsw','pt')}</div>
-      <div class="set"><span style="flex:1">${t('ntfPtr')}<small class="mut" style="display:block;font-size:12px">${t('ntfPtrN')}</small></span>${swB(n.ptr,'nsw','ptr')}</div>`:`<div class="set"><span style="flex:1">🕌 ${t('ntfPt')}<small class="mut" style="display:block;font-size:12px">${t('ntfPtNo')}</small></span><button class="chip" data-a="ptcities">📍 ${t('ptCity')}</button></div>`}
-      <div class="set"><span style="flex:1">🌙 ${t('ntfCal')}<small class="mut" style="display:block;font-size:12px">${t('ntfCalN')}</small></span>${swB(n.cal,'nsw','cal')}</div>
-      <div class="set"><span style="flex:1">${t('ntfWk')}</span>${swB(n.wk,'nsw','wk')}</div>
+      b+=`<div class="set"><span style="flex:1">${t('ntfFr')}</span>${swB(n.fr,'nsw','fr',t('ntfFr'))}</div>
+      <div class="set"><span style="flex:1">${t('ntfRem')}<small class="mut" style="display:block;font-size:12px">${t('ntfRemN')}</small></span>${n.rem?`<input type="time" id="nrem" class="tm" value="${n.rem}">`:''}${swB(n.rem,'ntm','rem',t('ntfRem'))}</div>
+      <div class="set"><span style="flex:1">${t('ntfMorn')}</span>${n.morn?`<input type="time" id="nmorn" class="tm" value="${n.morn}">`:''}${swB(n.morn,'ntm','morn',t('ntfMorn'))}</div>
+      ${S.pray==='off'?'':S.pt?`<div class="set"><span style="flex:1">🕌 ${t('ntfPt')}<small class="mut" style="display:block;font-size:12px">${ptPlace()} · ${t('ptm_'+ptMeth())}</small></span>${swB(n.pt,'nsw','pt',t('ntfPt'))}</div>
+      <div class="set"><span style="flex:1">${t('ntfPtr')}<small class="mut" style="display:block;font-size:12px">${t('ntfPtrN')}</small></span>${swB(n.ptr,'nsw','ptr',t('ntfPtr'))}</div>`:`<div class="set"><span style="flex:1">🕌 ${t('ntfPt')}<small class="mut" style="display:block;font-size:12px">${t('ntfPtNo')}</small></span><button class="chip" data-a="ptcities">📍 ${t('ptCity')}</button></div>`}
+      <div class="set"><span style="flex:1">🌙 ${t('ntfCal')}<small class="mut" style="display:block;font-size:12px">${t('ntfCalN')}</small></span>${swB(n.cal,'nsw','cal',t('ntfCal'))}</div>
+      <div class="set"><span style="flex:1">${t('ntfWk')}</span>${swB(n.wk,'nsw','wk',t('ntfWk'))}</div>
       <button class="chip" style="margin:6px 0 10px" data-a="ntest">${t('ntfTest')}</button>`;
     }
   }
-  return card(t('ntf'),'',b)+card(t('tabT'),'',`<div class="set" style="border-top:0"><span style="flex:1">${t('pubT')}</span>${swB(S.pub!==0,'pub')}</div><p class="mut sm" style="margin:4px 0 0">${t('pubN')}</p><button class="chip" style="margin-top:10px" data-a="fblist">🚫 ${t('blkList')}</button>`);
+  return card(t('ntf'),'',b)+card(t('tabT'),'',`<div class="set" style="border-top:0"><span style="flex:1">${t('pubT')}</span>${swB(S.pub!==0,'pub','',t('pubT'))}</div><p class="mut sm" style="margin:4px 0 0">${t('pubN')}</p><button class="chip" style="margin-top:10px" data-a="fblist">🚫 ${t('blkList')}</button>`);
 }
 async function openStats(){
   sheet(`<h2 class="h2" style="font-size:22px;text-align:center">${t('stT')}</h2><div id="stb"><p class="mut" style="text-align:center">${t('rkLoad')}</p></div><button class="btn ghost" data-a="close">${t('cancel')}</button>`);
@@ -2442,7 +2443,7 @@ function medGrid(){
   const items=medVis().map(m=>{const E=medEnt(m),on=E.length>0;
     return `<button class="med${on?' on':''}${m.tr?' '+m.tr:''}" data-a="med" data-v="${m.id}" aria-label="${L3(NM[m.id])}${on?'':' 🔒'}"><span class="mc">${medSvg(m.ic)}${on?(E.length>1?`<span class="cnt">×${E.length}</span>`:''):`<span class="lk">${LOCK}</span>`}</span><b>${L3(NM[m.id])}</b><small>${medSub(m,E)}</small>${m.sec?`<i class="msec">🔒 ${t('mdSec')}</i>`:''}</button>`}).join('');
   const n=(S.ach||[]).length;
-  return card(t('mdT'),t('mdCnt',n).replace('{n}',n),`<div class="set" style="padding:8px 0 2px"><span>${t('mdPub')}</span>${swB(S.mdPub!==0,'mdpub')}</div><p class="mut sm" style="margin:2px 0 8px">${t('mdPubS')}</p><p class="mut sm" style="margin:0">${t('mdHint')}</p><div class="mgrid">${items}</div><p class="mut sm" style="margin:14px 2px 0">${t('achNote')}</p>`);
+  return card(t('mdT'),t('mdCnt',n).replace('{n}',n),`<div class="set" style="padding:8px 0 2px"><span>${t('mdPub')}</span>${swB(S.mdPub!==0,'mdpub','',t('mdPub'))}</div><p class="mut sm" style="margin:2px 0 8px">${t('mdPubS')}</p><p class="mut sm" style="margin:0">${t('mdHint')}</p><div class="mgrid">${items}</div><p class="mut sm" style="margin:14px 2px 0">${t('achNote')}</p>`);
 }
 function burst(el,n){
   if(!el)return;const r=el.getBoundingClientRect(),b=document.createElement('div');b.className='burst';
@@ -2548,7 +2549,7 @@ tAll:['Показать все ({n})','Hamısını göstər ({n})','Show all ({n
 hiT:['Как это работает','Necə işləyir','How it works'],
 hi1:['Отмечайте дела в «Задании дня» — так растут очки и ранг.','«Günün tapşırığı»nda etdiklərini qeyd et — xal və rütbə belə artır.','Mark tasks in the Daily quest — that is how points and rank grow.'],
 hi2:['Выполните всё задание за день — серия растёт, очки умножаются.','Tapşırığı gün ərzində tam et — seriya artır, xallar çoxalır.','Complete the whole quest in a day — the streak grows and points multiply.'],
-hi3:['Не успели отметить — завтра приложение само спросит о вчерашних намазах.','Qeyd etməyə çatmadın — sabah tətbiq dünənki namazları özü soruşacaq.','Did not mark in time — tomorrow the app will ask about yesterday’s prayers.'],
+obHsOff:['Начни с того, что тебе близко. Добавь минимум 3 привычки. Намаз можно добавить позже, когда будешь готов.','Sənə yaxın olandan başla. Ən azı 3 vərdiş əlavə et. Namazı sonra, hazır olanda əlavə edə bilərsən.','Start with what feels close to you. Add at least 3 habits. You can add prayer later, when you are ready.'],hi3o:['Не успели отметить — завтра приложение само спросит о вчерашнем дне.','Qeyd etməyə çatmadın — sabah tətbiq dünənki günü özü soruşacaq.','Did not mark in time — tomorrow the app will ask about yesterday.'],hi3:['Не успели отметить — завтра приложение само спросит о вчерашних намазах.','Qeyd etməyə çatmadın — sabah tətbiq dünənki namazları özü soruşacaq.','Did not mark in time — tomorrow the app will ask about yesterday’s prayers.'],
 hiOk:['Понятно','Aydındır','Got it'],
 local:['Прогресс хранится на телефоне, а его копия — на сервере DARAJA. Чтобы вернуть его на новом телефоне, войдите через Google или сохраните код восстановления.','İrəliləyiş telefonda saxlanılır, surəti isə DARAJA serverində. Yeni telefonda qaytarmaq üçün Google ilə daxil olun və ya bərpa kodunu saxlayın.','Progress is stored on this phone, with a copy on the DARAJA server. To get it back on a new phone, sign in with Google or keep your recovery code.'],
 pubN:['В рейтинге видны имя, ранг, серия, аватар и медали — любой может открыть ваш профиль. Друзья видят вас всегда. «Эта неделя» — только очки за задания дня (кроме своих заданий, не больше 450 в день); «За всё время» — плюс очки за приглашения.','Reytinqdə ad, rütbə, seriya, avatar və medallar görünür — hər kəs profilinizi aça bilər. Dostlar sizi həmişə görür. «Bu həftə» — yalnız günün tapşırıqlarının xalları (öz tapşırıqlarınız istisna, gündə 450-dən çox deyil); «Bütün vaxt» — üstəgəl dəvət xalları.','The ranking shows your name, rank, streak, avatar and medals, and anyone can open your profile. Friends always see you. “This week” counts only daily-quest points (not your custom tasks, up to 450 a day); “All time” adds invite points.'],
@@ -2580,7 +2581,7 @@ const FAQ=[
 const faqList=()=>`<div class="faq">${FAQ.map(([q,a])=>`<details><summary>${L3(q)}</summary><p>${L3(a)}</p></details>`).join('')}</div>`;
 function vIntro(){
   if(S.introOk||diffD(S.created||today(),today())>14)return '';
-  return `<section class="card intro"><div class="hd"><h2 class="h2">${t('hiT')}</h2></div><ol>${['hi1','hi2','hi3'].map(k=>`<li>${t(k)}</li>`).join('')}</ol><div class="pills" style="margin-top:10px"><button class="chip sel" data-a="introok">${t('hiOk')}</button><button class="chip" data-a="faq">${t('faqT')}</button></div></section>`;
+  return `<section class="card intro"><div class="hd"><h2 class="h2">${t('hiT')}</h2></div><ol>${['hi1','hi2',S.pray==='off'?'hi3o':'hi3'].map(k=>`<li>${t(k)}</li>`).join('')}</ol><div class="pills" style="margin-top:10px"><button class="chip sel" data-a="introok">${t('hiOk')}</button><button class="chip" data-a="faq">${t('faqT')}</button></div></section>`;
 }
 function helpClick(a){
   if(a==='introok'){S.introOk=1;save();render();return true}

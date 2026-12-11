@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0D2347">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -71,7 +71,7 @@
 :root[data-style=glass][data-theme=light] .sheet .chip{background:rgba(255,255,255,.6)}
 :root[data-style=glass]:not([data-theme=light]) .tb.on{background:rgba(255,255,255,.92);color:#0D2347}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
+html,body{height:100%}*{touch-action:pan-x pan-y}
 body{margin:0;color:var(--ink);font:16px/1.45 Inter,-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;-webkit-tap-highlight-color:transparent;background:transparent}
 html{background:var(--base)}
 #bg{position:fixed;top:0;left:0;right:0;bottom:-160px;z-index:-1;background:var(--bgimg)}
@@ -200,7 +200,7 @@ button{cursor:pointer;-webkit-user-select:none;user-select:none}
 .zchip{background:var(--accG)!important;color:#fff!important;border-color:transparent!important}
 .zhd{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-top:6px}
 .zx{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--bd);background:var(--card2);font-size:15px;color:var(--mut)}
-.ztap{margin-top:12px;padding:16px;border-radius:22px;background:var(--card2);border:1px solid var(--bd);cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.ztap{margin-top:12px;padding:16px;border-radius:22px;background:var(--card2);border:1px solid var(--bd);cursor:pointer;touch-action:pan-x pan-y;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 .ztap:active{transform:scale(.995)}
 @font-face{font-family:"Sch";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/sch-ar.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFC}
 .zar{font-family:"Sch","Geeza Pro","Noto Naskh Arabic","Amiri","Traditional Arabic",serif;font-size:34px;line-height:2.05;text-align:right}
@@ -212,7 +212,7 @@ button{cursor:pointer;-webkit-user-select:none;user-select:none}
 .zdots{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.zmode{display:flex;gap:8px;margin-top:10px}.zmode .chip{flex:1;justify-content:center;min-height:38px}.zd{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--bd);background:var(--inBg);color:var(--mut);font:600 13px/1 inherit;display:grid;place-items:center;padding:0;cursor:pointer}.zd.ok{background:#34C77B;border-color:#34C77B;color:#fff;font-size:13px}.zd.cur{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
 .zcnt{display:flex;align-items:baseline;justify-content:center;gap:6px;margin:16px 0 4px}.zcnt b{font-size:44px;font-weight:700;color:var(--acc)}.zcnt span{font-size:18px;color:var(--mut)}.zcnt.ok b{color:#34C77B}
 .zcnt.pop b{animation:tick .25s ease-out}
-.zfoot{position:sticky;bottom:calc(-24px - env(safe-area-inset-bottom,0px));margin:12px -18px calc(-24px - env(safe-area-inset-bottom,0px));padding:6px 18px calc(14px + env(safe-area-inset-bottom,0px));background:var(--sheetBg);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-top:1px solid var(--bd)}.zfoot .zcnt{margin:4px 0 0;cursor:pointer;touch-action:manipulation}.zfoot .zcnt b{font-size:38px}
+.zfoot{position:sticky;bottom:calc(-24px - env(safe-area-inset-bottom,0px));margin:12px -18px calc(-24px - env(safe-area-inset-bottom,0px));padding:6px 18px calc(14px + env(safe-area-inset-bottom,0px));background:var(--sheetBg);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-top:1px solid var(--bd)}.zfoot .zcnt{margin:4px 0 0;cursor:pointer;touch-action:pan-x pan-y}.zfoot .zcnt b{font-size:38px}
 .znav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
 .tsb{padding-bottom:22px}.tring{position:relative;width:200px;height:200px;margin:14px auto 6px}.tring .zcnt{position:absolute;inset:0;margin:0;align-items:center;flex-direction:column;gap:0}.tring circle#tc{transition:stroke-dashoffset .2s}
 .zcard{display:flex;align-items:center;gap:12px;cursor:pointer}.zgo{width:44px;height:44px;border-radius:50%;background:var(--accG);color:#fff;display:grid;place-items:center;flex:none}
@@ -329,7 +329,7 @@ button{cursor:pointer;-webkit-user-select:none;user-select:none}
 .ptlist{display:flex;flex-direction:column;gap:6px;padding:4px 0 8px}.ptopt{display:flex;align-items:center;gap:10px;text-align:left;width:100%;padding:10px 12px;border-radius:14px;border:0;background:rgba(127,150,200,.10);color:inherit;font:inherit;cursor:pointer}.ptopt span{flex:1;min-width:0}.ptopt b{display:block;font-size:15px;font-weight:600}.ptopt small{display:block;font-size:12.5px;color:var(--mut);margin-top:1px}.ptopt i{width:20px;height:20px;border-radius:50%;flex:none;border:2px solid rgba(127,150,200,.45)}.ptopt.on{box-shadow:inset 0 0 0 1.5px var(--acc)}.ptopt.on i{border:0;background:var(--acc);box-shadow:inset 0 0 0 5px #fff}
 .msec{display:block;font-style:normal;font-size:10.5px;color:var(--mut);margin-top:2px;line-height:1.2}
 .mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 6px;margin-top:14px}
-.med{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+.med{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:pan-x pan-y}
 .med .mc{position:relative;width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(127,150,200,.10);border:2px dashed rgba(127,150,200,.38);transition:transform .2s,filter .2s}
 .med .mc svg.ic{width:50px;height:46px;opacity:.3;color:var(--ink)}
 .med.on .mc{background:radial-gradient(circle at 35% 30%,#FFF1C2,#E8C46A 55%,#A9802A);border:3px solid #F5DC97;box-shadow:0 0 22px rgba(232,196,106,.45)}
@@ -383,6 +383,8 @@ button{cursor:pointer;-webkit-user-select:none;user-select:none}
 <div id="toast"></div>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script>
+['gesturestart','gesturechange','gestureend'].forEach(n=>document.addEventListener(n,e=>e.preventDefault(),{passive:false}));document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
+
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

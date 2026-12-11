@@ -372,6 +372,75 @@ button{cursor:pointer;-webkit-user-select:none;user-select:none}
 .frk{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center}
 .frk>svg{position:absolute;inset:0;transform:rotate(-90deg)}
 .frk .rb{position:absolute;left:-4px;bottom:-4px;width:30px;height:30px;border-radius:10px;border:2px solid var(--base);color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+/* Quran listening */
+.krav{border-radius:50%;object-fit:cover;display:block;background:var(--card2);flex:none}
+.krc .hd{align-items:center}
+.krlk{border:0;background:none;color:var(--acc);font:inherit;font-size:14px;font-weight:600;padding:4px 0;cursor:pointer}
+.krst{display:flex;align-items:center;gap:10px;border:0;background:none;padding:0;margin-top:12px;color:inherit;font:inherit;cursor:pointer;text-align:left}
+.krsk{display:flex}.krsk .krav{width:44px!important;height:44px!important;border:2.5px solid var(--card2);margin-left:-11px}.krsk .krav:first-child{margin-left:0}
+.krsk i{width:44px;height:44px;margin-left:-11px;border-radius:50%;border:2.5px solid var(--card2);background:var(--track);color:var(--acc);font-style:normal;font-weight:700;font-size:13px;display:grid;place-items:center;box-sizing:border-box}
+.krbar{display:block;height:5px;border-radius:3px;background:var(--track);overflow:hidden;margin:7px 0 4px}.krbar b{display:block;height:100%;background:var(--accG);border-radius:3px;transition:width .5s}
+.krgo{display:flex;align-items:center;gap:12px;margin-top:8px;padding:9px 12px;border-radius:16px;background:rgba(61,123,255,.12)}
+.krgb{flex:none;width:42px;height:42px;border-radius:50%;border:0;background:var(--accG);color:#fff;display:grid;place-items:center;box-shadow:0 6px 16px rgba(47,107,255,.35);cursor:pointer}
+.krgt{flex:1;min-width:0;text-align:left;border:0;background:none;color:inherit;font:inherit;padding:2px 0;cursor:pointer}.krgt b{display:block;font-weight:600;font-size:16px}.krgt small{display:block;color:var(--mut);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.krmi{display:flex;align-items:center;gap:6px;padding:8px 8px 8px 10px;border-radius:22px;background:var(--card2);border:1px solid var(--bd);box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.krmt{flex:1;min-width:0;display:flex;align-items:center;gap:10px;border:0;background:none;color:inherit;font:inherit;text-align:left;padding:0;cursor:pointer}
+.krmt>span{min-width:0}.krmt b{display:block;font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.krmt small{display:block;color:var(--mut);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.krmb{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:var(--accG);color:#fff;display:grid;place-items:center;cursor:pointer}.krmb svg{width:18px;height:18px}
+.krmn{flex:none;width:34px;height:40px;border:0;background:none;color:var(--acc);display:grid;place-items:center;cursor:pointer}.krmn svg{width:20px;height:20px}
+.krmiw{position:sticky;bottom:0;margin-top:14px;padding-top:4px}.krmiw:empty{display:none}
+#krdock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + 64px + 10px + env(safe-area-inset-bottom,0px));width:min(calc(100% - 36px),440px);z-index:30}
+#krdock[hidden]{display:none}
+#krdock .krmi{background:var(--tab);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%)}
+body.krdk #app{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))}
+.krar{font-family:"Sch",serif;font-weight:400;color:var(--mut)}
+.krhd{display:grid;grid-template-columns:40px 1fr 40px;align-items:center;text-align:center}.krhd .h2{font-size:19px}
+.krsr{display:flex;align-items:center;gap:8px;margin-top:12px;padding:0 14px;border-radius:16px;background:var(--card2);border:1px solid var(--bd);color:var(--mut)}.krsr input{flex:1;min-width:0;height:44px;border:0;background:none;color:inherit;font:inherit;font-size:16px;outline:none;-webkit-appearance:none}
+.krft{display:flex;align-items:center;gap:14px;width:100%;margin-top:12px;padding:14px;border-radius:24px;background:var(--card2);border:1px solid var(--bd);color:inherit;font:inherit;text-align:left;cursor:pointer}
+.krft>span:last-child{min-width:0}.krft small{display:block;color:var(--acc);font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}.krft b{display:block;font-size:18px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.krft em{display:block;font-style:normal;color:var(--mut);font-size:13.5px}
+.krring{padding:3px;border-radius:50%;background:var(--accG);flex:none}.krring .krav{box-shadow:0 0 0 2.5px var(--card2) inset;border:2.5px solid var(--card2);box-sizing:content-box}
+.krgr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 8px;margin-top:18px}
+.krgr button{border:0;background:none;color:inherit;font:inherit;padding:0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:9px;cursor:pointer}
+.krgr .krav{box-shadow:0 0 0 3px var(--card2),0 0 0 4.5px var(--bd)}
+.krgr span{width:100%;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;padding:0 2px;box-sizing:border-box}
+#sheetW .sh.krsx{padding-top:0}#sheetW .sh.krsx>.grab{display:none}
+.krhero{position:relative;height:340px;margin:0 -18px;overflow:hidden}
+.krhero img{width:100%;height:100%;object-fit:cover;object-position:50% 10%;display:block}
+.krhero:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 48%,var(--sheetBg) 96%);pointer-events:none}
+.krbk{position:absolute;top:14px;left:14px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.88);color:#2F6BFF;display:grid;place-items:center;z-index:2;box-shadow:0 4px 12px rgba(0,0,0,.14);cursor:pointer}.krx{left:auto;right:14px;font-size:15px;color:#0B1530}
+.krhn{position:absolute;left:0;right:0;bottom:6px;text-align:center;z-index:2;padding:0 14px}.krhn h2{margin:0;font-size:26px;font-weight:800;letter-spacing:-.02em}.krhn div{color:var(--mut);font-size:14.5px;margin-top:2px}
+.krbt{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:12px}
+.krcb{width:48px;height:48px;border-radius:50%;border:1px solid var(--bd);background:var(--card2);color:var(--acc);display:grid;place-items:center;cursor:pointer}.krcb.on{color:#F5B83D}.krcb.on svg{fill:#F5B83D}
+.krlb{display:flex;align-items:center;gap:8px;height:50px;padding:0 30px;border-radius:999px;border:0;background:var(--accG);color:#fff;font:inherit;font-weight:700;font-size:16.5px;box-shadow:0 8px 20px rgba(47,107,255,.35);cursor:pointer}.krlb svg{width:18px;height:18px}
+.krbio{color:var(--mut);font-size:14px;line-height:1.45;margin:14px 2px 0}.krbio button{border:0;background:none;color:var(--acc);font:inherit;padding:0;cursor:pointer}
+.krh3{font-size:18px;font-weight:700;margin:16px 2px 8px}
+.krls{background:var(--card2);border:1px solid var(--bd);border-radius:20px;padding:2px 12px}
+.krsr2{display:flex;align-items:center;gap:12px;width:100%;padding:11px 2px;border:0;border-bottom:1px solid var(--bd);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.krsr2:last-child{border-bottom:0}
+.krno{width:34px;height:34px;border-radius:11px;background:var(--track);color:var(--acc);font-weight:700;font-size:13.5px;display:grid;place-items:center;flex:none}
+.krsr2.cur .krno{background:var(--accG);color:#fff}
+.krsn{flex:1;min-width:0}.krsn b{display:block;font-weight:600;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.krsn small{display:block;color:var(--mut);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.krpl{color:var(--acc);display:grid}.krpl svg{width:16px;height:16px}
+#sheetW .sh.krsh{background:linear-gradient(180deg,#173A70 0%,#0D2347 45%,#081631 100%);color:#F2F6FF;border-color:rgba(255,255,255,.12)}
+#sheetW .sh.krsh>.grab{background:rgba(255,255,255,.25)}
+.krp{color:#F2F6FF;text-align:center}
+.krpt{display:flex;align-items:center;justify-content:space-between}
+.krpt button{width:40px;height:40px;border:0;background:none;color:#F2F6FF;opacity:.85;display:grid;place-items:center;cursor:pointer}
+.krpt>span:nth-child(2){font-size:14px;opacity:.75}
+.krrg{width:50px;height:50px;border-radius:50%;background:conic-gradient(#8CC0FF var(--p),rgba(255,255,255,.15) 0);display:grid;place-items:center}
+.krrg b{width:41px;height:41px;border-radius:50%;background:#0F264D;display:grid;place-items:center;font-size:11.5px;font-weight:700}
+.krpm{margin-top:6px}.krpm .krav{margin:0 auto;box-shadow:0 10px 30px rgba(0,0,0,.35)}.krpm h2{font-size:22px;margin:14px 0 2px;font-weight:700}.krpm h2 .krar{color:#c9d6f0}.krpm>div{opacity:.72}
+.kray{margin-top:16px;font-family:"Sch",serif;font-size:27px;line-height:2.05;max-height:36vh;overflow-y:auto;padding:4px}
+.kray>span{background:rgba(140,192,255,.16);border-radius:12px;padding:3px 8px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.krdg{color:#8CC0FF}.krldt{opacity:.5}
+.krpb{height:5px;border-radius:3px;background:rgba(255,255,255,.15);margin-top:16px;overflow:hidden}.krpb i{display:block;height:100%;background:#8CC0FF;border-radius:3px;transition:width .3s}
+.krpx{display:flex;justify-content:space-between;font-size:12px;opacity:.6;margin-top:5px}
+.krct{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding:0 4px}
+.krct button{width:46px;height:46px;border:0;background:none;color:#8CC0FF;display:grid;place-items:center;border-radius:50%;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.krct button.on{background:rgba(140,192,255,.18)}
+.krct .krbig{width:68px;height:68px;background:linear-gradient(135deg,#5B9BFF,#2F6BFF);color:#fff;box-shadow:0 10px 26px rgba(47,107,255,.45)}.krbig svg{width:28px;height:28px}
+.krbig.ld{animation:krpu 1s infinite alternate}@keyframes krpu{to{opacity:.55}}
+.krtd{margin:14px 0 4px;opacity:.75;font-size:14px}
+.krcr{font-size:11px;color:var(--mut);opacity:.7;margin:6px 2px 0}
 </style>
 </head>
 <body>
@@ -400,7 +469,7 @@ const fmt=n=>Math.round(n).toLocaleString('ru-RU');
 const tg=(()=>{const w=window.Telegram&&window.Telegram.WebApp;return w&&(w.initData||(w.platform&&w.platform!=='unknown'))?w:null})();
 
 /* ---------------- texts [ru, az, en] ---------------- */
-const T={duaFL:['перед магрибом','məğribdən əvvəl','before Maghrib'],
+const T={krAll:['Все чтецы','Bütün qarilər','All reciters'],krRecN:['чтецов','qari','reciters'],krMin:['мин','dəq','min'],krNow:['Сейчас звучит','İndi səslənir','Now playing'],krCont:['Продолжить','Davam et','Continue'],krStart:['Начать слушать','Dinləməyə başla','Start listening'],krPick:['Выберите чтеца и суру','Qari və surə seçin','Choose a reciter and a surah'],krTd:['сегодня','bu gün','today'],krRecT:['Чтецы','Qarilər','Reciters'],krSearch:['Поиск чтеца','Qari axtar','Search reciters'],krYou:['Вы слушаете','Siz dinləyirsiniz','You are listening'],krTop:['Рекомендуем','Tövsiyə edirik','Recommended'],krSurN:['сур','surə','surahs'],krNone:['Ничего не найдено','Heç nə tapılmadı','Nothing found'],krMur:['муратталь','mürəttəl','murattal'],krShuf:['Случайная сура','Təsadüfi surə','Random surah'],krListen:['Слушать','Dinlə','Listen'],krFav:['В избранное','Seçilmişlərə','Favourite'],krMore:['Ещё','Daha','More'],krRecd:['Записано 114 сур','114 surə yazılıb','114 surahs recorded'],krAyS:['аят','ayə','ayah'],krAyOf:['Аят {a} из {b}','{b} ayədən {a}','Ayah {a} of {b}'],krBism:['Басмала','Bəsmələ','Basmala'],krMinz:['Свернуть','Kiçilt','Minimise'],krPrev:['Предыдущий аят','Əvvəlki ayə','Previous ayah'],krNext:['Следующий аят','Növbəti ayə','Next ayah'],krTdL:['Сегодня послушано {a} из {b} минут','Bu gün {b} dəqiqədən {a} dinlənilib','Listened today: {a} of {b} minutes'],duaFL:['перед магрибом','məğribdən əvvəl','before Maghrib'],
 tabHome:['Статус','Status','Status'],tabQ:['Задания','Tapşırıqlar','Quests'],tabR:['Ранги','Rütbələr','Ranks'],tabP:['Профиль','Profil','Profile'],
 salam:['Ас-саляму алейкум,','Əssəlamu aleykum,','Assalamu alaikum,'],
 rank:['Ранг','Rütbə','Rank'],pts:['очков','xal','pts'],
@@ -1433,6 +1502,7 @@ function vQuests(C){
     let title=t('g_'+g),small='';
     if(g==='sunnah'){title=S.madhab==='jafari'?t('g_sunnahJ'):t('g_sunnah');small=L3(MZ[S.madhab])}
     if(g==='fard'){const n=FARD.filter(f=>getDay(d).done[f]).length;small=`${n} / 5`}
+    if(g==='quran'){h+=krCard(d)+`<section class="card">${its.filter(x=>x.id!=='q_listen').map(it=>rowFor(it,d)).join('')}</section>`;continue}
     h+=card(title,small,its.map(it=>rowFor(it,d)).join(''));
   }
   return h;
@@ -1560,6 +1630,7 @@ function render(){
   updBadge();
   checkTitles(C);
   checkMs(C);
+  if(typeof krDock==='function')krDock();
   save();
   syncSoon();
   backupSoon();
@@ -1589,8 +1660,8 @@ function undoToast(msg,snap,after,ms){
 }
 function doUndo(){if(!UNDO)return;const f=UNDO.after;S=JSON.parse(UNDO.snap);UNDO.el.remove();UNDO=null;CAT=null;save();haptic();sfx('untick');toast(t('unDone'));render();if(f)f()}
 function toast(msg){const el=document.createElement('div');el.textContent=msg;$('#toast').appendChild(el);setTimeout(()=>el.remove(),2600)}
-function sheet(html){const w=$('#sheetW');w.innerHTML=`<div class="sh" role="dialog"><div class="grab"></div>${html}</div>`;w.hidden=false}
-const closeSheet=()=>{HP=null;if(typeof auStop==='function')auStop();if(QB)qbStop();const w=$('#sheetW');w.hidden=true;w.innerHTML='';if(typeof niyAsk==='function')setTimeout(niyAsk,900)};
+function sheet(html){const w=$('#sheetW');w.innerHTML=`<div class="sh" role="dialog"><div class="grab"></div>${html}</div>`;w.hidden=false;if(typeof krDock==='function')krDock()}
+const closeSheet=()=>{HP=null;if(typeof auStop==='function')auStop();if(QB)qbStop();const w=$('#sheetW');w.hidden=true;w.innerHTML='';if(typeof krDock==='function'){KV=null;krDock()}if(typeof niyAsk==='function')setTimeout(niyAsk,900)};
 /* haptics: Telegram API, Android vibrate, iOS 18 switch-tick trick */
 let HSW=null;
 function iosTick(){try{if(!HSW){const l=document.createElement('label');l.setAttribute('aria-hidden','true');l.style.cssText='position:fixed;left:-200px;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none';const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.tabIndex=-1;l.appendChild(i);document.body.appendChild(l);HSW=l}HSW.click()}catch(e){}}
@@ -1654,7 +1725,7 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;
   const a=b.dataset.a,id=b.dataset.id,v=b.dataset.v,d=today();
   if(a==='undo'){doUndo();return}
-  if(netClick(a,v,b)||titleClick(a,v)||missClick(a,v,b)||zkClick(a,v,b)||helpClick(a)||bkClick(a)||gClick(a,v)||fbClick(a,v)||qtClick(a,v))return;
+  if(netClick(a,v,b)||titleClick(a,v)||missClick(a,v,b)||zkClick(a,v,b)||helpClick(a)||bkClick(a)||gClick(a,v)||fbClick(a,v)||qtClick(a,v)||krClick(a,v,b))return;
   if(a==='tab'){tab=v;render();scrollTo(0,0);return}
   if(a==='seg'){seg=v;render();return}
   if(a==='sub'){sub=v;render();return}
@@ -2491,6 +2562,7 @@ function auSync(){const w=document.querySelector('#sheetW:not([hidden]) .aup');i
 function auTick(){if(!AU)return;const w=document.querySelector('#sheetW:not([hidden]) .aup');if(!w||w.dataset.v!==AU.k)return;const du=auDur(AU.k),pc=du?Math.min(100,AU.el.currentTime/du*100):0;w.querySelector('.aut i').style.width=pc+'%';w.querySelector('.aut b').style.left=pc+'%';w.querySelector('.auc').textContent=auFmt(AU.el.currentTime)}
 function auStop(){if(!AU)return;const a=AU.el;AU=null;try{a.pause();a.removeAttribute('src');a.load()}catch(_){}if('mediaSession' in navigator)try{navigator.mediaSession.playbackState='none'}catch(_){}}
 function auToggle(k){
+  if(typeof KP!=='undefined'&&KP&&!KP.el.paused)KP.el.pause();
   if(AU&&AU.k===k){if(AU.el.paused){AU.el.play().catch(auErr)}else AU.el.pause();return}
   auStop();
   const el=new Audio();el.preload='auto';AU={k,el,ld:1};
@@ -2514,6 +2586,169 @@ document.addEventListener('pointerdown',e=>{const tr=e.target.closest('.aut');if
   auSeek(e,tr);try{tr.setPointerCapture(e.pointerId)}catch(_){}
   const mv=ev=>auSeek(ev,tr),up=()=>{tr.removeEventListener('pointermove',mv);tr.removeEventListener('pointerup',up);tr.removeEventListener('pointercancel',up)};
   tr.addEventListener('pointermove',mv);tr.addEventListener('pointerup',up);tr.addEventListener('pointercancel',up)});
+/* ---------------- Quran listening: reciters, surahs, per-ayah player, minutes for q_listen ---------------- */
+const KRS="الفاتحة|Аль-Фатиха|Fatihə|Al-Fatihah|7|Открывающая Коран|The Opener;البقرة|Аль-Бакара|Bəqərə|Al-Baqarah|286|Корова|The Cow;آل عمران|Аль Имран|Ali-İmran|Ali 'Imran|200|Семейство Имрана|Family of Imran;النساء|Ан-Ниса|Nisa|An-Nisa|176|Женщины|The Women;المائدة|Аль-Маида|Maidə|Al-Ma'idah|120|Трапеза|The Table Spread;الأنعام|Аль-Анам|Ənam|Al-An'am|165|Скот|The Cattle;الأعراف|Аль-Араф|Əraf|Al-A'raf|206|Ограды|The Heights;الأنفال|Аль-Анфаль|Ənfal|Al-Anfal|75|Трофеи|The Spoils of War;التوبة|Ат-Тауба|Tövbə|At-Tawbah|129|Покаяние|The Repentance;يونس|Юнус|Yunus|Yunus|109|Йунус|Jonah;هود|Худ|Hud|Hud|123||;يوسف|Юсуф|Yusuf|Yusuf|111|Йусуф|Joseph;الرعد|Ар-Рад|Rəd|Ar-Ra'd|43|Гром|The Thunder;ابراهيم|Ибрахим|İbrahim|Ibrahim|52||Abraham;الحجر|Аль-Хиджр|Hicr|Al-Hijr|99|Хиджр|The Rocky Tract;النحل|Ан-Нахль|Nəhl|An-Nahl|128|Пчелы|The Bee;الإسراء|Аль-Исра|İsra|Al-Isra|111|Ночной перенос|The Night Journey;الكهف|Аль-Кахф|Kəhf|Al-Kahf|110|Пещера|The Cave;مريم|Марьям|Məryəm|Maryam|98||Mary;طه|Та Ха|Taha|Taha|135||Ta-Ha;الأنبياء|Аль-Анбия|Ənbiya|Al-Anbya|112|Пророки|The Prophets;الحج|Аль-Хадж|Həcc|Al-Hajj|78|Паломничество|The Pilgrimage;المؤمنون|Аль-Муминун|Muminun|Al-Mu'minun|118|Верующие|The Believers;النور|Ан-Нур|Nur|An-Nur|64|Свет|The Light;الفرقان|Аль-Фуркан|Furqan|Al-Furqan|77|Различение|The Criterion;الشعراء|Аш-Шуара|Şuəra|Ash-Shu'ara|227|Поэты|The Poets;النمل|Ан-Намль|Nəml|An-Naml|93|Муравьи|The Ant;القصص|Аль-Касас|Qəsəs|Al-Qasas|88|Рассказ|The Stories;العنكبوت|Аль-Анкабут|Ənkəbut|Al-'Ankabut|69|Паук|The Spider;الروم|Ар-Рум|Rum|Ar-Rum|60|Римляне|The Romans;لقمان|Лукман|Loğman|Luqman|34||;السجدة|Ас-Саджда|Səcdə|As-Sajdah|30|Земной поклон|The Prostration;الأحزاب|Аль-Ахзаб|Əhzab|Al-Ahzab|73|Союзники|The Combined Forces;سبإ|Саба|Səba|Saba|54|Сава|Sheba;فاطر|Фатыр|Fatir|Fatir|45|Творец|Originator;يس|Йа Син|Yasin|Ya-Sin|83||Ya Sin;الصافات|Ас-Саффат|Saffat|As-Saffat|182|Выстроившиеся в ряды|Those who set the Ranks;ص|Сад|Sad|Sad|88|Сод|The Letter \"Saad\";الزمر|Аз-Зумар|Zumər|Az-Zumar|75|Толпы|The Troops;غافر|Гафир|Ğafir|Ghafir|85|Прощающий|The Forgiver;فصلت|Фуссылат|Fussilət|Fussilat|54|Разъяснены|Explained in Detail;الشورى|Аш-Шура|Şura|Ash-Shuraa|53|Совет|The Consultation;الزخرف|Аз-Зухруф|Zuxruf|Az-Zukhruf|89|Украшения|The Ornaments of Gold;الدخان|Ад-Духан|Duxan|Ad-Dukhan|59|Дым|The Smoke;الجاثية|Аль-Джасия|Casiyə|Al-Jathiyah|37|Коленопреклоненные|The Crouching;الأحقاف|Аль-Ахкаф|Əhqaf|Al-Ahqaf|35|Барханы|The Wind-Curved Sandhills;محمد|Мухаммад|Muhəmməd|Muhammad|38||;الفتح|Аль-Фатх|Fəth|Al-Fath|29|Победа|The Victory;الحجرات|Аль-Худжурат|Hucurat|Al-Hujurat|18|Комнаты|The Rooms;ق|Каф|Qaf|Qaf|45||The Letter \"Qaf\";الذاريات|Аз-Зарият|Zariyat|Adh-Dhariyat|60|Рассеивающие прах|The Winnowing Winds;الطور|Ат-Тур|Tur|At-Tur|49|Гора|The Mount;النجم|Ан-Наджм|Nəcm|An-Najm|62|Звезда|The Star;القمر|Аль-Камар|Qəmər|Al-Qamar|55|Месяц|The Moon;الرحمن|Ар-Рахман|Rəhman|Ar-Rahman|78|Милостивый|The Beneficent;الواقعة|Аль-Вакиа|Vaqiə|Al-Waqi'ah|96|Событие|The Inevitable;الحديد|Аль-Хадид|Hədid|Al-Hadid|29|Железо|The Iron;المجادلة|Аль-Муджадала|Mücadilə|Al-Mujadila|22|Препирающаяся|The Pleading Woman;الحشر|Аль-Хашр|Həşr|Al-Hashr|24|Сбор|The Exile;الممتحنة|Аль-Мумтахана|Mumtəhinə|Al-Mumtahanah|13|Испытуемая|She that is to be examined;الصف|Ас-Сафф|Səff|As-Saf|14|Ряды|The Ranks;الجمعة|Аль-Джумуа|Cümə|Al-Jumu'ah|11|Собрание|The Congregation, Friday;المنافقون|Аль-Мунафикун|Münafiqun|Al-Munafiqun|11|Лицемеры|The Hypocrites;التغابن|Ат-Тагабун|Təğabun|At-Taghabun|18|Взаимное обделение|The Mutual Disillusion;الطلاق|Ат-Талак|Talaq|At-Talaq|12|Развод|The Divorce;التحريم|Ат-Тахрим|Təhrim|At-Tahrim|12|Запрещение|The Prohibition;الملك|Аль-Мульк|Mülk|Al-Mulk|30|Власть|The Sovereignty;القلم|Аль-Калам|Qələm|Al-Qalam|52|Письменная трость|The Pen;الحاقة|Аль-Хакка|Haqqə|Al-Haqqah|52|Неминуемое|The Reality;المعارج|Аль-Мааридж|Məaric|Al-Ma'arij|44|Ступени|The Ascending Stairways;نوح|Нух|Nuh|Nuh|28||Noah;الجن|Аль-Джинн|Cinn|Al-Jinn|28|Джинны|The Jinn;المزمل|Аль-Муззаммиль|Muzzəmmil|Al-Muzzammil|20|Закутавшийся|The Enshrouded One;المدثر|Аль-Муддассир|Muddəssir|Al-Muddaththir|56|Завернувшийся|The Cloaked One;القيامة|Аль-Кияма|Qiyamə|Al-Qiyamah|40|Воскресение|The Resurrection;الانسان|Аль-Инсан|İnsan|Al-Insan|31|Человек|The Man;المرسلات|Аль-Мурсалят|Mursəlat|Al-Mursalat|50|Посылаемые|The Emissaries;النبإ|Ан-Наба|Nəbə|An-Naba|40|Весть|The Tidings;النازعات|Ан-Назиат|Naziat|An-Nazi'at|46|Исторгающие|Those who drag forth;عبس|Абаса|Əbəsə|'Abasa|42|Нахмурился|He Frowned;التكوير|Ат-Таквир|Təkvir|At-Takwir|29|Скручивание|The Overthrowing;الإنفطار|Аль-Инфитар|İnfitar|Al-Infitar|19|Раскалывание|The Cleaving;المطففين|Аль-Мутаффифин|Mutəffifin|Al-Mutaffifin|36|Обвешивающие|The Defrauding;الإنشقاق|Аль-Иншикак|İnşiqaq|Al-Inshiqaq|25|Разверзнется|The Sundering;البروج|Аль-Бурудж|Buruc|Al-Buruj|22|Созвездия Зодиака|The Mansions of the Stars;الطارق|Ат-Тарик|Tariq|At-Tariq|17|Ночной путник|The Nightcommer;الأعلى|Аль-Аля|Əla|Al-A'la|19|Всевышний|The Most High;الغاشية|Аль-Гашия|Ğaşiyə|Al-Ghashiyah|26|Покрывающее|The Overwhelming;الفجر|Аль-Фаджр|Fəcr|Al-Fajr|30|Заря|The Dawn;البلد|Аль-Баляд|Bələd|Al-Balad|20|Город|The City;الشمس|Аш-Шамс|Şəms|Ash-Shams|15|Солнце|The Sun;الليل|Аль-Лайль|Leyl|Al-Layl|21|Ночь|The Night;الضحى|Ад-Духа|Duha|Ad-Duhaa|11|Утро|The Morning Hours;الشرح|Аш-Шарх|Şərh|Ash-Sharh|8|Раскрытие|The Relief;التين|Ат-Тин|Tin|At-Tin|8|Смоковница|The Fig;العلق|Аль-Алак|Ələq|Al-'Alaq|19|Сгусток крови|The Clot;القدر|Аль-Кадр|Qədr|Al-Qadr|5|Предопределение|The Power;البينة|Аль-Баййина|Bəyyinə|Al-Bayyinah|8|Ясное знамение|The Clear Proof;الزلزلة|Аз-Зальзаля|Zəlzələ|Az-Zalzalah|8|Сотрясение|The Earthquake;العاديات|Аль-Адият|Adiyat|Al-'Adiyat|11|Скачущие|The Courser;القارعة|Аль-Кариа|Qariə|Al-Qari'ah|11|Великое бедствие|The Calamity;التكاثر|Ат-Такасур|Təkasur|At-Takathur|8|Страсть к приумножению|The Rivalry in world increase;العصر|Аль-Аср|Əsr|Al-'Asr|3|Предвечернее время|The Declining Day;الهمزة|Аль-Хумаза|Huməzə|Al-Humazah|9|Хулитель|The Traducer;الفيل|Аль-Филь|Fil|Al-Fil|5|Слон|The Elephant;قريش|Курайш|Qureyş|Quraysh|4|Курейшиты|;الماعون|Аль-Маун|Maun|Al-Ma'un|7|Мелочь|The Small kindnesses;الكوثر|Аль-Каусар|Kövsər|Al-Kawthar|3|Изобилие|The Abundance;الكافرون|Аль-Кафирун|Kafirun|Al-Kafirun|6|Неверующие|The Disbelievers;النصر|Ан-Наср|Nəsr|An-Nasr|3|Помощь|The Divine Support;المسد|Аль-Масад|Məsəd|Al-Masad|5|Пальмовые волокна|The Palm Fiber;الإخلاص|Аль-Ихлас|İxlas|Al-Ikhlas|4|Очищение веры|The Sincerity;الفلق|Аль-Фалак|Fələq|Al-Falaq|5|Рассвет|The Daybreak;الناس|Ан-Нас|Nas|An-Nas|6|Люди|Mankind".split(';').map(r=>r.split('|'));
+const KRB='https://everyayah.com/data/';
+const KRC={eg:['🇪🇬','Египет','Misir','Egypt'],kw:['🇰🇼','Кувейт','Küveyt','Kuwait'],sa:['🇸🇦','Саудовская Аравия','Səudiyyə Ərəbistanı','Saudi Arabia']};
+const KRR=[
+ {k:'hus',f:'Husary_128kbps',c:'eg',n:['Махмуд аль-Хусари','Mahmud əl-Husari','Mahmoud Khalil Al-Husary'],sh:['аль-Хусари','əl-Husari','Al-Husary'],
+  b:['Египетский чтец (1917–1980). Одним из первых записал весь Коран в чтении муратталь; по его записям во всём мире учат таджвид.','Misirli qari (1917–1980). Bütün Quranı mürəttəl qiraətində ilk yazanlardan biridir; onun səsyazmaları ilə bütün dünyada təcvid öyrənirlər.','Egyptian reciter (1917–1980), one of the first to record the whole Quran in murattal style; people around the world learn tajweed from his recordings.']},
+ {k:'afs',f:'Alafasy_128kbps',c:'kw',n:['Мишари аль-Афаси','Mişari əl-Əfasi','Mishary Rashid Alafasy'],sh:['аль-Афаси','əl-Əfasi','Alafasy'],
+  b:['Кувейтский чтец и имам (род. 1976), имам Большой мечети Кувейта. Один из самых известных голосов Корана в мире.','Küveytli qari və imam (1976), Küveytin Böyük məscidinin imamı. Dünyada ən tanınmış Quran səslərindən biri.','Kuwaiti reciter and imam (born 1976), imam of the Grand Mosque of Kuwait and one of the best-known Quran voices in the world.']},
+ {k:'yas',f:'Yasser_Ad-Dussary_128kbps',c:'sa',n:['Ясир ад-Даусари','Yasir əd-Dossari','Yasser Al-Dosari'],sh:['ад-Даусари','əd-Dossari','Al-Dosari'],
+  b:['Саудовский чтец (род. 1980), с 2019 года — имам Запретной мечети в Мекке.','Səudiyyəli qari (1980), 2019-cu ildən Məkkədəki Məscidül-Həramın imamı.','Saudi reciter (born 1980), imam of the Grand Mosque in Makkah since 2019.']},
+ {k:'mah',f:'MaherAlMuaiqly128kbps',c:'sa',n:['Махир аль-Муайкли','Mahir əl-Müəyqli','Maher Al-Muaiqly'],sh:['аль-Муайкли','əl-Müəyqli','Al-Muaiqly'],
+  b:['Саудовский чтец (род. 1969), имам Запретной мечети в Мекке.','Səudiyyəli qari (1969), Məkkədəki Məscidül-Həramın imamı.','Saudi reciter (born 1969), imam of the Grand Mosque in Makkah.']},
+ {k:'min',f:'Minshawy_Murattal_128kbps',c:'eg',n:['Мухаммад аль-Минщави','Məhəmməd əl-Minşavi','Muhammad Siddiq Al-Minshawi'],sh:['аль-Минщави','əl-Minşavi','Al-Minshawi'],
+  b:['Египетский чтец (1920–1969), известный проникновенным, трогающим сердце голосом.','Misirli qari (1920–1969), qəlbə toxunan səsi ilə tanınır.','Egyptian reciter (1920–1969), known for his moving, heartfelt voice.']},
+ {k:'sud',cr:'Photo: Government of India (GODL-India), via Wikimedia Commons',f:'Abdurrahmaan_As-Sudais_192kbps',c:'sa',n:['Абдуррахман ас-Судайс','Əbdürrəhman əs-Sudeys','Abdul Rahman Al-Sudais'],sh:['ас-Судайс','əs-Sudeys','Al-Sudais'],
+  b:['Саудовский чтец (род. 1960), имам и хатиб Запретной мечети в Мекке.','Səudiyyəli qari (1960), Məkkədəki Məscidül-Həramın imamı və xətibi.','Saudi reciter (born 1960), imam and khatib of the Grand Mosque in Makkah.']},
+ {k:'shu',f:'Saood_ash-Shuraym_128kbps',c:'sa',n:['Сауд аш-Шурайм','Səud əş-Şureym','Saud Al-Shuraim'],sh:['аш-Шурайм','əş-Şureym','Al-Shuraim'],
+  b:['Саудовский чтец (род. 1964), долгие годы был имамом Запретной мечети в Мекке.','Səudiyyəli qari (1964), uzun illər Məkkədəki Məscidül-Həramın imamı olub.','Saudi reciter (born 1964), for many years an imam of the Grand Mosque in Makkah.']}
+];
+const krR=k=>KRR.find(r=>r.k===k)||KRR[0];
+const krSur=s=>KRS[s-1][1+li()];
+const krN=s=>+KRS[s-1][4];
+const krFirst=s=>s===1||s===9?1:0;
+const krAyW=n=>{if(li()===1)return 'ayə';if(li()===2)return n===1?'ayah':'ayahs';const a=n%10,b=n%100;return a===1&&b!==11?'аят':a>=2&&a<=4&&(b<12||b>14)?'аята':'аятов'};
+const krSub=s=>{const m=li()===0?KRS[s-1][5]:li()===2?KRS[s-1][6]:'',n=krN(s);return (m?m+' · ':'')+n+' '+krAyW(n)};
+const krImg=(k,h)=>'qr/'+k+(h?'_h':'')+'.jpg';
+const krPad=x=>String(x).padStart(3,'0');
+const krUrl=(r,s,a)=>KRB+krR(r).f+'/'+(a===0?'001001':krPad(s)+krPad(a))+'.mp3';
+let KAR=null,KARp=null,KP=null,KPRE=null,KV=null,krSaveT=0,krQ='';
+function krText(){if(KAR)return Promise.resolve(KAR);if(!KARp)KARp=fetch('qr/ar.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{KAR=j;return j}).catch(e=>{KARp=null;throw e});return KARp}
+const krAr=(s,a)=>KAR?(a===0?KAR[0][0]:KAR[s-1][a-1]):'';
+const krDig=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const KI={play:'<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>',
+ pause:'<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg>',
+ next:'<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M5 6v12l9-6z"/><rect x="16" y="6" width="2.6" height="12" rx="1"/></svg>',
+ prev:'<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M19 6v12l-9-6z"/><rect x="5.4" y="6" width="2.6" height="12" rx="1"/></svg>',
+ rep:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12"/><path d="M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/></svg>',
+ shuf:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>',
+ star:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>',
+ back:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
+ down:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'};
+/* minutes */
+const KGOAL=900;
+const krSec=d=>(S.days[d||today()]||{}).ql||0;
+const krMinTxt=d=>Math.min(15,Math.floor(krSec(d)/60));
+function krAdd(sec){
+  const d=today(),day=getDay(d);day.ql=Math.min(36000,(day.ql||0)+sec);
+  if(day.ql>=KGOAL&&!day.qla){day.qla=1;if(!day.done.q_listen){day.done.q_listen=true;toast('✓ '+nm('q_listen')+' · +'+byId('q_listen').p);haptic('medium');sfx('tick');save();if(!$('#sheetW').hidden){krSync()}else render();return}}
+  if(Date.now()-krSaveT>8000){krSaveT=Date.now();save()}
+  krSync();
+}
+/* engine */
+function krMeta(){if(!KP||!('mediaSession' in navigator))return;const r=krR(KP.r);
+  try{navigator.mediaSession.metadata=new MediaMetadata({title:krSur(KP.s)+(KP.a?' · '+t('krAyS')+' '+KP.a:''),artist:'DARAJA · '+L3(r.sh),album:t('u_quran'),artwork:[{src:new URL(krImg(r.k),location.href).href,sizes:'240x240',type:'image/jpeg'}]})}catch(_){}}
+function krPos(){S.kp={r:KP.r,s:KP.s,a:Math.max(KP.a,krFirst(KP.s))}}
+function krLoad(){
+  const el=KP.el;KP.ld=1;el.src=krUrl(KP.r,KP.s,KP.a);el.playbackRate=S.krRate||1;el.defaultPlaybackRate=S.krRate||1;
+  const p=el.play();if(p)p.catch(krErr);krPos();krMeta();krPre();krSync();
+}
+function krPre(){const n=krNextPos(KP.s,KP.a);if(!n){KPRE=null;return}const u=krUrl(KP.r,n[0],n[1]);if(KPRE&&KPRE.src===u)return;KPRE=new Audio();KPRE.preload='auto';KPRE.src=u}
+function krNextPos(s,a){if(a<krN(s))return [s,a+1];if(s>=114)return null;return [s+1,krFirst(s+1)]}
+function krStart(r,s,a){
+  if(typeof auStop==='function')auStop();
+  if(a==null)a=krFirst(s);
+  if(!KP){const el=new Audio();el.preload='auto';KP={el,r,s,a,ld:1,lt:0};krBind(el)}else{KP.r=r;KP.s=s;KP.a=a}
+  krText().then(()=>krSync()).catch(()=>{});
+  krLoad();
+}
+function krBind(el){
+  const me=()=>KP&&KP.el===el;
+  el.addEventListener('playing',()=>{if(!me())return;KP.ld=0;KP.lt=performance.now();el.playbackRate=S.krRate||1;if('mediaSession' in navigator)try{navigator.mediaSession.playbackState='playing'}catch(_){}krSync()});
+  el.addEventListener('pause',()=>{if(!me())return;KP.lt=0;if('mediaSession' in navigator)try{navigator.mediaSession.playbackState='paused'}catch(_){}save();krSync()});
+  el.addEventListener('waiting',()=>{if(me()){KP.ld=1;KP.lt=0;krSync()}});
+  el.addEventListener('timeupdate',()=>{if(!me()||el.paused)return;const n=performance.now();if(KP.lt){const dt=(n-KP.lt)/1000;if(dt>0&&dt<4)krAdd(dt)}KP.lt=n});
+  el.addEventListener('ended',()=>{if(!me())return;KP.lt=0;if(S.krRep){el.currentTime=0;const p=el.play();if(p)p.catch(krErr);return}const n=krNextPos(KP.s,KP.a);if(!n){krEnd();return}KP.s=n[0];KP.a=n[1];krLoad()});
+  el.addEventListener('error',()=>{if(me())krErr()});
+  if('mediaSession' in navigator)try{
+    navigator.mediaSession.setActionHandler('play',()=>krPP(true));
+    navigator.mediaSession.setActionHandler('pause',()=>krPP(false));
+    navigator.mediaSession.setActionHandler('nexttrack',()=>krStep(1));
+    navigator.mediaSession.setActionHandler('previoustrack',()=>krStep(-1));
+  }catch(_){}
+}
+function krErr(e){if(e&&e.name==='AbortError')return;if(e&&e.name==='NotAllowedError'){if(KP){KP.ld=0;krSync()}return}if(!KP)return;KP.ld=0;try{KP.el.pause()}catch(_){}krSync();toast(t(navigator.onLine?'auFail':'auOff'))}
+function krEnd(){if(!KP)return;try{KP.el.pause()}catch(_){}S.kp={r:KP.r,s:1,a:1};save();krSync()}
+function krPP(on){if(!KP){const p=S.kp||{r:'hus',s:1,a:1};krStart(p.r,p.s,p.a);return}if(on===undefined)on=KP.el.paused;if(on){if(typeof auStop==='function')auStop();if(!KP.el.src)krLoad();else{const p=KP.el.play();if(p)p.catch(krErr)}}else KP.el.pause();krSync()}
+function krStep(dir){if(!KP)return;let s=KP.s,a=KP.a+dir;if(a<krFirst(s)){if(s<=1)a=krFirst(s);else{s--;a=krN(s)}}else if(a>krN(s)){if(s>=114)return;s++;a=krFirst(s)}KP.s=s;KP.a=a;krLoad()}
+const krOn=()=>!!(KP&&!KP.el.paused);
+/* views */
+const krAv=(k,sz,cls='')=>`<img class="krav ${cls}" src="${krImg(k)}" alt="" width="${sz}" height="${sz}" style="width:${sz}px;height:${sz}px" loading="lazy">`;
+function krPosTxt(p){return `${esc(krSur(p.s))} · ${t('krAyS')} ${Math.max(p.a,1)} · ${esc(L3(krR(p.r).sh))}`}
+function krCard(d){
+  const day=getDay(d),v=day.done.q_listen,sec=krSec(d),m=krMinTxt(d),pc=Math.min(100,sec/KGOAL*100),p=KP?{r:KP.r,s:KP.s,a:KP.a}:S.kp,on=krOn();
+  const stack=KRR.slice(0,4).map(r=>krAv(r.k,40)).join('');
+  const lis=`<button class="row krli ${v?'on':''}" data-a="tg" data-id="q_listen" aria-pressed="${!!v}"><span class="ck">${CK}</span><span class="lb"><span>${nm('q_listen')}</span><i class="krbar"><b style="width:${v?100:pc}%"></b></i><em class="krmin">${v&&sec<KGOAL?'15':m} / 15 ${t('krMin')}</em></span><span class="pt">+${byId('q_listen').p}</span></button>`;
+  const go=`<div class="krgo"><button class="krgb" data-a="krpp" aria-label="${t(on?'auPause':'auPlay')}">${on?KI.pause:KI.play}</button><button class="krgt" data-a="${p?'krpl':'krall'}"><b>${t(on?'krNow':p?'krCont':'krStart')}</b><small>${p?krPosTxt(p):t('krPick')}</small></button></div>`;
+  return `<section class="card krc"><div class="hd"><h2 class="h2" style="font-size:20px">${t('u_quran')}</h2><button class="krlk" data-a="krall">${t('krAll')} ›</button></div>
+  <button class="krst" data-a="krall"><span class="krsk">${stack}<i>+${KRR.length-4}</i></span><span class="mut sm">${KRR.length} ${t('krRecN')}</span></button>${lis}${go}</section>`;
+}
+function krMini(){
+  if(!KP)return '';const r=krR(KP.r),on=krOn();
+  return `<div class="krmi"><button class="krmt" data-a="krpl">${krAv(r.k,40)}<span><b>${KP.s}. ${esc(krSur(KP.s))} <span class="krar" lang="ar">(${esc(KRS[KP.s-1][0])})</span></b><small>${esc(L3(r.sh))} · ${t('krTd')} ${krMinTxt()} / 15 ${t('krMin')}</small></span></button><button class="krmb" data-a="krpp" aria-label="${t(on?'auPause':'auPlay')}">${on?KI.pause:KI.play}</button><button class="krmn" data-a="krnx" aria-label="${t('krNext')}">${KI.next}</button></div>`;
+}
+function krAll(){
+  KV={v:'all'};const cur=KP?KP.r:(S.kp&&S.kp.r)||'hus',c=krR(cur),q=krQ.trim().toLowerCase();
+  const fv=S.krFav||[],others=KRR.filter(r=>r.k!==cur&&(!q||r.n.some(x=>x.toLowerCase().includes(q)))).sort((x,y)=>(fv.includes(y.k)?1:0)-(fv.includes(x.k)?1:0));
+  sheetIn(`<div class="krhd"><span></span><h2 class="h2">${t('krRecT')}</h2><button class="zx" data-a="close" aria-label="${t('cancel')}">✕</button></div>
+  <label class="krsr"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input id="krq" type="search" placeholder="${t('krSearch')}" value="${esc(krQ)}" autocomplete="off"></label>
+  ${!q||c.n.some(x=>x.toLowerCase().includes(q))?`<button class="krft" data-a="krrec" data-v="${c.k}"><span class="krring">${krAv(c.k,80)}</span><span><small>${t(KP||S.kp?'krYou':'krTop')}</small><b>${esc(L3(c.n))}</b><em>114 ${t('krSurN')}</em></span></button>`:''}
+  <div class="krgr">${others.map(r=>`<button data-a="krrec" data-v="${r.k}">${krAv(r.k,78)}<span>${esc(L3(r.n))}</span></button>`).join('')}</div>${others.length?'':q?`<p class="mut sm" style="text-align:center;margin:18px 0">${t('krNone')}</p>`:''}
+  <div class="krmiw">${krMini()}</div>`);
+  krCls('');
+}
+function krRec(k,more){
+  KV={v:'rec',k,more};const r=krR(k),C=KRC[r.c],fav=(S.krFav||[]).includes(k),p=(KP&&KP.r===k)?{s:KP.s}:null;
+  let list='';for(let s=1;s<=114;s++)list+=`<button class="krsr2${p&&p.s===s?' cur':''}" data-a="krsu" data-v="${k}:${s}"><span class="krno">${s}</span><span class="krsn"><b>${esc(krSur(s))} <span class="krar" lang="ar">(${esc(KRS[s-1][0])})</span></b><small>${esc(krSub(s))}</small></span><span class="krpl">${KI.play}</span></button>`;
+  sheetIn(`<div class="krhero"><img src="${krImg(k,1)}" alt=""><button class="krbk" data-a="krall" aria-label="${t('back')}">${KI.back}</button><button class="krbk krx" data-a="close" aria-label="${t('cancel')}">✕</button><div class="krhn"><h2>${esc(L3(r.n))}</h2><div>${C[0]} ${C[1+li()]} · ${t('krMur')}</div></div></div>
+  <div class="krbt"><button class="krcb" data-a="krsh" data-v="${k}" aria-label="${t('krShuf')}">${KI.shuf}</button><button class="krlb" data-a="krls" data-v="${k}">${KI.play} ${t('krListen')}</button><button class="krcb${fav?' on':''}" data-a="krfv" data-v="${k}" aria-label="${t('krFav')}" aria-pressed="${fav}">${KI.star}</button></div>
+  <p class="krbio">${more||L3(r.b).length<96?esc(L3(r.b)):esc(L3(r.b).slice(0,L3(r.b).lastIndexOf(' ',90)))+`… <button data-a="krmore" data-v="${k}">${t('krMore')}</button>`}</p>${r.cr?`<p class="krcr">${esc(r.cr)}</p>`:''}
+  <h3 class="krh3">${t('krRecd')}</h3><div class="krls">${list}</div><div class="krmiw">${krMini()}</div>`);
+  krCls('krsx');
+}
+function krPlayer(){
+  KV={v:'pl'};if(!KP){const p=S.kp||{r:'hus',s:1,a:1};krStart(p.r,p.s,p.a)}
+  const r=krR(KP.r),n=krN(KP.s),sec=krSec(),pc=Math.min(100,sec/KGOAL*100),on=krOn(),rate=S.krRate||1;
+  const ar=KAR?esc(krAr(KP.s,KP.a))+(KP.a?` <span class="krdg">﴿${krDig(KP.a)}﴾</span>`:''):'<span class="krldt">…</span>';
+  sheetIn(`<div class="krp"><div class="krpt"><button data-a="close" aria-label="${t('krMinz')}">${KI.down}</button><span>${KP.a?t('krAyOf').replace('{a}',KP.a).replace('{b}',n):t('krBism')}</span><span class="krrg" style="--p:${pc}%"><b>${krMinTxt()}/15</b></span></div>
+  <div class="krpm">${krAv(r.k,124)}<h2>${KP.s}. ${esc(krSur(KP.s))} <span class="krar" lang="ar">(${esc(KRS[KP.s-1][0])})</span></h2><div>${esc(L3(r.n))}</div></div>
+  <div class="kray" dir="rtl" lang="ar"><span>${ar}</span></div>
+  <div class="krpb"><i style="width:${(Math.max(KP.a,0)/n*100).toFixed(1)}%"></i></div><div class="krpx"><span>${KP.a}</span><span>${n}</span></div>
+  <div class="krct"><button class="${S.krRep?'on':''}" data-a="krrep" aria-pressed="${!!S.krRep}" aria-label="${t('auRep')}">${KI.rep}</button><button data-a="krpv" aria-label="${t('krPrev')}">${KI.prev}</button><button class="krbig${KP.ld&&!KP.el.paused?' ld':''}" data-a="krpp" aria-label="${t(on?'auPause':'auPlay')}">${on?KI.pause:KI.play}</button><button data-a="krnx" aria-label="${t('krNext')}">${KI.next}</button><button class="krrt" data-a="krrt">${rate}×</button></div>
+  <p class="krtd">${t('krTdL').replace('{a}',krMinTxt()).replace('{b}',15)}</p></div>`);
+  krCls('krsh');KV.key=krKey();
+}
+const krCls=c=>{const sh=$('#sheetW .sh');if(!sh)return;sh.classList.remove('krsh','krsx');if(c)sh.classList.add(c)};
+const krKey=()=>KP?[KP.r,KP.s,KP.a,krOn(),KP.ld,S.krRep,S.krRate,!!KAR].join():'';
+function krSync(){
+  const w=$('#sheetW');
+  if(!w.hidden&&KV){if(KV.v==='pl'&&w.querySelector('.krp')){const key=krKey();if(key!==KV.key){const sc=w.querySelector('.sh').scrollTop;krPlayer();w.querySelector('.sh').scrollTop=sc}else{const g=w.querySelector('.krrg'),td=w.querySelector('.krtd');if(g){g.style.setProperty('--p',Math.min(100,krSec()/KGOAL*100)+'%');g.firstChild.textContent=krMinTxt()+'/15'}if(td)td.textContent=t('krTdL').replace('{a}',krMinTxt()).replace('{b}',15)}}else if((KV.v==='all'||KV.v==='rec')){const m=w.querySelector('.krmiw');if(m)m.innerHTML=krMini()}}
+  krDock();
+  const c=document.querySelector('#view .krc');if(c&&tab==='quests'){const d=today(),day=getDay(d),sec=krSec(d),v=day.done.q_listen,b=c.querySelector('.krbar b'),mm=c.querySelector('.krmin'),gb=c.querySelector('.krgb');if(b)b.style.width=(v?100:Math.min(100,sec/KGOAL*100))+'%';if(mm)mm.textContent=(v&&sec<KGOAL?'15':krMinTxt(d))+' / 15 '+t('krMin');if(gb){const on=krOn();gb.innerHTML=on?KI.pause:KI.play;const tt=c.querySelector('.krgt');if(tt&&KP){tt.dataset.a='krpl';tt.innerHTML=`<b>${t(on?'krNow':'krCont')}</b><small>${krPosTxt(KP)}</small>`}}}
+}
+function krDock(){let el=$('#krdock');if(!el){el=document.createElement('div');el.id='krdock';document.body.appendChild(el)}
+  const show=!!KP&&$('#sheetW').hidden&&!$('#tabs').hidden;el.hidden=!show;document.body.classList.toggle('krdk',show);if(show)el.innerHTML=krMini()}
+function krClick(a,v,b){
+  if(!a.startsWith('kr'))return false;
+  if(a==='krall'){krAll();return true}
+  if(a==='krrec'){krRec(v);return true}
+  if(a==='krmore'){const sc=$('#sheetW .sh').scrollTop;krRec(v,1);$('#sheetW .sh').scrollTop=sc;return true}
+  if(a==='krpl'){krPlayer();return true}
+  if(a==='krpp'){krPP();if(KV&&KV.v==='pl'&&!$('#sheetW').hidden)krSync();return true}
+  if(a==='krnx'){if(!KP)krPP();else krStep(1);return true}
+  if(a==='krpv'){krStep(-1);return true}
+  if(a==='krrep'){S.krRep=S.krRep?0:1;save();krSync();return true}
+  if(a==='krrt'){const R=[1,1.25,0.75],i=R.indexOf(S.krRate||1);S.krRate=R[(i+1)%R.length];if(S.krRate===1)delete S.krRate;if(KP){KP.el.playbackRate=S.krRate||1;KP.el.defaultPlaybackRate=S.krRate||1}save();krSync();return true}
+  if(a==='krls'){const p=(KP&&KP.r===v)?null:(S.kp&&S.kp.r===v?S.kp:null);if(KP&&KP.r===v){krPP(true)}else if(p)krStart(v,p.s,p.a);else krStart(v,1);krPlayer();return true}
+  if(a==='krsu'){const [k,s]=v.split(':');krStart(k,+s);krPlayer();return true}
+  if(a==='krsh'){krStart(v,1+Math.floor(Math.random()*114));krPlayer();return true}
+  if(a==='krfv'){const f=S.krFav||(S.krFav=[]),i=f.indexOf(v);if(i<0)f.push(v);else f.splice(i,1);save();b.classList.toggle('on',i<0);b.setAttribute('aria-pressed',i<0);haptic();return true}
+  return false;
+}
+document.addEventListener('input',e=>{if(e.target.id!=='krq')return;krQ=e.target.value;const pos=e.target.selectionStart;krAll();const i=$('#krq');if(i){i.focus();try{i.setSelectionRange(pos,pos)}catch(_){}}});
 function drawZk(){
   const {k,i}=ZV,L=zkList(k),z=L[i],st=zSt(k),c=st[z.id]||0,me=k==='m'||k==='e',id=k==='m'?'adh_m':'adh_e',full=me&&!!getDay(today()).done[id];
   const zau=zPick(z.au,k);AUN=me?nm(id):t('zc_'+k);

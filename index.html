@@ -71,8 +71,8 @@
 :root[data-style=glass][data-theme=light] .sheet .chip{background:rgba(255,255,255,.6)}
 :root[data-style=glass]:not([data-theme=light]) .tb.on{background:rgba(255,255,255,.92);color:#0D2347}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}*{touch-action:pan-x pan-y}
-body{margin:0;color:var(--ink);font:16px/1.45 Inter,-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;-webkit-tap-highlight-color:transparent;background:transparent}
+html,body{height:100%}html{overflow-x:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}*{touch-action:pan-x pan-y}
+body{margin:0;color:var(--ink);font:16px/1.45 Inter,-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip;overscroll-behavior:none;max-width:100vw;-webkit-tap-highlight-color:transparent;background:transparent}
 html{background:var(--base)}
 #bg{position:fixed;top:0;left:0;right:0;bottom:-160px;z-index:-1;background:var(--bgimg)}
 button,input,select{font:inherit;color:inherit}
@@ -383,7 +383,9 @@ button{cursor:pointer;-webkit-user-select:none;user-select:none}
 <div id="toast"></div>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script>
-['gesturestart','gesturechange','gestureend'].forEach(n=>document.addEventListener(n,e=>e.preventDefault(),{passive:false}));document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
+['gesturestart','gesturechange','gestureend'].forEach(n=>document.addEventListener(n,e=>e.preventDefault(),{passive:false}));
+/* app-like: if a browser still zoomed (Android, Samsung Internet, old WebViews), snap back to 100% by re-applying the viewport */
+(()=>{const vv=window.visualViewport;if(!vv)return;let tm=0;const fix=()=>{clearTimeout(tm);tm=setTimeout(()=>{if(Math.abs(vv.scale-1)<0.01)return;const m=document.querySelector('meta[name=viewport]');if(!m)return;const c=m.content;m.content=c.replace('maximum-scale=1','maximum-scale=1.01');requestAnimationFrame(()=>{m.content=c});if(scrollX)scrollTo(0,scrollY)},250)};vv.addEventListener('resize',fix);addEventListener('scroll',()=>{if(scrollX)scrollTo(0,scrollY)},{passive:true})})();document.addEventListener('touchmove',e=>{if(e.touches.length>1||(e.scale!==undefined&&e.scale!==1))e.preventDefault()},{passive:false});
 
 {
 const $=s=>document.querySelector(s);

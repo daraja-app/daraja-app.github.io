@@ -2478,7 +2478,7 @@ const auFmt=x=>{x=Math.max(0,Math.floor(x||0));return Math.floor(x/60)+':'+Strin
 const auDur=k=>AU&&AU.k===k&&isFinite(AU.el.duration)&&AU.el.duration>0?AU.el.duration:AUD[k];
 function auHTML(k){
   const on=AU&&AU.k===k,pl=on&&!AU.el.paused,cur=on?AU.el.currentTime:0,du=auDur(k),pc=du?Math.min(100,cur/du*100):0,rate=S.auRate===0.75;
-  return `<div class="aup${on&&AU.ld?' ld':''}" data-a="aunop" data-v="${k}"><button class="aub" data-a="auplay" data-v="${k}" aria-label="${t(pl?'auPause':'auPlay')}">${pl?AU_PAUSE:AU_PLAY}</button><div class="aum"><div class="aun">${t('auBy')}</div><div class="aut" role="slider" aria-label="${t('auSeek')}" aria-valuemin="0" aria-valuemax="${Math.round(du)}" aria-valuenow="${Math.round(cur)}"><i style="width:${pc}%"></i><b style="left:${pc}%"></b></div><div class="aux"><span class="auc">${auFmt(cur)}</span><span>${auFmt(du)}</span></div></div><button class="aus${S.auRep?' on':''}" data-a="aurep" aria-label="${t('auRep')}" aria-pressed="${!!S.auRep}">${AU_REP}</button><button class="aus${rate?' on':''}" data-a="aurate" aria-label="${t('auRate')}">${rate?'0.75×':'1×'}</button></div>`;
+  return `<div class="aup${on&&AU.ld?' ld':''}" data-a="aunop" data-v="${k}"><button class="aub" data-a="auplay" data-v="${k}" aria-label="${t(pl?'auPause':'auPlay')}">${pl?AU_PAUSE:AU_PLAY}</button><div class="aum"><div class="aun">${AUT[k]?L3(AUT[k]):''}</div><div class="aut" role="slider" aria-label="${t('auSeek')}" aria-valuemin="0" aria-valuemax="${Math.round(du)}" aria-valuenow="${Math.round(cur)}"><i style="width:${pc}%"></i><b style="left:${pc}%"></b></div><div class="aux"><span class="auc">${auFmt(cur)}</span><span>${auFmt(du)}</span></div></div><button class="aus${S.auRep?' on':''}" data-a="aurep" aria-label="${t('auRep')}" aria-pressed="${!!S.auRep}">${AU_REP}</button><button class="aus${rate?' on':''}" data-a="aurate" aria-label="${t('auRate')}">${rate?'0.75×':'1×'}</button></div>`;
 }
 function auSync(){const w=document.querySelector('#sheetW:not([hidden]) .aup');if(!w)return;const k=w.dataset.v,on=AU&&AU.k===k,pl=on&&!AU.el.paused,b=w.querySelector('.aub');
   w.classList.toggle('ld',!!(on&&AU.ld));b.innerHTML=pl?AU_PAUSE:AU_PLAY;b.setAttribute('aria-label',t(pl?'auPause':'auPlay'));
@@ -2500,7 +2500,7 @@ function auToggle(k){
   el.addEventListener('timeupdate',()=>{if(me())auTick()});
   el.addEventListener('ended',()=>{if(!me())return;el.currentTime=0;auSync()});
   el.addEventListener('error',()=>{if(me())auErr()});
-  if('mediaSession' in navigator)try{navigator.mediaSession.metadata=new MediaMetadata({title:AUT[k]?L3(AUT[k]):'DARAJA',artist:t('auBy').replace(/^[^:]*:\s*/,''),album:'DARAJA',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]})}catch(_){}
+  if('mediaSession' in navigator)try{navigator.mediaSession.metadata=new MediaMetadata({title:AUT[k]?L3(AUT[k]):'DARAJA',artist:'DARAJA',album:'DARAJA',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]})}catch(_){}
   el.play().catch(auErr);auSync();
 }
 const AUT={kursi:['Аят аль-Курси','Ayətül-Kürsi','Ayat al-Kursi'],ikhlas:['Сура «аль-Ихлас»','«əl-İxlas» surəsi','Surah al-Ikhlas'],falaq:['Сура «аль-Фалак»','«əl-Fələq» surəsi','Surah al-Falaq'],nas:['Сура «ан-Нас»','«ən-Nas» surəsi','Surah an-Nas'],quls:['«аль-Ихлас», «аль-Фалак», «ан-Нас»','«İxlas», «Fələq», «Nas»','al-Ikhlas, al-Falaq, an-Nas'],baqara:['«аль-Бакара», 285–286','«əl-Bəqərə», 285–286','al-Baqarah 285–286']};

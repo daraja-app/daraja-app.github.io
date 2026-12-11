@@ -175,7 +175,7 @@ const TX = {
   ptns: ['Allahu Əkbər. Qıldıqdan sonra DARAJA-da qeyd edin.', 'Аллаху акбар. Отметьте намаз в DARAJA, когда совершите.', 'Allahu Akbar. Mark it in DARAJA once you have prayed.'],
   ptr: ['{p} namazı hələ qeyd olunmayıb', 'Намаз {p} ещё не отмечен', '{p} not marked yet'],
   ptrs: ['Vaxtın çıxmasına {m} dəqiqə qalıb', 'Время выходит через {m} мин', 'Time runs out in {m} min'],
-  ptk: ['✓ Qıldım', '✓ Совершил', '✓ Prayed'],
+  ptk: ['✓ Qıldım', '✓ Совершено', '✓ Prayed'],
   test: ['Bildirişlər işləyir ✓', 'Уведомления работают ✓', 'Notifications work ✓'],
 };
 const tx = (u, k, v = {}) => { const a = TX[k], i = { az: 0, ru: 1, en: 2 }[u.lang] ?? 0; return (a[i] || a[1]).replace(/\{(\w)\}/g, (_, x) => v[x] ?? '') };

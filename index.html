@@ -825,14 +825,14 @@ function qbNo(perm){
   if(h)h.innerHTML=perm?`<div class="mut sm" style="margin-bottom:8px">${t('qbPermS')}</div><button class="btn" data-a="qbperm">🧭 ${t('qbPerm')}</button>`:`<div class="mut" style="font-size:15px;line-height:1.4">${t('qbNo').replace('{n}',Math.round(QB.q.b))}</div>`;
   const m=$('#qbm');if(m&&!perm)m.textContent='';
 }
-let qbWeb=0;
+let qbWeb=0,qbTgOk=(()=>{try{return localStorage.getItem('daraja_qbtg')==='1'}catch(e){return false}})();
 function qbStart(perm){
   const Q=QB;if(!Q)return;
   // Telegram Mini App: its own sensor API
   if(tg&&tg.DeviceOrientation&&tg.isVersionAtLeast&&tg.isVersionAtLeast('8.0')){
-    if(!Q.tg)try{Q.tg=()=>{const o=tg.DeviceOrientation;if(o.alpha==null)return;if(!o.absolute){return}qbHead((360-o.alpha*180/Math.PI)%360,o.beta*180/Math.PI)};tg.onEvent('deviceOrientationChanged',Q.tg);tg.DeviceOrientation.start({refresh_rate:60,need_absolute:true})}catch(e){}
+    if(!Q.tg)try{Q.tg=()=>{const o=tg.DeviceOrientation;if(o.alpha==null)return;if(!o.absolute){return}if(!qbTgOk){qbTgOk=1;try{localStorage.setItem('daraja_qbtg','1')}catch(e){}}qbHead((360-o.alpha*180/Math.PI)%360,o.beta*180/Math.PI)};tg.onEvent('deviceOrientationChanged',Q.tg);tg.DeviceOrientation.start({refresh_rate:60,need_absolute:true})}catch(e){}
     // Telegram reads the sensor natively without asking; only fall back to the browser API (which asks) if it stays silent
-    if(!perm&&!qbWeb){clearTimeout(Q.to);Q.to=setTimeout(()=>{if(QB===Q&&Q.h==null){qbWeb=1;qbStart(1)}},1500);return}
+    if(!perm&&!qbWeb){clearTimeout(Q.to);Q.to=setTimeout(()=>{if(QB!==Q||Q.h!=null)return;if(qbTgOk)qbNo();else{qbWeb=1;qbStart(1)}},qbTgOk?5000:1500);return}
   }
   const DOE=window.DeviceOrientationEvent;
   const go=()=>{if(!QB)return;const ev='ondeviceorientationabsolute' in window?'deviceorientationabsolute':'deviceorientation';

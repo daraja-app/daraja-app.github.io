@@ -195,7 +195,7 @@ button{cursor:pointer;-webkit-user-select:none;user-select:none}
 #toast div{background:var(--tabOn);color:var(--tabOnInk);border-radius:999px;padding:12px 18px;text-align:center;font-weight:600;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.25);animation:drop .3s ease-out}
 @keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
 @keyframes drop{from{transform:translateY(-12px);opacity:0}to{transform:none;opacity:1}}
-.zrow{display:flex;gap:8px;align-items:stretch}.dug{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 8px;margin-top:18px}.dug button{border:0;background:none;padding:0;display:grid;grid-template-rows:64px 32px;justify-items:center;align-items:start;gap:8px;text-align:center;color:var(--ink);font:inherit;font-size:13px;font-weight:600;line-height:1.2}.dug .ic{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;background:var(--accG);box-shadow:0 6px 16px rgba(37,99,235,.28),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .15s}.dug button:active .ic{transform:scale(.92)}.vb{display:block;padding:8px 14px 12px}.vbt{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0;background:none;border:0;text-align:left;color:inherit;font:inherit}.vbt .lb{flex:1;min-width:0}.vpl{flex:none;font-size:20px;color:var(--acc);padding-left:4px}.vb .lv{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}.vb .lv button{border:1px solid var(--bd);border-radius:12px;padding:7px 0;min-height:48px;text-align:center;font-size:15px;font-weight:600;color:var(--ink);background:var(--card)}.vb .lv small{display:block;font-size:12px;font-weight:600;color:var(--acc)}.vb .lv button.sel{background:var(--accG);color:#fff;border-color:transparent}.vb .lv button.sel small{color:#fff;opacity:.9}.zrow>.row{flex:1;min-width:0}
+.zrow{display:flex;gap:8px;align-items:stretch}.aup{display:flex;align-items:center;gap:10px;margin:2px 0 14px;padding:10px 10px 10px 12px;border-radius:18px;background:var(--card2);border:1px solid var(--bd);cursor:default}.aub{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;border:0;background:var(--accG);color:#fff;box-shadow:0 4px 12px rgba(37,99,235,.3);transition:transform .15s}.aub:active{transform:scale(.92)}.aup.ld .aub{animation:aupl 1s ease-in-out infinite}@keyframes aupl{50%{opacity:.55}}.aum{flex:1;min-width:0}.aun{font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}.aut{height:22px;position:relative;cursor:pointer;touch-action:none}.aut:before{content:'';position:absolute;left:0;right:0;top:9px;height:4px;border-radius:2px;background:var(--bd)}.aut i{position:absolute;left:0;top:9px;height:4px;border-radius:2px;background:var(--acc)}.aut b{position:absolute;top:11px;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 3px rgba(61,123,255,.2)}.aux{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);font-variant-numeric:tabular-nums}.aus{width:36px;height:36px;flex:none;border-radius:50%;border:0;background:none;display:grid;place-items:center;color:var(--mut);font-size:12px;font-weight:700;padding:0}.aus.on{color:var(--acc);background:rgba(61,123,255,.12)}@media (max-width:360px){.aup{gap:6px;padding:8px}.aub{width:40px;height:40px}.aus{width:30px;height:30px}.aun{font-size:12px}}.dug{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 8px;margin-top:18px}.dug button{border:0;background:none;padding:0;display:grid;grid-template-rows:64px 32px;justify-items:center;align-items:start;gap:8px;text-align:center;color:var(--ink);font:inherit;font-size:13px;font-weight:600;line-height:1.2}.dug .ic{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;background:var(--accG);box-shadow:0 6px 16px rgba(37,99,235,.28),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .15s}.dug button:active .ic{transform:scale(.92)}.vb{display:block;padding:8px 14px 12px}.vbt{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0;background:none;border:0;text-align:left;color:inherit;font:inherit}.vbt .lb{flex:1;min-width:0}.vpl{flex:none;font-size:20px;color:var(--acc);padding-left:4px}.vb .lv{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}.vb .lv button{border:1px solid var(--bd);border-radius:12px;padding:7px 0;min-height:48px;text-align:center;font-size:15px;font-weight:600;color:var(--ink);background:var(--card)}.vb .lv small{display:block;font-size:12px;font-weight:600;color:var(--acc)}.vb .lv button.sel{background:var(--accG);color:#fff;border-color:transparent}.vb .lv button.sel small{color:#fff;opacity:.9}.zrow>.row{flex:1;min-width:0}
 .zplay{flex:none;width:56px;margin-top:8px;border-radius:16px;border:1px solid var(--bd);background:var(--accG);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:16px}.zplay small{font-size:10px;opacity:.9}
 .zchip{background:var(--accG)!important;color:#fff!important;border-color:transparent!important}
 .zhd{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-top:6px}
@@ -425,7 +425,7 @@ msT:['МашаАллах, новый рубеж!','MaşaAllah, yeni mərhələ!'
 msNote:['Помните: очки — это лишь игра для мотивации и дружеского соревнования. Они не измеряют ценность дел перед Аллахом: одно дело не «лучше» другого из‑за количества очков. Награду знает только Аллах, и главное — искреннее намерение.','Unutma: xallar yalnız motivasiya və dostcasına yarış üçün oyundur. Onlar əməllərin Allah yanında dəyərini ölçmür: bir əməl xalı çox olduğu üçün digərindən «üstün» deyil. Mükafatı yalnız Allah bilir, əsas olan səmimi niyyətdir.','Remember: points are only a game for motivation and friendly competition. They do not measure the worth of deeds before Allah — a deed is not “better” because it gives more points. Only Allah knows the reward; what matters is a sincere intention.'],
 msGo:['Продолжить путь','Yola davam et','Keep going'],
 zcT:['Азкары на каждый день','Hər gün üçün zikrlər','Adhkar for every day'],zcS:['Только из достоверных хадисов: арабский текст, чтение, перевод и хадис с источником. «После намаза» отмечает задание «Тасбих», истигфар ×100 — задание «Истигфар»; за полностью прочитанный раздел «Сон», «Еда», «Трудности» или «Каждый день» — +3 раз в день.','Yalnız səhih hədislərdən: ərəb mətni, oxunuşu, tərcüməsi və mənbəli hədis. «Namazdan sonra» «Təsbeh» tapşırığını, 100 istiğfar «İstiğfar» tapşırığını qeyd edir; «Yuxu», «Yemək», «Çətinlik» və ya «Hər gün» bölməsi tam oxunanda gündə bir dəfə +3.','Only from authentic hadith: Arabic text, reading, translation and the hadith with its source. “After prayer” ticks the Tasbih task, istighfar ×100 ticks Istighfar; a fully read “Sleep”, “Eating”, “Hardship” or “Every day” section gives +3 once a day.'],
-zc_d_pain:['Болит','Ağrıyır','In pain'],zc_d_rel:['Болеет близкий','Yaxını xəstədir','A loved one is ill'],zc_d_anx:['Тревожно','Narahatam','Anxious'],zc_d_sad:['Грустно','Kədərliyəm','Sad'],zc_d_debt:['Долги','Borclar','Debts'],zc_d_hard:['Трудное дело','Çətin iş','A hard task'],zc_d_fear:['Страшно','Qorxuram','Afraid'],zc_d_ang:['Злюсь','Hirslənirəm','Angry'],zc_d_trav:['В дорогу','Yola çıxıram','Travelling'],duT:['Что случилось?','Nə baş verib?','What’s happening?'],duS:['Дуа из достоверных хадисов','Səhih hədislərdən dualar','Duas from authentic hadith'],zc_sl:['После намаза','Namazdan sonra','After prayer'],zc_sp:['Сон и пробуждение','Yuxu və oyanış','Sleep and waking'],zc_hm:['Дом, мечеть, туалет','Ev, məscid, ayaqyolu','Home, mosque, toilet'],zc_ea:['Еда','Yemək','Eating'],zc_hd:['Трудности и тревога','Çətinlik və narahatlıq','Hardship and anxiety'],zc_dy:['Каждый день','Hər gün','Every day'],
+zc_d_pain:['Болит','Ağrıyır','In pain'],zc_d_rel:['Болеет близкий','Yaxını xəstədir','A loved one is ill'],zc_d_anx:['Тревожно','Narahatam','Anxious'],zc_d_sad:['Грустно','Kədərliyəm','Sad'],zc_d_debt:['Долги','Borclar','Debts'],zc_d_hard:['Трудное дело','Çətin iş','A hard task'],zc_d_fear:['Страшно','Qorxuram','Afraid'],zc_d_ang:['Злюсь','Hirslənirəm','Angry'],zc_d_trav:['В дорогу','Yola çıxıram','Travelling'],auBy:['Чтец: аль-Хусари','Qari: əl-Husari','Reciter: al-Husary'],auPlay:['Слушать','Dinlə','Listen'],auPause:['Пауза','Fasilə','Pause'],auRep:['Повтор','Təkrar','Repeat'],auRate:['Скорость','Sürət','Speed'],auSeek:['Перемотка','İrəli-geri','Seek'],auOff:['Нет интернета — запись загрузится, когда он появится','İnternet yoxdur — qeyd internet olanda yüklənəcək','No internet — the recording will load once you are online'],auFail:['Не удалось включить запись','Qeydi açmaq alınmadı','Could not play the recording'],duT:['Что случилось?','Nə baş verib?','What’s happening?'],duS:['Дуа из достоверных хадисов','Səhih hədislərdən dualar','Duas from authentic hadith'],zc_sl:['После намаза','Namazdan sonra','After prayer'],zc_sp:['Сон и пробуждение','Yuxu və oyanış','Sleep and waking'],zc_hm:['Дом, мечеть, туалет','Ev, məscid, ayaqyolu','Home, mosque, toilet'],zc_ea:['Еда','Yemək','Eating'],zc_hd:['Трудности и тревога','Çətinlik və narahatlıq','Hardship and anxiety'],zc_dy:['Каждый день','Hər gün','Every day'],
 zcN:['азкаров: {n}','{n} zikr','{n} adhkar'],zHad:['Хадис:','Hədis:','Hadith:'],zTimes:['Сколько раз','Neçə dəfə','Times'],zcDone:['Все азкары раздела прочитаны — МашаАллах!','Bölmənin bütün zikrləri oxundu — MaşaAllah!','All adhkar in this section done — MashaAllah!'],zcBon:['Раздел азкаров','Zikr bölməsi','Adhkar section'],mdT:['Медали','Medallar','Medals'],mdPub:['Показывать мои медали','Medallarımı göstər','Show my medals'],mdPubS:['Выключите — другие увидят только количество медалей, но не какие именно. Закят, садака джария и курбан не видны другим никогда: лучшая милостыня — тайная.','Söndürsəniz, başqaları yalnız medalların sayını görəcək, hansılar olduğunu yox. Zəkat, sədəqeyi-cariyə və qurban heç vaxt başqalarına görünmür: ən yaxşı sədəqə gizli veriləndir.','Turn it off and others will only see how many medals you have, not which ones. Zakat, sadaqa jariya and qurbani are never shown to others: the best charity is given in secret.'],
 mdHint:['Нажмите на медаль 3 раза — замок откроется. Открыли по ошибке — удерживайте медаль 2 секунды.','Medala 3 dəfə toxun — kilid açılacaq. Səhvən açdınsa, medalı 2 saniyə basıb saxla.','Tap a medal 3 times to unlock it. Opened by mistake? Hold the medal for 2 seconds.'],
 mdMore:['ещё {n}','daha {n}','{n} more'],mdAuto:['Эта медаль откроется сама','Bu medal özü açılacaq','This medal unlocks by itself'],mdHave:['Уже открыто','Artıq açılıb','Already unlocked'],
@@ -1587,7 +1587,7 @@ function undoToast(msg,snap,after,ms){
 function doUndo(){if(!UNDO)return;const f=UNDO.after;S=JSON.parse(UNDO.snap);UNDO.el.remove();UNDO=null;CAT=null;save();haptic();sfx('untick');toast(t('unDone'));render();if(f)f()}
 function toast(msg){const el=document.createElement('div');el.textContent=msg;$('#toast').appendChild(el);setTimeout(()=>el.remove(),2600)}
 function sheet(html){const w=$('#sheetW');w.innerHTML=`<div class="sh" role="dialog"><div class="grab"></div>${html}</div>`;w.hidden=false}
-const closeSheet=()=>{HP=null;if(QB)qbStop();const w=$('#sheetW');w.hidden=true;w.innerHTML='';if(typeof niyAsk==='function')setTimeout(niyAsk,900)};
+const closeSheet=()=>{HP=null;if(typeof auStop==='function')auStop();if(QB)qbStop();const w=$('#sheetW');w.hidden=true;w.innerHTML='';if(typeof niyAsk==='function')setTimeout(niyAsk,900)};
 /* haptics: Telegram API, Android vibrate, iOS 18 switch-tick trick */
 let HSW=null;
 function iosTick(){try{if(!HSW){const l=document.createElement('label');l.setAttribute('aria-hidden','true');l.style.cssText='position:fixed;left:-200px;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none';const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.tabIndex=-1;l.appendChild(i);document.body.appendChild(l);HSW=l}HSW.click()}catch(e){}}
@@ -2454,7 +2454,8 @@ const ZHM={"kursi":[["Убай ибн Ка‘б передал: «Кто про�
   for(const k in DZ)DZ[k]=DZ[k].map(z=>{if(!z.ref)return z;const o=all().find(y=>y.id===z.ref);return Object.assign({},o,{id:z.id},z.w?{w:z.w}:{})});
   for(const C of [ZC,DZ])for(const k in C)for(const z of C[k]){if(z.ar==='@kursi'){z.ar=K.ar;z.la=K.la;z.cy=K.cy;if(z.tr[0]==='@kursi')z.tr=K.tr}
     if(z.ar==='@quls'){z.ar=Q.map(q=>q.ar).join('\n\n');z.la=Q.map(q=>q.la).join(' ');z.cy=Q.map(q=>q.cy).join(' ')}}
-  for(const z of ZK){const x=ZHM[z.id];if(x){z.h=x[0];if(x[1])z.sr=x[1]}}})();
+  for(const z of ZK){const x=ZHM[z.id];if(x){z.h=x[0];if(x[1])z.sr=x[1]}if(['kursi','ikhlas','falaq','nas'].includes(z.id))z.au=z.id}
+  for(const C of [ZC,DZ])for(const k in C)for(const z of C[k]){if(z.ar===K.ar)z.au='kursi';else if(z.ar===Q.map(q=>q.ar).join('\n\n'))z.au='quls';else if(z.id==='sp_baq')z.au='baqara'}})();
 const ZSHORT=['ikhlas','bika','bism','audhu','radi','hasbi'];
 const zShort=k=>(k==='m'||k==='e')&&(S.zkMode?S.zkMode==='s':diffD(S.created||today(),today())<14);
 const zkList=k=>ZC[k]||DZ[k]||ZK.filter(z=>(!z.o||z.o===k)&&(!zShort(k)||ZSHORT.includes(z.id)));
@@ -2467,8 +2468,50 @@ const zDone=k=>{const st=zSt(k);return zkList(k).filter(z=>(st[z.id]||0)>=z.n).l
 let ZV=null;
 function sheetIn(html){const w=$('#sheetW'),sh=w.querySelector('.sh');if(sh&&!w.hidden){sh.innerHTML='<div class="grab"></div>'+html;sh.scrollTop=0}else sheet(html)}
 function openZk(k){const L=zkList(k),st=zSt(k);let i=L.findIndex(z=>(st[z.id]||0)<z.n);if(i<0)i=0;ZV={k,i};drawZk()}
+/* audio player: al-Husary recitations for the Quranic adhkar */
+const AUD={kursi:66,ikhlas:28,falaq:41,nas:50,quls:122,baqara:142};
+const AU_PLAY='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>',AU_PAUSE='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg>',AU_REP='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12"/><path d="M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/></svg>';
+let AU=null;
+const auFmt=x=>{x=Math.max(0,Math.floor(x||0));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
+const auDur=k=>AU&&AU.k===k&&isFinite(AU.el.duration)&&AU.el.duration>0?AU.el.duration:AUD[k];
+function auHTML(k){
+  const on=AU&&AU.k===k,pl=on&&!AU.el.paused,cur=on?AU.el.currentTime:0,du=auDur(k),pc=du?Math.min(100,cur/du*100):0,rate=S.auRate===0.75;
+  return `<div class="aup${on&&AU.ld?' ld':''}" data-a="aunop" data-v="${k}"><button class="aub" data-a="auplay" data-v="${k}" aria-label="${t(pl?'auPause':'auPlay')}">${pl?AU_PAUSE:AU_PLAY}</button><div class="aum"><div class="aun">${t('auBy')}</div><div class="aut" role="slider" aria-label="${t('auSeek')}" aria-valuemin="0" aria-valuemax="${Math.round(du)}" aria-valuenow="${Math.round(cur)}"><i style="width:${pc}%"></i><b style="left:${pc}%"></b></div><div class="aux"><span class="auc">${auFmt(cur)}</span><span>${auFmt(du)}</span></div></div><button class="aus${S.auRep?' on':''}" data-a="aurep" aria-label="${t('auRep')}" aria-pressed="${!!S.auRep}">${AU_REP}</button><button class="aus${rate?' on':''}" data-a="aurate" aria-label="${t('auRate')}">${rate?'0.75×':'1×'}</button></div>`;
+}
+function auSync(){const w=document.querySelector('#sheetW:not([hidden]) .aup');if(!w)return;const k=w.dataset.v,on=AU&&AU.k===k,pl=on&&!AU.el.paused,b=w.querySelector('.aub');
+  w.classList.toggle('ld',!!(on&&AU.ld));b.innerHTML=pl?AU_PAUSE:AU_PLAY;b.setAttribute('aria-label',t(pl?'auPause':'auPlay'));
+  const rp=w.querySelector('[data-a=aurep]');rp.classList.toggle('on',!!S.auRep);rp.setAttribute('aria-pressed',!!S.auRep);
+  const rt=w.querySelector('[data-a=aurate]'),r75=S.auRate===0.75;rt.classList.toggle('on',r75);rt.textContent=r75?'0.75×':'1×';
+  w.querySelector('.aux span:last-child').textContent=auFmt(auDur(k));if(!on){w.querySelector('.aut i').style.width='0%';w.querySelector('.aut b').style.left='0%';w.querySelector('.auc').textContent='0:00'}else auTick()}
+function auTick(){if(!AU)return;const w=document.querySelector('#sheetW:not([hidden]) .aup');if(!w||w.dataset.v!==AU.k)return;const du=auDur(AU.k),pc=du?Math.min(100,AU.el.currentTime/du*100):0;w.querySelector('.aut i').style.width=pc+'%';w.querySelector('.aut b').style.left=pc+'%';w.querySelector('.auc').textContent=auFmt(AU.el.currentTime)}
+function auStop(){if(!AU)return;const a=AU.el;AU=null;try{a.pause();a.removeAttribute('src');a.load()}catch(_){}if('mediaSession' in navigator)try{navigator.mediaSession.playbackState='none'}catch(_){}}
+function auToggle(k){
+  if(AU&&AU.k===k){if(AU.el.paused){AU.el.play().catch(auErr)}else AU.el.pause();return}
+  auStop();
+  const el=new Audio();el.preload='auto';AU={k,el,ld:1};
+  el.loop=!!S.auRep;el.src='audio/'+k+'.mp3';el.playbackRate=S.auRate||1;el.defaultPlaybackRate=S.auRate||1;
+  const me=()=>AU&&AU.el===el;
+  el.addEventListener('playing',()=>{if(!me())return;AU.ld=0;el.playbackRate=S.auRate||1;auSync()});
+  el.addEventListener('pause',()=>{if(me())auSync()});
+  el.addEventListener('waiting',()=>{if(me()){AU.ld=1;auSync()}});
+  el.addEventListener('loadedmetadata',()=>{if(me())auSync()});
+  el.addEventListener('timeupdate',()=>{if(me())auTick()});
+  el.addEventListener('ended',()=>{if(!me())return;el.currentTime=0;auSync()});
+  el.addEventListener('error',()=>{if(me())auErr()});
+  if('mediaSession' in navigator)try{navigator.mediaSession.metadata=new MediaMetadata({title:AUT[k]?L3(AUT[k]):'DARAJA',artist:t('auBy').replace(/^[^:]*:\s*/,''),album:'DARAJA',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]})}catch(_){}
+  el.play().catch(auErr);auSync();
+}
+const AUT={kursi:['Аят аль-Курси','Ayətül-Kürsi','Ayat al-Kursi'],ikhlas:['Сура «аль-Ихлас»','«əl-İxlas» surəsi','Surah al-Ikhlas'],falaq:['Сура «аль-Фалак»','«əl-Fələq» surəsi','Surah al-Falaq'],nas:['Сура «ан-Нас»','«ən-Nas» surəsi','Surah an-Nas'],quls:['«аль-Ихлас», «аль-Фалак», «ан-Нас»','«İxlas», «Fələq», «Nas»','al-Ikhlas, al-Falaq, an-Nas'],baqara:['«аль-Бакара», 285–286','«əl-Bəqərə», 285–286','al-Baqarah 285–286']};
+function auErr(e){if(e&&e.name==='AbortError')return;if(!AU)return;const off=!navigator.onLine;auStop();auSync();toast(t(off?'auOff':'auFail'))}
+function auSeek(ev,tr){if(!AU||AU.k!==tr.closest('.aup').dataset.v)return;const r=tr.getBoundingClientRect(),f=Math.max(0,Math.min(1,(ev.clientX-r.left)/r.width)),du=auDur(AU.k);if(du){try{AU.el.currentTime=f*du}catch(_){}auTick()}}
+document.addEventListener('pointerdown',e=>{const tr=e.target.closest('.aut');if(!tr)return;
+  const w=tr.closest('.aup');if(!AU||AU.k!==w.dataset.v){auToggle(w.dataset.v)}
+  auSeek(e,tr);try{tr.setPointerCapture(e.pointerId)}catch(_){}
+  const mv=ev=>auSeek(ev,tr),up=()=>{tr.removeEventListener('pointermove',mv);tr.removeEventListener('pointerup',up);tr.removeEventListener('pointercancel',up)};
+  tr.addEventListener('pointermove',mv);tr.addEventListener('pointerup',up);tr.addEventListener('pointercancel',up)});
 function drawZk(){
   const {k,i}=ZV,L=zkList(k),z=L[i],st=zSt(k),c=st[z.id]||0,me=k==='m'||k==='e',id=k==='m'?'adh_m':'adh_e',full=me&&!!getDay(today()).done[id];
+  if(AU&&AU.k!==z.au)auStop();
   const tr=zPick(z.tr,k)[li()===0?0:li()===1?1:2],lat=S.lang==='ru'?zPick(z.cy,k):zPick(z.la,k);
   const dn=zDone(k);
   sheetIn(`<div class="zhd"><div><h2 class="h2" style="font-size:20px">${me?nm(id):t('zc_'+k)}</h2><div class="mut sm">${dn} / ${L.length}${full?' · ✓':''}</div></div><button class="zx" data-a="close" aria-label="${t('cancel')}">✕</button></div>
@@ -2476,6 +2519,7 @@ function drawZk(){
   <div class="zdots">${L.map((q,j)=>`<button class="zd${(st[q.id]||0)>=q.n?' ok':''}${j===i?' cur':''}" data-a="zj" data-v="${j}" aria-label="${j+1}">${(st[q.id]||0)>=q.n?'✓':j+1}</button>`).join('')}</div>
   <div class="ztap" data-a="zt" role="button" aria-label="${t('zTap')}">
     <div class="zmeta">${z.w?`<span>${esc(L3(z.w))}</span>`:''}<span class="zn">${t('zTimes')}: ${z.n}</span></div>
+    ${z.au?auHTML(z.au):''}
     <div class="zar" dir="rtl" lang="ar">${esc(zPick(z.ar,k)).replace(/\n/g,'<br>')}</div>
     ${zRead(zPick(z.ar,k),lat)}
     <div class="ztr">${esc(tr)}</div>
@@ -2517,7 +2561,7 @@ function zTap(){
 }
 /* tasbih: istighfar / hamd (and the 100-istighfar penalty) */
 let TV=null;
-function openTsb(id,pen){TV={id,pen:!!pen};drawTsb()}
+function openTsb(id,pen){auStop();TV={id,pen:!!pen};drawTsb()}
 function tsbTarget(c){return TV.pen?100:c<100?100:1000}
 function drawTsb(){
   const {id}=TV,X=TSB[id],c=TV.pen?(zState().t.pen||0):(zState().t[id]||0),g=tsbTarget(c),it=byId(id);
@@ -2549,6 +2593,10 @@ function tsbTap(d){
 function zkClick(a,v,b){
   if(a==='zk'){openZk(v);return true}
   if(a==='zt'){zTap();return true}
+  if(a==='aunop')return true;
+  if(a==='auplay'){auToggle(v);haptic();return true}
+  if(a==='aurep'){S.auRep=S.auRep?0:1;save();if(AU)AU.el.loop=!!S.auRep;auSync();return true}
+  if(a==='aurate'){S.auRate=S.auRate===0.75?1:0.75;save();if(AU){AU.el.playbackRate=S.auRate;AU.el.defaultPlaybackRate=S.auRate}auSync();return true}
   if(a==='zn'){ZV.i++;drawZk();return true}
   if(a==='zp'){ZV.i--;drawZk();return true}
   if(a==='zj'){ZV.i=+v;drawZk();return true}

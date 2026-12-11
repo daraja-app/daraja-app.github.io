@@ -1,11 +1,24 @@
-const C='daraja-v68';
+const C='daraja-v69';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./fonts/sch-ar.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)));self.skipWaiting()});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))));self.clients.claim()});
+const AC='daraja-audio-1';
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x!==AC).map(x=>caches.delete(x)))));self.clients.claim()});
+/* audio: cache-first (files never change) and answer Range requests with 206, which Safari needs for media */
+async function audioResp(req){
+  const c=await caches.open(AC),url=req.url.split('#')[0].split('?')[0];
+  let r=await c.match(url);
+  if(!r){r=await fetch(url,{credentials:'same-origin'});if(!r.ok)return r;await c.put(url,r.clone())}
+  const rg=req.headers.get('range');if(!rg)return r;
+  const buf=await r.arrayBuffer(),n=buf.byteLength,m=/bytes=(\d*)-(\d*)/.exec(rg);
+  let a=0,b=n-1;if(m){if(m[1]===''&&m[2]!==''){a=Math.max(0,n-(+m[2]))}else{a=+m[1]||0;if(m[2]!=='')b=Math.min(+m[2],n-1)}}
+  if(a>=n)return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+n}});
+  return new Response(buf.slice(a,b+1),{status:206,headers:{'Content-Type':'audio/mpeg','Content-Range':`bytes ${a}-${b}/${n}`,'Content-Length':String(b-a+1),'Accept-Ranges':'bytes'}});
+}
 self.addEventListener('fetch',e=>{
   if(e.request.method!=='GET')return;
   const same=new URL(e.request.url).origin===location.origin;
   if(!same)return;
+  if(/\/audio\/[^/]+\.mp3$/.test(new URL(e.request.url).pathname)){e.respondWith(audioResp(e.request).catch(()=>fetch(e.request)));return}
   e.respondWith((same?fetch(e.request.url,{cache:'no-cache',credentials:'same-origin'}):fetch(e.request)).then(r=>{
     if(new URL(e.request.url).origin===location.origin&&r.ok){const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp))}
     return r;

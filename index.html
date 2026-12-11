@@ -2755,7 +2755,7 @@ function krPlayer(){
   <div class="krsb" role="slider" aria-label="${t('krSeek')}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pg|0}"><div class="krpb"><i style="width:${pg.toFixed(1)}%"></i></div><b style="left:${pg.toFixed(1)}%"></b></div><div class="krpx"><span>${KP.f?krTime(ct):KP.a}</span><span>${KP.f?(du?krTime(du):'–:––'):n}</span></div>
   <div class="krct"><button class="${S.krRep?'on':''}" data-a="krrep" aria-pressed="${!!S.krRep}" aria-label="${t('auRep')}">${KI.rep}</button><button data-a="krpv" aria-label="${t(KP.f?'krPrevS':'krPrev')}">${KI.prev}</button><button class="krbig${KP.ld&&!KP.el.paused?' ld':''}" data-a="krpp" aria-label="${t(on?'auPause':'auPlay')}">${on?KI.pause:KI.play}</button><button data-a="krnx" aria-label="${t(KP&&KP.f?'krNextS':'krNext')}">${KI.next}</button><button class="krrt" data-a="krrt">${rate}×</button></div>
   <p class="krtd">${t('krTdL').replace('{a}',krMinTxt()).replace('{b}',15)}</p></div>`);
-  krCls('krsh');KV.key=krKey();KV.a=KP.a;KV.on=on;KV.ld=KP.ld;KV.man=0;
+  krCls('krsh');KV.key=krKey();KV.a=KP.a;KV.on=on;KV.ld=KP.ld;KV.man=0;KV.s=KP.s;KV.r=KP.r;KV.wh=wh;KV.kar=!!KAR;
   const box=$('#sheetW .kray');if(box){const m=()=>{if(KV)KV.man=Date.now()};['touchstart','touchmove','wheel','pointerdown'].forEach(ev=>box.addEventListener(ev,m,{passive:true}))}
   requestAnimationFrame(()=>krLyr(true));
 }
@@ -2772,6 +2772,11 @@ function krArH(){if(!KAR)return '<div class="ls"><p class="cur krldt" data-l="0"
 function krHead(){return krWh()?t('krWhole'):KP.a?t('krAyOf').replace('{a}',KP.a).replace('{b}',krN(KP.s)):t('krBism')}
 /* light update of the open player: no re-render, so the photo never blinks */
 function krPlUpd(w){
+  {const wh=krWh();if(KV.s!==KP.s||KV.r!==KP.r||KV.wh!==wh||KV.kar!==!!KAR){const r=krR(KP.r);
+    if(KV.r!==KP.r){const im=w.querySelector('.krpm img'),nd=w.querySelector('.krpm>div');if(im){const ni=new Image(),src=krImg(r.k);ni.onload=()=>{im.src=src};ni.src=src}if(nd)nd.textContent=L3(r.n)}
+    const h2=w.querySelector('.krpm h2');if(h2)h2.innerHTML=`${KP.s}. ${esc(krSur(KP.s))} <span class="krar" lang="ar">(${esc(KRS[KP.s-1][0])})</span>`;
+    const y=w.querySelector('.kray');if(y){y.className='kray'+(wh?' krwh':'')+(S.krBig?' krbg':'');y.innerHTML=krArH();y.scrollTop=0}
+    KV.s=KP.s;KV.r=KP.r;KV.wh=wh;KV.kar=!!KAR;KV.a=null;KV.man=0;requestAnimationFrame(()=>krLyr(true))}}
   if(KV.a!==KP.a){KV.a=KP.a;const h=w.querySelector('.krhdt'),y=w.querySelector('.kray');if(h)h.textContent=krHead();if(y&&!y.classList.contains('krwh')){y.querySelectorAll('p.cur').forEach(p=>p.classList.remove('cur'));const p=y.querySelector(`p[data-v="${KP.a}"]`);if(p)p.classList.add('cur');KV.man=0}}
   krLyr();
   {const rp=w.querySelector('[data-a="krrep"]'),rt=w.querySelector('.krrt');if(rp){rp.classList.toggle('on',!!S.krRep);rp.setAttribute('aria-pressed',!!S.krRep)}if(rt)rt.textContent=(S.krRate||1)+'×'}
@@ -2787,7 +2792,7 @@ document.addEventListener('pointerdown',e=>{const sb=e.target.closest&&e.target.
   document.addEventListener('pointermove',mv);document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up)});
 function krSeekTo(f){if(!KP)return;const el=KP.el,du=el.duration;if(KP.f){if(!du)return;try{el.currentTime=Math.min(du-.3,f*du)}catch(_){}KP.lt=0;krAy();krPos();save()}else{const n=krN(KP.s);KP.a=Math.max(krFirst(KP.s),Math.min(n,Math.round(f*n)));krLoad()}krSync()}
 const krCls=c=>{const sh=$('#sheetW .sh');if(!sh)return;sh.classList.remove('krsh','krsx');if(c)sh.classList.add(c)};
-const krKey=()=>KP?[KP.r,KP.s,!!KAR,krWh(),!!KP.f].join():'';
+const krKey=()=>KP?'pl':'';
 function krSync(){
   const w=$('#sheetW');
   if(!w.hidden&&KV){if(KV.v==='pl'&&w.querySelector('.krp')){const key=krKey();if(key!==KV.key){const sc=w.querySelector('.sh').scrollTop;krPlayer();w.querySelector('.sh').scrollTop=sc}else{krPlUpd(w);const g=w.querySelector('.krrg'),td=w.querySelector('.krtd');if(g){g.style.setProperty('--p',Math.min(100,krSec()/KGOAL*100)+'%');g.firstChild.textContent=krMinTxt()+'/15'}if(td)td.textContent=t('krTdL').replace('{a}',krMinTxt()).replace('{b}',15)}}else if((KV.v==='all'||KV.v==='rec')){const m=w.querySelector('.krmiw');if(m){const h=krMini();if(m.dataset.h!==h){m.dataset.h=h;m.innerHTML=h}}}}

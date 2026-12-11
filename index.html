@@ -2457,7 +2457,9 @@ const ZHM={"kursi":[["Убай ибн Ка‘б передал: «Кто про�
   for(const C of [ZC,DZ])for(const k in C)for(const z of C[k]){if(z.ar==='@kursi'){z.ar=K.ar;z.la=K.la;z.cy=K.cy;if(z.tr[0]==='@kursi')z.tr=K.tr}
     if(z.ar==='@quls'){z.ar=Q.map(q=>q.ar).join('\n\n');z.la=Q.map(q=>q.la).join(' ');z.cy=Q.map(q=>q.cy).join(' ')}}
   for(const z of ZK){const x=ZHM[z.id];if(x){z.h=x[0];if(x[1])z.sr=x[1]}if(['kursi','ikhlas','falaq','nas'].includes(z.id))z.au=z.id}
-  for(const C of [ZC,DZ])for(const k in C)for(const z of C[k]){if(z.ar===K.ar)z.au='kursi';else if(z.ar===Q.map(q=>q.ar).join('\n\n'))z.au='quls';else if(z.id==='sp_baq')z.au='baqara'}})();
+  for(const C of [ZC,DZ])for(const k in C)for(const z of C[k]){if(z.ar===K.ar)z.au='kursi';else if(z.ar===Q.map(q=>q.ar).join('\n\n'))z.au='quls';else if(z.id==='sp_baq')z.au='baqara'}
+  const AUH={"sl_ist":"head3d5","sl_salam":"h383418","sl_sub":"hdc8e65","sl_ham":"ha514f2","sl_akb":"h26881b","sl_tahl":"hffff17","sl_mani":"h439243","sp_sub":"hdc8e65","sp_ham":"ha514f2","sp_akb":"h26881b","sp_qini":"h59c1ec","sp_bismika":"h55cdd2","wk_ahyana":"hc2515b","hm_out":"h289324","hm_in":"hcf5de8","hm_msj":"h67f55c","hm_msjo":"h2cac0b","hm_wc":"hafd5fa","hm_wco":"hfd3c8e","ea_bism":"hcf5de8","ea_after":"h7471f4","hd_karb":"h968c24","hd_yunus":"h5fc238","dy_two":"h889d99","dy_baq":"h22b68a","dy_hawq":"ha003d9","dy_ist":"h74bba9","dy_salawat":"hf1e6ce","pn_hand":"h769e3f","rl_visit":"h6a3f78","rl_tahur":"he9032b","ax_karb":"h968c24","ax_rahm":"ha14338","ax_rabbi":"h5d1a97","sd_ibnm":"h3b97c4","sd_hamm":"h4b971e","sd_yunus":"h5fc238","db_kfini":"hdc3c85","db_hamm":"h4b971e","db_magr":"h8637cc","hr_sahl":"h7aef63","hr_hayy":"hf3c15c","fr_hasb":"h177937","fr_nuhur":"hd413d5","fr_dream":"h99541e","ag_aud":"h99541e","tv_out":"h289324","tv_ride":"hc612d3","tv_stop":"hfd346a","asbahna":["hf6b504",null],"bika":["h194876","h9b59a1"],"sayyid":"h650982","bism":"h82ff9e","audhu":"hfd346a","radi":"hb4fd8f","hasbi":"hf5d760","hayy":"hc4d421","adada":"h122cf4","tahlil":"hffff17","subhan":"h102425"};
+  for(const L of [ZK,...Object.values(ZC),...Object.values(DZ)])for(const z of L)if(!z.au&&AUH[z.id])z.au=AUH[z.id]})();
 const ZSHORT=['ikhlas','bika','bism','audhu','radi','hasbi'];
 const zShort=k=>(k==='m'||k==='e')&&(S.zkMode?S.zkMode==='s':diffD(S.created||today(),today())<14);
 const zkList=k=>ZC[k]||DZ[k]||ZK.filter(z=>(!z.o||z.o===k)&&(!zShort(k)||ZSHORT.includes(z.id)));
@@ -2471,14 +2473,14 @@ let ZV=null;
 function sheetIn(html){const w=$('#sheetW'),sh=w.querySelector('.sh');if(sh&&!w.hidden){sh.innerHTML='<div class="grab"></div>'+html;sh.scrollTop=0}else sheet(html)}
 function openZk(k){const L=zkList(k),st=zSt(k);let i=L.findIndex(z=>(st[z.id]||0)<z.n);if(i<0)i=0;ZV={k,i};drawZk()}
 /* audio player: al-Husary recitations for the Quranic adhkar */
-const AUD={kursi:66,ikhlas:28,falaq:41,nas:50,quls:122,baqara:142};
+let AUN='';const AUD={kursi:66,ikhlas:28,falaq:41,nas:50,quls:122,baqara:142,h102425:3,h122cf4:12,h177937:4,h194876:12,h22b68a:9,h26881b:1,h289324:10,h2cac0b:3,h383418:8,h3b97c4:45,h439243:23,h4b971e:15,h55cdd2:4,h59c1ec:4,h5d1a97:7,h5fc238:6,h650982:27,h67f55c:3,h6a3f78:6,h7471f4:10,h74bba9:4,h769e3f:6,h7aef63:10,h82ff9e:9,h8637cc:4,h889d99:6,h968c24:21,h99541e:4,h9b59a1:9,ha003d9:5,ha14338:13,ha514f2:2,hafd5fa:4,hb4fd8f:10,hc2515b:7,hc4d421:15,hc612d3:45,hcf5de8:2,hd413d5:8,hdc3c85:8,hdc8e65:2,he9032b:4,head3d5:2,hf1e6ce:28,hf3c15c:6,hf5d760:6,hf6b504:40,hfd346a:5,hfd3c8e:3,hffff17:9};
 const AU_PLAY='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>',AU_PAUSE='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg>',AU_REP='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12"/><path d="M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/></svg>';
 let AU=null;
 const auFmt=x=>{x=Math.max(0,Math.floor(x||0));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
 const auDur=k=>AU&&AU.k===k&&isFinite(AU.el.duration)&&AU.el.duration>0?AU.el.duration:AUD[k];
 function auHTML(k){
   const on=AU&&AU.k===k,pl=on&&!AU.el.paused,cur=on?AU.el.currentTime:0,du=auDur(k),pc=du?Math.min(100,cur/du*100):0,rate=S.auRate===0.75;
-  return `<div class="aup${on&&AU.ld?' ld':''}" data-a="aunop" data-v="${k}"><button class="aub" data-a="auplay" data-v="${k}" aria-label="${t(pl?'auPause':'auPlay')}">${pl?AU_PAUSE:AU_PLAY}</button><div class="aum"><div class="aun">${AUT[k]?L3(AUT[k]):''}</div><div class="aut" role="slider" aria-label="${t('auSeek')}" aria-valuemin="0" aria-valuemax="${Math.round(du)}" aria-valuenow="${Math.round(cur)}"><i style="width:${pc}%"></i><b style="left:${pc}%"></b></div><div class="aux"><span class="auc">${auFmt(cur)}</span><span>${auFmt(du)}</span></div></div><button class="aus${S.auRep?' on':''}" data-a="aurep" aria-label="${t('auRep')}" aria-pressed="${!!S.auRep}">${AU_REP}</button><button class="aus${rate?' on':''}" data-a="aurate" aria-label="${t('auRate')}">${rate?'0.75×':'1×'}</button></div>`;
+  return `<div class="aup${on&&AU.ld?' ld':''}" data-a="aunop" data-v="${k}"><button class="aub" data-a="auplay" data-v="${k}" aria-label="${t(pl?'auPause':'auPlay')}">${pl?AU_PAUSE:AU_PLAY}</button><div class="aum"><div class="aun">${esc(AUT[k]?L3(AUT[k]):AUN)}</div><div class="aut" role="slider" aria-label="${t('auSeek')}" aria-valuemin="0" aria-valuemax="${Math.round(du)}" aria-valuenow="${Math.round(cur)}"><i style="width:${pc}%"></i><b style="left:${pc}%"></b></div><div class="aux"><span class="auc">${auFmt(cur)}</span><span>${auFmt(du)}</span></div></div><button class="aus${S.auRep?' on':''}" data-a="aurep" aria-label="${t('auRep')}" aria-pressed="${!!S.auRep}">${AU_REP}</button><button class="aus${rate?' on':''}" data-a="aurate" aria-label="${t('auRate')}">${rate?'0.75×':'1×'}</button></div>`;
 }
 function auSync(){const w=document.querySelector('#sheetW:not([hidden]) .aup');if(!w)return;const k=w.dataset.v,on=AU&&AU.k===k,pl=on&&!AU.el.paused,b=w.querySelector('.aub');
   w.classList.toggle('ld',!!(on&&AU.ld));b.innerHTML=pl?AU_PAUSE:AU_PLAY;b.setAttribute('aria-label',t(pl?'auPause':'auPlay'));
@@ -2500,7 +2502,7 @@ function auToggle(k){
   el.addEventListener('timeupdate',()=>{if(me())auTick()});
   el.addEventListener('ended',()=>{if(!me())return;el.currentTime=0;auSync()});
   el.addEventListener('error',()=>{if(me())auErr()});
-  if('mediaSession' in navigator)try{navigator.mediaSession.metadata=new MediaMetadata({title:AUT[k]?L3(AUT[k]):'DARAJA',artist:'DARAJA',album:'DARAJA',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]})}catch(_){}
+  if('mediaSession' in navigator)try{navigator.mediaSession.metadata=new MediaMetadata({title:AUT[k]?L3(AUT[k]):(AUN||'DARAJA'),artist:'DARAJA',album:'DARAJA',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]})}catch(_){}
   el.play().catch(auErr);auSync();
 }
 const AUT={kursi:['Аят аль-Курси','Ayətül-Kürsi','Ayat al-Kursi'],ikhlas:['Сура «аль-Ихлас»','«əl-İxlas» surəsi','Surah al-Ikhlas'],falaq:['Сура «аль-Фалак»','«əl-Fələq» surəsi','Surah al-Falaq'],nas:['Сура «ан-Нас»','«ən-Nas» surəsi','Surah an-Nas'],quls:['«аль-Ихлас», «аль-Фалак», «ан-Нас»','«İxlas», «Fələq», «Nas»','al-Ikhlas, al-Falaq, an-Nas'],baqara:['«аль-Бакара», 285–286','«əl-Bəqərə», 285–286','al-Baqarah 285–286']};
@@ -2513,7 +2515,8 @@ document.addEventListener('pointerdown',e=>{const tr=e.target.closest('.aut');if
   tr.addEventListener('pointermove',mv);tr.addEventListener('pointerup',up);tr.addEventListener('pointercancel',up)});
 function drawZk(){
   const {k,i}=ZV,L=zkList(k),z=L[i],st=zSt(k),c=st[z.id]||0,me=k==='m'||k==='e',id=k==='m'?'adh_m':'adh_e',full=me&&!!getDay(today()).done[id];
-  if(AU&&AU.k!==z.au)auStop();
+  const zau=zPick(z.au,k);AUN=me?nm(id):t('zc_'+k);
+  if(AU&&AU.k!==zau)auStop();
   const tr=zPick(z.tr,k)[li()===0?0:li()===1?1:2],lat=S.lang==='ru'?zPick(z.cy,k):zPick(z.la,k);
   const dn=zDone(k);
   sheetIn(`<div class="zhd"><div><h2 class="h2" style="font-size:20px">${me?nm(id):t('zc_'+k)}</h2><div class="mut sm">${dn} / ${L.length}${full?' · ✓':''}</div></div><button class="zx" data-a="close" aria-label="${t('cancel')}">✕</button></div>
@@ -2521,7 +2524,7 @@ function drawZk(){
   <div class="zdots">${L.map((q,j)=>`<button class="zd${(st[q.id]||0)>=q.n?' ok':''}${j===i?' cur':''}" data-a="zj" data-v="${j}" aria-label="${j+1}">${(st[q.id]||0)>=q.n?'✓':j+1}</button>`).join('')}</div>
   <div class="ztap" data-a="zt" role="button" aria-label="${t('zTap')}">
     <div class="zmeta">${z.w?`<span>${esc(L3(z.w))}</span>`:''}<span class="zn">${t('zTimes')}: ${z.n}</span></div>
-    ${z.au?auHTML(z.au):''}
+    ${zau?auHTML(zau):''}
     <div class="zar" dir="rtl" lang="ar">${esc(zPick(z.ar,k)).replace(/\n/g,'<br>')}</div>
     ${zRead(zPick(z.ar,k),lat)}
     <div class="ztr">${esc(tr)}</div>

@@ -400,7 +400,7 @@ const fmt=n=>Math.round(n).toLocaleString('ru-RU');
 const tg=(()=>{const w=window.Telegram&&window.Telegram.WebApp;return w&&(w.initData||(w.platform&&w.platform!=='unknown'))?w:null})();
 
 /* ---------------- texts [ru, az, en] ---------------- */
-const T={
+const T={duaFL:['перед магрибом','məğribdən əvvəl','before Maghrib'],
 tabHome:['Статус','Status','Status'],tabQ:['Задания','Tapşırıqlar','Quests'],tabR:['Ранги','Rütbələr','Ranks'],tabP:['Профиль','Profil','Profile'],
 salam:['Ас-саляму алейкум,','Əssəlamu aleykum,','Assalamu alaikum,'],
 rank:['Ранг','Rütbə','Rank'],pts:['очков','xal','pts'],
@@ -560,7 +560,7 @@ m_eidf:['Ид аль-Фитр','Ramazan bayramı','Eid al-Fitr'],m_eida:['Ид �
 m_surah:['Выучена сура','Surə əzbərlədim','Learned a surah'],m_juz:['Джуз Амма наизусть','Amma cüzü əzbər','Juz Amma by heart'],m_hafiz:['Хафиз — весь Коран','Hafiz — bütün Quran','Hafiz — the whole Quran'],m_salah:['Выучен намаз','Namazı öyrəndim','Learned the prayer'],
 m_ram:['Весь Рамадан постом','Bütün Ramazan oruc','Fasted all Ramadan'],m_shaw:['6 дней Шавваля','Şəvvalın 6 günü','6 days of Shawwal'],m_tree:['Посадил дерево','Ağac əkdim','Planted a tree'],m_sadj:['Садака джария','Sədəqeyi-cariyə','Sadaqa jariya'],m_teach:['Научил намазу или Корану','Namaz və ya Quran öyrətdim','Taught prayer or Quran'],
 m_s30:['Серия 30 дней','30 gün seriya','30-day streak'],m_s66:['Серия 66 дней','66 gün seriya','66-day streak'],m_s100:['Серия 100 дней','100 gün seriya','100-day streak'],m_s365:['Серия 365 дней','365 gün seriya','365-day streak'],m_qada:['Все каза восполнены','Bütün qəzaları ödədim','Made up all qada'],
-jumua:['Джума-намаз','Cümə namazı','Jumu’a prayer'],ghuslF:['Гусль в пятницу','Cümə qüslü','Friday ghusl'],salF:['Салават','Salavat','Salawat'],kahf:['Сура «Аль-Кахф»','«əl-Kəhf» surəsi','Surah al-Kahf'],
+jumua:['Джума-намаз','Cümə namazı','Jumu’a prayer'],duaF:['Час принятия дуа','Duaların qəbul saatı','The hour of answered dua'],ghuslF:['Гусль в пятницу','Cümə qüslü','Friday ghusl'],salF:['Салават','Salavat','Salawat'],kahf:['Сура «Аль-Кахф»','«əl-Kəhf» surəsi','Surah al-Kahf'],
 hajj:['Хадж','Həcc','Hajj'],umrah:['Умра','Ümrə','Umrah'],khatm:['Хатм Корана','Quranı xətm','Completed the Quran'],
 surah_s:['Выучена короткая сура (до 10 аятов)','Qısa surə əzbərlədim (10 ayəyədək)','Memorized a short surah (up to 10 ayahs)'],surah_m:['Выучена сура средней длины','Orta surə əzbərlədim','Memorized a medium surah'],surah_l:['Выучена длинная сура (100+ аятов)','Uzun surə əzbərlədim (100+ ayə)','Memorized a long surah (100+ ayahs)'],
 };
@@ -593,7 +593,7 @@ const FARD=['fajr','dhuhr','asr','maghrib','isha'];
 const COMMON=[
 {id:'quran',g:'quran',s:'iman',p:8,note:'quran'},{id:'q_hifz',g:'quran',s:'iman',p:10,note:'q_hifz'},{id:'q_listen',g:'quran',s:'iman',p:4},
 {id:'adh_m',g:'dhikr',s:'iman',p:4},{id:'adh_e',g:'dhikr',s:'iman',p:4},{id:'istighfar',g:'dhikr',s:'iman',t:'tier',tiers:[[100,5],[1000,30]]},{id:'hamd',g:'dhikr',s:'iman',t:'tier',tiers:[[100,5],[1000,30]]},
-{id:'salawat',g:'dhikr',s:'iman',p:5,gone:1},{id:'jumua',g:'fri',s:'iman',p:15,men:1,note:'jumN'},{id:'ghuslF',g:'fri',s:'iman',p:3},{id:'kahf',g:'fri',s:'iman',p:5,note:'kahfN'},{id:'salF',g:'fri',s:'iman',t:'tier',tiers:[[10,1],[100,3],[1000,5]],note:'salN'},{id:'tsb33',g:'dhikr',s:'iman',p:4},{id:'dua',g:'dhikr',s:'iman',p:3},
+{id:'salawat',g:'dhikr',s:'iman',p:5,gone:1},{id:'jumua',g:'fri',s:'iman',p:15,men:1,note:'jumN'},{id:'ghuslF',g:'fri',s:'iman',p:3},{id:'kahf',g:'fri',s:'iman',p:5,note:'kahfN'},{id:'salF',g:'fri',s:'iman',t:'tier',tiers:[[10,1],[100,3],[1000,5]],note:'salN'},{id:'duaF',g:'fri',s:'iman',p:3},{id:'tsb33',g:'dhikr',s:'iman',p:4},{id:'dua',g:'dhikr',s:'iman',p:3},
 {id:'ilm',g:'ilm',s:'mind',p:10},{id:'l_aqida',g:'ilm',s:'mind',p:8,note:'les'},{id:'l_fiqh',g:'ilm',s:'mind',p:8,note:'les'},{id:'l_hadith',g:'ilm',s:'mind',p:8,note:'les'},{id:'l_tafsir',g:'ilm',s:'mind',p:8,note:'les'},{id:'l_sira',g:'ilm',s:'mind',p:8,note:'les'},{id:'l_arabic',g:'ilm',s:'mind',p:8,note:'les'},
 {id:'sadaqa',g:'good',s:'iman',p:10},{id:'parents',g:'good',s:'iman',p:10},{id:'silat',g:'good',s:'iman',p:10},{id:'helpn',g:'good',s:'iman',p:8},{id:'feed',g:'good',s:'iman',p:10},{id:'tongue',g:'good',s:'iman',p:8,note:'tongue'},
 {id:'water',g:'body',s:'body',p:2},{id:'sleep',g:'body',s:'body',p:5},{id:'early',g:'body',s:'body',p:3},{id:'steps',g:'body',s:'body',t:'tier',tiers:[[8000,3],[12000,6]]},
@@ -1228,8 +1228,9 @@ function rowFor(it,d){
   if(it.id==='jumua'&&S.pray==='off')note=t('jumOff');
   if(!note&&act&&it.id!=='kahf')note=gloss(it.id);else if(it.id==='kahf'&&newb())note=gloss('kahf');
   if(!act)note=t('notActive');
-  const pr=act&&(FARD.includes(it.id)||it.id==='witr'||it.id==='jumua')?ptRow(it.id==='jumua'?'dhuhr':it.id,d):null;
+  let pr=act&&(FARD.includes(it.id)||it.id==='witr'||it.id==='jumua')?ptRow(it.id==='jumua'?'dhuhr':it.id,d):null;
   if(pr)note=pr.txt+(note&&it.id==='witr'?' · '+note:'');
+  if(it.id==='duaF'){note=t('duaFL');const P=S.pt&&d===today()&&ptCalc(d);if(P)note+=' · '+ptHM(P.maghrib-60)+'–'+ptHM(P.maghrib)}
   const em=note?`<em${pr&&pr.cls?` class="${pr.cls}"`:''}>${note}</em>`:'';
   if(it.t==='count')return `<div class="row ${v?'on':''}"><span class="lb"><span>${nm(it.id)}</span>${em}</span><span class="cnt"><button data-a="dec" data-id="${it.id}" aria-label="−">−</button><b>${+v||0}</b><button data-a="inc" data-id="${it.id}" aria-label="+">+</button></span></div>`;
   if(it.id==='salF')return `<div class="row vb ${v?'on':''}"><button class="vbt" data-a="tsb" data-v="${it.id}" aria-label="${t('zCnt')}"><span class="ck">${CK}</span><span class="lb"><span>${nm(it.id)}</span>${note?`<em>${note}</em>`:''}</span><span class="vpl">▶</span></button><div class="lv">${it.tiers.map(x=>`<button class="${v===x[0]?'sel':''}" data-a="tier" data-id="${it.id}" data-v="${x[0]}" aria-pressed="${v===x[0]}">${fmt(x[0])}<small>+${x[1]}</small></button>`).join('')}</div></div>`;
@@ -2767,7 +2768,7 @@ function vLantern(d){
 }
 function vFriHome(d){
   if(pd(d).getDay()!==5)return '';
-  const ids=(S.gender==='m'?['jumua']:[]).concat(isHayd(d)?[]:['ghuslF','kahf']).concat(['salF']);if(!ids.length)return '';
+  const ids=(S.gender==='m'?['jumua']:[]).concat(isHayd(d)?[]:['ghuslF','kahf']).concat(['duaF','salF']);if(!ids.length)return '';
   return card('🕌 '+t('friT'),'',`<p class="mut sm" style="margin:6px 0 2px">${t('friS')}</p>`+ids.map(id=>rowFor(byId(id),d)).join(''),'frc');
 }
 const DICO={pain:'<path d="M3 12h4l2.5-6 5 12 2.5-6H21"/>',rel:'<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/><path d="M12 10.5v4M10 12.5h4"/>',anx:'<path d="M3 9c3-3 6 3 9 0s6 3 9 0M3 15c3-3 6 3 9 0s6 3 9 0"/>',sad:'<path d="M7.5 15a4 4 0 0 1-.6-7.95A5.5 5.5 0 0 1 17.6 8.6 3.3 3.3 0 0 1 17 15z"/><path d="M9 18.5l-.8 2M13 18.5l-.8 2M17 18.5l-.8 2"/>',debt:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M15.5 14.5h2"/>',hard:'<path d="M3 19l6.5-10 4 6 2.5-3.5L21 19z"/>',fear:'<path d="M12 3l7 3v5.5c0 4.6-3.2 7.8-7 9.5-3.8-1.7-7-4.9-7-9.5V6z"/>',ang:'<path d="M12 3c.8 3.2 5.5 5 5.5 10.5a5.5 5.5 0 0 1-11 0c0-2.4 1.2-4 2.3-5 .2 2 1 3.3 2.2 3.3 0-3.3-1-5.2 1-8.8z"/>',trav:'<circle cx="12" cy="12" r="9"/><path d="M15.8 8.2l-2.3 5.3-5.3 2.3 2.3-5.3z"/>'};

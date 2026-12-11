@@ -168,6 +168,8 @@ const TX = {
   rem2s: ['Son saat. Seriya {s} gün, {n} tapşırıq qalıb', 'Последний час. Серия {s} дн., осталось заданий: {n}', 'Last hour. Streak {s} days, {n} tasks left'],
   fri: ['Bu gün cümədir', 'Сегодня Джума', 'Today is Jumu’a'],
   frim: ['Qüsl, «əl-Kəhf» surəsi və cümə namazı', 'Гусль, сура «Аль-Кахф» и Джума-намаз', 'Ghusl, Surah al-Kahf and Jumu’a prayer'],
+  fdua: ['🤲 Cümənin son saatı', '🤲 Последний час пятницы', '🤲 The last hour of Friday'],
+  fduas: ['Məğribə bir saat qaldı — duaların qəbul olunduğu vaxtdır. Allahdan ən vacib olanı istəyin.', 'До магриба остался час — время, когда дуа принимается. Попросите Аллаха о самом важном.', 'One hour until Maghrib — the time when duas are answered. Ask Allah for what matters most.'],
   fris: ['Qüsl, «əl-Kəhf» surəsi və çoxlu salavat', 'Гусль, сура «Аль-Кахф» и больше салавата', 'Ghusl, Surah al-Kahf and more salawat'],
   nd: ['{n} xatırladır: bu günün tapşırıqları', '{n} напоминает: задания на сегодня', '{n} reminds you: today’s tasks'],
   nds: ['Birlikdə daha asandır 🤝', 'Вместе легче 🤝', 'It’s easier together 🤝'],
@@ -471,7 +473,7 @@ const clip = (x, n) => String(x || '').replace(/[\u0000-\u001f\u007f]/g, '').sli
 const PK = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'], PI = { fajr: 0, dhuhr: 2, asr: 3, maghrib: 4, isha: 5 };
 const PN = { fajr: ['Sübh', 'Фаджр', 'Fajr'], dhuhr: ['Zöhr', 'Зухр', 'Dhuhr'], asr: ['Əsr', 'Аср', 'Asr'], maghrib: ['Məğrib', 'Магриб', 'Maghrib'], isha: ['İşa', 'Иша', 'Isha'], jum: ['Cümə', 'Джума', 'Jumu’a'] };
 async function ptCron(env, u, ld, m, loc) {
-  if (!u.ptt || (u.n_pt === 0 && u.n_ptr === 0)) return;
+  if (!u.ptt) return;
   const [d0, rest] = u.ptt.split('|'), idx = Math.round((Date.parse(ld) - Date.parse(d0)) / 864e5), days = (rest || '').split(';');
   if (!(idx >= 0 && idx < days.length) || !days[idx]) return;
   const [mk, ts] = days[idx].split(':'), mask = +mk || 0, T = (ts || '').split(',').map(Number);
@@ -479,6 +481,12 @@ async function ptCron(env, u, ld, m, loc) {
   let sent = (u.l_pt || '').startsWith(ld + '|') ? u.l_pt.slice(11).split(',').filter(Boolean) : [];
   const done = (u.pdn || '').startsWith(ld + '|') ? +u.pdn.slice(11) || 0 : 0, n0 = sent.length;
   const li = { az: 0, ru: 1, en: 2 }[u.lang] ?? 0, fri = loc.getUTCDay() === 5 && u.gender !== 'f';
+  // Friday: the last hour before Maghrib, when duas are answered (Abu Dawud 1048) — for everyone, men and women
+  if (loc.getUTCDay() === 5 && T[4] - 60 > T[3] && m >= T[4] - 60 && m < T[4] - 45 && !sent.includes('fd')) {
+    sent.push('fd');
+    await notify(env, u, { title: tx(u, 'fdua'), body: tx(u, 'fduas'), tag: 'fdua', url: '/', ttl: 2700 });
+  }
+  if (u.n_pt === 0 && u.n_ptr === 0) { if (sent.length !== n0) await env.DB.prepare('UPDATE users SET l_pt=? WHERE id=?').bind(ld + '|' + sent.join(','), u.id).run(); return }
   for (let i = 0; i < 5; i++) {
     const k = PK[i], bit = 1 << i, at = T[PI[k]];
     if (!(mask & bit)) continue;

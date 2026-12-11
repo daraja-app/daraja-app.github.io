@@ -117,7 +117,7 @@ button{cursor:pointer;-webkit-user-select:none;user-select:none}
 .hero .pill{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.16);color:var(--heroInk);padding:0 8px;font-size:13px}
 .htop{display:flex;gap:16px;align-items:center}
 .lv{font-size:30px;font-weight:600;letter-spacing:-.03em;line-height:1.15}
-.trio{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.trio{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.trio .pill{padding:0 14px}
 .sheet{background:var(--shBg);color:var(--shInk);border-color:var(--shBd)}
 .sheet .mut,.sheet .hd small,.sheet .lb em{color:var(--shMut)}
 .sheet .row{background:var(--shRow);border-color:var(--shBd)}
@@ -825,11 +825,14 @@ function qbNo(perm){
   if(h)h.innerHTML=perm?`<div class="mut sm" style="margin-bottom:8px">${t('qbPermS')}</div><button class="btn" data-a="qbperm">🧭 ${t('qbPerm')}</button>`:`<div class="mut" style="font-size:15px;line-height:1.4">${t('qbNo').replace('{n}',Math.round(QB.q.b))}</div>`;
   const m=$('#qbm');if(m&&!perm)m.textContent='';
 }
+let qbWeb=0;
 function qbStart(perm){
   const Q=QB;if(!Q)return;
   // Telegram Mini App: its own sensor API
   if(tg&&tg.DeviceOrientation&&tg.isVersionAtLeast&&tg.isVersionAtLeast('8.0')){
-    try{Q.tg=()=>{const o=tg.DeviceOrientation;if(o.alpha==null)return;if(!o.absolute){return}qbHead((360-o.alpha*180/Math.PI)%360,o.beta*180/Math.PI)};tg.onEvent('deviceOrientationChanged',Q.tg);tg.DeviceOrientation.start({refresh_rate:60,need_absolute:true})}catch(e){}
+    if(!Q.tg)try{Q.tg=()=>{const o=tg.DeviceOrientation;if(o.alpha==null)return;if(!o.absolute){return}qbHead((360-o.alpha*180/Math.PI)%360,o.beta*180/Math.PI)};tg.onEvent('deviceOrientationChanged',Q.tg);tg.DeviceOrientation.start({refresh_rate:60,need_absolute:true})}catch(e){}
+    // Telegram reads the sensor natively without asking; only fall back to the browser API (which asks) if it stays silent
+    if(!perm&&!qbWeb){clearTimeout(Q.to);Q.to=setTimeout(()=>{if(QB===Q&&Q.h==null){qbWeb=1;qbStart(1)}},1500);return}
   }
   const DOE=window.DeviceOrientationEvent;
   const go=()=>{if(!QB)return;const ev='ondeviceorientationabsolute' in window?'deviceorientationabsolute':'deviceorientation';
@@ -1297,7 +1300,7 @@ function vHome(C){
   let h=vInApp()+`<header style="display:flex;justify-content:space-between;align-items:center;gap:12px">
   <div><div class="mut" style="font-size:15px">${t('salam')}</div><h1 class="h1 grad" style="font-size:30px">${esc(S.name||'—')}</h1></div><button class="av" data-a="tab" data-v="profile" aria-label="${t('tabP')}">${avatar()}</button></header>
   <div class="mut sm" style="margin-top:4px">${esc(dF(dt,'wdm'))}${(()=>{const h=hij(d);return h&&h.m===9?`<span class="rmd">🌙 ${t('rmd').replace('{n}',h.d)}</span>`:''})()}</div>${canAsk()&&!S.nSkip?`<section class="card" style="display:flex;align-items:center;gap:12px"><div style="flex:1"><b>${t('nAskT')}</b><div class="mut sm" style="margin-top:2px">${t('nAskS')}</div><button class="btn" style="min-height:44px;font-size:15px;margin-top:10px" data-a="ntfask">${t('ntfOn')}</button></div><button class="chip" style="align-self:flex-start" data-a="ntfskip" aria-label="${t('cancel')}">✕</button></section>`:''}
-  <section class="hero"><div class="htop">${ring(S.rank,stepPct(C),118,S.tier||0)}<div><div class="mut" style="font-size:14px">${t('rank')} · ${t('r'+S.rank)}</div><div class="lv">${rlab()}</div><div class="mut sm">${fmt(C.xp)} ${t('pts')}</div></div></div>
+  <section class="hero"><div class="htop">${ring(S.rank,stepPct(C),118,S.tier||0)}<div><div class="mut" style="font-size:14px">${t('rank')} ${rlab()}</div><div class="lv">${t('r'+S.rank)}</div><div class="mut sm">${fmt(C.xp)} ${t('pts')}</div></div></div>
   <div class="trio"><span class="pill">${t('bonusP')} <b>×${String(curMult()).replace('.',',')}</b></span><span class="pill">${t('frzP')} <b>${S.freezes}</b></span></div></section>`+vNews()+vCalHome();
   let qh='';
   if(penaltyActive()){

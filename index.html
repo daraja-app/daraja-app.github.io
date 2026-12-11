@@ -456,8 +456,8 @@ g_body:['Тело','Bədən','Body'],g_mind:['Разум','Ağıl','Mind'],g_dun
 g_ach:['Достижения на всю жизнь','Ömürlük nailiyyətlər','Lifetime achievements'],achNote:['Дают титул и очки опыта, но не идут в недельный рейтинг.','Titul və təcrübə xalı verir, həftəlik reytinqə düşmür.','Give a title and XP but do not count in the weekly rating.'],
 achConfirm:['Подтверди честно. Аллах видит.','Səmimi təsdiqlə. Allah görür.','Confirm honestly. Allah sees.'],yes:['Подтверждаю','Təsdiq edirəm','I confirm'],cancel:['Отмена','Ləğv et','Cancel'],undo:['Отменить последнее','Sonuncunu ləğv et','Undo last'],
 notActive:['ещё не в задании','hələ tapşırıqda deyil','not in your quest yet'],
-newQ:['Новое задание','Yeni tapşırıq','New quest'],qName:['Название','Ad','Name'],qStat:['Характеристика','Xüsusiyyət','Stat'],qDiff:['Сложность','Çətinlik','Difficulty'],
-d1:['Лёгкое +3','Asan +3','Easy +3'],d2:['Среднее +8','Orta +8','Medium +8'],d3:['Тяжёлое +15','Çətin +15','Hard +15'],d4:['Эпик +30','Epik +30','Epic +30'],
+newQ:['Новое задание','Yeni tapşırıq','New quest'],qName:['Название','Ad','Name'],qDiff:['Сложность','Çətinlik','Difficulty'],
+d1:['Лёгкое +3','Asan +3','Easy +3'],d2:['Среднее +5','Orta +5','Medium +5'],d3:['Тяжёлое +10','Çətin +10','Hard +10'],cNote:['Свои задания не идут в рейтинг — они только для тебя. Выбирай честную сложность. Вместе они дают не больше {n} очков в день.','Öz tapşırıqların reytinqə düşmür — onlar yalnız sənin üçündür. Çətinliyi dürüst seç. Birlikdə gündə {n} xaldan çox vermir.','Your own quests don\'t count in the ranking — they are just for you. Pick an honest difficulty. Together they give at most {n} points a day.'],cToday:['сегодня {a} / {b}','bu gün {a} / {b}','today {a} / {b}'],
 inDaily:['В задание дня','Günün tapşırığına','In daily quest'],addBtn:['Добавить','Əlavə et','Add'],del:['Удалить','Sil','Delete'],noCustom:['Добавь свою цель: например, «учить английский 30 минут».','Öz məqsədini əlavə et: məsələn, «30 dəqiqə ingilis dili».','Add your own goal, for example "30 minutes of English".'],
 fastForbidden:['Сегодня поститься запрещено (праздник Ид).','Bu gün oruc tutmaq qadağandır (Bayram).','Fasting is forbidden today (Eid).'],
 fastForbiddenT:['Сегодня поститься запрещено (Ид или дни ташрика).','Bu gün oruc tutmaq qadağandır (Bayram və ya təşriq günləri).','Fasting is forbidden today (Eid or the days of tashriq).'],
@@ -557,6 +557,7 @@ let S=load()||fresh();
 if(!S.madhab){S.madhab='hanafi';S.pray='all';S.prayStart=S.created||today();S.v=2}
 if(S.habits)S.habits=S.habits.filter(x=>x!=='salawat');
 if(S.penIst)S.penIst=0;
+if(S.custom)for(const c of S.custom)if(c.p>10&&c.p0==null){c.p0=c.p;c.p=10}
 if(S.onboarded&&!S.habits){const L=[['water','sleep','quran'],['s_fajr'],['adh_m','steps','read'],['adh_e','workout'],['istighfar','ilm'],['duha']];S.habits=L.slice(0,S.rank+1).flat().concat(S.custom.filter(c=>c.daily).map(c=>c.id));S.hSet=today()}
 let tab='home',seg='ibadah',obStep=0,OBH=null,avMore=false;
 const li=()=>({ru:0,az:1,en:2}[S.lang]||0);
@@ -984,9 +985,15 @@ const penaltyActive=()=>S.qada.length>0;
 const multFor=s=>s>=66?1.5:s>=30?1.25:s>=7?1.1:1;
 const curMult=()=>multFor(S.streak);
 function getDay(d){if(!S.days[d]){S.days[d]={done:{},mult:curMult()};if(S.gender==='f'&&S.hayd&&d>=S.hayd)S.days[d].hayd=1}return S.days[d]}
+const CCUT='2026-12-11',CCAP=15;
+function customToday(d){const day=S.days[d];if(!day)return 0;const m=day.mult||1;let cu=0;for(const c of S.custom)if(day.done[c.id])cu+=Math.round(c.p*m);return Math.min(cu,CCAP)}
 function dayEarn(d){
   const day=S.days[d],m=day.mult||1,st={iman:0,body:0,mind:0,dunya:0};let pts=0;
-  for(const it of catalogue()){const r=rawPts(it,day.done[it.id]);if(r>0){const v=Math.round(r*m);pts+=v;st[it.s]=(st[it.s]||0)+v}}
+  let cu=0;
+  for(const it of catalogue()){const r=rawPts(it,day.done[it.id]);if(r>0){
+    if(it.custom){const c=d<CCUT&&S.custom.find(x=>x.id===it.id);const v=Math.round((c&&c.p0||r)*m);cu+=v;continue}
+    const v=Math.round(r*m);pts+=v;st[it.s]=(st[it.s]||0)+v}}
+  if(cu){if(d>=CCUT)cu=Math.min(cu,CCAP);pts+=cu;st.mind+=cu}
   if(day.done.fast){const fi=fastInfo(d);if(fi.p>0){const v=Math.round(fi.p*m);pts+=v;st.iman+=v}}
   if(day.zb){const v=Math.round(3*Object.keys(day.zb).length*m);pts+=v;st.iman+=v}
   pts+=day.pen||0;
@@ -1368,7 +1375,7 @@ function vQuests(C){
     if(hd&&PRG.includes(g))continue;
     if(g==='fast'){h+=card(t('g_fast'),esc(hijLabel(d)),fastRows(d));continue}
     if(g==='ach'){h+=medGrid();continue}
-    if(g==='custom'){h+=card(t('g_custom'),'',(S.custom.length?S.custom.map(c=>rowFor(byId(c.id),d)+`<div class="pills" style="justify-content:flex-end;margin-top:6px"><button class="chip" data-a="habits">${t('myH')}</button><button class="chip" data-a="cdel" data-id="${c.id}">${t('del')}</button></div>`).join(''):`<p class="mut sm" style="margin:6px 0 0">${t('noCustom')}</p>`)+newQuestForm());continue}
+    if(g==='custom'){h+=card(t('g_custom'),S.custom.length?t('cToday').replace('{a}',customToday(d)).replace('{b}',CCAP):'',(S.custom.length?S.custom.map(c=>rowFor(byId(c.id),d)+`<div class="pills" style="justify-content:flex-end;margin-top:6px"><button class="chip" data-a="habits">${t('myH')}</button><button class="chip" data-a="cdel" data-id="${c.id}">${t('del')}</button></div>`).join(''):`<p class="mut sm" style="margin:6px 0 0">${t('noCustom')}</p>`)+newQuestForm());continue}
     const its=catalogue().filter(it=>it.g===g&&visible(it));
     if(!its.length)continue;
     let title=t('g_'+g),small='';
@@ -1381,9 +1388,8 @@ function vQuests(C){
 function newQuestForm(){
   return `<form id="qf" style="margin-top:14px"><div class="h2" style="font-size:15px">${t('newQ')}</div>
   <label class="fld">${t('qName')}<input id="qn" maxlength="60" required></label>
-  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"><label class="fld">${t('qStat')}<select id="qs">${['iman','body','mind','dunya'].map(k=>`<option value="${k}">${t(k)}</option>`).join('')}</select></label>
-  <label class="fld">${t('qDiff')}<select id="qd"><option value="3">${t('d1')}</option><option value="8" selected>${t('d2')}</option><option value="15">${t('d3')}</option><option value="30">${t('d4')}</option></select></label></div>
-  <button class="btn" type="submit">${t('addBtn')}</button></form>`;
+  <label class="fld">${t('qDiff')}<select id="qd"><option value="3">${t('d1')}</option><option value="5" selected>${t('d2')}</option><option value="10">${t('d3')}</option></select></label>
+  <button class="btn" type="submit">${t('addBtn')}</button><p class="mut sm" style="margin:10px 2px 0">🤍 ${t('cNote').replace('{n}',CCAP)}</p></form>`;
 }
 function vRanks(C){
   const nx=RANKS[S.rank+1],ns=nextStep();
@@ -1663,7 +1669,7 @@ document.addEventListener('input',e=>{if(e.target.id==='fcode')frCode=e.target.v
 document.addEventListener('submit',e=>{
   e.preventDefault();const f=e.target;
   if(f.id==='ff'){fFind();return}
-  if(f.id==='qf'){const n=$('#qn').value.trim();if(!n)return;S.custom.push({id:'c_'+Date.now().toString(36),name:n,s:$('#qs').value,p:+$('#qd').value,daily:false});CAT=null;render();return}
+  if(f.id==='qf'){const n=$('#qn').value.trim();if(!n)return;S.custom.push({id:'c_'+Date.now().toString(36),name:n,s:'mind',p:Math.min(10,+$('#qd').value||5),daily:false});CAT=null;render();return}
   if(f.id==='wl'){const x=parseFloat($('#wlv').value);if(!(x>25&&x<350))return;const L=S.w.log;if(L.length&&L[L.length-1][0]===today())L[L.length-1][1]=x;else L.push([today(),x]);render();return}
   if(f.id==='wf'){
     const h=parseFloat($('#wh').value),c=parseFloat($('#wc').value),g=parseFloat($('#wg').value),err=$('#werr');

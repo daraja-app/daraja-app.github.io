@@ -247,6 +247,7 @@ async function sync(req, env, u) {
     }
   }
   if (p.mc !== undefined) st.push(env.DB.prepare('UPDATE users SET mc=?,ml=? WHERE id=?').bind(Math.max(0, Math.min(999, parseInt(p.mc) || 0)), mlClean(p.ml), u.id));
+  if (p.cev !== undefined) { let c = []; try { const a = JSON.parse(String(p.cev).slice(0, 4000)); if (Array.isArray(a)) c = a.slice(0, 8).filter(x => Array.isArray(x) && /^\d{4}-\d{2}-\d{2}$/.test(x[0])).map(x => [x[0], clip(x[1], 90), clip(x[2], 160)]) } catch (e) { } st.push(env.DB.prepare('UPDATE users SET cev=? WHERE id=?').bind(JSON.stringify(c), u.id)) }
   if (p.pt !== undefined) st.push(env.DB.prepare('UPDATE users SET ptt=?,pdn=? WHERE id=?').bind(typeof p.pt === 'string' && /^\d{4}-\d{2}-\d{2}\|[0-9,:;]{0,700}$/.test(p.pt) ? p.pt : '', typeof p.pdn === 'string' && /^\d{4}-\d{2}-\d{2}\|\d{1,2}$/.test(p.pdn) ? p.pdn : '', u.id));
   if (p.xp !== undefined) st.push(env.DB.prepare('UPDATE users SET xp=? WHERE id=?').bind(Math.max(0, Math.min(1e7, parseInt(p.xp) || 0)), u.id));
   if (g === 'f' && u.phv) { st.push(env.DB.prepare('DELETE FROM photos WHERE uid=?').bind(u.id)); st.push(env.DB.prepare('UPDATE users SET phv=0 WHERE id=?').bind(u.id)) }
@@ -398,7 +399,7 @@ async function prefs(req, env, u) {
   }
   if (b.unsub) st.push(env.DB.prepare('DELETE FROM subs WHERE ep=? AND uid=?').bind(String(b.unsub), u.id));
   const n = b.n || {};
-  st.push(env.DB.prepare('UPDATE users SET n_on=?,n_fr=?,n_rem=?,n_morn=?,n_wk=?,n_pt=?,n_ptr=? WHERE id=?').bind(n.on ? 1 : 0, n.fr === 0 ? 0 : 1, hm(n.rem), hm(n.morn), n.wk === 0 ? 0 : 1, n.pt === 0 ? 0 : 1, n.ptr === 0 ? 0 : 1, u.id));
+  st.push(env.DB.prepare('UPDATE users SET n_on=?,n_fr=?,n_rem=?,n_morn=?,n_wk=?,n_pt=?,n_ptr=?,n_cal=? WHERE id=?').bind(n.on ? 1 : 0, n.fr === 0 ? 0 : 1, hm(n.rem), hm(n.morn), n.wk === 0 ? 0 : 1, n.pt === 0 ? 0 : 1, n.ptr === 0 ? 0 : 1, n.cal === 0 ? 0 : 1, u.id));
   await env.DB.batch(st);
   if (b.test) {
     const fu = await env.DB.prepare('SELECT * FROM users WHERE id=?').bind(u.id).first();
@@ -435,6 +436,14 @@ async function cron(env, at = now()) {
       await notify(env, u, { title: tx(u, 'rem2'), body: tx(u, 'rem2s', { s: st, n: left }), tag: 'rem', url: '/' });
     }
     await ptCron(env, u, ld, m, loc);
+    // Islamic calendar: the evening before a special day (texts come ready from the phone, for this person only)
+    if (u.n_cal !== 0 && u.cev && due('18:00') && u.l_cev !== ld) {
+      let a = []; try { a = JSON.parse(u.cev).filter(x => x[0] === ld) } catch (e) { }
+      if (a.length) {
+        await env.DB.prepare('UPDATE users SET l_cev=? WHERE id=?').bind(ld, u.id).run();
+        await notify(env, u, { title: '🌙 ' + a.map(x => x[1]).join(' · '), body: a[0][2] || '', tag: 'cal', url: '/?cal=1' });
+      }
+    }
     // Friday morning: Jumu'a reminder (men) / Friday sunnahs (everyone)
     if (loc.getUTCDay() === 5 && due('09:30') && u.l_fri !== ld) {
       await env.DB.prepare('UPDATE users SET l_fri=? WHERE id=?').bind(ld, u.id).run();
@@ -455,6 +464,7 @@ async function cron(env, at = now()) {
   }
 }
 
+const clip = (x, n) => String(x || '').replace(/[\u0000-\u001f\u007f]/g, '').slice(0, n);
 // prayer times: the phone sends ready times for 7 days ('YYYY-MM-DD|mask:fajr,sunrise,dhuhr,asr,maghrib,isha;...', minutes, local)
 const PK = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'], PI = { fajr: 0, dhuhr: 2, asr: 3, maghrib: 4, isha: 5 };
 const PN = { fajr: ['Sübh', 'Фаджр', 'Fajr'], dhuhr: ['Zöhr', 'Зухр', 'Dhuhr'], asr: ['Əsr', 'Аср', 'Asr'], maghrib: ['Məğrib', 'Магриб', 'Maghrib'], isha: ['İşa', 'Иша', 'Isha'], jum: ['Cümə', 'Джума', 'Jumu’a'] };

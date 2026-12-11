@@ -174,6 +174,18 @@ button{cursor:pointer;-webkit-user-select:none;user-select:none}
 #sheetW .cmask{position:absolute;inset:0;pointer-events:none;border-radius:22px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6);background:radial-gradient(circle at center,transparent 49.5%,rgba(0,0,0,.5) 50%)}
 #sheetW{position:fixed;inset:0;z-index:40;background:rgba(3,8,20,.55);display:flex;align-items:flex-end;justify-content:center}
 #sheetW[hidden]{display:none}
+.qbd{display:flex;justify-content:center;margin:8px 0 2px}.qbh{text-align:center;min-height:64px}.qbbig{font-size:38px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.qbi{margin-top:12px;padding:13px 16px}.qbsun{margin-top:10px;display:flex;gap:12px;align-items:center;padding:12px 16px}
+.calh{display:flex;align-items:center;gap:12px;width:100%;color:inherit;font:inherit;text-align:left;padding:12px 16px}.calh.soon{box-shadow:inset 0 0 0 1.5px rgba(214,170,74,.65)}
+.calhero{display:flex;gap:16px;align-items:center;margin-top:14px;padding:16px 18px;border-radius:24px;background:linear-gradient(135deg,#173A70,#0D2347);color:#fff}
+.calk{font-size:12.5px;font-weight:700;opacity:.7;text-transform:uppercase;letter-spacing:.05em}.calhd{font-size:23px;font-weight:800;margin:2px 0}.calgs{font-size:13.5px;opacity:.8}
+.calr{display:flex;align-items:center;gap:14px;margin-top:12px;padding:14px 16px}.calbig{text-align:right}.calbig b{display:block;font-size:30px;font-weight:800;color:var(--acc);line-height:1}.calbig small{font-size:12px;color:var(--mut)}
+.cev{display:flex;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--bd);cursor:pointer}.cev:first-child{border-top:0}
+.cico{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:21px;flex:none}.cicof{background:rgba(20,160,90,.13)}.cicoy{background:rgba(214,170,74,.2)}.cicob{background:rgba(47,107,255,.12)}
+.cb1{flex:1;min-width:0}.cb1 b{display:block}.cb1 .sm{display:block}.cr{text-align:right;flex:none;max-width:110px}.cr b{display:block;font-size:13px;color:var(--acc)}
+.cbell{border:0;background:none;font-size:18px;padding:4px 0 0;cursor:pointer}.cbell.off{opacity:.45}
+.ctag{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:99px;margin-top:4px}.ctag.cf{background:rgba(20,160,90,.13);color:#14A05A}.ctag.cy{background:rgba(214,170,74,.2);color:#A67A1E}.ctag.cb{background:rgba(47,107,255,.12);color:var(--acc)}
+.calul{margin:6px 0 0 20px;line-height:1.7}
 #sheetW .sh{width:100%;max-width:520px;max-height:88vh;overflow:auto;background:var(--sheetBg);-webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px);border:1px solid var(--bd);border-radius:28px 28px 0 0;padding:10px 18px calc(24px + env(safe-area-inset-bottom,0px));animation:up .3s ease-out}
 .grab{width:40px;height:5px;border-radius:3px;background:var(--track);margin:0 auto 14px}
 #toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(14px + env(safe-area-inset-top,0px));z-index:50;display:grid;gap:8px;width:min(92vw,420px);pointer-events:none}
@@ -399,6 +411,8 @@ mdNew:['Новая медаль','Yeni medal','New medal'],mdBack:['Замок �
 mdCnt:['Медалей: {n}','Medal: {n}','Medals: {n}'],shNy:['Делись как приглашением к благу, а не ради похвалы. «Кто указал на благо, получит награду, как совершивший его» (Муслим № 1893).','Xeyrə dəvət kimi paylaş, tərif üçün yox. «Kim xeyrə yol göstərsə, onu edən kimi savab alar» (Müslim № 1893).','Share it as an invitation to good, not for praise. “Whoever guides to good gets a reward like the one who does it” (Muslim 1893).'],nyT:['Обнови намерение','Niyyətini təzələ','Renew your intention'],nyH:['«Поистине, дела оцениваются только по намерениям, и каждому человеку — лишь то, что он намеревался».','«Əməllər yalnız niyyətlərə görədir və hər kəsə yalnız niyyət etdiyi şey çatar».','“Actions are judged only by intentions, and everyone gets only what they intended.”'],nySrc:['аль-Бухари № 1, Муслим № 1907','əl-Buxari № 1, Müslim № 1907','al-Bukhari 1, Muslim 1907'],nyS:['Очки и рейтинг — лишь инструмент дисциплины, а не мера награды от Аллаха. Делай ради Него, а не ради места в рейтинге.','Xallar və reytinq yalnız intizam alətidir, Allahın mükafatının ölçüsü deyil. Onun rizası üçün et, reytinqdə yer üçün yox.','Points and the ranking are only a tool for discipline, not a measure of reward from Allah. Do it for His sake, not for a place in the ranking.'],nyBtn:['Иншаллах, ради Аллаха','İnşallah, Allah rizası üçün','In sha Allah, for Allah’s sake'],ptInH:['через {h}:{m}','{h}:{m} sonra','in {h}:{m}'],ptInM:['через {m} мин','{m} dəq sonra','in {m} min'],ptNow:['сейчас · до {t}','indi · {t}-dək','now · until {t}'],ptAfterIsha:['после Иши','İşadan sonra','after Isha'],
 ptGeoErr:['Не удалось определить место. Выберите город.','Yeri müəyyən etmək olmadı. Şəhəri seçin.','Could not get your location. Choose a city.'],ptGeoWait:['Определяем место…','Yer müəyyən edilir…','Getting your location…'],ptGeoBtn:['По геолокации','Geolokasiya ilə','Use my location'],
 ptCity:['Выбрать город','Şəhər seç','Choose a city'],ptAz:['Азербайджан','Azərbaycan','Azerbaijan'],ptWorld:['Другие города','Digər şəhərlər','Other cities'],
+qbT:['Кибла','Qiblə','Qibla'],qbR:['повернитесь вправо','sağa dönün','turn right'],qbL:['повернитесь влево','sola dönün','turn left'],qbOkS:['вы смотрите в сторону Каабы','Kəbəyə tərəf baxırsınız','you are facing the Kaaba'],qbKm:['до Мекки {n} км','Məkkəyə {n} km','{n} km to Makkah'],qbSun:['Сегодня в {t}','Bu gün, {t}','Today at {t}'],qbSunS:['солнце будет ровно в стороне Киблы — встаньте лицом к солнцу','günəş tam Qiblə tərəfində olacaq — üzünüzü günəşə tutun','the sun will be exactly in the Qibla direction — face the sun'],qbSunB:['солнце будет ровно за спиной, если стоять лицом к Кибле','Qibləyə baxanda günəş tam arxanızda olacaq','the sun will be exactly behind you when you face the Qibla'],qbNo:['Компас на этом устройстве недоступен. Кибла — {n}° от севера по часовой стрелке.','Bu cihazda kompas yoxdur. Qiblə şimaldan saat əqrəbi istiqamətində {n}°-dir.','No compass on this device. The Qibla is {n}° clockwise from north.'],qbPerm:['Разрешить компас','Kompasa icazə ver','Allow compass'],qbPermS:['Нужно один раз разрешить доступ к движению и ориентации.','Hərəkət və istiqamətə bir dəfə icazə vermək lazımdır.','Allow motion and orientation access once.'],qbFlat:['Держите телефон горизонтально','Telefonu üfüqi tutun','Hold the phone flat'],qbCal:['Если стрелка «гуляет» — покачайте телефон восьмёркой, подальше от металла и магнитов','Ox «gəzirsə», telefonu səkkiz şəklində yelləyin, metal və maqnitdən uzaq','If the arrow drifts, move the phone in a figure 8, away from metal and magnets'],qbWait:['Ищем компас…','Kompas axtarılır…','Looking for the compass…'],
+calT:['Календарь','Təqvim','Calendar'],calToday:['Сегодня','Bu gün','Today'],calSacred:['священный месяц','haram ay','sacred month'],calRmd:['месяц Рамадан','Ramazan ayı','month of Ramadan'],calToR:['До Рамадана','Ramazana qədər','Until Ramadan'],calDays:['дней','gün','days'],calRmdDay:['Рамадан · день {n}','Ramazan · {n}-ci gün','Ramadan · day {n}'],calToEid:['до Ид аль-Фитр','Ramazan bayramına qədər','until Eid al-Fitr'],calNight:['ночь на {b}','{a} axşamı','night of {a}'],calTonight:['сегодня ночью','bu gecə','tonight'],calTodayR:['сегодня','bu gün','today'],calTom:['завтра','sabah','tomorrow'],calTomN:['завтра ночью','sabah gecə','tomorrow night'],calWhat:['Что желательно','Nə tövsiyə olunur','Recommended'],calRem:['Напомнить накануне','Bir gün əvvəl xatırlat','Remind the day before'],calRemN:['уведомление в 18:00','bildiriş 18:00-da','notification at 18:00'],calBack:['‹ Календарь','‹ Təqvim','‹ Calendar'],calFast:['Пост','Oruc','Fast'],calNote:['Даты по календарю Умм аль-Кура. Если в вашей стране месяц начался на день раньше или позже, поправьте дату в Профиле → «Поправка календаря хиджры».','Tarixlər Ümmül-Qura təqviminə görədir. Ölkənizdə ay bir gün tez və ya gec başlayıbsa, Profil → «Hicri təqvim düzəlişi»ndə düzəldin.','Dates follow the Umm al-Qura calendar. If the month began a day earlier or later where you live, adjust it in Profile → “Hijri calendar adjustment”.'],calNtT:['Завтра — {e}','Sabah — {e}','Tomorrow: {e}'],calNtN:['Этой ночью — {e}','Bu gecə — {e}','Tonight: {e}'],ntfCal:['Исламский календарь','İslam təqvimi','Islamic calendar'],ntfCalN:['накануне особых дней, 18:00','xüsusi günlərdən bir gün əvvəl, 18:00','the day before special days, 18:00'],
 ptAskT:['Время намаза для вашего места','Yerinizə görə namaz vaxtları','Prayer times for where you are'],ptAskS:['Разрешите геолокацию — время каждого намаза появится в заданиях дня. Местоположение остаётся на телефоне.','Geolokasiyaya icazə verin — hər namazın vaxtı günün tapşırıqlarında görünəcək. Yeriniz telefonda qalır.','Allow location and each prayer time appears in today’s tasks. Your location stays on the phone.'],
 ptPlace:['Место','Yer','Location'],ptNone:['не выбрано','seçilməyib','not set'],ptMethT:['Время намаза','Namaz vaxtları','Prayer times'],ptDef:['по умолчанию','standart','default'],
 ptm_dyn:['Диянет','Diyanət','Diyanet'],ptm_qmi:['Управление мусульман Кавказа','Qafqaz Müsəlmanları İdarəsi','Caucasus Muslims Board'],ptm_mwl:['Всемирная исламская лига','Dünya İslam Liqası','Muslim World League'],ptm_uaq:['Умм аль-Кура (Мекка)','Ümmül-Qura (Məkkə)','Umm al-Qura (Makkah)'],
@@ -694,7 +708,7 @@ function ptGeo(){
   navigator.geolocation.getCurrentPosition(pos=>{
     const lat=Math.round(pos.coords.latitude*100)/100,lng=Math.round(pos.coords.longitude*100)/100;
     let best=null,bd=1e9;for(const c of CITY){const dd=Math.hypot(c[4]-lat,(c[5]-lng)*Math.cos(lat*Math.PI/180));if(dd<bd){bd=dd;best=c}}
-    S.pt={lat,lng,g:1};if(best&&bd<0.3)S.pt.c=best[0];save();closeSheet();haptic('medium');toast('📍 '+ptPlace());render();
+    S.pt={lat,lng,g:1};if(best&&bd<0.3)S.pt.c=best[0];save();const qa=qbAfter;closeSheet();haptic('medium');toast('📍 '+ptPlace());render();if(qa)openQibla();
   },()=>{toast(t('ptGeoErr'));ptCities()},{enableHighAccuracy:false,timeout:15000,maximumAge:6*3600e3});
 }
 function ptCities(){
@@ -708,7 +722,7 @@ let ptOpen=false;
 function vPtSet(){
   if(S.pray==='off')return '';
   const mk=ptMeth(),asrN=mk==='qmi'?t('ptAsrQ'):S.madhab==='hanafi'?t('ptAsr2'):t('ptAsr1');
-  return `<div class="set" data-a="ptcities" role="button" style="cursor:pointer"><span>${t('ptPlace')}</span><span class="mut">${S.pt?esc(ptPlace())+(S.pt.g?' · 📍':''):t('ptNone')} ›</span></div>
+  return `<div class="set" data-a="qibla" role="button" style="cursor:pointer"><span>🧭 ${t('qbT')}</span><span class="mut">${S.pt?Math.round(qbCalc(S.pt).b)+'° ':''}›</span></div><div class="set" data-a="ptcities" role="button" style="cursor:pointer"><span>${t('ptPlace')}</span><span class="mut">${S.pt?esc(ptPlace())+(S.pt.g?' · 📍':''):t('ptNone')} ›</span></div>
   <div class="set" data-a="ptm" role="button" style="cursor:pointer"><span>${t('ptMethT')}</span><span class="mut">${t('ptm_'+mk)} ${ptOpen?'▴':'▾'}</span></div>
   ${ptOpen?`<div class="ptlist">${PTK.map(k=>`<button class="ptopt ${k===mk?'on':''}" data-a="ptset" data-v="${k}"><span><b>${t('ptm_'+k)}</b><small>${t('ptd_'+k)}${(S.madhab==='jafari'?'qmi':'dyn')===k?' · '+t('ptDef'):''}</small></span><i></i></button>`).join('')}<p class="mut sm" style="margin:6px 2px 4px">${asrN}</p></div>`:''}`;
 }
@@ -729,7 +743,7 @@ function dF(dt,k){
   const d=dt.getDate(),m=dt.getMonth(),w=dt.getDay();
   return k==='dm'?d+' '+AZM[m]:k==='wdm'?AZW[w]+', '+d+' '+AZM[m]:k==='swdm'?AZWS[w]+' '+d+' '+AZM[m].slice(0,3):k==='dmt'?d+' '+AZM[m].slice(0,3)+', '+p(dt.getHours())+':'+p(dt.getMinutes()):p(d)+'.'+p(m+1)+'.'+dt.getFullYear();
 }
-function hijLabel(d){if(S.lang==='az'){const h=hij(d);return h?h.d+' '+AZH[h.m-1]+' '+h.y:''}try{const dt=pd(d);dt.setDate(dt.getDate()+(S.hOff||0));return new Intl.DateTimeFormat(S.lang+'-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(dt)}catch(e){return ''}}
+function hijLabel(d){{const h=hij(d);if(!h)return '';if(S.lang==='az')return h.d+' '+AZH[h.m-1]+' '+h.y;return h.d+' '+CALM[li()][h.m-1]+' '+h.y}try{const dt=pd(d);dt.setDate(dt.getDate()+(S.hOff||0));return new Intl.DateTimeFormat(S.lang+'-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(dt)}catch(e){return ''}}
 function fastInfo(d){
   const h=hij(d),wd=pd(d).getDay(),J=S.madhab==='jafari';
   if(!h)return {k:'vol',p:20};
@@ -750,6 +764,207 @@ function fastInfo(d){
   if(n>=15)return {k,p:0,cap:true};
   return {k,p};
 }
+
+/* ---------------- qibla (computed on the phone) ---------------- */
+const KAABA=[21.4225,39.8262];
+function qbCalc(P){const R=Math.PI/180,f1=P.lat*R,f2=KAABA[0]*R,dl=(KAABA[1]-P.lng)*R;
+  const b=(Math.atan2(Math.sin(dl)*Math.cos(f2),Math.cos(f1)*Math.sin(f2)-Math.sin(f1)*Math.cos(f2)*Math.cos(dl))/R+360)%360;
+  const km=2*6371*Math.asin(Math.sqrt(Math.sin((f2-f1)/2)**2+Math.cos(f1)*Math.cos(f2)*Math.sin(dl/2)**2));
+  return {b,km:Math.round(km)}}
+const QDIR=[['север','северо-северо-восток','северо-восток','восток-северо-восток','восток','восток-юго-восток','юго-восток','юго-юго-восток','юг','юго-юго-запад','юго-запад','запад-юго-запад','запад','запад-северо-запад','северо-запад','северо-северо-запад'],
+ ['şimal','şimal-şimal-şərq','şimal-şərq','şərq-şimal-şərq','şərq','şərq-cənub-şərq','cənub-şərq','cənub-cənub-şərq','cənub','cənub-cənub-qərb','cənub-qərb','qərb-cənub-qərb','qərb','qərb-şimal-qərb','şimal-qərb','şimal-şimal-qərb'],
+ ['north','north-northeast','northeast','east-northeast','east','east-southeast','southeast','south-southeast','south','south-southwest','southwest','west-southwest','west','west-northwest','northwest','north-northwest']];
+const QNESW=[['С','В','Ю','З'],['Şm','Şq','C','Q'],['N','E','S','W']];
+const qbDir=b=>QDIR[li()][Math.round(b/22.5)%16];
+// local minute when the sun stands exactly in the Qibla direction (or behind it); null if never today
+function qbSun(d,P,qb){
+  const R=Math.PI/180,dt=pd(d),tz=-dt.getTimezoneOffset(),n=diffD(dt.getFullYear()+'-01-01',d)+1,g=2*Math.PI/365*(n-1);
+  const eq=229.18*(0.000075+0.001868*Math.cos(g)-0.032077*Math.sin(g)-0.014615*Math.cos(2*g)-0.040849*Math.sin(2*g));
+  const dec=0.006918-0.399912*Math.cos(g)+0.070257*Math.sin(g)-0.006758*Math.cos(2*g)+0.000907*Math.sin(2*g)-0.002697*Math.cos(3*g)+0.00148*Math.sin(3*g);
+  const L=P.lat*R,pos=m=>{const H=((m+eq+4*P.lng-tz)/4-180)*R,alt=Math.asin(Math.sin(L)*Math.sin(dec)+Math.cos(L)*Math.cos(dec)*Math.cos(H))/R;
+    return {alt,az:(Math.atan2(Math.sin(H),Math.cos(H)*Math.sin(L)-Math.tan(dec)*Math.cos(L))/R+540)%360}};
+  const find=target=>{let p=pos(0);for(let m=2;m<=1440;m+=2){const c=pos(m);
+    if(c.alt>5&&p.alt>5){const a=((p.az-target+540)%360)-180,b=((c.az-target+540)%360)-180;if(a<=0&&b>0&&b-a<40)return m}p=c}return null};
+  const f=find(qb);if(f!=null)return {m:f,back:0};const k=find((qb+180)%360);return k!=null?{m:k,back:1}:null;
+}
+function qbSvg(head,ok){
+  const c=150,R=118,q=QB?QB.q.b:0,rot=-(head||0),diff=((q-(head||0)+540)%360)-180,tt=diff*Math.PI/180,L=QNESW[li()];
+  const kb=(x,y,s)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-11" y="-11" width="22" height="22" rx="3" fill="#121722"/><rect x="-11" y="-5" width="22" height="3.2" fill="#D6AA4A"/><rect x="2" y="1" width="5" height="10" rx="1" fill="#D6AA4A"/></g>`;
+  let h=`<svg viewBox="0 0 300 300" width="290" height="290" aria-hidden="true"><defs><radialGradient id="qgk"><stop offset="0" stop-color="#3DDC97"/><stop offset="1" stop-color="#14A05A"/></radialGradient><linearGradient id="qga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5B9BFF"/><stop offset="1" stop-color="#2F6BFF"/></linearGradient></defs>`;
+  if(ok)h+=`<circle cx="${c}" cy="${c}" r="${R+20}" fill="none" stroke="rgba(61,220,151,.32)" stroke-width="8"/>`;
+  h+=`<circle cx="${c}" cy="${c}" r="${R}" fill="${ok?'url(#qgk)':'var(--card2)'}" stroke="${ok?'none':'var(--bd)'}" stroke-width="2"/>`;
+  if(head!=null)h+=`<path d="M${c-9},6 L${c+9},6 L${c},20 Z" fill="${ok?'#14A05A':'var(--ink)'}"/>`;
+  [0,90,180,270].forEach((a,i)=>{const r=(a+rot)*Math.PI/180,rr=R-20;h+=`<text x="${(c+rr*Math.sin(r)).toFixed(1)}" y="${(c-rr*Math.cos(r)+5).toFixed(1)}" text-anchor="middle" font-size="14" font-weight="700" fill="${ok?'rgba(255,255,255,.8)':i===0?'#E5484D':'var(--mut)'}">${L[i]}</text>`});
+  if(ok){h+=kb(c,c,3)+`<circle cx="${c}" cy="${c-R}" r="23" fill="#fff" stroke="#14A05A" stroke-width="2.5"/>`+kb(c,c-R,1.1)}
+  else{
+    const ex=c+R*Math.sin(tt),ey=c-R*Math.cos(tt);
+    if(head!=null&&Math.abs(diff)>2)h+=`<path d="M ${c} ${c-R} A ${R} ${R} 0 0 ${diff>0?1:0} ${ex.toFixed(1)} ${ey.toFixed(1)}" fill="none" stroke="#2F6BFF" stroke-width="5" stroke-linecap="round" opacity=".3"/>`;
+    h+=`<g transform="rotate(${diff.toFixed(1)} ${c} ${c})"><path d="M${c},${c-80} L${c+28},${c-30} L${c+10},${c-35} L${c+10},${c+42} L${c-10},${c+42} L${c-10},${c-35} L${c-28},${c-30} Z" fill="url(#qga)" stroke="var(--card2)" stroke-width="3" stroke-linejoin="round"/></g>`;
+    h+=`<circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="23" fill="#fff" stroke="rgba(214,170,74,.95)" stroke-width="2.5"/>`+kb(ex.toFixed(1),ey.toFixed(1),1.1);
+  }
+  return h+'</svg>';
+}
+let QB=null,qbAfter=0,CALI=0;
+function openQibla(){
+  if(!S.pt){qbAfter=1;ptCities();return}
+  qbAfter=0;qbStop();
+  const q=qbCalc(S.pt),sun=qbSun(today(),S.pt,q.b);QB={q,h:null,sh:null,ok:false,raf:0,no:0};
+  const sunTx=sun?`<div class="card qbsun"><span style="font-size:26px">☀️</span><div><b>${t('qbSun').replace('{t}',ptHM(sun.m))}</b><div class="mut sm">${t(sun.back?'qbSunB':'qbSunS')}</div></div></div>`:'';
+  sheet(`<div style="display:flex;justify-content:space-between;align-items:center"><h2 class="h2" style="font-size:26px;margin:0">${t('qbT')}</h2><button class="zx" data-a="close" aria-label="✕">✕</button></div>
+  <div class="qbd" id="qbd">${qbSvg(null,false)}</div>
+  <div class="qbh" id="qbh"><div class="mut">${t('qbWait')}</div></div>
+  <div class="card qbi"><b>${Math.round(q.b)}° · ${qbDir(q.b)}</b><div class="mut sm">📍 ${esc(ptPlace())} · ${t('qbKm').replace('{n}',fmt(q.km))}</div></div>${sunTx}
+  <p class="mut sm" id="qbm" style="margin:10px 2px 0;text-align:center">${t('qbCal')}</p>`);
+  qbStart();
+}
+function qbStop(){if(!QB)return;try{if(QB.ev)window.removeEventListener(QB.ev,QB.fn,true)}catch(e){}try{if(QB.tg){tg.offEvent('deviceOrientationChanged',QB.tg);tg.DeviceOrientation.stop()}}catch(e){}cancelAnimationFrame(QB.raf);clearTimeout(QB.to);QB=null}
+function qbNo(perm){
+  if(!QB)return;QB.no=1;const d=$('#qbd'),h=$('#qbh');if(d)d.innerHTML=qbSvg(0,false);
+  if(h)h.innerHTML=perm?`<div class="mut sm" style="margin-bottom:8px">${t('qbPermS')}</div><button class="btn" data-a="qbperm">🧭 ${t('qbPerm')}</button>`:`<div class="mut" style="font-size:15px;line-height:1.4">${t('qbNo').replace('{n}',Math.round(QB.q.b))}</div>`;
+  const m=$('#qbm');if(m&&!perm)m.textContent='';
+}
+function qbStart(perm){
+  const Q=QB;if(!Q)return;
+  // Telegram Mini App: its own sensor API
+  if(tg&&tg.DeviceOrientation&&tg.isVersionAtLeast&&tg.isVersionAtLeast('8.0')){
+    try{Q.tg=()=>{const o=tg.DeviceOrientation;if(o.alpha==null)return;if(!o.absolute){return}qbHead((360-o.alpha*180/Math.PI)%360,o.beta*180/Math.PI)};tg.onEvent('deviceOrientationChanged',Q.tg);tg.DeviceOrientation.start({refresh_rate:60,need_absolute:true})}catch(e){}
+  }
+  const DOE=window.DeviceOrientationEvent;
+  const go=()=>{if(!QB)return;const ev='ondeviceorientationabsolute' in window?'deviceorientationabsolute':'deviceorientation';
+    Q.ev=ev;Q.fn=e=>{let h=null;
+      if(typeof e.webkitCompassHeading==='number'&&!isNaN(e.webkitCompassHeading)){h=e.webkitCompassHeading;Q.acc=e.webkitCompassAccuracy}
+      else if((e.absolute||ev==='deviceorientationabsolute')&&e.alpha!=null)h=(360-e.alpha)%360;
+      if(h!=null)qbHead(h,e.beta)};
+    window.addEventListener(ev,Q.fn,true)};
+  if(DOE&&typeof DOE.requestPermission==='function'){
+    try{DOE.requestPermission().then(r=>{if(r==='granted')go();else qbNo()}).catch(()=>{if(QB&&QB.h==null)qbNo(1)})}catch(e){qbNo(1)}
+  }else if(DOE)go();
+  clearTimeout(Q.to);Q.to=setTimeout(()=>{if(QB&&QB.h==null&&!$('#qbh [data-a="qbperm"]'))qbNo()},perm?4000:3000);
+}
+function qbHead(h,beta){
+  const Q=QB;if(!Q)return;
+  const so=(screen.orientation&&screen.orientation.angle)||+window.orientation||0;h=((h+so)%360+360)%360;
+  if(Q.no){Q.no=0}
+  if(Q.sh==null)Q.sh=h;else{const dlt=((h-Q.sh+540)%360)-180;Q.sh=(Q.sh+dlt*0.25+360)%360}
+  Q.h=h;Q.beta=beta;
+  if(!Q.raf)Q.raf=requestAnimationFrame(qbDraw);
+}
+function qbDraw(){
+  const Q=QB;if(!Q)return;Q.raf=0;
+  const diff=((Q.q.b-Q.sh+540)%360)-180,ad=Math.abs(diff);
+  const ok=Q.ok?ad<7:ad<4;
+  if(ok&&!Q.ok){haptic('medium')}Q.ok=ok;
+  const d=$('#qbd'),h=$('#qbh'),m=$('#qbm');if(!d)return qbStop();
+  d.innerHTML=qbSvg(Q.sh,ok);
+  h.innerHTML=ok?`<div class="qbbig" style="color:#14A05A">${t('qbT')}</div><div class="mut">${t('qbOkS')}</div>`:`<div class="qbbig">${Math.round(ad)}° ${diff>0?'→':'←'}</div><div class="mut">${t(diff>0?'qbR':'qbL')}</div>`;
+  if(m)m.textContent=Q.beta!=null&&Math.abs(Q.beta)>55?t('qbFlat'):t('qbCal');
+}
+
+/* ---------------- islamic calendar ---------------- */
+// w: a = everyone, s = not Ja'fari, j = Ja'fari; nt = the worship is in the night before the date; tg: f fast, y special, b big
+const CEV=[{k:'ny',m:1,d:1,w:'a',ic:'🌙',tg:'b'},{k:'tasua',m:1,d:9,w:'s',ic:'📿',tg:'f'},{k:'ashura',m:1,d:10,w:'s',ic:'📿',tg:'f'},{k:'ashuraJ',m:1,d:10,w:'j',ic:'🖤',tg:'y'},{k:'arbaeen',m:2,d:20,w:'j',ic:'🖤',tg:'y'},
+ {k:'mawlid',m:3,d:12,w:'s',ic:'🌹',tg:'y'},{k:'mawlidJ',m:3,d:17,w:'j',ic:'🌹',tg:'y'},{k:'rajab',m:7,d:1,w:'a',ic:'🌙',tg:'b'},{k:'aliB',m:7,d:13,w:'j',ic:'🌹',tg:'y'},
+ {k:'miraj',m:7,d:27,w:'s',ic:'✨',tg:'y',nt:1},{k:'mabas',m:7,d:27,w:'j',ic:'✨',tg:'y'},{k:'barat',m:8,d:15,w:'s',ic:'🤲',tg:'y',nt:1},{k:'mahdi',m:8,d:15,w:'j',ic:'🌹',tg:'y'},
+ {k:'ramadan',m:9,d:1,w:'a',ic:'🕌',tg:'b'},{k:'qadr19',m:9,d:19,w:'j',ic:'✨',tg:'y',nt:1},{k:'qadr21',m:9,d:21,w:'j',ic:'✨',tg:'y',nt:1},{k:'last10',m:9,d:21,w:'s',ic:'✨',tg:'y',nt:1},{k:'qadr23',m:9,d:23,w:'j',ic:'✨',tg:'y',nt:1},{k:'qadr',m:9,d:27,w:'s',ic:'✨',tg:'y',nt:1},
+ {k:'fitr',m:10,d:1,w:'a',ic:'🎉',tg:'b'},{k:'dh10',m:12,d:1,w:'a',ic:'🕋',tg:'y'},{k:'arafa',m:12,d:9,w:'a',ic:'🤲',tg:'f'},{k:'adha',m:12,d:10,w:'a',ic:'🐑',tg:'b'},{k:'ghadir',m:12,d:18,w:'j',ic:'🌹',tg:'y'},{k:'mubahala',m:12,d:24,w:'j',ic:'🤲',tg:'y'}];
+const CEW={k:'white',ic:'🌕',tg:'f'},CEM={k:'monthu',ic:'📅',tg:'f',x:1};
+let CALC=null;
+function calUp(){
+  const d0=today(),J=S.madhab==='jafari',key=d0+'|'+(S.hOff||0)+'|'+J;if(CALC&&CALC.k===key)return CALC.v;
+  const out=[],seen={};let wh=0;
+  for(let i=0;i<400;i++){const d=addD(d0,i),h=hij(d);if(!h)break;
+    for(const e of CEV)if(e.m===h.m&&e.d===h.d&&(e.w==='a'||(e.w==='j')===J)&&!seen[e.k]&&!(e.nt&&i===0)){seen[e.k]=1;out.push({e,d,h})}
+    if(!wh&&(h.d===13||(i===0&&(h.d===14||h.d===15)))&&h.m!==9&&!(h.m===12&&!J)){wh=1;out.push({e:CEW,d,h})}
+  }
+  if(!J){for(let i=0;i<7;i++){const d=addD(d0,i),w=pd(d).getDay();if((w===1||w===4)&&fastInfo(d).p>0){out.push({e:CEM,d,h:hij(d)});break}}}
+  out.sort((a,b)=>(a.e.x?1e4:0)+calRel(a)-(b.e.x?1e4:0)-calRel(b));
+  CALC={k:key,v:out};return out;
+}
+const calRel=x=>diffD(today(),x.e.nt?addD(x.d,-1):x.d);
+function calIn(n){if(S.lang==='az')return n+' gün sonra';if(S.lang==='en')return 'in '+n+' days';const a=n%10,b=n%100;return 'через '+n+' '+(a===1&&b!==11?'день':a>=2&&a<=4&&(b<10||b>=20)?'дня':'дней')}
+function calWhen(x){const r=calRel(x);return r===0?t(x.e.nt?'calTonight':'calTodayR'):r===1?(x.e.nt?t('calTomN'):t('calTom')):calIn(r)}
+const ctx=(k,f)=>{const c=CT[k];return c&&c[f]?c[f][li()]:''};
+function calDate(x){
+  const h=x.h;let hs=h?h.d+' '+hMon(h.m):'';
+  if(x.e.k==='white')hs='13–15 '+hMon(h.m);
+  if(x.e.k==='monthu')return dF(pd(x.d),'swdm');
+  if(x.e.nt)return hs+' · '+t('calNight').replace('{a}',dF(pd(addD(x.d,-1)),'dm')).replace('{b}',dF(pd(x.d),'dm'));
+  return hs+' · '+dF(pd(x.d),'dm');
+}
+const hMon=m=>(CALM[li()]||CALM[0])[m-1]||'';
+var CALM=[['Мухаррама','Сафара','Раби аль-авваля','Раби ас-сани','Джумада аль-уля','Джумада ас-сания','Раджаба','Шабана','Рамадана','Шавваля','Зуль-каады','Зуль-хиджи'],AZH,['Muharram','Safar','Rabi‘ al-Awwal','Rabi‘ al-Thani','Jumada al-Ula','Jumada al-Akhirah','Rajab','Sha‘ban','Ramadan','Shawwal','Dhul-Qa‘dah','Dhul-Hijjah']];
+function calTag(x){
+  if(x.e.tg==='f'){const p=fastInfo(x.d).p;return `<span class="ctag cf">${t('calFast')}${p>0?' · +'+p:''}</span>`}
+  return `<span class="ctag ${x.e.tg==='b'?'cb':'cy'}">${ctx(x.e.k,'g')}</span>`;
+}
+function moonSvg(day,sz){const s=sz/2,r=s-1.5,p=((day+1)/29.53)%1,rx=Math.abs(Math.cos(2*Math.PI*p))*r,wax=p<.5,gib=wax?p>.25:p<.75;
+  return `<svg width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}" aria-hidden="true" style="flex:none"><circle cx="${s}" cy="${s}" r="${r}" fill="rgba(160,180,215,.35)"/><path d="M${s},${s-r} A${r},${r} 0 0 ${wax?1:0} ${s},${s+r} A${rx.toFixed(2)},${r} 0 0 ${wax?(gib?1:0):(gib?0:1)} ${s},${s-r}Z" fill="#F2C14E"/></svg>`}
+const calOn=k=>!(S.calOff&&S.calOff[k]);
+function calRow(x,i){const bell=!x.e.x;
+  return `<div class="cev" data-a="calev" data-v="${i}" role="button"><span class="cico cico${x.e.tg}">${x.e.ic}</span><span class="cb1"><b>${ctx(x.e.k,'n')}</b><span class="mut sm">${esc(calDate(x))}</span>${calTag(x)}</span><span class="cr"><b>${calWhen(x)}</b>${bell?`<button class="cbell ${calOn(x.e.k)?'':'off'}" data-a="calbell" data-v="${x.e.k}" aria-label="🔔">${calOn(x.e.k)?'🔔':'🔕'}</button>`:''}</span></div>`}
+function openCal(){
+  const d=today(),h=hij(d),up=calUp();if(!h){toast(t('rkErr'));return}
+  const sac=[1,7,11,12].includes(h.m)?t('calSacred'):h.m===9?t('calRmd'):'';
+  let rm='';
+  if(h.m===9){const f=up.find(x=>x.e.k==='fitr');rm=`<div class="card calr"><span style="font-size:30px">🌙</span><span style="flex:1"><b>${t('calRmdDay').replace('{n}',h.d)}</b>${f?`<span class="mut sm" style="display:block">${t('calToEid')}</span>`:''}</span>${f?`<span class="calbig"><b>${calRel(f)}</b><small>${t('calDays')}</small></span>`:''}</div>`}
+  else{const r=up.find(x=>x.e.k==='ramadan');if(r)rm=`<div class="card calr"><span style="font-size:30px">🌙</span><span style="flex:1"><b>${t('calToR')}</b><span class="mut sm" style="display:block">1 ${hMon(9)} — ${esc(dF(pd(r.d),'dm'))}</span></span><span class="calbig"><b>${calRel(r)}</b><small>${t('calDays')}</small></span></div>`}
+  sheetIn(`<div style="display:flex;justify-content:space-between;align-items:center"><h2 class="h2" style="font-size:26px;margin:0">${t('calT')}</h2><button class="zx" data-a="close" aria-label="✕">✕</button></div>
+  <div class="calhero">${moonSvg(h.d,58)}<div><div class="calk">${t('calToday')} · ${esc(dF(pd(d),'wdm').split(',')[0])}</div><div class="calhd">${esc(hijLabel(d))}</div><div class="calgs">${esc(dF(pd(d),'dm'))} ${pd(d).getFullYear()}${sac?' · '+sac:''}</div></div></div>
+  ${rm}<div class="card" style="padding:4px 16px;margin-top:12px">${up.map((x,i)=>[x,i]).filter((y,j)=>y[0].e.x||up.slice(0,j).filter(z=>!z.e.x).length<8).map(y=>calRow(y[0],y[1])).join('')}</div>
+  <p class="mut sm" style="margin:12px 4px 0">${t('calNote')}</p>`);
+}
+function openCalEv(i){
+  const x=calUp()[+i];if(!x)return;const k=x.e.k,r=(CT[k]&&CT[k].r)||[];
+  sheetIn(`<div style="display:flex;justify-content:space-between;align-items:center"><button class="chip" data-a="cal">${t('calBack')}</button><button class="zx" data-a="close" aria-label="✕">✕</button></div>
+  <div class="cico cico${x.e.tg}" style="width:56px;height:56px;font-size:28px;border-radius:17px;margin-top:14px">${x.e.ic}</div>
+  <h2 class="h2" style="font-size:24px;margin:12px 0 2px">${ctx(k,'n')}</h2><div class="mut">${esc(calDate(x))} · ${calWhen(x)}</div>
+  <p style="margin:14px 0 0;line-height:1.5">${ctx(k,'s')}</p>
+  ${r.length?`<div style="margin-top:14px;font-weight:700">${t('calWhat')}</div><ul class="calul">${r.map(y=>`<li>${y[li()]}</li>`).join('')}</ul>`:''}
+  ${x.e.x?'':`<div class="set" style="margin-top:12px"><span style="flex:1">🔔 ${t('calRem')}<small class="mut" style="display:block;font-size:12px">${t('calRemN')}</small></span>${swB(calOn(k),'calbell',k)}</div>`}`);
+}
+function vCalHome(){
+  const d=today(),h=hij(d);if(!h)return '';const x=calUp().find(y=>!y.e.x);
+  const r=x?calRel(x):99,soon=r<=1;
+  const tl=soon?`${calWhen(x).replace(/^./,c=>c.toUpperCase())} — ${ctx(x.e.k,'n')}`:esc(hijLabel(d));
+  const sb=soon?((CT[x.e.k]&&CT[x.e.k].r&&CT[x.e.k].r[0])?CT[x.e.k].r[0][li()]:''):x?`${calIn(r)} — ${ctx(x.e.k,'n').toLowerCase()}`:'';
+  return `<button class="card calh${soon?' soon':''}" data-a="cal">${soon?`<span style="font-size:26px">${x.e.ic}</span>`:moonSvg(h.d,32)}<span style="flex:1"><b>${tl}</b><span class="mut sm" style="display:block;margin-top:1px">${sb}</span></span><span class="mut" style="font-size:20px">›</span></button>`;
+}
+// for the server: reminders the evening before (18:00), only what the person keeps on
+function calPush(){
+  const out=[];for(const x of calUp()){if(x.e.x||!calOn(x.e.k))continue;const nd=addD(x.d,-1);if(nd<today()||diffD(today(),nd)>40)continue;
+    const n=ctx(x.e.k,'n'),b=(CT[x.e.k]&&CT[x.e.k].r&&CT[x.e.k].r[0])?CT[x.e.k].r[0][li()]:'';
+    out.push([nd,(x.e.nt?t('calNtN'):t('calNtT')).replace('{e}',n),b]);if(out.length>=8)break}
+  return JSON.stringify(out);
+}
+
+const CT={
+ny:{n:['Новый год хиджры','Hicri yeni il','Islamic New Year'],g:['Мухаррам','Məhərrəm','Muharram'],s:['Начало нового года по хиджре. Мухаррам — один из четырёх священных месяцев.','Hicri yeni ilin başlanğıcı. Məhərrəm dörd haram aydan biridir.','The start of the new Hijri year. Muharram is one of the four sacred months.'],r:[['Подвести итоги года и обновить намерения','İlin yekununu vurmaq və niyyətləri təzələmək','Reflect on the past year and renew your intentions'],['Больше добрых дел в священный месяц','Haram ayda daha çox xeyirli iş','More good deeds in the sacred month']]},
+tasua:{n:['Тасуа','Tasua','Tasu‘a'],s:['9 Мухаррама. Сунна — поститься в этот день вместе с Ашурой.','9 Məhərrəm. Bu gün Aşura ilə birlikdə oruc tutmaq sünnədir.','9 Muharram. It is Sunnah to fast this day together with Ashura.'],r:[['Пост','Oruc','Fasting']]},
+ashura:{n:['Ашура','Aşura','Ashura'],s:['День, когда Аллах спас пророка Мусу (мир ему). Пост в этот день искупает грехи прошедшего года. В этот же день в Кербеле погиб внук Пророка ﷺ имам Хусейн.','Allahın Musa peyğəmbəri (ə) xilas etdiyi gün. Bu günün orucu ötən ilin günahlarına kəffarədir. Həmin gün Kərbəlada Peyğəmbərin ﷺ nəvəsi İmam Hüseyn şəhid olub.','The day Allah saved Prophet Musa (peace be upon him). Fasting it expiates the sins of the past year. On the same day the Prophet’s ﷺ grandson Imam Husayn was martyred at Karbala.'],r:[['Пост (лучше вместе с 9-м)','Oruc (9-cu günlə birlikdə daha yaxşıdır)','Fast (best together with the 9th)'],['Дуа и салават','Dua və salavat','Dua and salawat']]},
+ashuraJ:{n:['Ашура','Aşura','Ashura'],g:['День траура','Matəm günü','Day of mourning'],s:['День мученичества имама Хусейна (мир ему) и его сподвижников в Кербеле.','İmam Hüseynin (ə) və səhabələrinin Kərbəlada şəhadət günü.','The day of martyrdom of Imam Husayn (peace be upon him) and his companions at Karbala.'],r:[['Зиярат Ашура','Aşura ziyarətnaməsi','Ziyarat Ashura'],['Вспомнить урок Кербелы: стойкость в истине','Kərbəla dərsini xatırlamaq: haqq yolunda səbat','Remember the lesson of Karbala: steadfastness in truth']]},
+arbaeen:{n:['Арбаин','Ərbəin','Arbaeen'],g:['День траура','Matəm günü','Day of mourning'],s:['Сороковой день после Ашуры.','Aşuradan sonrakı qırxıncı gün.','The fortieth day after Ashura.'],r:[['Зиярат Арбаин','Ərbəin ziyarətnaməsi','Ziyarat Arbaeen']]},
+mawlid:{n:['Мавлид','Mövlud','Mawlid'],g:['Салават','Salavat','Salawat'],s:['День рождения Пророка Мухаммада ﷺ по распространённому мнению.','Məşhur rəyə görə Peyğəmbər Məhəmmədin ﷺ doğum günü.','The birthday of Prophet Muhammad ﷺ according to the widely held view.'],r:[['Больше салавата','Daha çox salavat','More salawat'],['Прочитать о жизни Пророка ﷺ','Peyğəmbərin ﷺ həyatı haqqında oxumaq','Read about the Prophet’s ﷺ life']]},
+mawlidJ:{n:['Мавлид Пророка ﷺ','Peyğəmbərin ﷺ mövludu','Mawlid of the Prophet ﷺ'],g:['Праздник','Bayram','Celebration'],s:['День рождения Пророка Мухаммада ﷺ и имама Джафара ас-Садика (мир ему).','Peyğəmbər Məhəmmədin ﷺ və İmam Cəfər Sadiqin (ə) mövlud günü.','The birthday of Prophet Muhammad ﷺ and Imam Ja‘far al-Sadiq (peace be upon him).'],r:[['Больше салавата','Daha çox salavat','More salawat'],['Желательный пост','Müstəhəb oruc','Recommended fast']]},
+rajab:{n:['Начало Раджаба','Rəcəb ayının başlanğıcı','Start of Rajab'],g:['Священный месяц','Haram ay','Sacred month'],s:['Раджаб — один из четырёх священных месяцев. Время готовиться к Рамадану.','Rəcəb dörd haram aydan biridir. Ramazana hazırlıq vaxtıdır.','Rajab is one of the four sacred months — a time to prepare for Ramadan.'],r:[['Истигфар и покаяние','İstiğfar və tövbə','Istighfar and repentance'],['Начать понемногу поститься','Az-az oruc tutmağa başlamaq','Start fasting a little']]},
+aliB:{n:['Рождение имама Али (мир ему)','İmam Əlinin (ə) mövludu','Birth of Imam Ali (peace be upon him)'],g:['Праздник','Bayram','Celebration'],s:['День рождения повелителя правоверных имама Али (мир ему), рождённого в Каабе.','Kəbədə dünyaya gələn möminlərin əmiri İmam Əlinin (ə) mövlud günü.','The birthday of the Commander of the Faithful, Imam Ali (peace be upon him), born inside the Kaaba.'],r:[['Салават','Salavat','Salawat'],['Белые дни: пост 13–15','Ağ günlər: 13–15 oruc','White days: fast on the 13th–15th']]},
+miraj:{n:['Исра и Мирадж','İsra və Merac','Isra and Mi‘raj'],g:['Ночная молитва','Gecə ibadəti','Night worship'],s:['По распространённому мнению, в эту ночь Пророк ﷺ был перенесён в Иерусалим и вознесён на небеса. Тогда были предписаны пять ежедневных намазов.','Məşhur rəyə görə bu gecə Peyğəmbər ﷺ Qüdsə aparılmış və göylərə yüksəlmişdir. Beş vaxt namaz o zaman fərz edilmişdir.','According to the widely held view, on this night the Prophet ﷺ was taken to Jerusalem and ascended to the heavens. The five daily prayers were prescribed then.'],r:[['Дополнительный намаз ночью','Gecə nafilə namazı','Extra prayer at night'],['Коран и салават','Quran və salavat','Quran and salawat']]},
+mabas:{n:['Мабас','Məbəs','Mab‘ath'],g:['Праздник','Bayram','Celebration'],s:['День, когда Мухаммад ﷺ был призван к пророческой миссии.','Məhəmmədin ﷺ peyğəmbərliyə seçildiyi gün.','The day Muhammad ﷺ was called to prophethood.'],r:[['Желательный пост','Müstəhəb oruc','Recommended fast'],['Салават и дуа','Salavat və dua','Salawat and dua']]},
+barat:{n:['Ночь Бараат','Bərat gecəsi','Night of Bara’ah'],g:['Дуа и покаяние','Dua və tövbə','Dua and repentance'],s:['Ночь середины Шабана. По хадисам, в эту ночь Аллах прощает многих Своих рабов.','Şaban ayının ortası gecəsi. Hədislərə görə bu gecə Allah bir çox bəndəsini bağışlayır.','The night of mid-Sha‘ban. According to hadith, Allah forgives many of His servants on this night.'],r:[['Истигфар и дуа','İstiğfar və dua','Istighfar and dua'],['Помириться с теми, с кем в ссоре','Küsülü olduğunuz insanlarla barışmaq','Reconcile with those you are at odds with']]},
+mahdi:{n:['Рождение имама Махди (мир ему)','İmam Məhdinin (ə) mövludu','Birth of Imam al-Mahdi (peace be upon him)'],g:['Праздник','Bayram','Celebration'],s:['Середина Шабана: рождение двенадцатого имама.','Şaban ayının ortası: on ikinci imamın mövludu.','Mid-Sha‘ban: the birth of the twelfth Imam.'],r:[['Молитва ночью и дуа','Gecə ibadəti və dua','Night prayer and dua'],['Желательный пост','Müstəhəb oruc','Recommended fast']]},
+ramadan:{n:['Начало Рамадана','Ramazanın başlanğıcı','Start of Ramadan'],g:['Пост месяца','Ayın orucu','Month of fasting'],s:['Месяц поста, в котором был ниспослан Коран.','Quranın nazil olduğu oruc ayı.','The month of fasting in which the Quran was revealed.'],r:[['Намерение поститься весь месяц','Bütün ay oruc tutmaq niyyəti','Intend to fast the whole month'],['Коран каждый день','Hər gün Quran','Quran every day']]},
+last10:{n:['Последние 10 ночей Рамадана','Ramazanın son 10 gecəsi','Last 10 nights of Ramadan'],g:['Ночь Кадр','Qədr gecəsi','Laylat al-Qadr'],s:['Ночь Кадр — в одну из нечётных ночей последней декады. Пророк ﷺ проводил эти дни в итикафе.','Qədr gecəsi son on günün tək gecələrindən birindədir. Peyğəmbər ﷺ bu günləri etikafda keçirərdi.','Laylat al-Qadr falls on one of the odd nights of the last ten. The Prophet ﷺ spent these days in i‘tikaf.'],r:[['Ночная молитва','Gecə namazı','Night prayer'],['Дуа: «Аллахумма иннака афуввун…»','Dua: «Allahummə innəkə əfuvvun…»','Dua: “Allahumma innaka ‘afuwwun…”']]},
+qadr:{n:['Ночь Кадр (27-я)','Qədr gecəsi (27-ci)','Laylat al-Qadr (27th)'],g:['Ночная молитва','Gecə ibadəti','Night worship'],s:['Ночь лучше тысячи месяцев. Чаще всего её ищут в 27-ю ночь.','Min aydan xeyirli gecə. Ən çox 27-ci gecədə axtarılır.','A night better than a thousand months. It is most often sought on the 27th.'],r:[['Ночная молитва и Коран','Gecə namazı və Quran','Night prayer and Quran'],['Дуа и истигфар','Dua və istiğfar','Dua and istighfar']]},
+qadr19:{n:['Ночь Кадр (19-я)','Qədr gecəsi (19-cu)','Laylat al-Qadr (19th)'],g:['Ночная молитва','Gecə ibadəti','Night worship'],s:['Одна из ночей Кадр. В эту ночь имам Али (мир ему) был ранен в михрабе.','Qədr gecələrindən biri. Bu gecə İmam Əli (ə) mehrabda yaralanıb.','One of the nights of Qadr. On this night Imam Ali (peace be upon him) was struck in the mihrab.'],r:[['Аамаль ночи Кадр: намаз, Коран, дуа','Qədr gecəsi əməlləri: namaz, Quran, dua','Laylat al-Qadr a‘mal: prayer, Quran, dua'],['Истигфар','İstiğfar','Istighfar']]},
+qadr21:{n:['Ночь Кадр (21-я)','Qədr gecəsi (21-ci)','Laylat al-Qadr (21st)'],g:['Ночная молитва','Gecə ibadəti','Night worship'],s:['Одна из ночей Кадр и ночь мученичества имама Али (мир ему).','Qədr gecələrindən biri və İmam Əlinin (ə) şəhadət gecəsi.','One of the nights of Qadr and the night of martyrdom of Imam Ali (peace be upon him).'],r:[['Аамаль ночи Кадр: намаз, Коран, дуа','Qədr gecəsi əməlləri: namaz, Quran, dua','Laylat al-Qadr a‘mal: prayer, Quran, dua'],['Истигфар','İstiğfar','Istighfar']]},
+qadr23:{n:['Ночь Кадр (23-я)','Qədr gecəsi (23-cü)','Laylat al-Qadr (23rd)'],g:['Ночная молитва','Gecə ibadəti','Night worship'],s:['Самая вероятная из ночей Кадр.','Qədr gecələrinin ən ehtimallısı.','The most likely of the nights of Qadr.'],r:[['Аамаль ночи Кадр: намаз, Коран, дуа','Qədr gecəsi əməlləri: namaz, Quran, dua','Laylat al-Qadr a‘mal: prayer, Quran, dua'],['Истигфар','İstiğfar','Istighfar']]},
+fitr:{n:['Ид аль-Фитр','Ramazan bayramı','Eid al-Fitr'],g:['Праздник','Bayram','Eid'],s:['Праздник разговения. Поститься в этот день нельзя.','Orucluq bayramı. Bu gün oruc tutmaq olmaz.','The festival of breaking the fast. Fasting is not allowed on this day.'],r:[['Закят аль-фитр до праздничного намаза','Fitrə zəkatı bayram namazından əvvəl','Zakat al-Fitr before the Eid prayer'],['Праздничный намаз','Bayram namazı','Eid prayer'],['Навестить родных','Qohumlara baş çəkmək','Visit family']]},
+dh10:{n:['Десять дней Зуль-хиджи','Zilhiccənin ilk on günü','First ten days of Dhul-Hijjah'],g:['Лучшие дни года','İlin ən yaxşı günləri','Best days of the year'],s:['Лучшие дни года: добрые дела в эти дни особенно любимы Аллахом.','İlin ən fəzilətli günləri: bu günlərdə xeyirli işlər Allaha daha sevimlidir.','The best days of the year: good deeds in them are especially beloved to Allah.'],r:[['Зикр и такбир','Zikr və təkbir','Dhikr and takbir'],['Пост в первые 9 дней','İlk 9 gündə oruc','Fasting the first 9 days']]},
+arafa:{n:['День Арафа','Ərəfə günü','Day of Arafah'],s:['Лучший день для дуа. Пост в этот день искупает грехи прошлого и следующего года.','Dua üçün ən yaxşı gün. Bu günün orucu ötən və gələn ilin günahlarına kəffarədir.','The best day for dua. Fasting it expiates the sins of the past and the coming year.'],r:[['Пост (если вы не в хадже)','Oruc (həccdə deyilsinizsə)','Fast (if you are not on Hajj)'],['Много дуа до заката','Gün batana qədər çoxlu dua','Lots of dua until sunset']]},
+adha:{n:['Курбан-байрам','Qurban bayramı','Eid al-Adha'],g:['Праздник','Bayram','Eid'],s:['Праздник жертвоприношения. Поститься в этот день нельзя.','Qurban bayramı. Bu gün oruc tutmaq olmaz.','The festival of sacrifice. Fasting is not allowed on this day.'],r:[['Праздничный намаз','Bayram namazı','Eid prayer'],['Курбан, если есть возможность','İmkan varsa qurban','Qurbani if you are able'],['Такбиры после намазов','Namazlardan sonra təkbir','Takbir after prayers']]},
+ghadir:{n:['Ид аль-Гадир','Qədir-Xum bayramı','Eid al-Ghadir'],g:['Праздник','Bayram','Eid'],s:['День, когда Пророк ﷺ в Гадир Хумм объявил имама Али (мир ему) своим преемником.','Peyğəmbərin ﷺ Qədir-Xumda İmam Əlini (ə) özünə vəsi elan etdiyi gün.','The day the Prophet ﷺ declared Imam Ali (peace be upon him) his successor at Ghadir Khumm.'],r:[['Желательный пост','Müstəhəb oruc','Recommended fast'],['Гусль и салават','Qüsl və salavat','Ghusl and salawat']]},
+mubahala:{n:['День Мубахалы','Mübahilə günü','Day of Mubahala'],g:['Дуа','Dua','Dua'],s:['День, когда Пророк ﷺ вышел на мубахалу вместе с Ахль аль-Бейт.','Peyğəmbərin ﷺ Əhli-beytlə birlikdə mübahiləyə çıxdığı gün.','The day the Prophet ﷺ went out for Mubahala with the Ahl al-Bayt.'],r:[['Гусль, пост и дуа','Qüsl, oruc və dua','Ghusl, fasting and dua']]},
+white:{n:['Белые дни','Ağ günlər','White days'],s:['Сунна — поститься три дня в середине лунного месяца: 13, 14 и 15.','Qəməri ayın ortasında — 13, 14 və 15-də oruc tutmaq sünnədir.','It is Sunnah to fast three days in the middle of the lunar month: the 13th, 14th and 15th.'],r:[['Пост 13–15 числа','13–15-də oruc','Fast on the 13th–15th']]},
+monthu:{n:['Пн и Чт','B.e. və C.a.','Mon & Thu'],s:['Пророк ﷺ постился по понедельникам и четвергам: в эти дни дела людей представляются Аллаху.','Peyğəmbər ﷺ bazar ertəsi və cümə axşamı oruc tutardı: bu günlərdə əməllər Allaha təqdim olunur.','The Prophet ﷺ fasted on Mondays and Thursdays: on these days deeds are presented to Allah.'],r:[['Пост','Oruc','Fasting']]}};
 
 /* ---------------- points ---------------- */
 function rawPts(it,v){
@@ -1068,9 +1283,9 @@ function vHome(C){
   const dt=new Date();
   let h=vInApp()+`<header style="display:flex;justify-content:space-between;align-items:center;gap:12px">
   <div><div class="mut" style="font-size:15px">${t('salam')}</div><h1 class="h1 grad" style="font-size:30px">${esc(S.name||'—')}</h1></div><button class="av" data-a="tab" data-v="profile" aria-label="${t('tabP')}">${avatar()}</button></header>
-  <div class="mut sm" style="margin-top:4px">${esc(dF(dt,'wdm'))} · ${esc(hijLabel(d))}${(()=>{const h=hij(d);return h&&h.m===9?`<span class="rmd">🌙 ${t('rmd').replace('{n}',h.d)}</span>`:''})()}</div>${canAsk()&&!S.nSkip?`<section class="card" style="display:flex;align-items:center;gap:12px"><div style="flex:1"><b>${t('nAskT')}</b><div class="mut sm" style="margin-top:2px">${t('nAskS')}</div><button class="btn" style="min-height:44px;font-size:15px;margin-top:10px" data-a="ntfask">${t('ntfOn')}</button></div><button class="chip" style="align-self:flex-start" data-a="ntfskip" aria-label="${t('cancel')}">✕</button></section>`:''}
+  <div class="mut sm" style="margin-top:4px">${esc(dF(dt,'wdm'))}${(()=>{const h=hij(d);return h&&h.m===9?`<span class="rmd">🌙 ${t('rmd').replace('{n}',h.d)}</span>`:''})()}</div>${canAsk()&&!S.nSkip?`<section class="card" style="display:flex;align-items:center;gap:12px"><div style="flex:1"><b>${t('nAskT')}</b><div class="mut sm" style="margin-top:2px">${t('nAskS')}</div><button class="btn" style="min-height:44px;font-size:15px;margin-top:10px" data-a="ntfask">${t('ntfOn')}</button></div><button class="chip" style="align-self:flex-start" data-a="ntfskip" aria-label="${t('cancel')}">✕</button></section>`:''}
   <section class="hero"><div class="htop">${ring(S.rank,(C.xp-a)/(b-a),118,S.tier||0)}<div><div class="mut" style="font-size:14px">${t('rank')} ${rlab()} · ${t('r'+S.rank)}</div><div class="lv">${t('level')} ${lv}</div><div class="mut sm">${fmt(b-C.xp)} ${t('pts')} ${t('toLv')} ${lv+1}</div></div></div>
-  <div class="trio"><span class="pill">${t('streakP')} <b>${S.streak}</b></span><span class="pill">${t('bonusP')} <b>×${String(curMult()).replace('.',',')}</b></span><span class="pill">${t('frzP')} <b>${S.freezes}</b></span></div></section>`;
+  <div class="trio"><span class="pill">${t('streakP')} <b>${S.streak}</b></span><span class="pill">${t('bonusP')} <b>×${String(curMult()).replace('.',',')}</b></span><span class="pill">${t('frzP')} <b>${S.freezes}</b></span></div></section>`+vCalHome();
   let qh='';
   if(penaltyActive()){
     let body='';
@@ -1086,7 +1301,7 @@ function vHome(C){
   const need=HMIN[S.rank]-(S.habits||[]).length;
   if(need>0)h+=card(t('hMore',need),'',`<button class="btn" data-a="habits">${t('myH')}</button>`,'pen');
   h+=vPtAsk()+vFriHome(d);
-  h+=card(t('daily'),`${dn} / ${ids.length}`,`<div class="bar" style="margin-top:10px"><i style="width:${dn/ids.length*100}%"></i></div>${ids.map(it=>rowFor(it,d)).join('')}<p class="mut sm" style="margin:10px 2px 0">${foot}</p><p class="hon">🤍 ${t('honFoot')}</p><button class="chip" style="margin-top:10px" data-a="habits">${t('myH')} · ${t('hEdit')}</button>`,'sheet');
+  h+=card(t('daily'),`${dn} / ${ids.length}`,`<div class="bar" style="margin-top:10px"><i style="width:${dn/ids.length*100}%"></i></div>${ids.map(it=>rowFor(it,d)).join('')}<p class="mut sm" style="margin:10px 2px 0">${foot}</p><p class="hon">🤍 ${t('honFoot')}</p><button class="chip" style="margin-top:10px" data-a="habits">${t('myH')} · ${t('hEdit')}</button>${S.pray!=='off'?`<button class="chip" style="margin:10px 0 0 6px" data-a="qibla">🧭 ${t('qbT')}</button>`:''}`,'sheet');
   h+=qh+vLantern(d)+vIntro()+vRcNudge()+vOffCard()+vZkHome();
   h+=qtHome();
   const ns=nextStep();
@@ -1295,7 +1510,7 @@ function undoToast(msg,snap,after,ms){
 function doUndo(){if(!UNDO)return;const f=UNDO.after;S=JSON.parse(UNDO.snap);UNDO.el.remove();UNDO=null;CAT=null;lastLv=null;save();haptic();sfx('untick');toast(t('unDone'));render();if(f)f()}
 function toast(msg){const el=document.createElement('div');el.textContent=msg;$('#toast').appendChild(el);setTimeout(()=>el.remove(),2600)}
 function sheet(html){const w=$('#sheetW');w.innerHTML=`<div class="sh" role="dialog"><div class="grab"></div>${html}</div>`;w.hidden=false}
-const closeSheet=()=>{HP=null;const w=$('#sheetW');w.hidden=true;w.innerHTML='';if(typeof niyAsk==='function')setTimeout(niyAsk,900)};
+const closeSheet=()=>{HP=null;if(QB)qbStop();const w=$('#sheetW');w.hidden=true;w.innerHTML='';if(typeof niyAsk==='function')setTimeout(niyAsk,900)};
 /* haptics: Telegram API, Android vibrate, iOS 18 switch-tick trick */
 let HSW=null;
 function iosTick(){try{if(!HSW){const l=document.createElement('label');l.setAttribute('aria-hidden','true');l.style.cssText='position:fixed;left:-200px;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none';const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.tabIndex=-1;l.appendChild(i);document.body.appendChild(l);HSW=l}HSW.click()}catch(e){}}
@@ -1358,7 +1573,7 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;
   const a=b.dataset.a,id=b.dataset.id,v=b.dataset.v,d=today();
   if(a==='undo'){doUndo();return}
-  if(netClick(a,v,b)||titleClick(a,v)||missClick(a,v,b)||zkClick(a,v)||helpClick(a)||bkClick(a)||gClick(a,v)||fbClick(a,v)||qtClick(a,v))return;
+  if(netClick(a,v,b)||titleClick(a,v)||missClick(a,v,b)||zkClick(a,v,b)||helpClick(a)||bkClick(a)||gClick(a,v)||fbClick(a,v)||qtClick(a,v))return;
   if(a==='tab'){tab=v;render();scrollTo(0,0);return}
   if(a==='seg'){seg=v;render();return}
   if(a==='sub'){sub=v;render();return}
@@ -1526,7 +1741,7 @@ async function syncNow(){
   const full=!S.synced,d={},lo=addD(today(),-3);
   for(const k of Object.keys(S.days).sort())if(full||k>=lo)d[k]=rPts(k);
   const [dn,nd]=todayDone();
-  const p={n:S.name,r:S.rank,t:S.tier||0,g:S.gender,a:S.gender==='f'&&S.ava!=null?S.ava:null,l:S.lang,tz:-new Date().getTimezoneOffset(),s:S.streak,td:today(),dn,nd,pub:S.pub===0?0:1,src:tg?'tg':isSA()?'app':'web',mc:(S.ach||[]).length,ml:S.mdPub===0?'':medML(),xp:calc().xp,pt:ptPack(),pdn:today()+'|'+ptDone()};
+  const p={n:S.name,r:S.rank,t:S.tier||0,g:S.gender,a:S.gender==='f'&&S.ava!=null?S.ava:null,l:S.lang,tz:-new Date().getTimezoneOffset(),s:S.streak,td:today(),dn,nd,pub:S.pub===0?0:1,src:tg?'tg':isSA()?'app':'web',mc:(S.ach||[]).length,ml:S.mdPub===0?'':medML(),xp:calc().xp,pt:ptPack(),pdn:today()+'|'+ptDone(),cev:calPush()};
   const phK=S.gender==='m'&&S.photo?S.photo.length+':'+S.photo.slice(-40):'';
   const body={p,d},sig=JSON.stringify(body)+'|'+phK+(full?'|F':'');
   if(sig===lastSent)return;
@@ -1656,7 +1871,7 @@ function vInApp(){
   return `<section class="card" style="border:1.5px solid var(--red)"><b>⚠️ ${t('iaT')}</b><p class="sm" style="margin:6px 0 0">${t(isAnd?'iaAnd':'iaIos')}</p><div class="pills" style="margin-top:10px">${isAnd?`<a class="chip zchip" href="intent://daraja-app.github.io/#Intent;scheme=https;package=com.android.chrome;end" style="text-decoration:none;display:inline-flex;align-items:center">${t('iaOpen')}</a>`:''}<button class="chip" data-a="iacopy">🔗 ${t('iaCopy')}</button></div></section>`;
 }
 const isSA=()=>(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
-const nP=()=>{const n=S.n||(S.n={on:0,fr:1,rem:'21:00',morn:'',wk:1});if(n.pt==null){n.pt=1;n.ptr=1}return n};
+const nP=()=>{const n=S.n||(S.n={on:0,fr:1,rem:'21:00',morn:'',wk:1});if(n.pt==null){n.pt=1;n.ptr=1}if(n.cal==null)n.cal=1;return n};
 const canAsk=()=>{try{return pushOK()&&(!isIOS||isSA())&&Notification.permission==='default'}catch(e){return false}};
 const u8=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
 async function pushOn(){
@@ -1695,6 +1910,7 @@ function vNtf(){
       <div class="set"><span style="flex:1">${t('ntfMorn')}</span>${n.morn?`<input type="time" id="nmorn" class="tm" value="${n.morn}">`:''}${swB(n.morn,'ntm','morn')}</div>
       ${S.pray==='off'?'':S.pt?`<div class="set"><span style="flex:1">🕌 ${t('ntfPt')}<small class="mut" style="display:block;font-size:12px">${ptPlace()} · ${t('ptm_'+ptMeth())}</small></span>${swB(n.pt,'nsw','pt')}</div>
       <div class="set"><span style="flex:1">${t('ntfPtr')}<small class="mut" style="display:block;font-size:12px">${t('ntfPtrN')}</small></span>${swB(n.ptr,'nsw','ptr')}</div>`:`<div class="set"><span style="flex:1">🕌 ${t('ntfPt')}<small class="mut" style="display:block;font-size:12px">${t('ntfPtNo')}</small></span><button class="chip" data-a="ptcities">📍 ${t('ptCity')}</button></div>`}
+      <div class="set"><span style="flex:1">🌙 ${t('ntfCal')}<small class="mut" style="display:block;font-size:12px">${t('ntfCalN')}</small></span>${swB(n.cal,'nsw','cal')}</div>
       <div class="set"><span style="flex:1">${t('ntfWk')}</span>${swB(n.wk,'nsw','wk')}</div>
       <button class="chip" style="margin:6px 0 10px" data-a="ntest">${t('ntfTest')}</button>`;
     }
@@ -2107,7 +2323,7 @@ function tsbTap(d){
   const m=$('[data-a="tminus"]');if(m)m.disabled=!c;
   if(d>0&&c%33===0)haptic('medium');else haptic();
 }
-function zkClick(a,v){
+function zkClick(a,v,b){
   if(a==='zk'){openZk(v);return true}
   if(a==='zt'){zTap();return true}
   if(a==='zn'){ZV.i++;drawZk();return true}
@@ -2119,9 +2335,14 @@ function zkClick(a,v){
   if(a==='tt'){tsbTap(1);return true}
   if(a==='tminus'){tsbTap(-1);return true}
   if(a==='offhide'){S.offHide=today();save();render();return true}
+  if(a==='qibla'){openQibla();return true}
+  if(a==='qbperm'){const h=$('#qbh');if(h)h.innerHTML=`<div class="mut">${t('qbWait')}</div>`;qbStart(1);return true}
+  if(a==='cal'){openCal();return true}
+  if(a==='calev'){CALI=v;openCalEv(v);return true}
+  if(a==='calbell'){S.calOff=S.calOff||{};if(S.calOff[v])delete S.calOff[v];else S.calOff[v]=1;save();haptic();syncSoon();if(b.classList.contains('cbell')){const on=calOn(v);b.classList.toggle('off',!on);b.textContent=on?'🔔':'🔕'}else openCalEv(CALI);return true}
   if(a==='ptgeo'){ptGeo();return true}
   if(a==='ptcities'){ptCities();return true}
-  if(a==='ptcity'){const c=CITY.find(x=>x[0]===v);if(c){S.pt={lat:c[4],lng:c[5],c:c[0]};save();closeSheet();haptic();toast('📍 '+cityNm(c));render()}return true}
+  if(a==='ptcity'){const c=CITY.find(x=>x[0]===v);if(c){S.pt={lat:c[4],lng:c[5],c:c[0]};save();const qa=qbAfter;closeSheet();haptic();toast('📍 '+cityNm(c));render();if(qa)openQibla()}return true}
   if(a==='ptoff'){S.ptOff=1;save();render();return true}
   if(a==='ptm'){ptOpen=!ptOpen;haptic();render();return true}
   if(a==='ptset'){S.ptM=v;ptOpen=false;save();haptic();render();return true}
@@ -2617,6 +2838,7 @@ catchUp();
  if(k){if(S.onboarded&&FARD.includes(k)&&q.get('d')===today()&&activeFard(today()).includes(k)){const day=getDay(today());if(!day.done[k]){day.done[k]=true;save();setTimeout(()=>{toast(t('ptTick').replace('{p}',nm(k)));sfx('tick')},400)}}
   try{history.replaceState(null,'',location.pathname)}catch(e){}}}
 render();
+if(new URLSearchParams(location.search).get('cal')&&S.onboarded){try{history.replaceState(null,'',location.pathname)}catch(e){}setTimeout(openCal,300)}
 gBoot();
 {const f=new URLSearchParams(location.search).get('ph');if(f==='adm'&&S.onboarded&&S.adm){try{history.replaceState(null,'',location.pathname)}catch(e){}tab='profile';render();openPhAdm()}}
 {const f=new URLSearchParams(location.search).get('fb');if(f&&S.onboarded){try{history.replaceState(null,'',location.pathname)}catch(e){}tab='profile';render();if(f==='adm'&&S.adm)openFbAdm();else openFb(true)}}

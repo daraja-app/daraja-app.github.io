@@ -1906,15 +1906,15 @@ async function pubSheet(p){
 }
 /* push */
 const pushOK=()=>!tg&&'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&location.protocol==='https:';
-const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent);
+const isIPad=/iPad/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1),isIOS=/iPhone|iPod/.test(navigator.userAgent)||isIPad;
 let BIP=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();BIP=e;if(!S.onboarded&&obStep===0&&$('#sheetW').hidden)renderOb();else if(tab==='profile'&&$('#sheetW').hidden)render()});
 const inApp=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|TikTok|musical_ly|Bytedance|Snapchat|Threads|LinkedInApp|\bLine\//i.test(navigator.userAgent);
 const isAnd=/Android/i.test(navigator.userAgent);
 let instDone=0;window.addEventListener('appinstalled',()=>{instDone=1;BIP=null;if(!S.onboarded)renderOb()});
 const SHARE_I='<svg width="20" height="24" viewBox="0 0 22 26" fill="none" stroke="#0a84ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 16V2M6 7l5-5 5 5"/><path d="M7 11H4v13h14V11h-3"/></svg>',PLUS_I='<svg width="20" height="20" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="18" height="18" rx="5"/><path d="M11 7v8M7 11h8" stroke-linecap="round"/></svg>';
 function instGuide(){
-  const st=isIOS?[t('ig1').replace('{i}',SHARE_I),t('ig2').replace('{i}',PLUS_I)]:[t('ig1a'),t('ig2a')];
-  sheet(`<h2 class="h2" style="font-size:22px">${t(isIOS?'igT':'igTa')}</h2><p class="mut sm" style="margin:4px 0 6px">${t(isIOS?'igS':'igSa')}</p>${st.map((x,i)=>`<div class="ist"><b>${i+1}</b><span style="flex:1">${x}</span></div>`).join('')}${isIOS?`<div style="text-align:center;font-size:30px;margin-top:8px">👇</div>`:''}<button class="btn" data-a="close">${t('igOk')}</button>`)}
+  const st=isIOS?[t(isIPad?'ig1p':'ig1').replace('{i}',SHARE_I),t('ig2').replace('{i}',PLUS_I)]:[t('ig1a'),t('ig2a')];
+  sheet(`<h2 class="h2" style="font-size:22px">${isIPad?t('igT').replace('iPhone-a','iPad-ə').replace('iPhone','iPad'):t(isIOS?'igT':'igTa')}</h2><p class="mut sm" style="margin:4px 0 6px">${t(isIOS?'igS':'igSa')}</p>${st.map((x,i)=>`<div class="ist"><b>${i+1}</b><span style="flex:1">${x}</span></div>`).join('')}${isIOS&&!isIPad?`<div style="text-align:center;font-size:30px;margin-top:8px">👇</div>`:''}<button class="btn" data-a="close">${t('igOk')}</button>`)}
 function vInApp(){
   if(!inApp||tg)return '';
   return `<section class="card" style="border:1.5px solid var(--red)"><b>⚠️ ${t('iaT')}</b><p class="sm" style="margin:6px 0 0">${t(isAnd?'iaAnd':'iaIos')}</p><div class="pills" style="margin-top:10px">${isAnd?`<a class="chip zchip" href="intent://daraja-app.github.io/#Intent;scheme=https;package=com.android.chrome;end" style="text-decoration:none;display:inline-flex;align-items:center">${t('iaOpen')}</a>`:''}<button class="chip" data-a="iacopy">🔗 ${t('iaCopy')}</button></div></section>`;
@@ -2038,8 +2038,8 @@ mTitle:['Вас не было {n} дн.','{n} gün yox idiniz','You were away {n
 invHad:['«Указавший на благо получит награду, как совершивший его» — Муслим 1893','«Xeyrə yol göstərən onu edən kimi savab alır» — Müslim 1893','“Whoever guides to good gets a reward like the one who does it” — Muslim 1893'],
 icApp:['Приложение','Tətbiq','App'],icBtn:['Установить бесплатно','Pulsuz quraşdır','Install for free'],
 igT:['Установка на iPhone — 2 шага','iPhone-a quraşdırma — 2 addım','Install on iPhone — 2 steps'],igS:['Apple не разрешает сайтам ставить приложение одной кнопкой, поэтому так — 10 секунд. Потом открывайте DARAJA с иконки: заработают уведомления и прогресс будет в сохранности.','Apple saytlara tətbiqi bir düymə ilə quraşdırmağa icazə vermir, ona görə belə — 10 saniyə. Sonra DARAJA-nı ikondan açın: bildirişlər işləyəcək, irəliləyiş qorunacaq.','Apple doesn’t let websites install apps with one button, so it’s this — 10 seconds. Then open DARAJA from the icon: notifications will work and your progress stays safe.'],
-ig1:['Нажмите <b>«Поделиться»</b> {i} (в Safari — внизу экрана)','<b>«Paylaş»</b> {i} düyməsinə toxunun (Safari-də — ekranın aşağısında)','Tap <b>Share</b> {i} (in Safari — at the bottom)'],ig2:['Выберите {i} <b>«На экран „Домой“»</b> → <b>«Добавить»</b>','{i} <b>«Əsas ekrana»</b> → <b>«Əlavə et»</b> seçin','Choose {i} <b>Add to Home Screen</b> → <b>Add</b>'],
-igTa:['Установка на Android — 2 шага','Android-ə quraşdırma — 2 addım','Install on Android — 2 steps'],igSa:['Откройте эту страницу в Chrome, если она открыта в другом браузере.','Səhifə başqa brauzerdədirsə, Chrome-da açın.','Open this page in Chrome if it’s open in another browser.'],
+ig1:['Нажмите <b>«Поделиться»</b> {i} (в Safari — внизу экрана)','<b>«Paylaş»</b> {i} düyməsinə toxunun (Safari-də — ekranın aşağısında)','Tap <b>Share</b> {i} (in Safari — at the bottom)'],ig1p:['Нажмите <b>«Поделиться»</b> {i} вверху справа','Yuxarı sağda <b>«Paylaş»</b> {i} düyməsinə toxunun','Tap <b>Share</b> {i} at the top right'],ig2:['Выберите {i} <b>«На экран „Домой“»</b> → <b>«Добавить»</b>','{i} <b>«Əsas ekrana»</b> → <b>«Əlavə et»</b> seçin','Choose {i} <b>Add to Home Screen</b> → <b>Add</b>'],
+igTa:['Установка на Android — 2 шага','Android-ə quraşdırma — 2 addım','Install on Android — 2 steps'],igSa:['Если DARAJA уже установлена — просто откройте её с иконки на экране.','DARAJA artıq quraşdırılıbsa — sadəcə ekrandakı ikondan açın.','If DARAJA is already installed, just open it from the icon on your screen.'],
 ig1a:['Нажмите <b>⋮</b> в правом верхнем углу','Sağ yuxarı küncdə <b>⋮</b> toxunun','Tap <b>⋮</b> in the top-right corner'],ig2a:['Выберите <b>«Установить приложение»</b> или <b>«Добавить на главный экран»</b>','<b>«Tətbiqi quraşdır»</b> və ya <b>«Ana ekrana əlavə et»</b> seçin','Choose <b>Install app</b> or <b>Add to Home screen</b>'],igOk:['Понятно','Aydındır','Got it'],
 
 });

@@ -1,6 +1,8 @@
 {
   "name": "DARAJA",
   "short_name": "DARAJA",
+  "id": "./",
+  "start_url": "./",
   "description": "Поднимись от E до S",
   "scope": "./",
   "display": "standalone",

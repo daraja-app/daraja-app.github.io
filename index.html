@@ -117,7 +117,8 @@ button{cursor:pointer;-webkit-user-select:none;user-select:none}
 .hero .pill{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.16);color:var(--heroInk);padding:0 8px;font-size:13px}
 .htop{display:flex;gap:16px;align-items:center}
 .lv{font-size:30px;font-weight:600;letter-spacing:-.03em;line-height:1.15}
-.trio{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.trio .pill{padding:0 14px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}.tl{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:10px 4px;text-align:center;min-width:0}.tl b{display:block;font-size:20px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tl span{display:block;font-size:12px;color:var(--heroMut);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:360px){.tl b{font-size:17px}}
 .sheet{background:var(--shBg);color:var(--shInk);border-color:var(--shBd)}
 .sheet .mut,.sheet .hd small,.sheet .lb em{color:var(--shMut)}
 .sheet .row{background:var(--shRow);border-color:var(--shBd)}
@@ -1300,8 +1301,8 @@ function vHome(C){
   let h=vInApp()+`<header style="display:flex;justify-content:space-between;align-items:center;gap:12px">
   <div><div class="mut" style="font-size:15px">${t('salam')}</div><h1 class="h1 grad" style="font-size:30px">${esc(S.name||'—')}</h1></div><button class="av" data-a="tab" data-v="profile" aria-label="${t('tabP')}">${avatar()}</button></header>
   <div class="mut sm" style="margin-top:4px">${esc(dF(dt,'wdm'))}${(()=>{const h=hij(d);return h&&h.m===9?`<span class="rmd">🌙 ${t('rmd').replace('{n}',h.d)}</span>`:''})()}</div>${canAsk()&&!S.nSkip?`<section class="card" style="display:flex;align-items:center;gap:12px"><div style="flex:1"><b>${t('nAskT')}</b><div class="mut sm" style="margin-top:2px">${t('nAskS')}</div><button class="btn" style="min-height:44px;font-size:15px;margin-top:10px" data-a="ntfask">${t('ntfOn')}</button></div><button class="chip" style="align-self:flex-start" data-a="ntfskip" aria-label="${t('cancel')}">✕</button></section>`:''}
-  <section class="hero"><div class="htop">${ring(S.rank,stepPct(C),118,S.tier||0)}<div><div class="mut" style="font-size:14px">${t('rank')} ${rlab()}</div><div class="lv">${t('r'+S.rank)}</div><div class="mut sm">${fmt(C.xp)} ${t('pts')}</div></div></div>
-  <div class="trio"><span class="pill">${t('bonusP')} <b>×${String(curMult()).replace('.',',')}</b></span><span class="pill">${t('frzP')} <b>${S.freezes}</b></span></div></section>`+vNews()+vCalHome();
+  <section class="hero"><div class="htop">${ring(S.rank,stepPct(C),118,S.tier||0)}<div><div class="mut" style="font-size:14px">${t('rank')} ${rlab()}</div><div class="lv">${t('r'+S.rank)}</div></div></div>
+  <div class="trio">${[[fmt(C.xp),t('pts')],['×'+String(curMult()).replace('.',','),t('bonusP')],[S.freezes,t('frzP')]].map(x=>`<div class="tl"><b>${x[0]}</b><span>${x[1].toLowerCase()}</span></div>`).join('')}</div></section>`+vNews()+vCalHome();
   let qh='';
   if(penaltyActive()){
     let body='';

@@ -3059,7 +3059,7 @@ function krTbH(){if(!KP)return '';const wh=krWh(),k=krDlK(KP.r,KP.s),dl=krIsDl(K
 /* --- background nature sound: plays together with the reciter; on iPhone volume goes through Web Audio (media volume is read-only there) --- */
 const KBG=[['rain','🌧'],['sea','🌊'],['stream','💧'],['birds','🐦'],['wind','🍃'],['night','🌙'],['fire','🔥']];
 const KBGC=[['rain','cori','Public domain','Rain_against_the_window.ogg'],['sea','Groov3','CC BY-SA 4.0','NausetBeach.ogg'],['stream','Bojan Marušič','CC BY-SA 4.0','Grgar,_ob_potoku_Slatna.flac'],['birds','Bojan Marušič','CC BY-SA 4.0','Grgar,_ob_potoku_Slatna.flac'],['wind','Robert EA Harvey','CC BY-SA 4.0','Wind_sounds_2020-05-10_1625.mp3'],['night','Serg Childed','CC BY-SA 4.0','Crickets_choir.ogg'],['fire','Glaneur de sons','CC BY 3.0','Campfire_sound_ambience.ogg']];
-let KBA=null,KBX=null,KBN=null,KBI=null,KBU=0,KBSv=0,KQX=null;
+let KBX=null,KBN=null,KBI=null,KBU=0,KBSv=0,KQX=null;
 const KIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 function krAX(){if(!KBX){const C=window.AudioContext||window.webkitAudioContext;try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(_){}KBX=new C()}return KBX}
 /* reciter volume: media volume works everywhere but iPhone; there the element goes through a Web Audio gain (only once it is turned below 100%) */
@@ -3069,18 +3069,43 @@ function krQVol(){if(!KP)return;const v=S.kvol==null?1:S.kvol,g=v*v,el=KP.el;
   if(!KQX||KQX.el!==el){try{const x=krAX(),src=x.createMediaElementSource(el),gn=x.createGain();src.connect(gn);gn.connect(x.destination);KQX={el,g:gn}}catch(_){return}}
   KQX.g.gain.value=g;const x=krAX();if(x.state!=='running')x.resume().catch(()=>{})}
 function krBgS(){const s=S.kbg||(S.kbg={id:null,v:.6});return s}
-function krVolDbg(){return {ios:KIOS,bi:KBI,q:KQX?+KQX.g.gain.value.toFixed(3):null,b:KBN?+KBN.gain.value.toFixed(3):null,x:KBX&&KBX.state}}
-function krBgEl(){if(!KBA){KBA=document.createElement('audio');KBA.loop=true;KBA.preload='auto';KBA.setAttribute('playsinline','');try{KBA.volume=.5;KBI=KIOS||KBA.volume===1;KBA.volume=1}catch(_){KBI=true}}return KBA}
-function krBgVol(){const el=krBgEl(),v=krBgS().v,g=v*v;
-  if(KBI){if(!KBN){try{const x=krAX(),src=x.createMediaElementSource(el);KBN=x.createGain();src.connect(KBN);KBN.connect(x.destination)}catch(_){KBN=null}}if(KBN)KBN.gain.value=g;else try{el.volume=g}catch(_){}}
-  else try{el.volume=g}catch(_){}}
+function krVolDbg(){return {ios:KIOS,bi:KBI,q:KQX?+KQX.g.gain.value.toFixed(3):null,b:KBN?KBN.map(n=>n&&+n.gain.value.toFixed(3)):null,x:KBX&&KBX.state,k:KBk,f:KBF.map(v=>+v.toFixed(2))}}
+/* background loop: two elements that crossfade at the end of the file (a single <audio loop> leaves a short gap on every restart) */
+const KBXF=1.2;let KBE=null,KBk=0,KBF=[1,0],KBTi=0,KBQ=0,KBtap=0,KBsid='';
+/* a fixed file gets a new name: the service worker keeps sound files forever */
+const krBgU=id=>'snd/'+id+({fire:'_2',wind:'_2'}[id]||'')+'.m4a';
+function krBgMk(){const e=document.createElement('audio');e.preload='auto';e.setAttribute('playsinline','');return e}
+function krBgEls(){if(!KBE){KBE=[krBgMk(),krBgMk()];try{KBE[0].volume=.5;KBI=KIOS||KBE[0].volume===1;KBE[0].volume=1}catch(_){KBI=true}
+  KBE.forEach((e,i)=>e.addEventListener('ended',()=>{if(i===KBk)krBgSwap()}))}return KBE}
+function krBgEl(){return krBgEls()[KBk]}
+function krBgDbgEls(){return KBE}
+function krBgSrc(){const s=krBgS(),E=krBgEls();if(KBsid===s.id&&E[0].src)return;KBsid=s.id;const u=krBgU(s.id);
+  E.forEach(e=>{if(!e.paused)e.pause();e.src=u});KBk=0;KBF=[1,0];krBgVol()}
+function krBgVol(){const E=krBgEls(),g=krBgS().v**2;KBN=KBN||[null,null];
+  E.forEach((e,i)=>{const f=g*KBF[i];
+    if(KBI){if(!KBN[i]){try{const x=krAX(),src=x.createMediaElementSource(e),n=x.createGain();src.connect(n);n.connect(x.destination);KBN[i]=n}catch(_){}}
+      if(KBN[i])KBN[i].gain.value=f;else try{e.volume=f}catch(_){}}
+    else try{e.volume=Math.min(1,f)}catch(_){}})}
+function krBgTick(){const E=KBE;if(!E)return;const a=E[KBk],b=E[1-KBk],d=a.duration;if(a.paused||!d||!isFinite(d))return;
+  const left=d-a.currentTime;if(left>KBXF)return;
+  if(b.paused){try{b.currentTime=0}catch(_){}const p=b.play();if(p)p.catch(()=>{})}
+  const f=Math.max(0,left/KBXF);KBF[KBk]=Math.sin(f*Math.PI/2);KBF[1-KBk]=Math.cos(f*Math.PI/2);krBgVol();if(left<.08)krBgSwap()}
+function krBgSwap(){const E=KBE,a=E[KBk],b=E[1-KBk];if(b.paused){try{b.currentTime=0}catch(_){}const p=b.play();if(p)p.catch(()=>{})}
+  a.pause();try{a.currentTime=0}catch(_){}KBk=1-KBk;KBF[KBk]=1;KBF[1-KBk]=0;krBgVol()}
+function krBgPlay(){const E=krBgEls(),a=E[KBk],b=E[1-KBk];clearTimeout(KBQ);KBQ=0;if(KBX&&KBX.state!=='running')KBX.resume().catch(()=>{});
+  for(const e of KBF[1-KBk]>0?[a,b]:[a])if(e.paused){const p=e.play();if(p)p.catch(()=>{})}
+  if(!KBTi)KBTi=setInterval(krBgTick,80)}
+function krBgPause(){clearTimeout(KBQ);KBQ=0;if(KBE)KBE.forEach(e=>{if(!e.paused)e.pause()});clearInterval(KBTi);KBTi=0}
+function krBgOn(){return !!(KBE&&KBE.some(e=>!e.paused))}
 function krBgWant(){const s=krBgS();if(!s.id)return false;if(KV&&KV.v==='bg'&&KV.pv&&!$('#sheetW').hidden)return true;return !!(KP&&((!KP.el.paused&&!KP.el.ended)||(KP.hz&&KP.hz.wait)))}
-function krBgSync(){krQVol();const s=krBgS();if(!s.id){if(KBA&&!KBA.paused)KBA.pause();return}
-  const el=krBgEl(),u='snd/'+s.id+'.m4a';if(!el.src||!el.src.endsWith(u))el.src=u;krBgVol();
-  if(krBgWant()){if(KBX&&KBX.state!=='running')KBX.resume().catch(()=>{});if(el.paused){const p=el.play();if(p)p.catch(()=>{})}}else if(!el.paused)el.pause()}
-/* iPhone allows play() later only for an element first started from a tap: start it muted once during a tap */
-function krBgUnlock(){const s=krBgS();if(KBU||!s.id)return;KBU=1;const el=krBgEl(),u='snd/'+s.id+'.m4a';if(!el.src||!el.src.endsWith(u))el.src=u;krBgVol();if(KBX&&KBX.state!=='running')KBX.resume().catch(()=>{});
-  el.muted=true;const p=el.play(),done=()=>{el.muted=false;if(!krBgWant())el.pause()};if(p&&p.then)p.then(done,()=>{el.muted=false;KBU=0});else done()}
+/* a stop that was not a tap (next surah loading, a short stall) waits a moment, so the background does not flicker */
+function krBgSync(){krQVol();const s=krBgS();if(!s.id){krBgPause();return}
+  krBgSrc();krBgVol();
+  if(krBgWant())krBgPlay();
+  else if(krBgOn()){if(Date.now()-KBtap<1500)krBgPause();else if(!KBQ)KBQ=setTimeout(()=>{KBQ=0;if(!krBgWant())krBgPause()},1200)}}
+/* iPhone allows play() later only for an element first started from a tap: start both muted once during a tap */
+function krBgUnlock(){KBtap=Date.now();const s=krBgS();if(KBU||!s.id)return;KBU=1;krBgSrc();krBgVol();if(KBX&&KBX.state!=='running')KBX.resume().catch(()=>{});
+  krBgEls().forEach((el,i)=>{if(!el.paused)return;el.muted=true;const p=el.play(),done=()=>{el.muted=false;if(i!==KBk||!krBgWant()){el.pause();if(i!==KBk)try{el.currentTime=0}catch(_){}}};if(p&&p.then)p.then(done,()=>{el.muted=false;KBU=0});else done()})}
 function krBgV(){KV={v:'bg',pv:KV&&KV.v==='bg'?KV.pv:0};const s=krBgS(),pc=Math.round(s.v*100),qc=Math.round((S.kvol==null?1:S.kvol)*100);
   const tile=(id,ic,l)=>`<button class="krbgt${(s.id||'')===id?' on':''}" data-a="krbgs" data-v="${id}"><i>${ic}</i><span>${l}</span></button>`;
   sheetIn(`<div class="krp krbgv"><div class="krhd"><button class="krbk2" data-a="krpl" aria-label="${t('back')}">${KI.back}</button><h2 class="h2">${t('krBgT')}</h2><span></span></div>
@@ -3099,8 +3124,8 @@ function krVolBind(id,ok,set){const e=$('#'+id);if(!e)return;let on=0;
   const up=()=>{if(on){on=0;e.classList.remove('drag');haptic('light')}};e.addEventListener('pointerup',up);e.addEventListener('pointercancel',up);
   e.addEventListener('touchmove',ev=>{if(on)ev.preventDefault()},{passive:false});
   e.addEventListener('keydown',ev=>{const c=+e.getAttribute('aria-valuenow')/100;if(ev.key==='ArrowRight'||ev.key==='ArrowUp'){put(c+.05);ev.preventDefault()}if(ev.key==='ArrowLeft'||ev.key==='ArrowDown'){put(c-.05);ev.preventDefault()}})}
-function krBgPick(id){const s=krBgS();s.id=id||null;save();haptic('light');if(!s.id){if(KBA)KBA.pause();KV.pv=0;krBgV();return}
-  KV.pv=!(KP&&!KP.el.paused);const el=krBgEl(),u='snd/'+s.id+'.m4a';if(!el.src||!el.src.endsWith(u)){el.src=u}krBgVol();if(KBX&&KBX.state!=='running')KBX.resume().catch(()=>{});KBU=1;el.muted=false;const p=el.play();if(p)p.catch(()=>{});krBgV()}
+function krBgPick(id){const s=krBgS();s.id=id||null;save();haptic('light');if(!s.id){krBgPause();KV.pv=0;krBgV();return}
+  KV.pv=!(KP&&!KP.el.paused);KBU=1;krBgSrc();krBgVol();KBE.forEach(e=>e.muted=false);krBgPlay();krBgV()}
 /* --- surah search + download marks on the reciter page --- */
 function krRecMarks(){const w=$('#sheetW');if(!KV||KV.v!=='rec')return;w.querySelectorAll('.krsr2').forEach(b=>{const s=+b.dataset.v.split(':')[1],on=krIsDl(KV.k,s);b.classList.toggle('dl',on)})}
 function krRecSearch(){const q=$('#krsq');if(!q)return;q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();let n=0;$('#sheetW').querySelectorAll('.krsr2').forEach(b=>{const ok=!v||b.dataset.q.includes(v)||String(b.dataset.v.split(':')[1])===v;b.style.display=ok?'':'none';if(ok)n++});const e=$('#krsqn');if(e)e.hidden=!!n})}

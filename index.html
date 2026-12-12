@@ -160,6 +160,7 @@ button{cursor:pointer;-webkit-user-select:none;user-select:none}
 .tb.on{background:var(--tabOn);color:var(--tabOnInk);padding:0 18px}
 .tb svg{width:22px;height:22px;flex:none}
 @media (max-width:360px){.tb{padding:0 9px;min-width:44px}.tb.on{padding:0 12px;font-size:13.5px;gap:6px}}
+@media (max-width:330px){.tb.on{padding:0 9px;font-size:13px;gap:5px}}
 #ob{position:fixed;top:0;left:0;right:0;bottom:-160px;padding-bottom:160px;z-index:30;overflow-x:hidden;overflow-y:auto;overscroll-behavior-x:none;background:var(--base)}
 #ob::before{content:"";position:fixed;top:0;left:0;right:0;bottom:-160px;background:var(--bgimg)}
 #ob[hidden]{display:none}
@@ -376,6 +377,8 @@ button{cursor:pointer;-webkit-user-select:none;user-select:none}
 .krav{border-radius:50%;object-fit:cover;display:block;background:var(--card2);flex:none}
 .krc .hd{align-items:center}
 .krlk{border:0;background:none;color:var(--acc);font:inherit;font-size:14px;font-weight:600;padding:4px 0;cursor:pointer}
+/* bigger tap area without moving the text */
+.krlk{padding:12px 4px;margin:-8px -4px}
 .krst{display:flex;align-items:center;gap:10px;border:0;background:none;padding:0;margin-top:12px;color:inherit;font:inherit;cursor:pointer;text-align:left}
 .krsk{display:flex}.krsk .krav{width:44px!important;height:44px!important;border:2.5px solid var(--card2);margin-left:-11px}.krsk .krav:first-child{margin-left:0}
 .krsk i{width:44px;height:44px;margin-left:-11px;border-radius:50%;border:2.5px solid var(--card2);background:var(--track);color:var(--acc);font-style:normal;font-weight:700;font-size:13px;display:grid;place-items:center;box-sizing:border-box}
@@ -412,7 +415,7 @@ body.krdk #app{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))}
 .krbt{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:12px}
 .krcb{width:48px;height:48px;border-radius:50%;border:1px solid var(--bd);background:var(--card2);color:var(--acc);display:grid;place-items:center;cursor:pointer}.krcb.on{color:#F5B83D}.krcb.on svg{fill:#F5B83D}
 .krlb{display:flex;align-items:center;gap:8px;height:50px;padding:0 30px;border-radius:999px;border:0;background:var(--accG);color:#fff;font:inherit;font-weight:700;font-size:16.5px;box-shadow:0 8px 20px rgba(47,107,255,.35);cursor:pointer}.krlb svg{width:18px;height:18px}
-.krbio{color:var(--mut);font-size:14px;line-height:1.45;margin:14px 2px 0}.krbio button{border:0;background:none;color:var(--acc);font:inherit;padding:0;cursor:pointer}
+.krbio{color:var(--mut);font-size:14px;line-height:1.45;margin:14px 2px 0}.krbio button{border:0;background:none;color:var(--acc);font:inherit;padding:0;cursor:pointer}.krbio button{padding:12px 8px;margin:-12px -8px;position:relative}
 .krh3{font-size:18px;font-weight:700;margin:16px 2px 8px}
 .krls{background:var(--card2);border:1px solid var(--bd);border-radius:20px;padding:2px 12px}
 .krsr2{display:flex;align-items:center;gap:12px;width:100%;padding:11px 2px;border:0;border-bottom:1px solid var(--bd);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.krsr2:last-child{border-bottom:0}
@@ -528,7 +531,8 @@ body.krdk #app{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))}
 <div id="ob" hidden></div>
 <div id="sheetW" hidden></div>
 <div id="toast"></div>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>/* Telegram SDK only inside Telegram (launch params in the URL, kept by the SDK in sessionStorage on reload): elsewhere it only slowed the start and sent each visit to telegram.org */
+(()=>{let k=0;try{k=sessionStorage.getItem('__telegram__initParams')}catch(e){}if(/tgWebApp/.test(location.hash+location.search)||k||window.TelegramWebviewProxy)document.write('<script src="https://telegram.org/js/telegram-web-app.js"><\/script>')})()</script>
 <script>
 ['gesturestart','gesturechange','gestureend'].forEach(n=>document.addEventListener(n,e=>e.preventDefault(),{passive:false}));
 /* app-like: if a browser still zoomed (Android, Samsung Internet, old WebViews), snap back to 100% by re-applying the viewport */
@@ -1750,7 +1754,7 @@ function undoToast(msg,snap,after,ms){
   setTimeout(()=>{if(UNDO&&UNDO.el===el)UNDO=null;el.remove()},ms||6000);
 }
 function doUndo(){if(!UNDO)return;const f=UNDO.after;S=JSON.parse(UNDO.snap);UNDO.el.remove();UNDO=null;CAT=null;save();haptic();sfx('untick');toast(t('unDone'));render();if(f)f()}
-function toast(msg){const el=document.createElement('div');el.textContent=msg;$('#toast').appendChild(el);setTimeout(()=>el.remove(),2600)}
+function toast(msg){if([...$('#toast').children].some(x=>x.textContent===msg))return;const el=document.createElement('div');el.textContent=msg;$('#toast').appendChild(el);setTimeout(()=>el.remove(),2600)}
 function sheet(html){const w=$('#sheetW');w.innerHTML=`<div class="sh" role="dialog"><div class="grab"></div>${html}</div>`;w.hidden=false;if(typeof krDock==='function')krDock()}
 /* swipe a sheet down by its handle (or its top edge) to close it */
 let SD=null;
@@ -1907,6 +1911,7 @@ document.addEventListener('submit',e=>{
     S.w={h,start:c,goal:g,sd:today(),log:[[today(),c]],max:0,banked};render();return}
 });
 $('#sheetW').addEventListener('click',e=>{if(e.target.id==='sheetW'&&!pendingY)closeSheet()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheetW').hidden&&!pendingY)closeSheet()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){syncNow().catch(()=>{})}else if(S.onboarded){syncSoon();if(tab==='top'){NET.at[topSeg]=0;netLoad(topSeg)}}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!pendingY&&S.onboarded){const before=S.lastFinal;catchUp();if(S.lastFinal!==before||pendingY){render();if(pendingY)showYesterday()}}});
 
@@ -2197,7 +2202,7 @@ function netClick(a,v,b){
   if(a==='stats'){openStats();return true}
   if(a==='rseg'){topSeg=v;render();netLoad(v);return true}
   if(a==='rretry'){NET.err[topSeg]=0;render();netLoad(topSeg,true);return true}
-  if(a==='fcopy'){const c=S.code||'';try{navigator.clipboard.writeText(c).then(()=>toast(t('copied')),()=>toast(c))}catch(e){toast(c)}return true}
+  if(a==='fcopy'){copyTx(S.code||'');return true}
   if(a==='fshare'){navigator.share({text:t('shareTx').replace('{c}',S.code||''),url:'https://daraja-app.github.io/'}).catch(()=>{});return true}
   if(a==='facc'){fAct(v,'ok');return true}
   if(a==='fno'){fAct(v,'no');return true}
@@ -2381,13 +2386,16 @@ async function openShare(kind,id){
   sheet(`<h2 class="h2" style="font-size:22px;text-align:center">${I.head}</h2>${kind==='title'?`<p class="mut" style="text-align:center;margin:4px 0 0">${t(id)}</p>`:''}<div class="shfmt"><button class="pill ${st?'':'on'}" data-a="shfmt" data-v="post">${t('shPost')}</button><button class="pill ${st?'on':''}" data-a="shfmt" data-v="story">${t('shStory')}</button></div><div class="shprev ${st?'st':''}" id="shp"><span class="mut sm">${t('rkLoad')}</span></div><p class="mut sm" style="text-align:center;margin:10px 6px 0">🤍 ${t('shNy')}</p><button class="btn" data-a="shgo">${t('share')}</button><button class="btn ghost" data-a="shcopy">${t('copyLink')}</button><button class="btn ghost" data-a="close">${t('cancel')}</button>`);
   try{await ensureAcc().catch(()=>{});const bl=await makeCard(I,st);SHF=new File([bl],'daraja.png',{type:'image/png'});const p=$('#shp');if(p)p.innerHTML=`<img src="${URL.createObjectURL(bl)}" alt="${esc(I.main)}">`}catch(e){}
 }
+/* copy text: Clipboard API, then the old execCommand way (some webviews deny the API); if both fail, show the text so it can be copied by hand */
+function copyTx(x,ok){const fb=()=>{let done=false;try{const ta=document.createElement('textarea');ta.value=x;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(ta);ta.select();done=document.execCommand('copy');ta.remove()}catch(e){}done?(ok?ok():toast(t('copied'))):toast(x)};
+  try{navigator.clipboard.writeText(x).then(()=>ok?ok():toast(t('copied')),fb)}catch(e){fb()}}
 function shareGo(){
   const url=invUrl(),text=t('shTx');
   if(SHF&&S.shFmt==='story'&&navigator.canShare&&navigator.canShare({files:[SHF]})){try{navigator.clipboard.writeText(url).catch(()=>{})}catch(e){}navigator.share({files:[SHF]}).catch(()=>{});toast(t('shStT'));return}
   if(SHF&&navigator.canShare&&navigator.canShare({files:[SHF]})){navigator.share({files:[SHF],text:text+'\n'+url}).catch(()=>{});return}
   if(navigator.share){navigator.share({text,url}).catch(()=>{});return}
   if(tg&&tg.openTelegramLink){tg.openTelegramLink('https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(text));return}
-  try{navigator.clipboard.writeText(text+' '+url).then(()=>toast(t('copied')))}catch(e){}
+  copyTx(text+' '+url)
 }
 function vInvite(F){
   const I=F&&F.inv||invS();
@@ -2405,7 +2413,7 @@ function titleClick(a,v){
   if(a==='stshare'){openShare('step');return true}
   if(a==='shgo'){shareGo();return true}
   if(a==='shfmt'){if(S.shFmt!==v){S.shFmt=v;save();haptic();if(SHK)openShare(SHK[0],SHK[1])}return true}
-  if(a==='shcopy'){const s=t('shTx')+'\n'+invUrl();try{navigator.clipboard.writeText(s).then(()=>{toast(t('copied'));haptic()},()=>toast(invUrl()))}catch(e){toast(invUrl())}return true}
+  if(a==='shcopy'){copyTx(t('shTx')+'\n'+invUrl(),()=>{toast(t('copied'));haptic()});return true}
   return false;
 }
 
@@ -2792,9 +2800,12 @@ function krBind(el){
     try{navigator.mediaSession.setActionHandler('seekto',d=>{if(KP&&KP.f&&d&&d.seekTime!=null){KP.el.currentTime=d.seekTime;KP.lt=0;krAy();krSync()}})}catch(_){}
   }catch(_){}
 }
-function krErr(e){if(e&&e.name==='AbortError')return;if(e&&e.name==='NotAllowedError'){if(KP){KP.ld=0;clearTimeout(KP.wd);krSync()}toast(t('krTap'));return}if(!KP)return;KP.ld=0;try{KP.el.pause()}catch(_){}krSync();toast(t(navigator.onLine?'auFail':'auOff'))}
+function krErr(e){if(e&&e.name==='AbortError')return;if(e&&e.name==='NotAllowedError'){if(KP){KP.ld=0;clearTimeout(KP.wd);krSync()}toast(t('krTap'));return}if(!KP)return;KP.ld=0;KP.wo=!navigator.onLine;try{KP.el.pause()}catch(_){}krSync();toast(t(navigator.onLine?'auFail':'auOff'))}
+/* reload the same recording after a network error (play() alone does nothing on an element in error), keeping the position */
+function krRetry(){const el=KP.el,ct=el.currentTime;KP.wo=0;KP.ld=1;try{el.load()}catch(_){}if(ct)el.addEventListener('loadedmetadata',()=>{try{el.currentTime=ct}catch(_){}},{once:true});const p=el.play();if(p)p.catch(krErr);krSync();krWd(1)}
+window.addEventListener('online',()=>{if(KP&&KP.wo&&KP.el.paused)krRetry()});
 function krEnd(){if(!KP)return;try{KP.el.pause()}catch(_){}S.kp={r:KP.r,s:1,a:1};save();krSync()}
-function krPP(on){if(!KP){const p=S.kp||{r:'hus',s:1,a:1};krStart(p.r,p.s,p.a,p.t);return}if(on===undefined)on=KP.el.paused;if(on&&KP.hz){clearTimeout(KP.hz.wt);KP.hz.wait=0;if(KP.hz.done){KP.hz.done=0;KP.hz.c=0;KP.hz.rc=0;KP.hz.cur=KP.hz.a1;krJump(KP.hz.a1)}krHzLoop()}if(on){if(typeof auStop==='function')auStop();if(!KP.el.src)krLoad();else{const p=KP.el.play();if(p)p.catch(krErr)}}else KP.el.pause();krSync()}
+function krPP(on){if(!KP){const p=S.kp||{r:'hus',s:1,a:1};krStart(p.r,p.s,p.a,p.t);return}if(on===undefined)on=KP.el.paused;if(on&&KP.hz){clearTimeout(KP.hz.wt);KP.hz.wait=0;if(KP.hz.done){KP.hz.done=0;KP.hz.c=0;KP.hz.rc=0;KP.hz.cur=KP.hz.a1;krJump(KP.hz.a1)}krHzLoop()}if(on){if(typeof auStop==='function')auStop();if(!KP.el.src)krLoad();else if(KP.el.error||KP.wo)krRetry();else{const p=KP.el.play();if(p)p.catch(krErr)}}else{KP.wo=0;KP.el.pause()}krSync()}
 function krStep(dir){if(!KP)return;if(KP.hz)krHzStop();
   if(KP.f){const el=KP.el;if(dir<0&&(el.currentTime>3||KP.s<=1)){el.currentTime=0;KP.lt=0;krAy();krPos();save();if(KV)KV.man=0;krSync();return}
     const s=KP.s+dir;if(s<1||s>114)return;KP.s=s;KP.a=krFirst(s);krLoad();return}let s=KP.s,a=KP.a+dir;if(a<krFirst(s)){if(s<=1)a=krFirst(s);else{s--;a=krN(s)}}else if(a>krN(s)){if(s>=114)return;s++;a=krFirst(s)}KP.s=s;KP.a=a;krLoad()}
@@ -3604,7 +3615,7 @@ function bkClick(a){
   if(a==='rcshow'){showRc();return true}
   if(a==='rcskip'){S.rcSeen=1;save();render();return true}
   if(a==='rsopen'){showRestore();return true}
-  if(a==='rccopy'){const c=S.rc||'';try{navigator.clipboard.writeText(c).then(()=>{toast(t('copied'));haptic()},()=>toast(c))}catch(e){toast(c)}return true}
+  if(a==='rccopy'){copyTx(S.rc||'',()=>{toast(t('copied'));haptic()});return true}
   return false;
 }
 document.addEventListener('submit',e=>{if(e.target.id==='rsf'){e.preventDefault();doRestore()}});
@@ -3758,7 +3769,7 @@ async function gClaim(tk,take){
 }
 function gClick(a,v){
   if(a==='glogin'){gStart();return true}
-  if(a==='iacopy'){const c='https://daraja-app.github.io/';try{navigator.clipboard.writeText(c).then(()=>toast(t('copied')),()=>toast(c))}catch(e){toast(c)}return true}
+  if(a==='iacopy'){copyTx('https://daraja-app.github.io/');return true}
   if(a==='gtake'){closeSheet();gClaim(v,1);return true}
   return false;
 }

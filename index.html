@@ -2684,7 +2684,7 @@ const KRR=[
   b:['Кувейтский чтец и имам (род. 1976), имам Большой мечети Кувейта. Один из самых известных голосов Корана в мире.','Küveytli qari və imam (1976), Küveytin Böyük məscidinin imamı. Dünyada ən tanınmış Quran səslərindən biri.','Kuwaiti reciter and imam (born 1976), imam of the Grand Mosque of Kuwait and one of the best-known Quran voices in the world.']},
  {k:'yas',m:'yasser-dosari/r1',tm:92,c:'sa',n:['Ясир ад-Даусари','Yasir əd-Dossari','Yasser Al-Dosari'],sh:['ад-Даусари','əd-Dossari','Al-Dosari'],
   b:['Саудовский чтец (род. 1980), с 2019 года — имам Запретной мечети в Мекке.','Səudiyyəli qari (1980), 2019-cu ildən Məkkədəki Məscidül-Həramın imamı.','Saudi reciter (born 1980), imam of the Grand Mosque in Makkah since 2019.']},
- {k:'mah',m:'maher-muaiqly/r1',c:'sa',n:['Махир аль-Муайкли','Mahir əl-Müəyqli','Maher Al-Muaiqly'],sh:['аль-Муайкли','əl-Müəyqli','Al-Muaiqly'],
+ {k:'mah',m:'maher-muaiqly/r1',tm:'g',c:'sa',n:['Махир аль-Муайкли','Mahir əl-Müəyqli','Maher Al-Muaiqly'],sh:['аль-Муайкли','əl-Müəyqli','Al-Muaiqly'],
   b:['Саудовский чтец (род. 1969), имам Запретной мечети в Мекке.','Səudiyyəli qari (1969), Məkkədəki Məscidül-Həramın imamı.','Saudi reciter (born 1969), imam of the Grand Mosque in Makkah.']},
  {k:'min',m:'muhammad-minshawi/r1',tm:112,c:'eg',n:['Мухаммад аль-Минщави','Məhəmməd əl-Minşavi','Muhammad Siddiq Al-Minshawi'],sh:['аль-Минщави','əl-Minşavi','Al-Minshawi'],
   b:['Египетский чтец (1920–1969), известный проникновенным, трогающим сердце голосом.','Misirli qari (1920–1969), qəlbə toxunan səsi ilə tanınır.','Egyptian reciter (1920–1969), known for his moving, heartfelt voice.']},
@@ -2692,9 +2692,9 @@ const KRR=[
   b:['Саудовский чтец (род. 1960), имам и хатиб Запретной мечети в Мекке.','Səudiyyəli qari (1960), Məkkədəki Məscidül-Həramın imamı və xətibi.','Saudi reciter (born 1960), imam and khatib of the Grand Mosque in Makkah.']},
  {k:'shu',m:'saud-shuraim/r1',tm:31,c:'sa',n:['Сауд аш-Шурайм','Səud əş-Şureym','Saud Al-Shuraim'],sh:['аш-Шурайм','əş-Şureym','Al-Shuraim'],
   b:['Саудовский чтец (род. 1964), долгие годы был имамом Запретной мечети в Мекке.','Səudiyyəli qari (1964), uzun illər Məkkədəki Məscidül-Həramın imamı olub.','Saudi reciter (born 1964), for many years an imam of the Grand Mosque in Makkah.']},
- {k:'tur',m:'badr-turki/r1',c:'sa',n:['Бадр ат-Турки','Bədr ət-Türki','Badr Al-Turki'],sh:['ат-Турки','ət-Türki','Al-Turki'],
+ {k:'tur',m:'badr-turki/r1',tm:'g',c:'sa',n:['Бадр ат-Турки','Bədr ət-Türki','Badr Al-Turki'],sh:['ат-Турки','ət-Türki','Al-Turki'],
   b:['Саудовский чтец Корана. Запись всего Корана в чтении муратталь, сура звучит целиком.','Səudiyyəli Quran qarisi. Bütün Quranın mürəttəl qiraəti, surə bütöv səslənir.','Saudi Quran reciter. A complete murattal recording; each surah plays in full.']},
- {k:'luh',m:'muhammad-luhaidan/r1',c:'sa',n:['Мухаммад аль-Люхайдан','Məhəmməd əl-Luheydan','Muhammad Al-Luhaidan'],sh:['аль-Люхайдан','əl-Luheydan','Al-Luhaidan'],
+ {k:'luh',m:'muhammad-luhaidan/r1',tm:'g',c:'sa',n:['Мухаммад аль-Люхайдан','Məhəmməd əl-Luheydan','Muhammad Al-Luhaidan'],sh:['аль-Люхайдан','əl-Luheydan','Al-Luhaidan'],
   b:['Саудовский чтец Корана, известный проникновенным, печальным голосом. Сура звучит целиком.','Kədərli, qəlbə toxunan səsi ilə tanınan səudiyyəli qari. Surə bütöv səslənir.','Saudi Quran reciter known for his moving, sorrowful voice. Each surah plays in full.']},
  {k:'sal',m:'mansour-salimi/r1',tm:245,c:'sa',n:['Мансур ас-Салими','Mənsur əs-Salimi','Mansour Al-Salimi'],sh:['ас-Салими','əs-Salimi','Al-Salimi'],
   b:['Саудовский чтец Корана. Запись всего Корана в чтении муратталь.','Səudiyyəli Quran qarisi. Bütün Quranın mürəttəl qiraəti.','Saudi Quran reciter. A complete murattal recording.']}
@@ -2709,7 +2709,9 @@ const krImg=(k,h)=>'qr/'+k+(h?'_h':'')+'.jpg';
 const krPad=x=>String(x).padStart(3,'0');
 const krUrl=(r,s,a)=>{const R=krR(r);return R.m?'https://cdn.mp3quran.net/audio/'+R.m+'/'+krPad(s)+'.mp3'+((S.kdl||[]).includes(r+':'+s)?'?dl=1':''):KRB+R.f+'/'+(a===0?'001001':krPad(s)+krPad(a))+'.mp3'};
 const krFull=r=>!!krR(r).m,krWh=()=>!!(KP&&KP.f&&!KP.tm);const KTM={};
-function krTm(r,s){const R=krR(r);if(!R.tm)return Promise.resolve(null);const k=r+s;if(KTM[k])return KTM[k];const tu='https://www.mp3quran.net/api/v3/ayat_timing?surah='+s+'&read='+R.tm;KTM[k]=fetch(tu).then(x=>x.ok?x:Promise.reject()).catch(()=>('caches' in window?caches.open('daraja-quran-dl').then(c=>c.match(tu)):null).then(x=>x||Promise.reject())).then(x=>x.json()).then(d=>Array.isArray(d)&&d.length?d.map(x=>[+x.ayah,x.start_time/1000]):null).catch(()=>{delete KTM[k];return null});return KTM[k]}
+function krTm(r,s){const R=krR(r);if(!R.tm)return Promise.resolve(null);const k=r+s;if(KTM[k])return KTM[k];
+  if(R.tm==='g'){const g='g'+r;KTM[g]=KTM[g]||fetch('qr/tm/'+r+'.json').then(x=>x.ok?x.json():Promise.reject()).catch(()=>{delete KTM[g];return null});KTM[k]=KTM[g].then(m=>{const d=m&&m[s];if(!d)delete KTM[k];return d&&d.length?d:null});return KTM[k]}
+  const tu='https://www.mp3quran.net/api/v3/ayat_timing?surah='+s+'&read='+R.tm;KTM[k]=fetch(tu).then(x=>x.ok?x:Promise.reject()).catch(()=>('caches' in window?caches.open('daraja-quran-dl').then(c=>c.match(tu)):null).then(x=>x||Promise.reject())).then(x=>x.json()).then(d=>Array.isArray(d)&&d.length?d.map(x=>[+x.ayah,x.start_time/1000]):null).catch(()=>{delete KTM[k];return null});return KTM[k]}
 const krTime=x=>{x=Math.max(0,x|0);return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
 let KAR=null,KARp=null,KP=null,KPRE=null,KV=null,krSaveT=0,krQ='';
 function krText(){if(KAR)return Promise.resolve(KAR);if(!KARp)KARp=fetch('qr/ar.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{KAR=j;return j}).catch(e=>{KARp=null;throw e});return KARp}
@@ -2969,11 +2971,11 @@ async function krDl(r,s){const k=krDlK(r,s);if(KDLP[k]!=null||krIsDl(r,s)||!('ca
     if(res.body&&res.body.getReader){const rd=res.body.getReader();for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;if(tot){KDLP[k]=Math.min(99,Math.floor(got/tot*100));if(Date.now()-lu>400){lu=Date.now();krSync()}}}}else parts.push(await res.blob());
     const blob=new Blob(parts,{type:'audio/mpeg'}),c=await caches.open(KDL);
     await c.put(url,new Response(blob,{headers:{'Content-Type':'audio/mpeg','Content-Length':String(blob.size)}}));
-    if(krR(r).tm){try{const tr=await fetch(krTmU(r,s));if(tr.ok)await c.put(krTmU(r,s),tr)}catch(_){}}
+    if(krR(r).tm&&krR(r).tm!=='g'){try{const tr=await fetch(krTmU(r,s));if(tr.ok)await c.put(krTmU(r,s),tr)}catch(_){}}
     S.kdl=(S.kdl||[]).filter(x=>x!==k).concat(k);save();delete KDLP[k];toast('✓ '+t('krDlOk')+' · '+krSur(s));haptic('light');
   }catch(e){delete KDLP[k];toast(t(e&&e.name==='QuotaExceededError'?'krDlSp':'krDlErr'))}
   krSync();if(KV&&KV.v==='rec'&&KV.k===r)krRecMarks()}
-async function krDlDel(r,s){const k=krDlK(r,s);S.kdl=(S.kdl||[]).filter(x=>x!==k);save();try{const c=await caches.open(KDL);await c.delete(krRaw(r,s));if(krR(r).tm)await c.delete(krTmU(r,s))}catch(_){}krSync()}
+async function krDlDel(r,s){const k=krDlK(r,s);S.kdl=(S.kdl||[]).filter(x=>x!==k);save();try{const c=await caches.open(KDL);await c.delete(krRaw(r,s));if(krR(r).tm&&krR(r).tm!=='g')await c.delete(krTmU(r,s))}catch(_){}krSync()}
 
 /* --- bookmarks --- */
 const krBmI=(s,a)=>(S.kbm||[]).findIndex(b=>b.s===s&&b.a===a);

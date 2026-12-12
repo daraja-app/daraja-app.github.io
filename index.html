@@ -547,7 +547,7 @@ const fmt=n=>Math.round(n).toLocaleString('ru-RU');
 const tg=(()=>{const w=window.Telegram&&window.Telegram.WebApp;return w&&(w.initData||(w.platform&&w.platform!=='unknown'))?w:null})();
 
 /* ---------------- texts [ru, az, en] ---------------- */
-const T={krSlow:['Звук не загружается. Проверьте интернет или выберите другого чтеца','Səs yüklənmir. İnterneti yoxlayın və ya başqa qari seçin','Audio is not loading. Check your connection or pick another reciter'],krTap:['Телефон не дал включить звук — нажмите ▶ ещё раз','Telefon səsi açmağa icazə vermədi — ▶ düyməsini yenə basın','Your phone blocked playback — tap ▶ again'],krHz:['Заучить','Əzbərlə','Memorize'],krSl:['Таймер','Taymer','Timer'],krSlT:['Таймер сна','Yuxu taymeri','Sleep timer'],krDl:['Скачать','Yüklə','Download'],krDlOk:['Скачано','Yüklənib','Saved'],krBm:['Закладка','Əlfəcin','Bookmark'],krShr:['Поделиться','Paylaş','Share'],krBgS:['Фон','Fon','Ambient'],krShrS:['Отправить','Paylaş','Share'],krBgT:['Фоновый звук','Fon səsi','Background sound'],krBgOff:['Выкл','Söndür','Off'],krBgVol:['Громкость фона','Fonun səsi','Background volume'],krBgN:['Громкость чтеца — кнопками телефона. Фон играет вместе с чтецом и ставится на паузу вместе с ним.','Qarinin səsi telefonun düymələri ilə. Fon qari ilə birlikdə çalır və birlikdə dayanır.','Reciter volume — with your phone buttons. The background plays with the reciter and pauses with it.'],krBgCr:['Авторы звуков','Səslərin müəllifləri','Sound credits'],krBgCr2:['Записи с Wikimedia Commons, обрезаны и зациклены.','Wikimedia Commons yazıları, kəsilib və dövrə salınıb.','Recordings from Wikimedia Commons, trimmed and looped.'],krBg_rain:['Дождь','Yağış','Rain'],krBg_sea:['Море','Dəniz','Sea'],krBg_stream:['Ручей','Çay','Stream'],krBg_birds:['Птицы','Quşlar','Birds'],krBg_wind:['Ветер','Külək','Wind'],krBg_night:['Ночь','Gecə','Night'],krBg_fire:['Костёр','Ocaq','Fire'],
+const T={krSlow:['Звук не загружается. Проверьте интернет или выберите другого чтеца','Səs yüklənmir. İnterneti yoxlayın və ya başqa qari seçin','Audio is not loading. Check your connection or pick another reciter'],krTap:['Телефон не дал включить звук — нажмите ▶ ещё раз','Telefon səsi açmağa icazə vermədi — ▶ düyməsini yenə basın','Your phone blocked playback — tap ▶ again'],krHz:['Заучить','Əzbərlə','Memorize'],krSl:['Таймер','Taymer','Timer'],krSlT:['Таймер сна','Yuxu taymeri','Sleep timer'],krDl:['Скачать','Yüklə','Download'],krDlOk:['Скачано','Yüklənib','Saved'],krBm:['Закладка','Əlfəcin','Bookmark'],krShr:['Поделиться','Paylaş','Share'],krBgS:['Фон','Fon','Ambient'],krShrS:['Отправить','Paylaş','Share'],krBgT:['Звук и фон','Səs və fon','Sound & background'],krBgOff:['Выкл','Söndür','Off'],krBgVol:['Громкость фона','Fonun səsi','Background volume'],krQVol:['Громкость чтеца','Qarinin səsi','Reciter volume'],krBgN:['Фон играет вместе с чтецом и ставится на паузу вместе с ним. Общая громкость — кнопками телефона.','Fon qari ilə birlikdə çalır və birlikdə dayanır. Ümumi səs — telefonun düymələri ilə.','The background plays with the reciter and pauses with it. Overall volume — with your phone buttons.'],krBgCr:['Авторы звуков','Səslərin müəllifləri','Sound credits'],krBgCr2:['Записи с Wikimedia Commons, обрезаны и зациклены.','Wikimedia Commons yazıları, kəsilib və dövrə salınıb.','Recordings from Wikimedia Commons, trimmed and looped.'],krBg_rain:['Дождь','Yağış','Rain'],krBg_sea:['Море','Dəniz','Sea'],krBg_stream:['Ручей','Çay','Stream'],krBg_birds:['Птицы','Quşlar','Birds'],krBg_wind:['Ветер','Külək','Wind'],krBg_night:['Ночь','Gecə','Night'],krBg_fire:['Костёр','Ocaq','Fire'],
 krHzT:['Заучивание','Əzbərləmə','Memorization'],krHzA1:['С аята','Başlanğıc ayə','From ayah'],krHzA2:['До аята','Son ayə','To ayah'],krHzRep:['Повторять каждый аят','Hər ayəni təkrarla','Repeat each ayah'],krHzRr:['Повторить весь отрывок','Bütün hissəni təkrarla','Repeat the whole passage'],krOnce:['1 раз','1 dəfə','Once'],krHzPz:['Пауза, чтобы повторить за чтецом','Qaridən sonra təkrar üçün fasilə','Pause to repeat after the reciter'],krHzGo:['Начать заучивание','Əzbərləməyə başla','Start memorizing'],
 krHzNo:['Для заучивания нужен чтец с подсветкой аятов. Выберите одного из них:','Əzbərləmək üçün ayələri işıqlandıran qari lazımdır. Birini seçin:','Memorizing needs a reciter with ayah highlighting. Choose one:'],
 krHzBar:['Аяты {a}–{b} · повтор {c}/{d}','Ayə {a}–{b} · təkrar {c}/{d}','Ayahs {a}–{b} · repeat {c}/{d}'],krHzRnd:['круг {a}/{b}','dövrə {a}/{b}','round {a}/{b}'],krHzWait:['Повторите за чтецом…','Qaridən sonra təkrarlayın…','Repeat after the reciter…'],krHzDone:['Отрывок пройден','Hissə tamamlandı','Passage complete'],krHzMark:['Отметить','Qeyd et','Mark'],
@@ -2770,7 +2770,7 @@ function krNextPos(s,a){if(a<krN(s))return [s,a+1];if(s>=114)return null;return 
 function krStart(r,s,a,t0){
   if(typeof auStop==='function')auStop();
   if(a==null)a=krFirst(s);
-  if(!KP){const el=new Audio();el.preload='auto';KP={el,r,s,a,ld:1,lt:0};krBind(el)}else{if(KP.r!==r||KP.s!==s)KP.el.removeAttribute('src');KP.r=r;KP.s=s;KP.a=a}
+  if(!KP){const el=new Audio();el.preload='auto';if(KIOS)el.crossOrigin='anonymous';KP={el,r,s,a,ld:1,lt:0};krBind(el)}else{if(KP.r!==r||KP.s!==s)KP.el.removeAttribute('src');KP.r=r;KP.s=s;KP.a=a}
   KP.t0=krFull(r)&&t0?t0:0;if(krFull(r)&&!KP.t0)KP.a=krFirst(s);
   krText().then(()=>krSync()).catch(()=>{});
   krLoad();
@@ -3059,35 +3059,46 @@ function krTbH(){if(!KP)return '';const wh=krWh(),k=krDlK(KP.r,KP.s),dl=krIsDl(K
 /* --- background nature sound: plays together with the reciter; on iPhone volume goes through Web Audio (media volume is read-only there) --- */
 const KBG=[['rain','🌧'],['sea','🌊'],['stream','💧'],['birds','🐦'],['wind','🍃'],['night','🌙'],['fire','🔥']];
 const KBGC=[['rain','cori','Public domain','Rain_against_the_window.ogg'],['sea','Groov3','CC BY-SA 4.0','NausetBeach.ogg'],['stream','Bojan Marušič','CC BY-SA 4.0','Grgar,_ob_potoku_Slatna.flac'],['birds','Bojan Marušič','CC BY-SA 4.0','Grgar,_ob_potoku_Slatna.flac'],['wind','Robert EA Harvey','CC BY-SA 4.0','Wind_sounds_2020-05-10_1625.mp3'],['night','Serg Childed','CC BY-SA 4.0','Crickets_choir.ogg'],['fire','Glaneur de sons','CC BY 3.0','Campfire_sound_ambience.ogg']];
-let KBA=null,KBX=null,KBN=null,KBI=null,KBU=0,KBSv=0;
+let KBA=null,KBX=null,KBN=null,KBI=null,KBU=0,KBSv=0,KQX=null;
+const KIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function krAX(){if(!KBX){const C=window.AudioContext||window.webkitAudioContext;try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(_){}KBX=new C()}return KBX}
+/* reciter volume: media volume works everywhere but iPhone; there the element goes through a Web Audio gain (only once it is turned below 100%) */
+function krQVol(){if(!KP)return;const v=S.kvol==null?1:S.kvol,g=v*v,el=KP.el;
+  if(!KIOS){try{el.volume=g}catch(_){}return}
+  if(v>=.999&&!(KQX&&KQX.el===el))return;
+  if(!KQX||KQX.el!==el){try{const x=krAX(),src=x.createMediaElementSource(el),gn=x.createGain();src.connect(gn);gn.connect(x.destination);KQX={el,g:gn}}catch(_){return}}
+  KQX.g.gain.value=g;const x=krAX();if(x.state!=='running')x.resume().catch(()=>{})}
 function krBgS(){const s=S.kbg||(S.kbg={id:null,v:.6});return s}
-function krBgEl(){if(!KBA){KBA=document.createElement('audio');KBA.loop=true;KBA.preload='auto';KBA.setAttribute('playsinline','');try{KBA.volume=.5;KBI=KBA.volume===1;KBA.volume=1}catch(_){KBI=true}}return KBA}
+function krVolDbg(){return {ios:KIOS,bi:KBI,q:KQX?+KQX.g.gain.value.toFixed(3):null,b:KBN?+KBN.gain.value.toFixed(3):null,x:KBX&&KBX.state}}
+function krBgEl(){if(!KBA){KBA=document.createElement('audio');KBA.loop=true;KBA.preload='auto';KBA.setAttribute('playsinline','');try{KBA.volume=.5;KBI=KIOS||KBA.volume===1;KBA.volume=1}catch(_){KBI=true}}return KBA}
 function krBgVol(){const el=krBgEl(),v=krBgS().v,g=v*v;
-  if(KBI){if(!KBX){try{const C=window.AudioContext||window.webkitAudioContext;KBX=new C();const src=KBX.createMediaElementSource(el);KBN=KBX.createGain();src.connect(KBN);KBN.connect(KBX.destination)}catch(_){KBX=null}}if(KBN)KBN.gain.value=g;else try{el.volume=g}catch(_){}}
+  if(KBI){if(!KBN){try{const x=krAX(),src=x.createMediaElementSource(el);KBN=x.createGain();src.connect(KBN);KBN.connect(x.destination)}catch(_){KBN=null}}if(KBN)KBN.gain.value=g;else try{el.volume=g}catch(_){}}
   else try{el.volume=g}catch(_){}}
 function krBgWant(){const s=krBgS();if(!s.id)return false;if(KV&&KV.v==='bg'&&KV.pv&&!$('#sheetW').hidden)return true;return !!(KP&&((!KP.el.paused&&!KP.el.ended)||(KP.hz&&KP.hz.wait)))}
-function krBgSync(){const s=krBgS();if(!s.id){if(KBA&&!KBA.paused)KBA.pause();return}
+function krBgSync(){krQVol();const s=krBgS();if(!s.id){if(KBA&&!KBA.paused)KBA.pause();return}
   const el=krBgEl(),u='snd/'+s.id+'.m4a';if(!el.src||!el.src.endsWith(u))el.src=u;krBgVol();
   if(krBgWant()){if(KBX&&KBX.state!=='running')KBX.resume().catch(()=>{});if(el.paused){const p=el.play();if(p)p.catch(()=>{})}}else if(!el.paused)el.pause()}
 /* iPhone allows play() later only for an element first started from a tap: start it muted once during a tap */
 function krBgUnlock(){const s=krBgS();if(KBU||!s.id)return;KBU=1;const el=krBgEl(),u='snd/'+s.id+'.m4a';if(!el.src||!el.src.endsWith(u))el.src=u;krBgVol();if(KBX&&KBX.state!=='running')KBX.resume().catch(()=>{});
   el.muted=true;const p=el.play(),done=()=>{el.muted=false;if(!krBgWant())el.pause()};if(p&&p.then)p.then(done,()=>{el.muted=false;KBU=0});else done()}
-function krBgV(){KV={v:'bg',pv:KV&&KV.v==='bg'?KV.pv:0};const s=krBgS(),pc=Math.round(s.v*100);
+function krBgV(){KV={v:'bg',pv:KV&&KV.v==='bg'?KV.pv:0};const s=krBgS(),pc=Math.round(s.v*100),qc=Math.round((S.kvol==null?1:S.kvol)*100);
   const tile=(id,ic,l)=>`<button class="krbgt${(s.id||'')===id?' on':''}" data-a="krbgs" data-v="${id}"><i>${ic}</i><span>${l}</span></button>`;
   sheetIn(`<div class="krp krbgv"><div class="krhd"><button class="krbk2" data-a="krpl" aria-label="${t('back')}">${KI.back}</button><h2 class="h2">${t('krBgT')}</h2><span></span></div>
   <div class="krbgg">${tile('','🚫',t('krBgOff'))}${KBG.map(([id,ic])=>tile(id,ic,t('krBg_'+id))).join('')}</div>
-  <div class="krbgl">${t('krBgVol')}</div>
-  <div class="krvol${s.id?'':' off'}" id="krvol" role="slider" aria-label="${t('krBgVol')}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pc}" tabindex="0"><div class="krvf" style="width:${pc}%"></div><span class="krvi">${pc?'🔉':'🔇'}</span><b class="krvp">${pc}%</b></div>
+  <div class="krbgl">${t('krQVol')}</div>${krVolH('krvolq',qc,1)}
+  <div class="krbgl">${t('krBgVol')}</div>${krVolH('krvol',pc,s.id)}
   <p class="krbgn">${t('krBgN')}</p>
   <details class="krbgc"><summary>${t('krBgCr')}</summary><ul>${KBGC.map(([id,a,l,f])=>`<li>${t('krBg_'+id)} — <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f)}" target="_blank" rel="noopener">${esc(a)}</a>, ${l}</li>`).join('')}</ul><p>${t('krBgCr2')}</p></details></div>`);
-  krCls('krsh');krVolBind()}
-function krVolSet(v){const s=krBgS();s.v=Math.max(0,Math.min(1,v));const pc=Math.round(s.v*100),e=$('#krvol');if(e){e.querySelector('.krvf').style.width=pc+'%';e.querySelector('.krvp').textContent=pc+'%';e.querySelector('.krvi').textContent=pc?'🔉':'🔇';e.setAttribute('aria-valuenow',pc)}krBgVol();clearTimeout(KBSv);KBSv=setTimeout(save,400)}
-function krVolBind(){const e=$('#krvol');if(!e)return;let on=0;const at=x=>{const r=e.getBoundingClientRect();krVolSet((x-r.left)/r.width)};
-  e.addEventListener('pointerdown',ev=>{if(!krBgS().id)return;on=1;try{e.setPointerCapture(ev.pointerId)}catch(_){}e.classList.add('drag');at(ev.clientX);ev.preventDefault()});
+  krCls('krsh');krVolBind('krvol',()=>!!krBgS().id,v=>{krBgS().v=v;krBgVol()});krVolBind('krvolq',()=>true,v=>{S.kvol=v;krQVol()})}
+const krVolH=(id,pc,on)=>`<div class="krvol${on?'':' off'}" id="${id}" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pc}" tabindex="0"><div class="krvf" style="width:${pc}%"></div><span class="krvi">${pc?'🔉':'🔇'}</span><b class="krvp">${pc}%</b></div>`;
+function krVolBind(id,ok,set){const e=$('#'+id);if(!e)return;let on=0;
+  const put=v=>{v=Math.max(0,Math.min(1,v));const pc=Math.round(v*100);e.querySelector('.krvf').style.width=pc+'%';e.querySelector('.krvp').textContent=pc+'%';e.querySelector('.krvi').textContent=pc?'🔉':'🔇';e.setAttribute('aria-valuenow',pc);set(v);clearTimeout(KBSv);KBSv=setTimeout(save,400)};
+  const at=x=>{const r=e.getBoundingClientRect();put((x-r.left)/r.width)};
+  e.addEventListener('pointerdown',ev=>{if(!ok())return;on=1;try{e.setPointerCapture(ev.pointerId)}catch(_){}e.classList.add('drag');at(ev.clientX);ev.preventDefault()});
   e.addEventListener('pointermove',ev=>{if(on){at(ev.clientX);ev.preventDefault()}});
   const up=()=>{if(on){on=0;e.classList.remove('drag');haptic('light')}};e.addEventListener('pointerup',up);e.addEventListener('pointercancel',up);
   e.addEventListener('touchmove',ev=>{if(on)ev.preventDefault()},{passive:false});
-  e.addEventListener('keydown',ev=>{if(ev.key==='ArrowRight'||ev.key==='ArrowUp'){krVolSet(krBgS().v+.05);ev.preventDefault()}if(ev.key==='ArrowLeft'||ev.key==='ArrowDown'){krVolSet(krBgS().v-.05);ev.preventDefault()}})}
+  e.addEventListener('keydown',ev=>{const c=+e.getAttribute('aria-valuenow')/100;if(ev.key==='ArrowRight'||ev.key==='ArrowUp'){put(c+.05);ev.preventDefault()}if(ev.key==='ArrowLeft'||ev.key==='ArrowDown'){put(c-.05);ev.preventDefault()}})}
 function krBgPick(id){const s=krBgS();s.id=id||null;save();haptic('light');if(!s.id){if(KBA)KBA.pause();KV.pv=0;krBgV();return}
   KV.pv=!(KP&&!KP.el.paused);const el=krBgEl(),u='snd/'+s.id+'.m4a';if(!el.src||!el.src.endsWith(u)){el.src=u}krBgVol();if(KBX&&KBX.state!=='running')KBX.resume().catch(()=>{});KBU=1;el.muted=false;const p=el.play();if(p)p.catch(()=>{});krBgV()}
 /* --- surah search + download marks on the reciter page --- */

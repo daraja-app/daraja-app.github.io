@@ -278,6 +278,7 @@ button{cursor:pointer;-webkit-user-select:none;user-select:none}
 /* rating & friends */
 .tb{position:relative}
 .bdg{position:absolute;top:2px;right:auto;left:calc(50% + 4px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#FF3B30;color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center;box-shadow:0 0 0 2px var(--base)}
+.sur{padding:12px 0;border-top:1px solid var(--bd)}.sur:first-child{border-top:0}.sur.hid{opacity:.75}
 .rseg{display:flex;gap:4px;margin-top:14px;padding:3px;border-radius:15px;background:var(--inBg);border:1px solid var(--bd)}
 .rseg button{flex:1;position:relative;min-height:38px;border:0;border-radius:12px;background:none;color:var(--mut);font-size:14px;font-weight:600;padding:0 4px}
 .rseg button.on{background:var(--tabOn);color:var(--tabOnInk);box-shadow:0 2px 8px rgba(0,0,0,.12)}
@@ -552,7 +553,21 @@ const fmt=n=>Math.round(n).toLocaleString('ru-RU');
 const tg=(()=>{const w=window.Telegram&&window.Telegram.WebApp;return w&&(w.initData||(w.platform&&w.platform!=='unknown'))?w:null})();
 
 /* ---------------- texts [ru, az, en] ---------------- */
-const T={krSlow:['Звук не загружается. Проверьте интернет или выберите другого чтеца','Səs yüklənmir. İnterneti yoxlayın və ya başqa qari seçin','Audio is not loading. Check your connection or pick another reciter'],krTap:['Телефон не дал включить звук — нажмите ▶ ещё раз','Telefon səsi açmağa icazə vermədi — ▶ düyməsini yenə basın','Your phone blocked playback — tap ▶ again'],krHz:['Заучить','Əzbərlə','Memorize'],krSl:['Таймер','Taymer','Timer'],krSlT:['Таймер сна','Yuxu taymeri','Sleep timer'],krDl:['Скачать','Yüklə','Download'],krDlOk:['Скачано','Yüklənib','Saved'],krBm:['Закладка','Əlfəcin','Bookmark'],krShr:['Поделиться','Paylaş','Share'],krBgS:['Фон','Fon','Ambient'],krShrS:['Отправить','Paylaş','Share'],krBgT:['Звук и фон','Səs və fon','Sound & background'],krBgOff:['Выкл','Söndür','Off'],krBgVol:['Громкость фона','Fonun səsi','Background volume'],krQVol:['Громкость чтеца','Qarinin səsi','Reciter volume'],krBgN:['Фон играет вместе с чтецом и ставится на паузу вместе с ним. Общая громкость — кнопками телефона.','Fon qari ilə birlikdə çalır və birlikdə dayanır. Ümumi səs — telefonun düymələri ilə.','The background plays with the reciter and pauses with it. Overall volume — with your phone buttons.'],krBgCr:['Авторы звуков','Səslərin müəllifləri','Sound credits'],krBgCr2:['Записи с Wikimedia Commons, обрезаны и зациклены.','Wikimedia Commons yazıları, kəsilib və dövrə salınıb.','Recordings from Wikimedia Commons, trimmed and looped.'],krBg_rain:['Дождь','Yağış','Rain'],krBg_sea:['Море','Dəniz','Sea'],krBg_stream:['Ручей','Çay','Stream'],krBg_birds:['Птицы','Quşlar','Birds'],krBg_wind:['Ветер','Külək','Wind'],krBg_night:['Ночь','Gecə','Night'],krBg_fire:['Костёр','Ocaq','Fire'],
+const T={
+ntfEve:['Вечерние азкары','Axşam zikrləri','Evening adhkar'],ntfEveN:['через 30 мин после Асра, если ещё не прочитаны','Əsrdən 30 dəq sonra, hələ oxunmayıbsa','30 min after Asr, if not read yet'],
+suT:['Необычные очки','Qeyri-adi xallar','Unusual points'],suS:['Обычно за день набирают до 250 очков. Решаете вы: скрытый человек пропадает из общего рейтинга, но остаётся у друзей и не получает об этом сообщения. Отменить можно в любой момент.','Adətən gündə 250 xala qədər toplanır. Qərar sizindir: gizlədilən şəxs ümumi reytinqdən çıxır, amma dostlarında qalır və bu barədə bildiriş almır. İstənilən vaxt geri qaytarmaq olar.','Usually people earn up to 250 points a day. You decide: a hidden person leaves the public ranking but stays visible to friends and is not told. You can undo it any time.'],
+suNums:['Всего {a} · неделя {w} · макс. за день {m} · дней с 250+: {h} · активных дней {d} · приглашений {i} (за 7 дней {i7}) · аккаунту {g} дн.','Cəmi {a} · həftə {w} · gündə maks. {m} · 250+ gün: {h} · aktiv gün {d} · dəvət {i} (7 gündə {i7}) · hesab {g} gün','Total {a} · week {w} · max per day {m} · days with 250+: {h} · active days {d} · invites {i} ({i7} in 7 days) · account {g} d'],
+su_max:['350+ за день','gündə 350+','350+ in a day'],su_hi:['250+ за день','gündə 250+','250+ in a day'],su_often:['часто 250+','tez-tez 250+','often 250+'],su_inv:['5+ приглашений за неделю','həftədə 5+ dəvət','5+ invites a week'],su_fast:['очень быстрый рост','çox sürətli artım','very fast growth'],
+suHid:['скрыт из рейтинга','reytinqdən gizlədilib','hidden from ranking'],suHide:['Скрыть из рейтинга','Reytinqdən gizlət','Hide from ranking'],suShow:['Вернуть в рейтинг','Reytinqə qaytar','Return to ranking'],
+suHidOk:['Скрыт из рейтинга','Reytinqdən gizlədildi','Hidden from ranking'],suShowOk:['Возвращён в рейтинг','Reytinqə qaytarıldı','Returned to ranking'],suOff:['не показывается в рейтинге по своему выбору','öz seçimi ilə reytinqdə görünmür','not shown in the ranking by their own choice'],suNone:['Пока никого','Hələ heç kim','Nobody yet'],
+daBtn:['Удалить аккаунт','Hesabı sil','Delete account'],daNote:['Удаление аккаунта убирает вас из рейтинга и у друзей. 30 дней его можно вернуть, потом данные стираются с сервера навсегда.','Hesabın silinməsi sizi reytinqdən və dostlardan çıxarır. 30 gün ərzində geri qaytarmaq olar, sonra məlumatlar serverdən həmişəlik silinir.','Deleting the account removes you from the ranking and from friends. You can bring it back within 30 days; after that the data is erased from the server for good.'],
+daQ:['Удалить аккаунт?','Hesab silinsin?','Delete the account?'],daS:['Вы пропадёте из рейтинга и у друзей. Очки, история, отметки и резервная копия будут удалены с сервера через 30 дней, а с этого телефона — сразу.','Reytinqdən və dostlardan çıxacaqsınız. Xallar, tarixçə, qeydlər və ehtiyat nüsxə 30 gündən sonra serverdən, bu telefondan isə dərhal silinəcək.','You will leave the ranking and your friends’ lists. Points, history, marks and the backup are erased from the server after 30 days, and from this phone right away.'],
+daBack:['Передумали? 30 дней аккаунт можно вернуть: кнопкой на первом экране этого телефона, кодом восстановления или входом через Google.','Fikrinizi dəyişdiniz? 30 gün ərzində hesabı qaytarmaq olar: bu telefonun ilk ekranındakı düymə, bərpa kodu və ya Google ilə giriş.','Changed your mind? For 30 days the account can be brought back: with the button on this phone’s first screen, a recovery code or Google sign-in.'],
+daNext:['Продолжить','Davam et','Continue'],daType:['Чтобы удалить, введите слово {w}','Silmək üçün {w} sözünü yazın','To delete, type {w}'],daWord:['УДАЛИТЬ','SİL','DELETE'],daWrong:['Слово введено неверно','Söz düz yazılmayıb','The word does not match'],
+daDone:['Аккаунт удалён. 30 дней его можно вернуть','Hesab silindi. 30 gün ərzində qaytarmaq olar','Account deleted. You can bring it back within 30 days'],daUndo:['Вернуть удалённый аккаунт','Silinmiş hesabı qaytar','Restore deleted account'],
+daGone:['Этот аккаунт уже удалён навсегда','Bu hesab artıq həmişəlik silinib','This account has already been erased'],daBackOk:['Аккаунт возвращён','Hesab qaytarıldı','Account restored'],
+daOther:['Аккаунт удалён на другом устройстве','Hesab başqa cihazda silinib','The account was deleted on another device'],daOtherS:['Отметки на этом телефоне сохранены, но не отправляются. В течение 30 дней аккаунт можно вернуть.','Bu telefondakı qeydlər qalıb, amma göndərilmir. 30 gün ərzində hesabı qaytarmaq olar.','Marks on this phone are kept but not sent. The account can be restored within 30 days.'],
+krSlow:['Звук не загружается. Проверьте интернет или выберите другого чтеца','Səs yüklənmir. İnterneti yoxlayın və ya başqa qari seçin','Audio is not loading. Check your connection or pick another reciter'],krTap:['Телефон не дал включить звук — нажмите ▶ ещё раз','Telefon səsi açmağa icazə vermədi — ▶ düyməsini yenə basın','Your phone blocked playback — tap ▶ again'],krHz:['Заучить','Əzbərlə','Memorize'],krSl:['Таймер','Taymer','Timer'],krSlT:['Таймер сна','Yuxu taymeri','Sleep timer'],krDl:['Скачать','Yüklə','Download'],krDlOk:['Скачано','Yüklənib','Saved'],krBm:['Закладка','Əlfəcin','Bookmark'],krShr:['Поделиться','Paylaş','Share'],krBgS:['Фон','Fon','Ambient'],krShrS:['Отправить','Paylaş','Share'],krBgT:['Звук и фон','Səs və fon','Sound & background'],krBgOff:['Выкл','Söndür','Off'],krBgVol:['Громкость фона','Fonun səsi','Background volume'],krQVol:['Громкость чтеца','Qarinin səsi','Reciter volume'],krBgN:['Фон играет вместе с чтецом и ставится на паузу вместе с ним. Общая громкость — кнопками телефона.','Fon qari ilə birlikdə çalır və birlikdə dayanır. Ümumi səs — telefonun düymələri ilə.','The background plays with the reciter and pauses with it. Overall volume — with your phone buttons.'],krBgCr:['Авторы звуков','Səslərin müəllifləri','Sound credits'],krBgCr2:['Записи с Wikimedia Commons, обрезаны и зациклены.','Wikimedia Commons yazıları, kəsilib və dövrə salınıb.','Recordings from Wikimedia Commons, trimmed and looped.'],krBg_rain:['Дождь','Yağış','Rain'],krBg_sea:['Море','Dəniz','Sea'],krBg_stream:['Ручей','Çay','Stream'],krBg_birds:['Птицы','Quşlar','Birds'],krBg_wind:['Ветер','Külək','Wind'],krBg_night:['Ночь','Gecə','Night'],krBg_fire:['Костёр','Ocaq','Fire'],
 krHzT:['Заучивание','Əzbərləmə','Memorization'],krHzA1:['С аята','Başlanğıc ayə','From ayah'],krHzA2:['До аята','Son ayə','To ayah'],krHzRep:['Повторять каждый аят','Hər ayəni təkrarla','Repeat each ayah'],krHzRr:['Повторить весь отрывок','Bütün hissəni təkrarla','Repeat the whole passage'],krOnce:['1 раз','1 dəfə','Once'],krHzPz:['Пауза, чтобы повторить за чтецом','Qaridən sonra təkrar üçün fasilə','Pause to repeat after the reciter'],krHzGo:['Начать заучивание','Əzbərləməyə başla','Start memorizing'],
 krHzNo:['Для заучивания нужен чтец с подсветкой аятов. Выберите одного из них:','Əzbərləmək üçün ayələri işıqlandıran qari lazımdır. Birini seçin:','Memorizing needs a reciter with ayah highlighting. Choose one:'],
 krHzBar:['Аяты {a}–{b} · повтор {c}/{d}','Ayə {a}–{b} · təkrar {c}/{d}','Ayahs {a}–{b} · repeat {c}/{d}'],krHzRnd:['круг {a}/{b}','dövrə {a}/{b}','round {a}/{b}'],krHzWait:['Повторите за чтецом…','Qaridən sonra təkrarlayın…','Repeat after the reciter…'],krHzDone:['Отрывок пройден','Hissə tamamlandı','Passage complete'],krHzMark:['Отметить','Qeyd et','Mark'],
@@ -873,7 +888,7 @@ function ptPack(){
     o.push(PF.reduce((m,k,j)=>m|(af.includes(k)?1<<j:0),0)+':'+[P.fajr,P.sunrise,P.dhuhr,P.asr,P.maghrib,P.isha].map(x=>Math.max(0,Math.min(1439,x))).join(','))}
   return d0+'|'+o.join(';');
 }
-function ptDone(){const dn=(S.days[today()]||{done:{}}).done;return PF.reduce((m,k,j)=>m|(dn[k]||(k==='dhuhr'&&dn.jumua)?1<<j:0),0)}
+function ptDone(){const dn=(S.days[today()]||{done:{}}).done;return PF.reduce((m,k,j)=>m|(dn[k]||(k==='dhuhr'&&dn.jumua)?1<<j:0),0)|(dn.adh_e?32:0)}
 const ptHM=m=>{m=((m%1440)+1440)%1440;return pad(Math.floor(m/60))+':'+pad(m%60)};
 const ptIn=m=>{const h=Math.floor(m/60),mm=m%60;return h?t('ptInH').replace('{h}',h).replace('{m}',pad(mm)):t('ptInM').replace('{m}',mm)};
 // state of a fard row today: {txt, cls}
@@ -1628,6 +1643,7 @@ function vRanks(C){
 let pMore=false;
 function vProfile(C){
   let h=`<header style="display:flex;align-items:center;gap:14px"><div class="av" style="width:64px;height:64px;font-size:26px">${avatar()}</div><div><h1 class="h1 grad" style="font-size:28px">${esc(S.name||'—')}</h1><div class="mut" style="font-size:14px">${L3(MZ[S.madhab])} · ${t('rank')} ${rlab()}</div></div></header>`;
+  if(S.accDel)h+=`<section class="card" style="border:1.5px solid var(--red);margin-top:16px"><b>🗑️ ${t('daOther')}</b><p class="mut sm" style="margin:6px 0 0">${t('daOtherS')}</p><button class="btn" style="margin-top:12px" data-a="undel">↩️ ${t('daUndo')}</button></section>`;
   const phBtns=`<div style="display:flex;gap:8px;flex-wrap:wrap"><label class="chip" style="display:inline-flex;align-items:center;cursor:pointer">${t('upPhoto')}<input id="ph" type="file" accept="image/*" hidden></label>${S.photo?`<button class="chip" data-a="delphoto">${t('delPhoto')}</button>`:''}</div>`;
   const phSt=S.gender==='m'&&S.photo?`<p class="sm" style="margin:10px 0 0;color:${S.phs==='ok'?'var(--acc)':'var(--mut)'}">${S.phs==='ok'?'✓ '+t('phOk'):'⏳ '+t('phWait')}</p>`:'';
   const avC=S.gender==='m'?card(t('avatar'),'',phBtns+phSt+`<p class="mut sm" style="margin:10px 0 0">${t('phRules')}</p>`)
@@ -1636,7 +1652,7 @@ function vProfile(C){
   const canTg=tg&&typeof tg.addToHomeScreen==='function';
   if(!isSA()&&(canTg||!tg))h+=card(t('home'),'',`${canTg?`<button class="btn" data-a="tghome">${t('homeBtn')}</button>`:!isIOS&&BIP?`<button class="btn" data-a="inst">📲 ${t('instBtn')}</button>`:''}<p class="mut sm" style="margin:8px 0 0">${t(canTg||isIOS?'homeTxt':'homeTxtA')}</p>`);
   h+=vNtf();
-  if(S.adm)h+=`<section class="card"><button class="btn ghost" style="margin:0" data-a="stats">📊 ${t('stT')}</button><button class="btn ghost" style="margin:10px 0 0" data-a="fbadm">💬 ${t('faT')}${S.fbn?` <span class="bdg" style="position:static;margin-left:6px">${S.fbn}</span>`:''}</button><button class="btn ghost" style="margin:10px 0 0" data-a="phadm">📷 ${t('paT')}${S.phn?` <span class="bdg" style="position:static;margin-left:6px">${S.phn}</span>`:''}</button></section>`;
+  if(S.adm)h+=`<section class="card"><button class="btn ghost" style="margin:0" data-a="stats">📊 ${t('stT')}</button><button class="btn ghost" style="margin:10px 0 0" data-a="susp">🚩 ${t('suT')}</button><button class="btn ghost" style="margin:10px 0 0" data-a="fbadm">💬 ${t('faT')}${S.fbn?` <span class="bdg" style="position:static;margin-left:6px">${S.fbn}</span>`:''}</button><button class="btn ghost" style="margin:10px 0 0" data-a="phadm">📷 ${t('paT')}${S.phn?` <span class="bdg" style="position:static;margin-left:6px">${S.phn}</span>`:''}</button></section>`;
   const setC=`<section class="card" style="padding:6px 16px"><div class="h2" style="font-size:17px;margin:10px 0 2px">${t('setT')}</div>
   <div class="set"><span>${t('name')}</span><input id="pn" value="${esc(S.name)}" maxlength="24" aria-label="${t('name')}"></div>
   <div class="set" style="flex-wrap:wrap;padding:8px 0"><span>${t('lang')}</span><span class="pills">${[['az','AZ'],['ru','RU'],['en','EN']].map(x=>`<button class="chip ${S.lang===x[0]?'sel':''}" data-a="lang" data-v="${x[0]}">${x[1]}</button>`).join('')}</span></div>
@@ -1658,6 +1674,7 @@ function vProfile(C){
     h+=vFb();
     h+=card(t('faqT'),'',faqList()+`<p class="mut sm" style="margin:12px 0 0">${t('discl')}</p>`);
     h+=`<p class="mut sm" style="margin:16px 4px 0">${t('local')}</p><button class="btn ghost" style="color:var(--red)" data-a="reset">${t('reset')}</button>`;
+    if(S.acc&&S.acc.ok&&!S.accDel)h+=`<p class="mut sm" style="margin:22px 4px 0">${t('daNote')}</p><button class="btn ghost" style="color:var(--red)" data-a="delacc">${t('daBtn')}</button>`;
   }
   return h;
 }
@@ -1671,7 +1688,7 @@ function renderOb(){
   if(obStep===0){
     body=`<div style="margin-top:auto"></div><h1 class="big grad" style="white-space:pre-line">${t('ob0t')}</h1><p class="mut" style="font-size:16px;margin:12px 0 0">${t('ob0s')}</p>
     <div class="pills" style="margin-top:18px">${[['az','Azərbaycan'],['ru','Русский'],['en','English']].map(x=>`<button class="pill ${S.lang===x[0]?'on':''}" data-a="oblang" data-v="${x[0]}">${x[1]}</button>`).join('')}</div>${S.gml||S.gtk?`<p class="sm" style="margin:18px 0 0;display:flex;gap:8px;align-items:center">${gIco}<span>${t('gOn').replace('{e}',esc(S.gml||S.gtkE||'✓'))}</span></p>`:''}`;
-    after=`<div class="obold"><span class="mut">${t('obOld')}</span>${S.gml||S.gtk||!gOK()?'':`<button class="chip" data-a="glogin">${gIco}<span>Google</span></button>`}<button class="chip" data-a="rsopen">🔑 ${t('obRs')}</button></div>`;
+    after=`<div class="obold"><span class="mut">${t('obOld')}</span>${S.gml||S.gtk||!gOK()?'':`<button class="chip" data-a="glogin">${gIco}<span>Google</span></button>`}<button class="chip" data-a="rsopen">🔑 ${t('obRs')}</button>${delStash()?`<button class="chip zchip" data-a="undel">↩️ ${t('daUndo')}</button>`:''}</div>`;
     body+=vInApp();
     if(!tg&&!isSA()&&!inApp&&!instDone&&(isIOS||isAnd||BIP))body+=`<div class="icd"><img class="ico" src="apple-touch-icon.png" alt=""><div class="nm">DARAJA</div><div class="sb">${t('icApp')}</div><div class="bw"><button class="btn" data-a="obinst">${t('icBtn')}</button></div></div>`;
     btn=t('begin');
@@ -1873,6 +1890,10 @@ document.addEventListener('click',e=>{
   if(a==='delphoto'){delete S.photo;render();return}
   if(a==='hoff'){S.hOff=+v;render();return}
   if(a==='tghome'){try{tg.addToHomeScreen()}catch(err){}return}
+  if(a==='delacc'){sheet(`<div style="text-align:center;font-size:40px;margin-top:4px">🗑️</div><h2 class="h2" style="font-size:22px;text-align:center;color:var(--red)">${t('daQ')}</h2><p class="mut">${t('daS')}</p><p class="sm" style="margin:10px 0 0">↩️ ${t('daBack')}</p><button class="btn red" data-a="delacc2">${t('daNext')}</button><button class="btn ghost" data-a="close">${t('cancel')}</button>`);return}
+  if(a==='delacc2'){sheetIn(`<h2 class="h2" style="font-size:22px;color:var(--red)">⚠️ ${t('reset2T')}</h2><p class="mut">${t('daType').replace('{w}','<b>'+t('daWord')+'</b>')}</p><input id="daw" class="rcin" autocomplete="off" spellcheck="false" maxlength="20" aria-label="${t('daWord')}"><p class="sm" id="daerr" style="color:var(--red);margin:6px 0 0"></p><button class="btn ghost" data-a="close">${t('reset2No')}</button><button class="btn red" style="margin-top:18px" data-a="delaccok">${t('daBtn')}</button>`);setTimeout(()=>{const i=$('#daw');if(i)i.focus()},300);return}
+  if(a==='delaccok'){delAcc();return}
+  if(a==='undel'){undelAcc();return}
   if(a==='reset'){sheet(`<h2 class="h2" style="font-size:22px;color:var(--red)">${t('reset')}</h2><p class="mut">${t('resetQ')}</p><button class="btn red" data-a="reset2">${t('reset')}</button><button class="btn ghost" data-a="close">${t('cancel')}</button>`);return}
   if(a==='reset2'){sheetIn(`<h2 class="h2" style="font-size:22px;color:var(--red)">⚠️ ${t('reset2T')}</h2><p class="mut">${t('reset2Q')}</p><button class="btn ghost" data-a="close">${t('reset2No')}</button><button class="btn red" style="margin-top:18px" data-a="resetok">${t('reset2Yes')}</button>`);return}
   if(a==='resetok'){const lang=S.lang,th=S.theme,sy=S.style,acc=S.acc,code=S.code,n=S.n;S=fresh();S.lang=lang;S.theme=th;S.style=sy;if(acc){S.acc=acc;S.code=code;S.rst=1}if(n)S.n=n;lastSent='';NET.week=NET.all=NET.fr=null;NET.at={};CAT=null;closeSheet();obStep=0;tab='home';render();return}
@@ -1977,12 +1998,14 @@ function ensureAcc(){
   return accP;
 }
 async function api(p,body){
+  if(S.accDel&&p!=='/undel')throw Object.assign(new Error('del'),{code:'del'});
   await ensureAcc();
   let r;
   try{r=await fetch(API+p,{method:body?'POST':'GET',headers:{'content-type':'application/json',authorization:'Bearer '+S.acc.id+'.'+S.acc.key},body:body?JSON.stringify(body):undefined})}
   catch(e){throw Object.assign(new Error('net'),{code:'net'})}
   const j=await r.json().catch(()=>({}));
   if(r.status===401){S.acc.ok=0;S.synced=0;lastSent='';save()}
+  if(r.status===410&&j.error==='del'&&!S.accDel){S.accDel=1;save();setTimeout(render,0)}
   if(!r.ok)throw Object.assign(new Error(j.error||'net'),{code:j.error||'net'});
   return j;
 }
@@ -2141,7 +2164,7 @@ function vInApp(){
   return `<section class="card" style="border:1.5px solid var(--red)"><b>⚠️ ${t('iaT')}</b><p class="sm" style="margin:6px 0 0">${t(isAnd?'iaAnd':'iaIos')}</p><div class="pills" style="margin-top:10px">${isAnd?`<a class="chip zchip" href="intent://daraja-app.github.io/#Intent;scheme=https;package=com.android.chrome;end" style="text-decoration:none;display:inline-flex;align-items:center">${t('iaOpen')}</a>`:''}<button class="chip" data-a="iacopy">🔗 ${t('iaCopy')}</button></div></section>`;
 }
 const isSA=()=>(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
-const nP=()=>{const n=S.n||(S.n={on:0,fr:1,rem:'21:00',morn:'',wk:1});if(n.pt==null){n.pt=1;n.ptr=1}if(n.cal==null)n.cal=1;return n};
+const nP=()=>{const n=S.n||(S.n={on:0,fr:1,rem:'21:00',morn:'',wk:1});if(n.pt==null){n.pt=1;n.ptr=1}if(n.cal==null)n.cal=1;if(n.eve==null)n.eve=1;return n};
 const canAsk=()=>{try{return pushOK()&&(!isIOS||isSA())&&Notification.permission==='default'}catch(e){return false}};
 const u8=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
 async function pushOn(){
@@ -2179,13 +2202,27 @@ function vNtf(){
       <div class="set"><span style="flex:1">${t('ntfRem')}<small class="mut" style="display:block;font-size:12px">${t('ntfRemN')}</small></span>${n.rem?`<input type="time" id="nrem" class="tm" value="${n.rem}">`:''}${swB(n.rem,'ntm','rem',t('ntfRem'))}</div>
       <div class="set"><span style="flex:1">${t('ntfMorn')}</span>${n.morn?`<input type="time" id="nmorn" class="tm" value="${n.morn}">`:''}${swB(n.morn,'ntm','morn',t('ntfMorn'))}</div>
       ${S.pray==='off'?'':S.pt?`<div class="set"><span style="flex:1">🕌 ${t('ntfPt')}<small class="mut" style="display:block;font-size:12px">${ptPlace()} · ${t('ptm_'+ptMeth())}</small></span>${swB(n.pt,'nsw','pt',t('ntfPt'))}</div>
-      <div class="set"><span style="flex:1">${t('ntfPtr')}<small class="mut" style="display:block;font-size:12px">${t('ntfPtrN')}</small></span>${swB(n.ptr,'nsw','ptr',t('ntfPtr'))}</div>`:`<div class="set"><span style="flex:1">🕌 ${t('ntfPt')}<small class="mut" style="display:block;font-size:12px">${t('ntfPtNo')}</small></span><button class="chip" data-a="ptcities">📍 ${t('ptCity')}</button></div>`}
+      <div class="set"><span style="flex:1">${t('ntfPtr')}<small class="mut" style="display:block;font-size:12px">${t('ntfPtrN')}</small></span>${swB(n.ptr,'nsw','ptr',t('ntfPtr'))}</div>
+      <div class="set"><span style="flex:1">🌇 ${t('ntfEve')}<small class="mut" style="display:block;font-size:12px">${t('ntfEveN')}</small></span>${swB(n.eve,'nsw','eve',t('ntfEve'))}</div>`:`<div class="set"><span style="flex:1">🕌 ${t('ntfPt')}<small class="mut" style="display:block;font-size:12px">${t('ntfPtNo')}</small></span><button class="chip" data-a="ptcities">📍 ${t('ptCity')}</button></div>`}
       <div class="set"><span style="flex:1">🌙 ${t('ntfCal')}<small class="mut" style="display:block;font-size:12px">${t('ntfCalN')}</small></span>${swB(n.cal,'nsw','cal',t('ntfCal'))}</div>
       <div class="set"><span style="flex:1">${t('ntfWk')}</span>${swB(n.wk,'nsw','wk',t('ntfWk'))}</div>
       <button class="chip" style="margin:6px 0 10px" data-a="ntest">${t('ntfTest')}</button>`;
     }
   }
   return card(t('ntf'),'',b)+card(t('tabT'),'',`<div class="set" style="border-top:0"><span style="flex:1">${t('pubT')}</span>${swB(S.pub!==0,'pub','',t('pubT'))}</div><p class="mut sm" style="margin:4px 0 0">${t('pubN')}</p><button class="chip" style="margin-top:10px" data-a="fblist">🚫 ${t('blkList')}</button>`);
+}
+async function openSusp(){
+  sheet(`<h2 class="h2" style="font-size:22px;text-align:center">🚩 ${t('suT')}</h2><p class="mut sm" style="margin:6px 0 0">${t('suS')}</p><div id="sub"><p class="mut" style="text-align:center">${t('rkLoad')}</p></div><button class="btn ghost" data-a="close">${t('cancel')}</button>`);
+  let j;try{j=await api('/susp')}catch(e){const b=$('#sub');if(b)b.innerHTML=`<p class="mut" style="text-align:center">${t('rkErr')}</p>`;return}
+  const b=$('#sub');if(!b)return;
+  const W={max:'su_max',hi:'su_hi',often:'su_often',inv:'su_inv',fast:'su_fast'};
+  b.innerHTML=j.list.length?j.list.map(x=>`<div class="sur${x.hid?' hid':''}"><div style="display:flex;gap:8px;align-items:baseline"><b style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(x.n||'—')}</b><span class="mut sm">${esc(x.c)}</span></div>
+  ${x.why.length||x.hid?`<div class="pills" style="margin:6px 0 0">${x.hid?`<span class="chip sel">${t('suHid')}</span>`:''}${x.why.map(k=>`<span class="chip" style="color:var(--red)">${t(W[k])}</span>`).join('')}</div>`:''}
+  <p class="mut sm" style="margin:6px 0 0">${t('suNums').replace('{a}',fmt(x.all)).replace('{w}',fmt(x.wk)).replace('{m}',fmt(x.mx)).replace('{h}',x.h).replace('{d}',x.nd).replace('{i}',x.inv).replace('{i7}',x.inv7).replace('{g}',x.age)}${x.pub?'':' · '+t('suOff')}</p>
+  <button class="chip${x.hid?'':' zchip'}" style="margin-top:8px" data-a="susph" data-v="${esc(x.p)}" data-h="${x.hid?0:1}">${t(x.hid?'suShow':'suHide')}</button></div>`).join(''):`<p class="mut" style="text-align:center">${t('suNone')}</p>`;
+}
+async function suspHide(p,h){
+  try{await api('/susp',{p,hid:h});toast(t(h?'suHidOk':'suShowOk'));NET.week=NET.all=null;NET.at={};openSusp()}catch(e){toast(errMsg(e))}
 }
 async function openStats(){
   sheet(`<h2 class="h2" style="font-size:22px;text-align:center">${t('stT')}</h2><div id="stb"><p class="mut" style="text-align:center">${t('rkLoad')}</p></div><button class="btn ghost" data-a="close">${t('cancel')}</button>`);
@@ -2204,6 +2241,8 @@ async function openStats(){
 }
 function netClick(a,v,b){
   if(a==='stats'){openStats();return true}
+  if(a==='susp'){openSusp();return true}
+  if(a==='susph'){suspHide(v,+b.dataset.h);return true}
   if(a==='rseg'){topSeg=v;render();netLoad(v);return true}
   if(a==='rretry'){NET.err[topSeg]=0;render();netLoad(topSeg,true);return true}
   if(a==='fcopy'){copyTx(S.code||'');return true}
@@ -3605,6 +3644,27 @@ function mergeLocal(o){
   if(o.created&&(!S.created||o.created<S.created))S.created=o.created;
   S.bestStreak=Math.max(S.bestStreak||0,o.bestStreak||0);S.bestNoMiss=Math.max(S.bestNoMiss||0,o.bestNoMiss||0);
 }
+const daN=x=>String(x||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ı/g,'i').trim();
+const delStash=()=>{try{const o=JSON.parse(localStorage.getItem('daraja_del')||'null');return o&&o.id&&Date.now()-o.at<30*864e5?o:null}catch(e){return null}};
+async function delAcc(){
+  const w=$('#daw'),err=$('#daerr');
+  if(!w||daN(w.value)!==daN(t('daWord'))){if(err)err.textContent=t('daWrong');return}
+  const bt=$('[data-a="delaccok"]');if(bt)bt.disabled=true;
+  try{await api('/delacc',{ok:1})}catch(e){if(err)err.textContent=errMsg(e);if(bt)bt.disabled=false;return}
+  try{localStorage.setItem('daraja_del',JSON.stringify({id:S.acc.id,key:S.acc.key,code:S.code||'',at:Date.now()}))}catch(e){}
+  const lang=S.lang,th=S.theme,sy=S.style;S=fresh();S.lang=lang;S.theme=th;S.style=sy;
+  lastSent='';bkLast='';NET.week=NET.all=NET.fr=null;NET.at={};CAT=null;OBH=null;obStep=0;tab='home';
+  save();closeSheet();render();toast(t('daDone'));
+}
+async function undelAcc(){
+  const o=S.accDel?{id:S.acc.id,key:S.acc.key}:delStash();if(!o)return;
+  let r,j;
+  try{r=await fetch(API+'/undel',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+o.id+'.'+o.key},body:'{}'});j=await r.json().catch(()=>({}))}catch(e){toast(t('rkErr'));return}
+  if(!r.ok){if(r.status===401){try{localStorage.removeItem('daraja_del')}catch(e){}toast(t('daGone'));render()}else toast(t('rkErr'));return}
+  try{localStorage.removeItem('daraja_del')}catch(e){}
+  if(S.accDel){S.accDel=0;lastSent='';save();render();toast(t('daBackOk'));return}
+  applyAcc({...j,key:o.key});
+}
 function applyAcc(j){
   const keep={lang:S.lang,theme:S.theme,style:S.style};
   let data=null;try{data=j.data?JSON.parse(j.data):null}catch(e){}
@@ -3808,6 +3868,7 @@ catchUp();
  if(k){if(S.onboarded&&FARD.includes(k)&&q.get('d')===today()&&activeFard(today()).includes(k)){const day=getDay(today());if(!day.done[k]){day.done[k]=true;save();setTimeout(()=>{toast(t('ptTick').replace('{p}',nm(k)));sfx('tick')},400)}}
   try{history.replaceState(null,'',location.pathname)}catch(e){}}}
 render();
+if(new URLSearchParams(location.search).get('zk')==='e'&&S.onboarded){try{history.replaceState(null,'',location.pathname)}catch(e){}tab='home';setTimeout(()=>openZk('e'),300)}
 if(new URLSearchParams(location.search).get('cal')&&S.onboarded){try{history.replaceState(null,'',location.pathname)}catch(e){}setTimeout(openCal,300)}
 gBoot();
 {const f=new URLSearchParams(location.search).get('ph');if(f==='adm'&&S.onboarded&&S.adm){try{history.replaceState(null,'',location.pathname)}catch(e){}tab='profile';render();openPhAdm()}}

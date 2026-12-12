@@ -74,7 +74,7 @@ async function weekScore(env, uid, w = weekRange()) {
   return r.s;
 }
 async function pendingIn(env, uid) {
-  return (await env.DB.prepare('SELECT COUNT(*) c FROM friends WHERE b=? AND st=0').bind(uid).first()).c;
+  return (await env.DB.prepare('SELECT COUNT(*) c FROM friends f JOIN users x ON x.id=f.a WHERE f.b=? AND f.st=0 AND x.del IS NULL').bind(uid).first()).c;
 }
 
 // ---------- telegram ----------
@@ -142,6 +142,7 @@ async function pushOne(env, s, msg) {
   } catch (e) { return 0 }
 }
 async function notify(env, u, msg) {
+  if (u.del) return false;
   const subs = (await env.DB.prepare('SELECT * FROM subs WHERE uid=?').bind(u.id).all()).results;
   let ok = false;
   for (const s of subs) { const st = await pushOne(env, s, msg); if (st >= 200 && st < 300) ok = true }
@@ -176,6 +177,8 @@ const TX = {
   rem2s: ['Son saat. Seriya {s} gün, {n} tapşırıq qalıb', 'Последний час. Серия {s} дн., осталось заданий: {n}', 'Last hour. Streak {s} days, {n} tasks left'],
   fri: ['Bu gün cümədir', 'Сегодня Джума', 'Today is Jumu’a'],
   frim: ['Qüsl, «əl-Kəhf» surəsi və cümə namazı', 'Гусль, сура «Аль-Кахф» и Джума-намаз', 'Ghusl, Surah al-Kahf and Jumu’a prayer'],
+  eve: ['🌇 Axşam zikrləri', '🌇 Вечерние азкары', '🌇 Evening adhkar'],
+  eves: ['Əsr qılındı — axşam zikrlərinin vaxtıdır. Bir neçə dəqiqə, məğribə qədər.', 'Аср позади — время вечерних азкаров. Пара минут, до магриба.', 'Asr is done — time for the evening adhkar. A few minutes, before Maghrib.'],
   fdua: ['🤲 Cümənin son saatı', '🤲 Последний час пятницы', '🤲 The last hour of Friday'],
   fduas: ['Məğribə bir saat qaldı — duaların qəbul olunduğu vaxtdır. Allahdan ən vacib olanı istəyin.', 'До магриба остался час — время, когда дуа принимается. Попросите Аллаха о самом важном.', 'One hour until Maghrib — the time when duas are answered. Ask Allah for what matters most.'],
   fris: ['Qüsl, «əl-Kəhf» surəsi və çoxlu salavat', 'Гусль, сура «Аль-Кахф» и больше салавата', 'Ghusl, Surah al-Kahf and more salawat'],
@@ -224,7 +227,7 @@ async function reg(req, env) {
   await env.DB.prepare('INSERT INTO users(id,kh,pid,code,name,created,seen) VALUES(?,?,?,?,?,?,?)').bind(b.id, await sha(b.key), pid, code, cleanName(b.name), t, t).run();
   const rc = String(b.ref || '').toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/^DRJ/, '');
   if (rc.length === 4) {
-    const inv = await env.DB.prepare('SELECT * FROM users WHERE code=?').bind('DRJ-' + rc).first();
+    const inv = await env.DB.prepare('SELECT * FROM users WHERE code=? AND del IS NULL').bind('DRJ-' + rc).first();
     if (inv) {
       await env.DB.batch([
         env.DB.prepare('INSERT OR IGNORE INTO refs(b,a,ts,act) VALUES(?,?,?,0)').bind(b.id, inv.id, t),
@@ -258,7 +261,7 @@ async function sync(req, env, u) {
   }
   if (p.mc !== undefined) st.push(env.DB.prepare('UPDATE users SET mc=?,ml=? WHERE id=?').bind(Math.max(0, Math.min(999, parseInt(p.mc) || 0)), mlClean(p.ml), u.id));
   if (p.cev !== undefined) { let c = []; try { const a = JSON.parse(String(p.cev).slice(0, 4000)); if (Array.isArray(a)) c = a.slice(0, 8).filter(x => Array.isArray(x) && /^\d{4}-\d{2}-\d{2}$/.test(x[0])).map(x => [x[0], clip(x[1], 90), clip(x[2], 160)]) } catch (e) { } st.push(env.DB.prepare('UPDATE users SET cev=? WHERE id=?').bind(JSON.stringify(c), u.id)) }
-  if (p.pt !== undefined) st.push(env.DB.prepare('UPDATE users SET ptt=?,pdn=? WHERE id=?').bind(typeof p.pt === 'string' && /^\d{4}-\d{2}-\d{2}\|[0-9,:;]{0,700}$/.test(p.pt) ? p.pt : '', typeof p.pdn === 'string' && /^\d{4}-\d{2}-\d{2}\|\d{1,2}$/.test(p.pdn) ? p.pdn : '', u.id));
+  if (p.pt !== undefined) st.push(env.DB.prepare('UPDATE users SET ptt=?,pdn=? WHERE id=?').bind(typeof p.pt === 'string' && /^\d{4}-\d{2}-\d{2}\|[0-9,:;]{0,700}$/.test(p.pt) ? p.pt : '', typeof p.pdn === 'string' && /^\d{4}-\d{2}-\d{2}\|\d{1,2}$/.test(p.pdn) && +p.pdn.slice(11) < 64 ? p.pdn : '', u.id));
   if (p.xp !== undefined) st.push(env.DB.prepare('UPDATE users SET xp=? WHERE id=?').bind(Math.max(0, Math.min(1e7, parseInt(p.xp) || 0)), u.id));
   if (g === 'f' && u.phv) { st.push(env.DB.prepare('DELETE FROM photos WHERE uid=?').bind(u.id)); st.push(env.DB.prepare('UPDATE users SET phv=0 WHERE id=?').bind(u.id)) }
   // daily points: capped; after the first sync only recent days are accepted
@@ -290,15 +293,15 @@ async function top(url, env, u) {
   const all = url.searchParams.get('w') === 'all', w = weekRange();
   let list, mine;
   if (all) {
-    list = (await env.DB.prepare('SELECT pid,name,rank,tier,gender,ava,phv,phok,mc,total s FROM users WHERE pub=1 AND total>0 ORDER BY total DESC,created ASC LIMIT 100').all()).results;
+    list = (await env.DB.prepare('SELECT pid,name,rank,tier,gender,ava,phv,phok,mc,total s FROM users WHERE pub=1 AND hid=0 AND del IS NULL AND total>0 ORDER BY total DESC,created ASC LIMIT 100').all()).results;
     mine = u.total;
   } else {
-    list = (await env.DB.prepare(WKS() + 'SELECT u.pid,u.name,u.rank,u.tier,u.gender,u.ava,u.phv,u.phok,u.mc,ws.s FROM ws JOIN users u ON u.id=ws.uid WHERE u.pub=1 AND ws.s>0 ORDER BY ws.s DESC,u.created ASC LIMIT 100').bind(w[0], w[1]).all()).results;
+    list = (await env.DB.prepare(WKS() + 'SELECT u.pid,u.name,u.rank,u.tier,u.gender,u.ava,u.phv,u.phok,u.mc,ws.s FROM ws JOIN users u ON u.id=ws.uid WHERE u.pub=1 AND u.hid=0 AND u.del IS NULL AND ws.s>0 ORDER BY ws.s DESC,u.created ASC LIMIT 100').bind(w[0], w[1]).all()).results;
     mine = await weekScore(env, u.id, w);
   }
   const higher = all
-    ? await env.DB.prepare('SELECT COUNT(*) c, MIN(total) m FROM users WHERE pub=1 AND id<>? AND total>0 AND (total>? OR (total=? AND created<?))').bind(u.id, mine, mine, u.created).first()
-    : await env.DB.prepare(WKS() + 'SELECT COUNT(*) c, MIN(ws.s) m FROM ws JOIN users u ON u.id=ws.uid WHERE u.pub=1 AND ws.uid<>?3 AND ws.s>0 AND (ws.s>?4 OR (ws.s=?4 AND u.created<?5))').bind(w[0], w[1], u.id, mine, u.created).first();
+    ? await env.DB.prepare('SELECT COUNT(*) c, MIN(total) m FROM users WHERE pub=1 AND hid=0 AND del IS NULL AND id<>? AND total>0 AND (total>? OR (total=? AND created<?))').bind(u.id, mine, mine, u.created).first()
+    : await env.DB.prepare(WKS() + 'SELECT COUNT(*) c, MIN(ws.s) m FROM ws JOIN users u ON u.id=ws.uid WHERE u.pub=1 AND u.hid=0 AND u.del IS NULL AND ws.uid<>?3 AND ws.s>0 AND (ws.s>?4 OR (ws.s=?4 AND u.created<?5))').bind(w[0], w[1], u.id, mine, u.created).first();
   const place = higher.c + 1;
   const me = { s: mine, place, up: higher.c ? higher.m - mine + 1 : 0, top: 0, pub: u.pub, mc: u.mc || 0 };
   if (place > 100 && list.length >= 100) me.top = list[99].s - mine + 1;
@@ -308,11 +311,11 @@ async function top(url, env, u) {
 
 async function friends(env, u) {
   const w = weekRange();
-  const reqs = (await env.DB.prepare('SELECT u.pid,u.name,u.rank,u.tier,u.gender,u.ava,u.phv,u.phok FROM friends f JOIN users u ON u.id=f.a WHERE f.b=? AND f.st=0 ORDER BY f.ts DESC LIMIT 50').bind(u.id).all()).results.map(pub);
-  const sent = (await env.DB.prepare('SELECT u.pid,u.name,u.rank,u.tier,u.gender,u.ava,u.phv,u.phok FROM friends f JOIN users u ON u.id=f.b WHERE f.a=? AND f.st=0 ORDER BY f.ts DESC LIMIT 50').bind(u.id).all()).results.map(pub);
+  const reqs = (await env.DB.prepare('SELECT u.pid,u.name,u.rank,u.tier,u.gender,u.ava,u.phv,u.phok FROM friends f JOIN users u ON u.id=f.a WHERE f.b=? AND f.st=0 AND u.del IS NULL ORDER BY f.ts DESC LIMIT 50').bind(u.id).all()).results.map(pub);
+  const sent = (await env.DB.prepare('SELECT u.pid,u.name,u.rank,u.tier,u.gender,u.ava,u.phv,u.phok FROM friends f JOIN users u ON u.id=f.b WHERE f.a=? AND f.st=0 AND u.del IS NULL ORDER BY f.ts DESC LIMIT 50').bind(u.id).all()).results.map(pub);
   const fl = (await env.DB.prepare(WKS('AND uid IN (SELECT b FROM friends WHERE a=?3 AND st=1 UNION SELECT a FROM friends WHERE b=?3 AND st=1 UNION SELECT ?3)') + `SELECT u.id,u.pid,u.name,u.rank,u.tier,u.gender,u.ava,u.phv,u.phok,u.streak,u.total,u.mc,u.ml,u.l_nd,u.tz,u.xp,
      COALESCE(ws.s,0) s
-     FROM users u LEFT JOIN ws ON ws.uid=u.id WHERE u.id IN (SELECT b FROM friends WHERE a=?3 AND st=1 UNION SELECT a FROM friends WHERE b=?3 AND st=1 UNION SELECT ?3)`).bind(w[0], w[1], u.id).all()).results
+     FROM users u LEFT JOIN ws ON ws.uid=u.id WHERE u.del IS NULL AND u.id IN (SELECT b FROM friends WHERE a=?3 AND st=1 UNION SELECT a FROM friends WHERE b=?3 AND st=1 UNION SELECT ?3)`).bind(w[0], w[1], u.id).all()).results
     .map(x => ({ ...pub(x), s: x.s, all: x.total, st: x.streak, ml: x.ml || '', me: x.id === u.id ? 1 : 0, nd: x.id !== u.id && ndWho(x).includes(u.pid) ? 1 : 0 }))
     .sort((a, b) => b.s - a.s || b.all - a.all);
   return J({ code: u.code, reqs, sent, list: fl, week: w, inv: await invStats(env, u.id) });
@@ -323,8 +326,8 @@ async function freq(req, env, u) {
   let c = String(b.code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
   if (c.startsWith('DRJ')) c = c.slice(3);
   // from the public ranking a request can be sent by pid, only to someone who is public
-  const t = b.p ? await env.DB.prepare('SELECT * FROM users WHERE pid=? AND pub=1').bind(String(b.p)).first()
-    : c.length === 4 ? await env.DB.prepare('SELECT * FROM users WHERE code=?').bind('DRJ-' + c).first() : null;
+  const t = b.p ? await env.DB.prepare('SELECT * FROM users WHERE pid=? AND pub=1 AND del IS NULL').bind(String(b.p)).first()
+    : c.length === 4 ? await env.DB.prepare('SELECT * FROM users WHERE code=? AND del IS NULL').bind('DRJ-' + c).first() : null;
   if (!t) return E('notfound', 404);
   if (t.id === u.id) return E('self');
   if (await env.DB.prepare('SELECT 1 FROM blocks WHERE a=? AND b=?').bind(t.id, u.id).first()) return E('blocked', 403);
@@ -352,7 +355,7 @@ async function freq(req, env, u) {
 
 // public profile card: anyone in the ranking (pub=1), a friend, or yourself
 async function pubProfile(url, env, u) {
-  const x = await env.DB.prepare('SELECT * FROM users WHERE pid=?').bind(String(url.searchParams.get('p') || '')).first();
+  const x = await env.DB.prepare('SELECT * FROM users WHERE pid=? AND del IS NULL').bind(String(url.searchParams.get('p') || '')).first();
   if (!x) return E('nf', 404);
   const f = x.id === u.id ? null : await env.DB.prepare('SELECT * FROM friends WHERE (a=? AND b=?) OR (a=? AND b=?)').bind(u.id, x.id, x.id, u.id).first();
   const fr = x.id === u.id ? 9 : !f ? 0 : f.st === 1 ? 1 : f.a === u.id ? 2 : 3;
@@ -389,7 +392,7 @@ const ndWho = (x, d = dk(now(), x.tz)) => (x.l_nd || '').startsWith(d + '|') ? x
 const hm = s => typeof s === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(s) ? s : '';
 async function nudge(req, env, u) {
   const b = await req.json().catch(() => ({}));
-  const f = await env.DB.prepare('SELECT * FROM users WHERE pid=?').bind(String(b.p || '')).first();
+  const f = await env.DB.prepare('SELECT * FROM users WHERE pid=? AND del IS NULL').bind(String(b.p || '')).first();
   if (!f || f.id === u.id) return E('nf', 404);
   const ok = await env.DB.prepare('SELECT 1 FROM friends WHERE st=1 AND ((a=? AND b=?) OR (a=? AND b=?))').bind(u.id, f.id, f.id, u.id).first();
   if (!ok) return E('nf', 404);
@@ -412,7 +415,7 @@ async function prefs(req, env, u) {
   }
   if (b.unsub) st.push(env.DB.prepare('DELETE FROM subs WHERE ep=? AND uid=?').bind(String(b.unsub), u.id));
   const n = b.n || {};
-  st.push(env.DB.prepare('UPDATE users SET n_on=?,n_fr=?,n_rem=?,n_morn=?,n_wk=?,n_pt=?,n_ptr=?,n_cal=? WHERE id=?').bind(n.on ? 1 : 0, n.fr === 0 ? 0 : 1, hm(n.rem), hm(n.morn), n.wk === 0 ? 0 : 1, n.pt === 0 ? 0 : 1, n.ptr === 0 ? 0 : 1, n.cal === 0 ? 0 : 1, u.id));
+  st.push(env.DB.prepare('UPDATE users SET n_on=?,n_fr=?,n_rem=?,n_morn=?,n_wk=?,n_pt=?,n_ptr=?,n_cal=?,n_eve=? WHERE id=?').bind(n.on ? 1 : 0, n.fr === 0 ? 0 : 1, hm(n.rem), hm(n.morn), n.wk === 0 ? 0 : 1, n.pt === 0 ? 0 : 1, n.ptr === 0 ? 0 : 1, n.cal === 0 ? 0 : 1, n.eve === 0 ? 0 : 1, u.id));
   await env.DB.batch(st);
   if (b.test) {
     const fu = await env.DB.prepare('SELECT * FROM users WHERE id=?').bind(u.id).first();
@@ -431,8 +434,8 @@ async function photo(pid, env) {
 // ---------- cron: reminders every 5 minutes ----------
 const mins = s => { const [h, m] = s.split(':'); return +h * 60 + +m };
 async function cron(env, at = now()) {
-  { const d = new Date(at); if (d.getUTCHours() === 2 && d.getUTCMinutes() < 5) await sweepEmpty(env, at).catch(() => 0) }
-  const us = (await env.DB.prepare('SELECT * FROM users WHERE n_on=1').all()).results;
+  { const d = new Date(at); if (d.getUTCHours() === 2 && d.getUTCMinutes() < 5) await sweepEmpty(env, at).catch(() => 0); await purgeDel(env, at).catch(() => 0) }
+  const us = (await env.DB.prepare('SELECT * FROM users WHERE n_on=1 AND del IS NULL').all()).results;
   const w = weekRange(at);
   for (const u of us) {
     const loc = new Date(at + u.tz * 60000), ld = loc.toISOString().slice(0, 10), m = loc.getUTCHours() * 60 + loc.getUTCMinutes();
@@ -470,7 +473,7 @@ async function cron(env, at = now()) {
       await env.DB.prepare('UPDATE users SET l_wk=? WHERE id=?').bind(ld, u.id).run();
       const s = await weekScore(env, u.id, w);
       if (s > 0) {
-        const c = (await env.DB.prepare(WKS() + 'SELECT COUNT(*) c FROM ws JOIN users x ON x.id=ws.uid WHERE x.pub=1 AND ws.uid<>?3 AND ws.s>?4').bind(w[0], w[1], u.id, s).first()).c;
+        const c = (await env.DB.prepare(WKS() + 'SELECT COUNT(*) c FROM ws JOIN users x ON x.id=ws.uid WHERE x.pub=1 AND x.hid=0 AND x.del IS NULL AND ws.uid<>?3 AND ws.s>?4').bind(w[0], w[1], u.id, s).first()).c;
         await notify(env, u, { title: tx(u, 'wk', { p: c + 1 }), body: tx(u, 'wks', { s }), tag: 'wk', url: '/?tab=top' });
       }
     }
@@ -494,6 +497,11 @@ async function ptCron(env, u, ld, m, loc) {
   if (loc.getUTCDay() === 5 && T[4] - 60 > T[3] && m >= T[4] - 60 && m < T[4] - 45 && !sent.includes('fd')) {
     sent.push('fd');
     await notify(env, u, { title: tx(u, 'fdua'), body: tx(u, 'fduas'), tag: 'fdua', url: '/', ttl: 2700 });
+  }
+  // evening adhkar: 30 min after Asr, while at least 20 min remain before Maghrib; not if already read today
+  if (u.n_eve !== 0 && !(done & 32) && T[4] - T[3] >= 50 && m >= T[3] + 30 && m < T[3] + 45 && !sent.includes('ev')) {
+    sent.push('ev');
+    await notify(env, u, { title: tx(u, 'eve'), body: tx(u, 'eves'), tag: 'eve', url: '/?zk=e', ttl: 3600 });
   }
   if (u.n_pt === 0 && u.n_ptr === 0) { if (sent.length !== n0) await env.DB.prepare('UPDATE users SET l_pt=? WHERE id=?').bind(ld + '|' + sent.join(','), u.id).run(); return }
   for (let i = 0; i < 5; i++) {
@@ -585,11 +593,57 @@ async function restore(req, env) {
   const u = await env.DB.prepare('SELECT id,code FROM users WHERE rc=?').bind(await sha('rc:' + n)).first();
   if (!u) return E('rc', 404);
   const key = b64u(rnd(32));
-  await env.DB.prepare('UPDATE users SET kh=?,seen=? WHERE id=?').bind(await sha(key), now(), u.id).run();
+  await env.DB.prepare('UPDATE users SET kh=?,seen=?,del=NULL WHERE id=?').bind(await sha(key), now(), u.id).run();
   const me = await auth(req, env).catch(() => null);
   if (me && me.id !== u.id) await absorb(env, me.id, u.id);
   const r = await env.DB.prepare('SELECT data,ts FROM backups WHERE uid=?').bind(u.id).first();
   return J({ id: u.id, key, code: u.code, data: r ? r.data : null, ts: r ? r.ts : 0 });
+}
+
+// ---------- account deletion: frozen 30 days (restorable), then erased ----------
+const DEL_DAYS = 30;
+async function delAcc(req, env, u) {
+  const b = await req.json().catch(() => ({}));
+  if (b.ok !== 1) return E('bad');
+  await env.DB.prepare('UPDATE users SET del=?,pub=0 WHERE id=?').bind(now(), u.id).run();
+  return J({ ok: 1, until: now() + DEL_DAYS * 864e5 });
+}
+async function undel(env, u) {
+  await env.DB.prepare('UPDATE users SET del=NULL,seen=? WHERE id=?').bind(now(), u.id).run();
+  const r = await env.DB.prepare('SELECT data,ts FROM backups WHERE uid=?').bind(u.id).first();
+  return J({ id: u.id, code: u.code, data: r ? r.data : null, ts: r ? r.ts : 0 });
+}
+async function purgeDel(env, at) {
+  const ids = (await env.DB.prepare('SELECT id FROM users WHERE del IS NOT NULL AND del<? LIMIT 100').bind(at - DEL_DAYS * 864e5).all()).results.map(r => r.id);
+  for (const id of ids) await env.DB.batch(['days', 'bonus', 'subs', 'photos', 'backups', 'fb'].map(tb => env.DB.prepare(`DELETE FROM ${tb} WHERE uid=?`).bind(id)).concat(
+    env.DB.prepare('DELETE FROM friends WHERE a=?1 OR b=?1').bind(id), env.DB.prepare('DELETE FROM freqlog WHERE a=?1 OR b=?1').bind(id),
+    env.DB.prepare('DELETE FROM blocks WHERE a=?1 OR b=?1').bind(id), env.DB.prepare('DELETE FROM refs WHERE a=?1 OR b=?1').bind(id),
+    env.DB.prepare('DELETE FROM users WHERE id=?').bind(id)));
+  return ids.length;
+}
+
+// ---------- admin: unusual points (the admin decides; nothing is automatic) ----------
+async function susp(req, env) {
+  if (req.method === 'POST') {
+    const b = await req.json().catch(() => ({}));
+    await env.DB.prepare('UPDATE users SET hid=? WHERE pid=?').bind(b.hid ? 1 : 0, String(b.p || '').slice(0, 40)).run();
+    return J({ ok: 1 });
+  }
+  const t = now(), w = weekRange(t), d7 = dk(t - 7 * 864e5, 240);
+  const rows = (await env.DB.prepare(WKS() + `SELECT u.pid,u.code,u.name,u.total,u.hid,u.created,u.seen,u.pub,COALESCE(ws.s,0) wk,
+     (SELECT MAX(pts) FROM days WHERE uid=u.id) dmax, (SELECT COUNT(*) FROM days WHERE uid=u.id AND pts>=250) d250, (SELECT COUNT(*) FROM days WHERE uid=u.id AND pts>0) nd,
+     (SELECT COUNT(*) FROM refs WHERE a=u.id) inv, (SELECT COUNT(*) FROM refs WHERE a=u.id AND ts>=?3) inv7, (SELECT COALESCE(SUM(pts),0) FROM bonus WHERE uid=u.id) bon
+     FROM users u LEFT JOIN ws ON ws.uid=u.id WHERE u.del IS NULL AND (u.total>0 OR u.hid=1)`).bind(w[0], w[1], t - 7 * 864e5).all()).results;
+  const list = rows.map(r => {
+    const age = Math.max(1, Math.ceil((t - r.created) / 864e5)), why = [];
+    if (r.dmax >= 350) why.push('max'); else if (r.dmax >= 250) why.push('hi');
+    if (r.d250 >= 3) why.push('often');
+    if (r.inv7 >= 5) why.push('inv');
+    if (r.total / age >= 200 && age <= 14) why.push('fast');
+    const sc = (r.dmax >= 350 ? 3 : r.dmax >= 250 ? 1 : 0) + Math.min(5, r.d250) + (r.inv7 >= 5 ? 2 : 0) + (why.includes('fast') ? 2 : 0) + (r.hid ? 10 : 0);
+    return { p: r.pid, c: r.code, n: r.name, all: r.total, wk: r.wk, mx: r.dmax || 0, h: r.d250, nd: r.nd, inv: r.inv, inv7: r.inv7, bon: r.bon, age, hid: r.hid ? 1 : 0, pub: r.pub, why, sc };
+  }).sort((a, b) => b.sc - a.sc || b.all - a.all).slice(0, 60);
+  return J({ list, n: rows.length });
 }
 
 // ---------- Sign in with Google (OIDC implicit, form_post to /glogin) ----------
@@ -635,7 +689,7 @@ async function gclaim(req, env) {
     if (me && !b.take) return J({ other: 1, name: own.name });
     const key = b64u(rnd(32));
     if (me && me.id !== own.id) await absorb(env, me.id, own.id);
-    await env.DB.prepare('UPDATE users SET kh=?,seen=?,gmail=? WHERE id=?').bind(await sha(key), now(), g.email, own.id).run();
+    await env.DB.prepare('UPDATE users SET kh=?,seen=?,gmail=?,del=NULL WHERE id=?').bind(await sha(key), now(), g.email, own.id).run();
     const r = await env.DB.prepare('SELECT data,ts FROM backups WHERE uid=?').bind(own.id).first();
     await done();
     return J({ id: own.id, key, code: own.code, data: r ? r.data : null, ts: r ? r.ts : 0, email: g.email });
@@ -757,6 +811,10 @@ export default {
       if (p === '/gclaim' && req.method === 'POST') return gclaim(req, env);
       const u = await auth(req, env);
       if (!u) return E('auth', 401);
+      if (p === '/undel' && req.method === 'POST') return undel(env, u);
+      if (u.del) return E('del', 410);
+      if (p === '/delacc' && req.method === 'POST') return delAcc(req, env, u);
+      if (p === '/susp') return isAdm(env, u) ? susp(req, env) : E('nf', 404);
       if (p === '/sync' && req.method === 'POST') return sync(req, env, u);
       if (p === '/top') return top(url, env, u);
       if (p === '/friends') return friends(env, u);
@@ -778,4 +836,4 @@ export default {
   },
   async scheduled(ev, env, ctx) { ctx.waitUntil(cron(env, ev.scheduledTime)) },
 };
-export { cron, weekRange };
+export { cron, weekRange, purgeDel };

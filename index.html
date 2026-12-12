@@ -1299,7 +1299,7 @@ function finalizeDay(d,extra,asked){
   day.pen=pen;
   missed.forEach(k=>S.qada.push({d,k}));
   day.ok=has&&dailyIds(S.rank,d).every(id=>{const it=byId(id);return !it||(it.men&&S.gender!=='m')||(day.hEnd&&(PRG.includes(it.g)))||satisfied(it,day.done[id])});
-  if(day.ok){S.streak++;if(S.streak%7===0&&S.freezes<2)S.freezes++}
+  if(day.ok||(d<=AMN&&(hd||Object.keys(day.done).some(k=>day.done[k])))){S.streak++;if(S.streak%7===0&&S.freezes<2)S.freezes++}
   else if(S.streak>0&&S.freezes>0){S.freezes--;day.frozen=true}
   else S.streak=0;
   S.bestStreak=Math.max(S.bestStreak,S.streak);
@@ -1307,6 +1307,13 @@ function finalizeDay(d,extra,asked){
   S.bestNoMiss=Math.max(S.bestNoMiss,S.noMiss);
   day.final=true;S.lastFinal=d;
 }
+/* one-time streak amnesty (until 12.12.2026 people did not know the streak needs every daily task): any marked day counts */
+const AMN='2026-12-12';
+function amnFix(){S.amn=1;const L=S.lastFinal;if(!L||L>AMN)return;
+  let c=0,d=L;
+  for(let i=0;i<400&&d&&(!S.created||d>=S.created);i++,d=addD(d,-1)){const y=S.days&&S.days[d];if(!y)break;
+    if(isHayd(d)||y.hEnd||Object.keys(y.done||{}).some(k=>y.done[k]))c++;else if(!y.frozen)break}
+  if(c>(S.streak||0)){S.streak=c;S.bestStreak=Math.max(S.bestStreak||0,c)}save()}
 let pendingY=null,pendQ=[];
 /* startup popups: at most one automatic sheet per launch; the rest wait in «Новое для вас» */
 let AUTO=0,bootT=Date.now(),hidAt=0;
@@ -1322,6 +1329,7 @@ function stepSheet(from,to){haptic('heavy');sfx('up');
   sheet(`<div style="display:flex;justify-content:center;margin-top:6px">${ring(S.rank,1,150,S.tier)}</div><h2 class="big grad" style="text-align:center;font-size:34px;margin-top:12px">${t('stepUp')}</h2><p class="mut" style="text-align:center;font-size:17px">${from} → ${to} · ${t('r'+S.rank)}</p><button class="btn" data-a="stshare">${t('share')}</button><button class="btn ghost" data-a="close">${t('accept')}</button>`)}
 function catchUp(){
   if(!S.onboarded)return;
+  if(!S.amn)amnFix();
   const td=today(),y=addD(td,-1);
   let d=S.lastFinal?addD(S.lastFinal,1):S.created;
   const lim=addD(td,-7);pendQ=[];

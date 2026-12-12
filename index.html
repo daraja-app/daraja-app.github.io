@@ -1197,7 +1197,8 @@ function wInfo(){
 }
 function calc(){
   let xp=0,tah=0,ok=0;const st={iman:0,body:0,mind:0,disc:0,dunya:0};
-  for(const d in S.days){const r=dayEarn(d);xp+=r.pts;for(const k in r.st)st[k]+=r.st[k];const dn=S.days[d].done;if(dn.tahajjud||dn.j_layl)tah++;if(S.days[d].ok)ok++}
+  /* running balance by day: a penalty can take points down to 0, never below (same rule as the server) */
+  for(const d of Object.keys(S.days).sort()){const r=dayEarn(d);xp=Math.max(0,xp+r.pts);for(const k in r.st)st[k]+=r.st[k];const dn=S.days[d].done;if(dn.tahajjud||dn.j_layl)tah++;if(S.days[d].ok)ok++}
   for(const a of S.ach){xp+=ACH[a.id]||0;st.iman+=ACH[a.id]||0}
   const wi=wInfo();if(wi){xp+=wi.pts;st.body+=wi.pts}
   xp+=S.qadaPts||0;

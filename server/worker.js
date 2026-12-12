@@ -61,8 +61,16 @@ const phOk = u => (u.phv && u.phok === u.phv ? u.phv : 0); // a photo is shown t
 const pub = u => ({ p: u.pid, n: u.name, r: u.rank, t: u.tier || 0, g: u.gender, a: u.ava, ph: phOk(u), mc: u.mc || 0, xp: u.xp || 0 });
 const mlClean = v => typeof v === 'string' && /^[a-z0-9_:,]{0,400}$/.test(v) ? v : '';
 
+// Points never go below 0: a running balance by day, where a penalty takes it down to 0 at most.
+// WKS(cond) gives the table ws(uid,s): each user's week score; ?1/?2 are the week's first and last day.
+const WKS = (cond = '') => `WITH RECURSIVE r AS (SELECT uid,pts p,ROW_NUMBER() OVER(PARTITION BY uid ORDER BY day) n FROM days WHERE day>=?1 AND day<=?2 ${cond}),
+  f(uid,n,s) AS (SELECT DISTINCT uid,0,0 FROM r UNION ALL SELECT f.uid,r.n,MAX(0,f.s+r.p) FROM f JOIN r ON r.uid=f.uid AND r.n=f.n+1),
+  ws AS (SELECT uid,s FROM (SELECT uid,s,ROW_NUMBER() OVER(PARTITION BY uid ORDER BY n DESC) k FROM f) WHERE k=1) `;
+// all-time total, same rule, over daily points and bonuses; ?1 is the user id
+const TOT = `UPDATE users SET total=(WITH RECURSIVE r AS (SELECT p,ROW_NUMBER() OVER(ORDER BY day) n FROM (SELECT day,SUM(pts) p FROM pts WHERE uid=?1 GROUP BY day)),
+  f(n,s) AS (SELECT 0,0 UNION ALL SELECT r.n,MAX(0,f.s+r.p) FROM f JOIN r ON r.n=f.n+1) SELECT s FROM f ORDER BY n DESC LIMIT 1) WHERE id=?1`;
 async function weekScore(env, uid, w = weekRange()) {
-  const r = await env.DB.prepare('SELECT COALESCE(SUM(pts),0) s FROM days WHERE uid=? AND day>=? AND day<=?').bind(uid, w[0], w[1]).first();
+  const r = await env.DB.prepare(WKS('AND uid=?3') + 'SELECT COALESCE((SELECT s FROM ws),0) s').bind(w[0], w[1], uid).first();
   return r.s;
 }
 async function pendingIn(env, uid) {
@@ -199,8 +207,8 @@ async function refCheck(env, u) {
   await env.DB.batch([
     env.DB.prepare('INSERT INTO bonus(uid,day,pts,why,ref) VALUES(?,?,?,?,?)').bind(rf.a, d, REF_PTS, 'ref', u.id),
     env.DB.prepare('INSERT INTO bonus(uid,day,pts,why,ref) VALUES(?,?,?,?,?)').bind(u.id, d, WELCOME_PTS, 'welcome', rf.a),
-    env.DB.prepare('UPDATE users SET total=(SELECT COALESCE(SUM(pts),0) FROM pts WHERE uid=?) WHERE id=?').bind(rf.a, rf.a),
-    env.DB.prepare('UPDATE users SET total=(SELECT COALESCE(SUM(pts),0) FROM pts WHERE uid=?) WHERE id=?').bind(u.id, u.id),
+    env.DB.prepare(TOT).bind(rf.a),
+    env.DB.prepare(TOT).bind(u.id),
   ]);
   const inv = await env.DB.prepare('SELECT * FROM users WHERE id=?').bind(rf.a).first();
   if (inv && inv.n_on) await notify(env, inv, { title: tx(inv, 'ra', { p: REF_PTS, n: u.name || 'DARAJA' }), body: tx(inv, 'ras'), tag: 'ref', url: '/?tab=top&seg=fr' });
@@ -263,7 +271,8 @@ async function sync(req, env, u) {
     const pts = Math.max(DAY_MIN, Math.min(DAY_MAX, Math.round(+v) || 0));
     st.push(env.DB.prepare('INSERT INTO days(uid,day,pts) VALUES(?,?,?) ON CONFLICT(uid,day) DO UPDATE SET pts=excluded.pts').bind(u.id, d, pts));
   }
-  st.push(env.DB.prepare('UPDATE users SET hist=1,total=(SELECT COALESCE(SUM(pts),0) FROM pts WHERE uid=?) WHERE id=?').bind(u.id, u.id));
+  st.push(env.DB.prepare('UPDATE users SET hist=1 WHERE id=?').bind(u.id));
+  st.push(env.DB.prepare(TOT).bind(u.id));
   if (b.tg) { const id = await tgUser(b.tg, env); if (id) st.push(env.DB.prepare('UPDATE users SET tgid=? WHERE id=?').bind(String(id), u.id)) }
   await env.DB.batch(st);
   await refCheck(env, u);
@@ -284,12 +293,12 @@ async function top(url, env, u) {
     list = (await env.DB.prepare('SELECT pid,name,rank,tier,gender,ava,phv,phok,mc,total s FROM users WHERE pub=1 AND total>0 ORDER BY total DESC,created ASC LIMIT 100').all()).results;
     mine = u.total;
   } else {
-    list = (await env.DB.prepare('SELECT u.pid,u.name,u.rank,u.tier,u.gender,u.ava,u.phv,u.phok,u.mc,SUM(d.pts) s FROM days d JOIN users u ON u.id=d.uid WHERE u.pub=1 AND d.day>=? AND d.day<=? GROUP BY d.uid HAVING s>0 ORDER BY s DESC,u.created ASC LIMIT 100').bind(w[0], w[1]).all()).results;
+    list = (await env.DB.prepare(WKS() + 'SELECT u.pid,u.name,u.rank,u.tier,u.gender,u.ava,u.phv,u.phok,u.mc,ws.s FROM ws JOIN users u ON u.id=ws.uid WHERE u.pub=1 AND ws.s>0 ORDER BY ws.s DESC,u.created ASC LIMIT 100').bind(w[0], w[1]).all()).results;
     mine = await weekScore(env, u.id, w);
   }
   const higher = all
     ? await env.DB.prepare('SELECT COUNT(*) c, MIN(total) m FROM users WHERE pub=1 AND id<>? AND total>0 AND (total>? OR (total=? AND created<?))').bind(u.id, mine, mine, u.created).first()
-    : await env.DB.prepare('SELECT COUNT(*) c, MIN(s) m FROM (SELECT d.uid,SUM(d.pts) s,MAX(u.created) cr FROM days d JOIN users u ON u.id=d.uid WHERE u.pub=1 AND d.day>=? AND d.day<=? AND d.uid<>? GROUP BY d.uid HAVING s>0 AND (s>? OR (s=? AND cr<?)))').bind(w[0], w[1], u.id, mine, mine, u.created).first();
+    : await env.DB.prepare(WKS() + 'SELECT COUNT(*) c, MIN(ws.s) m FROM ws JOIN users u ON u.id=ws.uid WHERE u.pub=1 AND ws.uid<>?3 AND ws.s>0 AND (ws.s>?4 OR (ws.s=?4 AND u.created<?5))').bind(w[0], w[1], u.id, mine, u.created).first();
   const place = higher.c + 1;
   const me = { s: mine, place, up: higher.c ? higher.m - mine + 1 : 0, top: 0, pub: u.pub, mc: u.mc || 0 };
   if (place > 100 && list.length >= 100) me.top = list[99].s - mine + 1;
@@ -301,9 +310,9 @@ async function friends(env, u) {
   const w = weekRange();
   const reqs = (await env.DB.prepare('SELECT u.pid,u.name,u.rank,u.tier,u.gender,u.ava,u.phv,u.phok FROM friends f JOIN users u ON u.id=f.a WHERE f.b=? AND f.st=0 ORDER BY f.ts DESC LIMIT 50').bind(u.id).all()).results.map(pub);
   const sent = (await env.DB.prepare('SELECT u.pid,u.name,u.rank,u.tier,u.gender,u.ava,u.phv,u.phok FROM friends f JOIN users u ON u.id=f.b WHERE f.a=? AND f.st=0 ORDER BY f.ts DESC LIMIT 50').bind(u.id).all()).results.map(pub);
-  const fl = (await env.DB.prepare(`SELECT u.id,u.pid,u.name,u.rank,u.tier,u.gender,u.ava,u.phv,u.phok,u.streak,u.total,u.mc,u.ml,u.l_nd,u.tz,u.xp,
-     (SELECT COALESCE(SUM(pts),0) FROM days d WHERE d.uid=u.id AND d.day>=? AND d.day<=?) s
-     FROM users u WHERE u.id IN (SELECT b FROM friends WHERE a=? AND st=1 UNION SELECT a FROM friends WHERE b=? AND st=1 UNION SELECT ?)`).bind(w[0], w[1], u.id, u.id, u.id).all()).results
+  const fl = (await env.DB.prepare(WKS('AND uid IN (SELECT b FROM friends WHERE a=?3 AND st=1 UNION SELECT a FROM friends WHERE b=?3 AND st=1 UNION SELECT ?3)') + `SELECT u.id,u.pid,u.name,u.rank,u.tier,u.gender,u.ava,u.phv,u.phok,u.streak,u.total,u.mc,u.ml,u.l_nd,u.tz,u.xp,
+     COALESCE(ws.s,0) s
+     FROM users u LEFT JOIN ws ON ws.uid=u.id WHERE u.id IN (SELECT b FROM friends WHERE a=?3 AND st=1 UNION SELECT a FROM friends WHERE b=?3 AND st=1 UNION SELECT ?3)`).bind(w[0], w[1], u.id).all()).results
     .map(x => ({ ...pub(x), s: x.s, all: x.total, st: x.streak, ml: x.ml || '', me: x.id === u.id ? 1 : 0, nd: x.id !== u.id && ndWho(x).includes(u.pid) ? 1 : 0 }))
     .sort((a, b) => b.s - a.s || b.all - a.all);
   return J({ code: u.code, reqs, sent, list: fl, week: w, inv: await invStats(env, u.id) });
@@ -461,7 +470,7 @@ async function cron(env, at = now()) {
       await env.DB.prepare('UPDATE users SET l_wk=? WHERE id=?').bind(ld, u.id).run();
       const s = await weekScore(env, u.id, w);
       if (s > 0) {
-        const c = (await env.DB.prepare('SELECT COUNT(*) c FROM (SELECT d.uid,SUM(d.pts) s FROM days d JOIN users x ON x.id=d.uid WHERE x.pub=1 AND d.day>=? AND d.day<=? AND d.uid<>? GROUP BY d.uid HAVING s>?)').bind(w[0], w[1], u.id, s).first()).c;
+        const c = (await env.DB.prepare(WKS() + 'SELECT COUNT(*) c FROM ws JOIN users x ON x.id=ws.uid WHERE x.pub=1 AND ws.uid<>?3 AND ws.s>?4').bind(w[0], w[1], u.id, s).first()).c;
         await notify(env, u, { title: tx(u, 'wk', { p: c + 1 }), body: tx(u, 'wks', { s }), tag: 'wk', url: '/?tab=top' });
       }
     }
@@ -554,7 +563,8 @@ async function absorb(env, oldId, newId) {
     P('DELETE FROM photos WHERE uid=?', oldId),
     P('DELETE FROM backups WHERE uid=?', oldId),
     P('DELETE FROM users WHERE id=?', oldId),
-    P('UPDATE users SET gsub=COALESCE(gsub,?),gmail=COALESCE(gmail,?),tgid=COALESCE(tgid,?),n_on=MAX(n_on,?),total=(SELECT COALESCE(SUM(pts),0) FROM pts WHERE uid=?) WHERE id=?', o.gsub, o.gmail, o.tgid, o.n_on || 0, newId, newId),
+    P('UPDATE users SET gsub=COALESCE(gsub,?),gmail=COALESCE(gmail,?),tgid=COALESCE(tgid,?),n_on=MAX(n_on,?) WHERE id=?', o.gsub, o.gmail, o.tgid, o.n_on || 0, newId),
+    P(TOT, newId),
   ]);
 }
 // Daily: remove only accounts that hold nothing at all (no points, no friends, no login method) and were idle 30+ days.

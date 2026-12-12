@@ -571,6 +571,9 @@ const tg=(()=>{const w=window.Telegram&&window.Telegram.WebApp;return w&&(w.init
 
 /* ---------------- texts [ru, az, en] ---------------- */
 const T={
+ntfRemO:['Напоминание о заданиях','Tapşırıq xatırlatması','Task reminder'],ntfRemNO:['если день ещё не закрыт','gün hələ bağlanmayıbsa','if the day is not closed yet'],ntfPtrO:['Напомнить, если не отмечен','Qeyd olunmayıbsa xatırlat','Remind if not marked'],ntfPtrNO:['За 30 мин до конца времени','Vaxtın bitməsinə 30 dəq qalmış','30 min before the time ends'],
+ntfEveNO:['через 30 мин после Асра, если ещё не прочитаны','Əsrdən 30 dəq sonra, hələ oxunmayıbsa','30 min after Asr, if not read yet'],ntfCalNO:['накануне особых дней, 18:00','xüsusi günlərdən bir gün əvvəl, 18:00','the day before special days, 18:00'],ntfWkO:['Итоги недели (воскр. 20:00)','Həftənin yekunu (bazar 20:00)','Weekly results (Sun 20:00)'],
+
 yMore:['Что ещё вы сделали вчера?','Dünən daha nə etdiniz?','What else did you do yesterday?'],yMoreD:['Что ещё вы сделали в этот день?','O gün daha nə etdiniz?','What else did you do that day?'],
 yMoreS:['Если забыли отметить — отметьте сейчас, и серия сохранится. Только то, что действительно сделали.','Qeyd etməyi unutmusunuzsa, indi qeyd edin — seriya qorunacaq. Yalnız həqiqətən etdiklərinizi.','Forgot to mark something? Mark it now and the streak stays. Only what you truly did.'],
 
@@ -1973,7 +1976,7 @@ document.addEventListener('change',e=>{
   if(e.target.id==='pn'){const n=e.target.value.replace(/\s+/g,' ').trim(),er=nameErr(n);if(er){toast(t(er));e.target.value=S.name;return}S.name=n;render()}
   if(e.target.id==='pm'){S.madhab=e.target.value;CAT=null;render()}
   if(e.target.id==='pp'){S.pray=e.target.value;S.prayStart=today();render()}
-  if((e.target.id==='nrem'||e.target.id==='nmorn')&&/^\d\d:\d\d$/.test(e.target.value)){nP()[e.target.id==='nrem'?'rem':'morn']=e.target.value;save();prefsSoon();const l=e.target.previousElementSibling;if(l)l.textContent=e.target.value}
+  if((e.target.id==='nrem'||e.target.id==='nmorn')&&/^\d\d:\d\d$/.test(e.target.value)){nP()[e.target.id==='nrem'?'rem':'morn']=e.target.value;save();prefsSoon();const l=e.target.parentNode.classList.contains('tmc')&&e.target.previousElementSibling;if(l)l.textContent=e.target.value}
 });
 document.addEventListener('input',e=>{if(e.target.id==='fcode')frCode=e.target.value});
 document.addEventListener('submit',e=>{
@@ -2251,6 +2254,21 @@ function vNtf(){
   if(tg)b=`<p class="mut sm" style="margin:0">${t('ntfTg')}</p>`;
   else if(!pushOK()||(isIOS&&!isSA()))b=`<p class="mut sm" style="margin:0">${isIOS?t(isSA()?'ntfIos':'ntfIos2'):t('ntfNo')}</p>`;
   else{
+    /* iPhone keeps the original layout; Android and others get the aligned one */
+    if(isIOS){
+    b=`<div class="set" style="border-top:0"><span style="flex:1">${t('ntfOn')}</span>${swB(n.on&&Notification.permission==='granted','ntf','',t('ntfOn'))}</div>`;
+    if(n.on&&Notification.permission==='granted'){
+      b+=`<div class="set"><span style="flex:1">${t('ntfFr')}</span>${swB(n.fr,'nsw','fr',t('ntfFr'))}</div>
+      <div class="set"><span style="flex:1">${t('ntfRemO')}<small class="mut" style="display:block;font-size:12px">${t('ntfRemNO')}</small></span>${n.rem?`<input type="time" id="nrem" class="tm" value="${n.rem}">`:''}${swB(n.rem,'ntm','rem',t('ntfRemO'))}</div>
+      <div class="set"><span style="flex:1">${t('ntfMorn')}</span>${n.morn?`<input type="time" id="nmorn" class="tm" value="${n.morn}">`:''}${swB(n.morn,'ntm','morn',t('ntfMorn'))}</div>
+      ${S.pray==='off'?'':S.pt?`<div class="set"><span style="flex:1">🕌 ${t('ntfPt')}<small class="mut" style="display:block;font-size:12px">${ptPlace()} · ${t('ptm_'+ptMeth())}</small></span>${swB(n.pt,'nsw','pt',t('ntfPt'))}</div>
+      <div class="set"><span style="flex:1">${t('ntfPtrO')}<small class="mut" style="display:block;font-size:12px">${t('ntfPtrNO')}</small></span>${swB(n.ptr,'nsw','ptr',t('ntfPtrO'))}</div>
+      <div class="set"><span style="flex:1">🌇 ${t('ntfEve')}<small class="mut" style="display:block;font-size:12px">${t('ntfEveNO')}</small></span>${swB(n.eve,'nsw','eve',t('ntfEve'))}</div>`:`<div class="set"><span style="flex:1">🕌 ${t('ntfPt')}<small class="mut" style="display:block;font-size:12px">${t('ntfPtNo')}</small></span><button class="chip" data-a="ptcities">📍 ${t('ptCity')}</button></div>`}
+      <div class="set"><span style="flex:1">🌙 ${t('ntfCal')}<small class="mut" style="display:block;font-size:12px">${t('ntfCalNO')}</small></span>${swB(n.cal,'nsw','cal',t('ntfCal'))}</div>
+      <div class="set"><span style="flex:1">${t('ntfWkO')}</span>${swB(n.wk,'nsw','wk',t('ntfWkO'))}</div>
+      <button class="chip" style="margin:6px 0 10px" data-a="ntest">${t('ntfTest')}</button>`;
+    }
+  }else{
     /* one layout for every row: icon · title + one short line · switch (a time sits in that line, so nothing wraps) */
     const nr=(ic,ti,sub,sw,first)=>`<div class="set nst"${first?' style="border-top:0"':''}><span class="nic" aria-hidden="true">${ic}</span><span class="ntx"><span>${ti}</span>${sub?`<small>${sub}</small>`:''}</span>${sw}</div>`;
     const tmc=(id,v,lb)=>`<label class="tmc"><span>${v}</span><input type="time" id="${id}" value="${v}" aria-label="${esc(lb)}"></label>`;
@@ -2267,7 +2285,7 @@ function vNtf(){
       +nr('🏆',t('ntfWk'),t('ntfWkN'),swB(n.wk,'nsw','wk',t('ntfWk')))+`
       <button class="chip" style="margin:6px 0 10px" data-a="ntest">${t('ntfTest')}</button>`;
     }
-  }
+  }}
   return card(t('ntf'),'',b)+card(t('tabT'),'',`<div class="set" style="border-top:0"><span style="flex:1">${t('pubT')}</span>${swB(S.pub!==0,'pub','',t('pubT'))}</div><p class="mut sm" style="margin:4px 0 0">${t('pubN')}</p><button class="chip" style="margin-top:10px" data-a="fblist">🚫 ${t('blkList')}</button>`);
 }
 async function openSusp(){

@@ -454,10 +454,10 @@ body.krdk #app{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))}
 
 /* Quran extras */
 .krtb{margin-top:8px;min-height:58px}
-.krtbg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+.krtbg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0}
 .krtbg button{display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;color:#8CC0FF;font:inherit;font-size:11px;font-weight:600;padding:2px 0;min-width:0;cursor:pointer}
 .krtbg i{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.08);display:grid;place-items:center;transition:background .2s}
-.krtbg span{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.9}
+.krtbg span{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.9;font-size:10.5px;letter-spacing:-.25px}
 .krtbg button.on{color:#fff}.krtbg button.on i{background:rgba(140,192,255,.32)}
 .krpop{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding-top:6px}
 .krpop button{height:36px;padding:0 14px;border-radius:18px;border:0;background:rgba(255,255,255,.1);color:#F2F6FF;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
@@ -505,6 +505,20 @@ body.krdk #app{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))}
 .krkc.pt{background:linear-gradient(0deg,rgba(61,123,255,.18) 40%,var(--card2) 40%);color:var(--ink)}
 .krkc.on{background:var(--accG);color:#fff;border-color:transparent}.krkc.cur{box-shadow:0 0 0 2px var(--acc)}
 .krktf{margin:14px 2px 0;line-height:1.5}.krktrs{display:block;margin:10px auto 0;color:var(--mut)!important;font-size:13.5px!important}
+
+.krbgv{text-align:left}.krbgv .krhd{text-align:center}
+.krbgg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.krbgt{aspect-ratio:1;border-radius:20px;border:1.5px solid transparent;background:rgba(255,255,255,.07);color:#CFE0FF;font:inherit;font-size:12.5px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;padding:0;transition:background .2s,border-color .2s,transform .12s}
+.krbgt:active{transform:scale(.95)}.krbgt i{font-style:normal;font-size:27px;line-height:1}
+.krbgt.on{background:rgba(59,110,255,.25);border-color:#5B8CFF;color:#fff}
+.krbgl{font-size:14px;font-weight:600;color:#8FA6CF;margin:22px 0 10px}
+.krvol{position:relative;height:58px;border-radius:18px;background:rgba(255,255,255,.1);overflow:hidden;touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none;transition:opacity .2s,transform .15s}
+.krvol.drag{transform:scale(1.02)}.krvol.off{opacity:.4;cursor:default}
+.krvf{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#3B6EFF,#6F9BFF);pointer-events:none}
+.krvi{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:20px;pointer-events:none}
+.krvp{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:16px;font-weight:700;color:#E6EEFF;pointer-events:none;font-variant-numeric:tabular-nums}
+.krbgn{font-size:12.5px;line-height:1.45;color:#8FA2C8;margin:14px 0 0}
+.krbgc{margin:14px 0 6px;font-size:12px;color:#7F93BA}.krbgc summary{cursor:pointer;font-weight:600}.krbgc ul{margin:8px 0 0;padding-left:18px;line-height:1.6}.krbgc a{color:#8CC0FF}.krbgc p{margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -533,7 +547,7 @@ const fmt=n=>Math.round(n).toLocaleString('ru-RU');
 const tg=(()=>{const w=window.Telegram&&window.Telegram.WebApp;return w&&(w.initData||(w.platform&&w.platform!=='unknown'))?w:null})();
 
 /* ---------------- texts [ru, az, en] ---------------- */
-const T={krSlow:['Звук не загружается. Проверьте интернет или выберите другого чтеца','Səs yüklənmir. İnterneti yoxlayın və ya başqa qari seçin','Audio is not loading. Check your connection or pick another reciter'],krTap:['Телефон не дал включить звук — нажмите ▶ ещё раз','Telefon səsi açmağa icazə vermədi — ▶ düyməsini yenə basın','Your phone blocked playback — tap ▶ again'],krHz:['Заучить','Əzbərlə','Memorize'],krSl:['Таймер','Taymer','Timer'],krSlT:['Таймер сна','Yuxu taymeri','Sleep timer'],krDl:['Скачать','Yüklə','Download'],krDlOk:['Скачано','Yüklənib','Saved'],krBm:['Закладка','Əlfəcin','Bookmark'],krShr:['Поделиться','Paylaş','Share'],
+const T={krSlow:['Звук не загружается. Проверьте интернет или выберите другого чтеца','Səs yüklənmir. İnterneti yoxlayın və ya başqa qari seçin','Audio is not loading. Check your connection or pick another reciter'],krTap:['Телефон не дал включить звук — нажмите ▶ ещё раз','Telefon səsi açmağa icazə vermədi — ▶ düyməsini yenə basın','Your phone blocked playback — tap ▶ again'],krHz:['Заучить','Əzbərlə','Memorize'],krSl:['Таймер','Taymer','Timer'],krSlT:['Таймер сна','Yuxu taymeri','Sleep timer'],krDl:['Скачать','Yüklə','Download'],krDlOk:['Скачано','Yüklənib','Saved'],krBm:['Закладка','Əlfəcin','Bookmark'],krShr:['Поделиться','Paylaş','Share'],krBgS:['Фон','Fon','Ambient'],krShrS:['Отправить','Paylaş','Share'],krBgT:['Фоновый звук','Fon səsi','Background sound'],krBgOff:['Выкл','Söndür','Off'],krBgVol:['Громкость фона','Fonun səsi','Background volume'],krBgN:['Громкость чтеца — кнопками телефона. Фон играет вместе с чтецом и ставится на паузу вместе с ним.','Qarinin səsi telefonun düymələri ilə. Fon qari ilə birlikdə çalır və birlikdə dayanır.','Reciter volume — with your phone buttons. The background plays with the reciter and pauses with it.'],krBgCr:['Авторы звуков','Səslərin müəllifləri','Sound credits'],krBgCr2:['Записи с Wikimedia Commons, обрезаны и зациклены.','Wikimedia Commons yazıları, kəsilib və dövrə salınıb.','Recordings from Wikimedia Commons, trimmed and looped.'],krBg_rain:['Дождь','Yağış','Rain'],krBg_sea:['Море','Dəniz','Sea'],krBg_stream:['Ручей','Çay','Stream'],krBg_birds:['Птицы','Quşlar','Birds'],krBg_wind:['Ветер','Külək','Wind'],krBg_night:['Ночь','Gecə','Night'],krBg_fire:['Костёр','Ocaq','Fire'],
 krHzT:['Заучивание','Əzbərləmə','Memorization'],krHzA1:['С аята','Başlanğıc ayə','From ayah'],krHzA2:['До аята','Son ayə','To ayah'],krHzRep:['Повторять каждый аят','Hər ayəni təkrarla','Repeat each ayah'],krHzRr:['Повторить весь отрывок','Bütün hissəni təkrarla','Repeat the whole passage'],krOnce:['1 раз','1 dəfə','Once'],krHzPz:['Пауза, чтобы повторить за чтецом','Qaridən sonra təkrar üçün fasilə','Pause to repeat after the reciter'],krHzGo:['Начать заучивание','Əzbərləməyə başla','Start memorizing'],
 krHzNo:['Для заучивания нужен чтец с подсветкой аятов. Выберите одного из них:','Əzbərləmək üçün ayələri işıqlandıran qari lazımdır. Birini seçin:','Memorizing needs a reciter with ayah highlighting. Choose one:'],
 krHzBar:['Аяты {a}–{b} · повтор {c}/{d}','Ayə {a}–{b} · təkrar {c}/{d}','Ayahs {a}–{b} · repeat {c}/{d}'],krHzRnd:['круг {a}/{b}','dövrə {a}/{b}','round {a}/{b}'],krHzWait:['Повторите за чтецом…','Qaridən sonra təkrarlayın…','Repeat after the reciter…'],krHzDone:['Отрывок пройден','Hissə tamamlandı','Passage complete'],krHzMark:['Отметить','Qeyd et','Mark'],
@@ -1748,7 +1762,7 @@ const sdEnd=()=>{if(!SD)return;const {sh,cb,dy,t0}=SD,v=dy/Math.max(1,Date.now()
   if(dy>110||(v>.5&&dy>40)){sh.style.transition='transform .2s ease-in';sh.style.transform='translateY(110%)';setTimeout(()=>{sh.style.transform='';sh.style.transition='';cb.click()},190)}
   else{sh.style.transition='transform .25s cubic-bezier(.2,.8,.2,1)';sh.style.transform='';setTimeout(()=>{sh.style.transition=''},260)}};
 document.addEventListener('touchend',sdEnd);document.addEventListener('touchcancel',sdEnd);
-const closeSheet=()=>{HP=null;if(typeof auStop==='function')auStop();if(QB)qbStop();const w=$('#sheetW');w.hidden=true;w.innerHTML='';if(typeof krDock==='function'){KV=null;krDock()}if(typeof niyAsk==='function')setTimeout(niyAsk,900)};
+const closeSheet=()=>{HP=null;if(typeof auStop==='function')auStop();if(QB)qbStop();const w=$('#sheetW');w.hidden=true;w.innerHTML='';if(typeof krDock==='function'){KV=null;krDock();krBgSync()}if(typeof niyAsk==='function')setTimeout(niyAsk,900)};
 /* haptics: Telegram API, Android vibrate, iOS 18 switch-tick trick */
 let HSW=null;
 function iosTick(){try{if(!HSW){const l=document.createElement('label');l.setAttribute('aria-hidden','true');l.style.cssText='position:fixed;left:-200px;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none';const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.tabIndex=-1;l.appendChild(i);document.body.appendChild(l);HSW=l}HSW.click()}catch(e){}}
@@ -2801,7 +2815,7 @@ function krMini(){
   return `<div class="krmi"><button class="krmt" data-a="krpl">${krAv(r.k,40)}<span><b>${KP.s}. ${esc(krSur(KP.s))} <span class="krar" lang="ar">(${esc(KRS[KP.s-1][0])})</span></b><small>${esc(L3(r.sh))} · ${t('krTd')} ${krMinTxt()} / 15 ${t('krMin')}</small></span></button><button class="krmb" data-a="krpp" aria-label="${t(on?'auPause':'auPlay')}">${on?KI.pause:KI.play}</button><button class="krmn" data-a="krnx" aria-label="${t(KP&&KP.f?'krNextS':'krNext')}">${KI.next}</button><button class="krmx" data-a="krx" aria-label="${t('krStop')}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`;
 }
 /* close the player completely: stop sound, keep the place for «Продолжить» */
-function krStop(){if(!KP)return;krPos();clearTimeout(KP.wd);const el=KP.el;KP=null;KPRE=null;try{el.pause();el.removeAttribute('src');el.load()}catch(_){}
+function krStop(){if(!KP)return;krPos();clearTimeout(KP.wd);const el=KP.el;KP=null;KPRE=null;try{el.pause();el.removeAttribute('src');el.load()}catch(_){}krBgSync();
   if('mediaSession' in navigator)try{navigator.mediaSession.metadata=null;navigator.mediaSession.playbackState='none'}catch(_){}
   save();if($('#sheetW').hidden&&tab==='quests')render();else krSync()}
 function krAll(){
@@ -2874,6 +2888,7 @@ function krSeekTo(f){if(!KP)return;const el=KP.el,du=el.duration;if(KP.f){if(!du
 const krCls=c=>{const sh=$('#sheetW .sh');if(!sh)return;sh.classList.remove('krsh','krsx');if(c)sh.classList.add(c)};
 const krKey=()=>KP?'pl':'';
 function krSync(){
+  krBgSync();
   const w=$('#sheetW');
   if(!w.hidden&&KV){if(KV.v==='pl'&&w.querySelector('.krp')){const key=krKey();if(key!==KV.key){const sc=w.querySelector('.sh').scrollTop;krPlayer();w.querySelector('.sh').scrollTop=sc}else{krPlUpd(w);const g=w.querySelector('.krrg'),td=w.querySelector('.krtd');if(g){g.style.setProperty('--p',Math.min(100,krSec()/KGOAL*100)+'%');g.firstChild.textContent=krMinTxt()+'/15'}if(td)td.textContent=t('krTdL').replace('{a}',krMinTxt()).replace('{b}',15)}}else if((KV.v==='all'||KV.v==='rec')){const m=w.querySelector('.krmiw');if(m){const h=krMini();if(m.dataset.h!==h){m.dataset.h=h;m.innerHTML=h}}}}
   krDock();
@@ -2883,6 +2898,7 @@ function krDock(){let el=$('#krdock');if(!el){el=document.createElement('div');e
   const show=!!KP&&$('#sheetW').hidden&&!$('#tabs').hidden;el.hidden=!show;document.body.classList.toggle('krdk',show);if(show){const h=krMini();if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h}}else el.dataset.h=''}
 /* ===== Quran extras: memorize, sleep timer, downloads, bookmarks, share, khatm ===== */
 const KI2={
+ bg:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 9.5c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 14.5c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg>',
  hz:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></svg>',
  sl:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>',
  dl:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>',
@@ -3038,14 +3054,50 @@ function krTbH(){if(!KP)return '';const wh=krWh(),k=krDlK(KP.r,KP.s),dl=krIsDl(K
   if(KV&&KV.pop==='sl')return `<div class="krpop">${[[0,t('krSlOff')],[15,'15 '+t('krMin')],[30,'30 '+t('krMin')],[60,'60 '+t('krMin')],['e',t('krSlEos')]].map(([v,l])=>`<button class="${(v===0&&!sl)||(v==='e'&&sl&&sl.eos)?'on':''}" data-a="krslv" data-v="${v}">${l}</button>`).join('')}</div>`;
   if(KV&&KV.pop==='dl')return `<div class="krpop"><button class="red" data-a="krdldel">${t('krDlDel')}</button><button data-a="krpopx">${t('cancel')}</button></div>`;
   const B=(a,ic,l,on,lab)=>`<button class="${on?'on':''}" data-a="${a}" aria-label="${esc(lab||l)}"><i>${ic}</i><span>${l}</span></button>`;
-  return `<div class="krtbg">${B('krhz',KI2.hz,t('krHz'),!!KP.hz)}${B('krsl',KI2.sl,sl?(sl.eos?t('krSlEosS'):Math.max(1,Math.ceil((sl.until-Date.now())/60000))+' '+t('krMin')):t('krSl'),!!sl,t('krSlT'))}${B('krdl',dl?KI2.ok:KI2.dl,dp!=null?dp+'%':t(dl?'krDlOk':'krDl'),dl||dp!=null)}${B('krbm',KI2.bm,t('krBm'),bm)}${B('krshr',KI2.sh,t('krShr'),0)}</div>`}
+  return `<div class="krtbg">${B('krhz',KI2.hz,t('krHz'),!!KP.hz)}${B('krsl',KI2.sl,sl?(sl.eos?t('krSlEosS'):Math.max(1,Math.ceil((sl.until-Date.now())/60000))+' '+t('krMin')):t('krSl'),!!sl,t('krSlT'))}${B('krdl',dl?KI2.ok:KI2.dl,dp!=null?dp+'%':t(dl?'krDlOk':'krDl'),dl||dp!=null)}${B('krbg',KI2.bg,t('krBgS'),!!krBgS().id)}${B('krbm',KI2.bm,t('krBm'),bm)}${B('krshr',KI2.sh,t('krShrS'),0,t('krShr'))}</div>`}
 
+/* --- background nature sound: plays together with the reciter; on iPhone volume goes through Web Audio (media volume is read-only there) --- */
+const KBG=[['rain','🌧'],['sea','🌊'],['stream','💧'],['birds','🐦'],['wind','🍃'],['night','🌙'],['fire','🔥']];
+const KBGC=[['rain','cori','Public domain','Rain_against_the_window.ogg'],['sea','Groov3','CC BY-SA 4.0','NausetBeach.ogg'],['stream','Bojan Marušič','CC BY-SA 4.0','Grgar,_ob_potoku_Slatna.flac'],['birds','Bojan Marušič','CC BY-SA 4.0','Grgar,_ob_potoku_Slatna.flac'],['wind','Robert EA Harvey','CC BY-SA 4.0','Wind_sounds_2020-05-10_1625.mp3'],['night','Serg Childed','CC BY-SA 4.0','Crickets_choir.ogg'],['fire','Glaneur de sons','CC BY 3.0','Campfire_sound_ambience.ogg']];
+let KBA=null,KBX=null,KBN=null,KBI=null,KBU=0,KBSv=0;
+function krBgS(){const s=S.kbg||(S.kbg={id:null,v:.6});return s}
+function krBgEl(){if(!KBA){KBA=document.createElement('audio');KBA.loop=true;KBA.preload='auto';KBA.setAttribute('playsinline','');try{KBA.volume=.5;KBI=KBA.volume===1;KBA.volume=1}catch(_){KBI=true}}return KBA}
+function krBgVol(){const el=krBgEl(),v=krBgS().v,g=v*v;
+  if(KBI){if(!KBX){try{const C=window.AudioContext||window.webkitAudioContext;KBX=new C();const src=KBX.createMediaElementSource(el);KBN=KBX.createGain();src.connect(KBN);KBN.connect(KBX.destination)}catch(_){KBX=null}}if(KBN)KBN.gain.value=g;else try{el.volume=g}catch(_){}}
+  else try{el.volume=g}catch(_){}}
+function krBgWant(){const s=krBgS();if(!s.id)return false;if(KV&&KV.v==='bg'&&KV.pv&&!$('#sheetW').hidden)return true;return !!(KP&&((!KP.el.paused&&!KP.el.ended)||(KP.hz&&KP.hz.wait)))}
+function krBgSync(){const s=krBgS();if(!s.id){if(KBA&&!KBA.paused)KBA.pause();return}
+  const el=krBgEl(),u='snd/'+s.id+'.m4a';if(!el.src||!el.src.endsWith(u))el.src=u;krBgVol();
+  if(krBgWant()){if(KBX&&KBX.state!=='running')KBX.resume().catch(()=>{});if(el.paused){const p=el.play();if(p)p.catch(()=>{})}}else if(!el.paused)el.pause()}
+/* iPhone allows play() later only for an element first started from a tap: start it muted once during a tap */
+function krBgUnlock(){const s=krBgS();if(KBU||!s.id)return;KBU=1;const el=krBgEl(),u='snd/'+s.id+'.m4a';if(!el.src||!el.src.endsWith(u))el.src=u;krBgVol();if(KBX&&KBX.state!=='running')KBX.resume().catch(()=>{});
+  el.muted=true;const p=el.play(),done=()=>{el.muted=false;if(!krBgWant())el.pause()};if(p&&p.then)p.then(done,()=>{el.muted=false;KBU=0});else done()}
+function krBgV(){KV={v:'bg',pv:KV&&KV.v==='bg'?KV.pv:0};const s=krBgS(),pc=Math.round(s.v*100);
+  const tile=(id,ic,l)=>`<button class="krbgt${(s.id||'')===id?' on':''}" data-a="krbgs" data-v="${id}"><i>${ic}</i><span>${l}</span></button>`;
+  sheetIn(`<div class="krp krbgv"><div class="krhd"><button class="krbk2" data-a="krpl" aria-label="${t('back')}">${KI.back}</button><h2 class="h2">${t('krBgT')}</h2><span></span></div>
+  <div class="krbgg">${tile('','🚫',t('krBgOff'))}${KBG.map(([id,ic])=>tile(id,ic,t('krBg_'+id))).join('')}</div>
+  <div class="krbgl">${t('krBgVol')}</div>
+  <div class="krvol${s.id?'':' off'}" id="krvol" role="slider" aria-label="${t('krBgVol')}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pc}" tabindex="0"><div class="krvf" style="width:${pc}%"></div><span class="krvi">${pc?'🔉':'🔇'}</span><b class="krvp">${pc}%</b></div>
+  <p class="krbgn">${t('krBgN')}</p>
+  <details class="krbgc"><summary>${t('krBgCr')}</summary><ul>${KBGC.map(([id,a,l,f])=>`<li>${t('krBg_'+id)} — <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f)}" target="_blank" rel="noopener">${esc(a)}</a>, ${l}</li>`).join('')}</ul><p>${t('krBgCr2')}</p></details></div>`);
+  krCls('krsh');krVolBind()}
+function krVolSet(v){const s=krBgS();s.v=Math.max(0,Math.min(1,v));const pc=Math.round(s.v*100),e=$('#krvol');if(e){e.querySelector('.krvf').style.width=pc+'%';e.querySelector('.krvp').textContent=pc+'%';e.querySelector('.krvi').textContent=pc?'🔉':'🔇';e.setAttribute('aria-valuenow',pc)}krBgVol();clearTimeout(KBSv);KBSv=setTimeout(save,400)}
+function krVolBind(){const e=$('#krvol');if(!e)return;let on=0;const at=x=>{const r=e.getBoundingClientRect();krVolSet((x-r.left)/r.width)};
+  e.addEventListener('pointerdown',ev=>{if(!krBgS().id)return;on=1;try{e.setPointerCapture(ev.pointerId)}catch(_){}e.classList.add('drag');at(ev.clientX);ev.preventDefault()});
+  e.addEventListener('pointermove',ev=>{if(on){at(ev.clientX);ev.preventDefault()}});
+  const up=()=>{if(on){on=0;e.classList.remove('drag');haptic('light')}};e.addEventListener('pointerup',up);e.addEventListener('pointercancel',up);
+  e.addEventListener('touchmove',ev=>{if(on)ev.preventDefault()},{passive:false});
+  e.addEventListener('keydown',ev=>{if(ev.key==='ArrowRight'||ev.key==='ArrowUp'){krVolSet(krBgS().v+.05);ev.preventDefault()}if(ev.key==='ArrowLeft'||ev.key==='ArrowDown'){krVolSet(krBgS().v-.05);ev.preventDefault()}})}
+function krBgPick(id){const s=krBgS();s.id=id||null;save();haptic('light');if(!s.id){if(KBA)KBA.pause();KV.pv=0;krBgV();return}
+  KV.pv=!(KP&&!KP.el.paused);const el=krBgEl(),u='snd/'+s.id+'.m4a';if(!el.src||!el.src.endsWith(u)){el.src=u}krBgVol();if(KBX&&KBX.state!=='running')KBX.resume().catch(()=>{});KBU=1;el.muted=false;const p=el.play();if(p)p.catch(()=>{});krBgV()}
 /* --- surah search + download marks on the reciter page --- */
 function krRecMarks(){const w=$('#sheetW');if(!KV||KV.v!=='rec')return;w.querySelectorAll('.krsr2').forEach(b=>{const s=+b.dataset.v.split(':')[1],on=krIsDl(KV.k,s);b.classList.toggle('dl',on)})}
 function krRecSearch(){const q=$('#krsq');if(!q)return;q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();let n=0;$('#sheetW').querySelectorAll('.krsr2').forEach(b=>{const ok=!v||b.dataset.q.includes(v)||String(b.dataset.v.split(':')[1])===v;b.style.display=ok?'':'none';if(ok)n++});const e=$('#krsqn');if(e)e.hidden=!!n})}
 const krSq=s=>[s,KRS[s-1][0],KRS[s-1][1],KRS[s-1][2],KRS[s-1][3],KRS[s-1][5],KRS[s-1][6]].join(' ').toLowerCase();
 
 function krClick2(a,v,b){
+  if(a==='krbg'){if(!KP)return true;krBgV();return true}
+  if(a==='krbgs'){krBgPick(v);return true}
   if(a==='krhz'){if(!KP)return true;if(KP.hz){krHzStop();return true}krHzV();return true}
   if(a==='krhzrc'){krStart(v,KP?KP.s:1);KV=null;krHzV();return true}
   if(a==='krhza'){const [w,d]=v.split(':').map(Number),n=krN(KP.s);if(w===1){KV.a1=Math.min(n,Math.max(1,KV.a1+d));if(KV.a2<KV.a1)KV.a2=KV.a1}else{KV.a2=Math.min(n,Math.max(KV.a1,KV.a2+d))}krHzV();return true}
@@ -3073,12 +3125,13 @@ function krClick2(a,v,b){
   return false}
 function krClick(a,v,b){
   if(!a.startsWith('kr'))return false;
+  krBgUnlock();
   if(krClick2(a,v,b))return true;
   if(a==='krall'){krAll();return true}
   if(a==='krrec'){krRec(v);return true}
   if(a==='krmore'){const sc=$('#sheetW .sh').scrollTop;krRec(v,1);$('#sheetW .sh').scrollTop=sc;return true}
   if(a==='krx'){krStop();return true}
-  if(a==='krpl'){krPlayer();return true}
+  if(a==='krpl'){krPlayer();krBgSync();return true}
   if(a==='krpp'){krPP();if(KV&&KV.v==='pl'&&!$('#sheetW').hidden)krSync();return true}
   if(a==='krnx'){if(!KP)krPP();else krStep(1);return true}
   if(a==='krpv'){krStep(-1);return true}

@@ -1,4 +1,4 @@
-const C='daraja-v86';
+const C='daraja-v87';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./fonts/sch-ar.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)));self.skipWaiting()});
 const AC='daraja-audio-1',DL='daraja-quran-dl';
@@ -12,7 +12,7 @@ async function audioResp(req){
   const buf=await r.arrayBuffer(),n=buf.byteLength,m=/bytes=(\d*)-(\d*)/.exec(rg);
   let a=0,b=n-1;if(m){if(m[1]===''&&m[2]!==''){a=Math.max(0,n-(+m[2]))}else{a=+m[1]||0;if(m[2]!=='')b=Math.min(+m[2],n-1)}}
   if(a>=n)return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+n}});
-  return new Response(buf.slice(a,b+1),{status:206,headers:{'Content-Type':'audio/mpeg','Content-Range':`bytes ${a}-${b}/${n}`,'Content-Length':String(b-a+1),'Accept-Ranges':'bytes'}});
+  return new Response(buf.slice(a,b+1),{status:206,headers:{'Content-Type':url.endsWith('.m4a')?'audio/mp4':'audio/mpeg','Content-Range':`bytes ${a}-${b}/${n}`,'Content-Length':String(b-a+1),'Accept-Ranges':'bytes'}});
 }
 /* downloaded Quran surahs: served from the Cache API with Range support (Safari needs 206 for media) */
 async function dlResp(req){
@@ -29,7 +29,7 @@ self.addEventListener('fetch',e=>{
   {const U=new URL(e.request.url);if(U.hostname==='cdn.mp3quran.net'&&U.searchParams.has('dl')){e.respondWith(dlResp(e.request).catch(()=>{U.search='';return fetch(U.href,{mode:'cors'})}));return}}
   const same=new URL(e.request.url).origin===location.origin;
   if(!same)return;
-  if(/\/audio\/[^/]+\.mp3$/.test(new URL(e.request.url).pathname)){e.respondWith(audioResp(e.request).catch(()=>fetch(e.request)));return}
+  if(/\/(audio\/[^/]+\.mp3|snd\/[^/]+\.m4a)$/.test(new URL(e.request.url).pathname)){e.respondWith(audioResp(e.request).catch(()=>fetch(e.request)));return}
   e.respondWith((same?fetch(e.request.url,{cache:'no-cache',credentials:'same-origin'}):fetch(e.request)).then(r=>{
     if(new URL(e.request.url).origin===location.origin&&r.ok){const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp))}
     return r;

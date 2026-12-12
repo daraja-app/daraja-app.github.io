@@ -628,7 +628,7 @@ honFix:['Исправлю отметки','Qeydləri düzəldəcəyəm','I\'ll f
 dailyNote:['Выполните всё задание дня — и серия вырастет. Не успели — серия начнётся заново, это не страшно.','Günün bütün tapşırığını et — seriya artacaq. Çatdırmasan, seriya yenidən başlayacaq, qorxulu deyil.','Finish the whole daily quest and your streak grows. Didn’t make it? It simply starts again — no worries.'],
 newPrayer:['Следующий намаз добавится в задание через {n} дн.','Növbəti namaz {n} gün sonra tapşırığa əlavə olunacaq.','The next prayer joins your quest in {n} days.'],
 pen:['Каза намазы','Qəza namazları','Qada prayers'],penNote:['Пропущенный фард остаётся долгом. Совершите его, когда сможете, и нажмите «Восполнено».','Buraxılmış fərz borc olaraq qalır. İmkan olanda qılın və «Qəza etdim» düyməsini basın.','A missed fard stays a debt. Make it up when you can and tap “Made up”.'],
-qadaBtn:['Восполнено','Qəza etdim','Made up'],istPen:['100 истигфаров','100 istiğfar','100 × istighfar'],done:['Готово','Hazır','Done'],qadaW:['Каза','Qəza','Qada'],fastW:['пост','oruc','fast'],
+qadaBtn:['Восполнено','Qəza etdim','Made up'],penTipT:['Пропуск — не конец пути','Buraxılış yolun sonu deyil','A miss is not the end of the road'],penTipS:['Пропущенный фард записан в «Каза» (−15 очков) — потому что фард важнее всего. Совершите его, когда сможете, и нажмите «Восполнено»: восполнение тоже засчитывается.','Buraxılmış fərz «Qəza»ya yazıldı (−15 xal) — çünki fərz hər şeydən önəmlidir. İmkan olanda qılın və «Qəza etdim» düyməsini basın: qəza da hesaba alınır.','The missed fard was added to “Qada” (−15 points), because fard matters most. Make it up when you can and tap “Made up”: making up counts too.'],penTipA:['«Воистину, Аллах любит кающихся» — аль-Бакара, 2:222','«Həqiqətən, Allah tövbə edənləri sevir» — əl-Bəqərə, 2:222','“Indeed, Allah loves those who turn back to Him” — al-Baqarah 2:222'],penTipGo:['Открыть каза','Qəzaya keç','Open qada'],istPen:['100 истигфаров','100 istiğfar','100 × istighfar'],done:['Готово','Hazır','Done'],qadaW:['Каза','Qəza','Qada'],fastW:['пост','oruc','fast'],
 pMore:['Ещё','Daha çox','More'],pMoreS:['стиль, звуки, вопросы, сброс','üslub, səslər, suallar, sıfırlama','style, sounds, FAQ, reset'],iman:['Иман','İman','Iman'],body:['Тело','Bədən','Body'],mind:['Разум','Ağıl','Mind'],disc:['Дисциплина','İntizam','Discipline'],dunya:['Дунья','Dünya','Dunya'],
 nextRank:['Следующий ранг','Növbəti rütbə','Next rank'],exam:['Пройти экзамен на ранг','Rütbə imtahanından keç','Take the rank exam'],missPen:['пропуск −','buraxsan −','miss −'],
 s_ibadah:['Ибадат','İbadət','Worship'],s_hobby:['Хобби','Hobbi','Hobbies'],g_hobby:['Хобби','Hobbi','Hobbies'],
@@ -1801,9 +1801,9 @@ function showPick(){
 }
 const reAsk=()=>{catchUp();render();if(pendingY)setTimeout(showYesterday,300)};
 function finishMissed(){
-  const sn=JSON.stringify(S);
+  const sn=JSON.stringify(S),q0=S.qada.length;
   for(const d of pendQ){const ex={};for(const id of mIds(d))if(!(MS&&MS.miss.has(d+'|'+id)))ex[id]=true;finalizeDay(d,ex,true)}
-  pendQ=[];pendingY=null;MS=null;closeSheet();save();haptic();render();undoToast(t('unAns'),sn,reAsk);
+  pendQ=[];pendingY=null;MS=null;closeSheet();save();haptic();render();undoToast(t('unAns'),sn,reAsk);penTip(q0);
 }
 function missClick(a,v,b){
   if(a==='mall'){MS=null;finishMissed();return true}
@@ -1814,6 +1814,8 @@ function missClick(a,v,b){
   return false;
 }
 function nextPend(){pendQ.shift();pendingY=pendQ[0]||null;save();render();if(pendingY)showYesterday()}
+/* P5: the first time a missed fard goes to qada, explain it gently (once, right after the person answered) */
+function penTip(q0){if(S.penTip||S.qada.length<=q0||!S.qada.slice(q0).some(q=>q.k!=='fast'&&q.k!=='witr'))return;S.penTip=1;save();setTimeout(()=>{if(!$('#sheetW').hidden)return;sheet(`<div style="text-align:center;font-size:44px;margin-top:4px">🌱</div><h2 class="h2" style="font-size:22px;text-align:center">${t('penTipT')}</h2><p class="mut" style="text-align:center">${t('penTipS')}</p><p style="text-align:center;margin:14px 0 2px;font-size:22px;line-height:1.7" lang="ar" dir="rtl">إِنَّ ٱللَّهَ يُحِبُّ ٱلتَّوَّـٰبِينَ</p><p class="mut sm" style="text-align:center;margin:0 0 16px">${t('penTipA')}</p><button class="btn" data-a="pentipgo">${t('penTipGo')}</button><button class="btn ghost" data-a="close">${t('hiOk')}</button>`)},450)}
 function showYesterday(){
   AUTO=1;
   if(pendQ.length>1){showMissed();return}
@@ -1876,7 +1878,8 @@ document.addEventListener('click',e=>{
   if(a==='exam'){const C=calc();if(!canPromote(C))return;const from=rlab();S.rank++;S.tier=0;const R=RANKS[S.rank];haptic('heavy');sfx('up');render();
     sheet(`<div style="display:flex;justify-content:center;margin-top:6px">${ring(S.rank,1,150,0)}</div><h2 class="big grad" style="text-align:center;font-size:36px;margin-top:12px">${t('rankUp')}</h2><p class="mut" style="text-align:center;font-size:17px">${from} → ${rlab()} · ${t('r'+S.rank)}</p><button class="btn" data-a="rkshare">${t('share')}</button><button class="btn ghost" data-a="close">${t('accept')}</button>`);return}
   if(a==='ytg'){b.classList.toggle('on');return}
-  if(a==='yok'){const sn=JSON.stringify(S),extra={};document.querySelectorAll('#sheetW .row.on').forEach(x=>extra[x.dataset.id]=true);finalizeDay(pendingY,extra,true);closeSheet();nextPend();if(!pendingY)undoToast(t('unAns'),sn,reAsk);return}
+  if(a==='yok'){const sn=JSON.stringify(S),q0=S.qada.length,extra={};document.querySelectorAll('#sheetW .row.on').forEach(x=>extra[x.dataset.id]=true);finalizeDay(pendingY,extra,true);closeSheet();nextPend();if(!pendingY){undoToast(t('unAns'),sn,reAsk);penTip(q0)}return}
+  if(a==='pentipgo'){closeSheet();tab='home';render();setTimeout(()=>{const c=[...document.querySelectorAll('#view .card')].find(x=>x.querySelector('[data-a="qada"]'));if(c)c.scrollIntoView({block:'center',behavior:'smooth'})},80);return}
   if(a==='oblang'){S.lang=v;renderOb();return}
   if(a==='obg'){S.name=($('#obn')||{}).value||S.name;S.gender=v;renderOb();return}
   if(a==='obp'){S.pray=v;renderOb();return}

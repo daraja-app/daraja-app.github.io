@@ -174,7 +174,7 @@ const TX = {
   phx: ['Foto yoxlamadan keçmədi', 'Фото не прошло проверку', 'Your photo was not approved'],
   phxs: ['Başqa foto seç: üz, 18+ olmadan', 'Выбери другое фото: лицо, без 18+', 'Choose another photo: a face, nothing 18+'],
   rem2: ['Fənər sönməsin 🏮', 'Не дай фонарю погаснуть 🏮', 'Don’t let the lantern go out 🏮'],
-  rem2s: ['Son saat. Seriya {s} gün, {n} tapşırıq qalıb', 'Последний час. Серия {s} дн., осталось заданий: {n}', 'Last hour. Streak {s} days, {n} tasks left'],
+  rem2s: ['Seriya {s} gün, {n} tapşırıq qalıb. Gün sübh namazında bağlanır', 'Серия {s} дн., осталось заданий: {n}. День закроется на Фаджре', 'Streak {s} days, {n} tasks left. The day closes at Fajr'],
   fri: ['Bu gün cümədir', 'Сегодня Джума', 'Today is Jumu’a'],
   frim: ['Qüsl, «əl-Kəhf» surəsi və cümə namazı', 'Гусль, сура «Аль-Кахф» и Джума-намаз', 'Ghusl, Surah al-Kahf and Jumu’a prayer'],
   eve: ['🌇 Axşam zikrləri', '🌇 Вечерние азкары', '🌇 Evening adhkar'],

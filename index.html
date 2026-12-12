@@ -279,6 +279,11 @@ button{cursor:pointer;-webkit-user-select:none;user-select:none}
 .tb{position:relative}
 .bdg{position:absolute;top:2px;right:auto;left:calc(50% + 4px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#FF3B30;color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center;box-shadow:0 0 0 2px var(--base)}
 .sur{padding:12px 0;border-top:1px solid var(--bd)}.sur:first-child{border-top:0}.sur.hid{opacity:.75}
+.skr{display:flex;align-items:center;gap:10px;margin-top:12px}.skr .bar{flex:1;height:10px;border-radius:5px}.skr .bar i{border-radius:5px}
+.skc{flex:none;display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:999px;background:rgba(255,149,0,.14);color:#E08600;font-weight:700;font-size:14px;white-space:nowrap}
+.skc.ok{background:rgba(52,199,89,.16);color:#1E9E4A}
+.skp{margin:8px 2px 0;font-size:13px;color:var(--shMut,var(--mut))}
+.skw{margin:-2px 0 12px;padding:10px 12px;border-radius:14px;background:rgba(255,159,10,.12);border:1px solid rgba(255,159,10,.35);font-size:14px;line-height:1.35;color:var(--shInk,var(--ink))}.skw b{color:#E08600}
 .rseg{display:flex;gap:4px;margin-top:14px;padding:3px;border-radius:15px;background:var(--inBg);border:1px solid var(--bd)}
 .rseg button{flex:1;position:relative;min-height:38px;border:0;border-radius:12px;background:none;color:var(--mut);font-size:14px;font-weight:600;padding:0 4px}
 .rseg button.on{background:var(--tabOn);color:var(--tabOnInk);box-shadow:0 2px 8px rgba(0,0,0,.12)}
@@ -548,12 +553,31 @@ const dk=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const pd=s=>{const a=s.split('-').map(Number);return new Date(a[0],a[1]-1,a[2])};
 const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return dk(d)};
 const diffD=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
-const today=()=>dk(new Date());
+/* the DARAJA day runs from Fajr to Fajr (04:00 when no city is chosen): Isha prayed after midnight still belongs to its day */
+let TDc={t:0,v:''};
+function dayEndMin(cal){try{if(S&&S.pt){const P=ptCalc(cal);if(P&&isFinite(P.fajr))return Math.round(P.fajr)}}catch(e){}return 240}
+const today=()=>{const n=Date.now();if(TDc.v&&n-TDc.t<15000)return TDc.v;const now=new Date(n),cal=dk(now),m=now.getHours()*60+now.getMinutes();
+  let ok=1,f=240;try{f=dayEndMin(cal);void S}catch(e){ok=0}const v=m<f?addD(cal,-1):cal;if(ok)TDc={t:n,v};return v};
+const todayFix=()=>{TDc.v=''};
+/* minutes since midnight of day d (past 1440 at night, before the day closes at Fajr) */
+const nowMin=d=>Math.floor((Date.now()-pd(d).getTime())/6e4);
 const fmt=n=>Math.round(n).toLocaleString('ru-RU');
 const tg=(()=>{const w=window.Telegram&&window.Telegram.WebApp;return w&&(w.initData||(w.platform&&w.platform!=='unknown'))?w:null})();
 
 /* ---------------- texts [ru, az, en] ---------------- */
 const T={
+yMore:['Что ещё вы сделали вчера?','Dünən daha nə etdiniz?','What else did you do yesterday?'],yMoreD:['Что ещё вы сделали в этот день?','O gün daha nə etdiniz?','What else did you do that day?'],
+yMoreS:['Если забыли отметить — отметьте сейчас, и серия сохранится. Только то, что действительно сделали.','Qeyd etməyi unutmusunuzsa, indi qeyd edin — seriya qorunacaq. Yalnız həqiqətən etdiklərinizi.','Forgot to mark something? Mark it now and the streak stays. Only what you truly did.'],
+
+skAria:['Серия {s}','Seriya {s}','Streak {s}'],skOk:['Серия сохранена — {s} 🤍','Seriya qorundu — {s} 🤍','Streak kept — {s} 🤍'],
+skLeft:['Ещё {n} {w} — и серия станет {s} {d}','Daha {n} {w} — seriya {s} {d} olacaq','{n} more {w} and your streak becomes {s} {d}'],
+skStart:['Выполните все задания дня — начнётся серия','Günün bütün tapşırıqlarını et — seriya başlayacaq','Finish every daily task to start a streak'],
+skTask:[['задание','задания','заданий'],['tapşırıq'],['task','tasks']],skDay:[['день','дня','дней'],['gün'],['day','days']],
+skWT:['Осталось {n} {w}','{n} {w} qalıb','{n} {w} left'],skWS:['Серия {s} {d} прервётся в {t}, когда наступит Фаджр.','{s} {d}lük seriya sübh vaxtı, {t}-də qırılacaq.','Your streak of {s} {d} breaks at {t}, when Fajr comes in.'],
+skFrz:['Есть заморозка — она спасёт серию один раз.','Dondurma var — seriyanı bir dəfə xilas edəcək.','You have a freeze — it saves the streak once.'],
+
+dayNight:['ночь, день закроется в {t}','gecə, gün {t}-də bağlanır','night, the day closes at {t}'],
+
 ntfEve:['Вечерние азкары','Axşam zikrləri','Evening adhkar'],ntfEveN:['через 30 мин после Асра, если ещё не прочитаны','Əsrdən 30 dəq sonra, hələ oxunmayıbsa','30 min after Asr, if not read yet'],
 suT:['Необычные очки','Qeyri-adi xallar','Unusual points'],suS:['Обычно за день набирают до 250 очков. Решаете вы: скрытый человек пропадает из общего рейтинга, но остаётся у друзей и не получает об этом сообщения. Отменить можно в любой момент.','Adətən gündə 250 xala qədər toplanır. Qərar sizindir: gizlədilən şəxs ümumi reytinqdən çıxır, amma dostlarında qalır və bu barədə bildiriş almır. İstənilən vaxt geri qaytarmaq olar.','Usually people earn up to 250 points a day. You decide: a hidden person leaves the public ranking but stays visible to friends and is not told. You can undo it any time.'],
 suNums:['Всего {a} · неделя {w} · макс. за день {m} · дней с 250+: {h} · активных дней {d} · приглашений {i} (за 7 дней {i7}) · аккаунту {g} дн.','Cəmi {a} · həftə {w} · gündə maks. {m} · 250+ gün: {h} · aktiv gün {d} · dəvət {i} (7 gündə {i7}) · hesab {g} gün','Total {a} · week {w} · max per day {m} · days with 250+: {h} · active days {d} · invites {i} ({i7} in 7 days) · account {g} d'],
@@ -895,7 +919,7 @@ const ptIn=m=>{const h=Math.floor(m/60),mm=m%60;return h?t('ptInH').replace('{h}
 function ptRow(id,d){
   if(!S.pt||d!==today()||S.pray==='off')return null;
   const P=ptCalc(d);if(!P)return null;
-  const now=new Date(),nm=now.getHours()*60+now.getMinutes();
+  const nm=nowMin(d);
   const end={fajr:P.sunrise,dhuhr:P.asr,asr:P.maghrib,maghrib:P.isha,isha:1440+(ptCalc(addD(d,1))||P).fajr};
   if(id==='witr')return {txt:t('ptAfterIsha')};
   if(!(id in end))return null;
@@ -1531,13 +1555,28 @@ function cropSave(){const {im,V,base,z,x,y}=CR,k=base*z,c=document.createElement
 function reqList(R,C){
   return reqRows(R).map(r=>{const v=reqVal(r[0],C),ok=v>=r[1];return `<div class="req ${ok?'ok':''}"><span>${ok?'✓ ':''}${t('rq_'+r[0],r[1])}</span><span style="white-space:nowrap">${fmt(Math.min(v,r[1]))} / ${fmt(r[1])}</span></div>`}).join('');
 }
+/* Russian plural: 1 задание, 2 задания, 5 заданий */
+const plRu=(n,a)=>{const m=n%10,c=n%100;return a[m===1&&c!==11?0:m>=2&&m<=4&&(c<12||c>14)?1:2]};
+const plT=(k,n)=>{const v=T[k]&&T[k][li()];return Array.isArray(v)?(S.lang==='ru'?plRu(n,v):S.lang==='en'?v[n===1?0:1]:v[0]):t(k)};
+/* daily quest ↔ streak: fire chip on the bar; in the evening a soft warning if something is left */
+function vStreakBar(d,dn,n){
+  const all=dn>=n,st=S.streak||0,left=n-dn,nx=st+1;
+  const chip=`<span class="skc${all?' ok':''}" aria-label="${t('skAria').replace('{s}',st)}">🔥 ${all?nx+' ✓':st+' → '+nx}</span>`;
+  const cap=all?t('skOk').replace('{s}',nx):st?t('skLeft').replace('{n}',left).replace('{w}',plT('skTask',left)).replace('{s}',nx).replace('{d}',plT('skDay',nx)):t('skStart');
+  const bar=`<div class="skr"><div class="bar"><i style="width:${n?dn/n*100:0}%"></i></div>${chip}</div><p class="skp">${cap}</p>`;
+  let warn='';
+  if(!all&&st>0&&d===today()){const P=S.pt&&ptCalc(d),ev=P&&isFinite(P.maghrib)?P.maghrib:19*60;
+    if(nowMin(d)>=ev){const end=ptHM(dayEndMin(addD(d,1)));
+      warn=`<div class="skw"><b>${t('skWT').replace('{n}',left).replace('{w}',plT('skTask',left))}</b><br>${t('skWS').replace('{s}',st).replace('{d}',plT('skDay',st)).replace('{t}',end)}${S.freezes>0?' '+t('skFrz'):''}</div>`}}
+  return {bar,warn};
+}
 function vHome(C){
   const fresh3=diffD(S.created||today(),today())<3&&!S.introOk;
   const d=today(),day=getDay(d),R=RANKS[S.rank];
-  const dt=new Date();
+  const cal=dk(new Date()),night=d!==cal,dt=night?pd(d):new Date();
   let h=vInApp()+`<header style="display:flex;justify-content:space-between;align-items:center;gap:12px">
   <div><div class="mut" style="font-size:15px">${t('salam')}</div><h1 class="h1 grad" style="font-size:30px">${esc(S.name||'—')}</h1></div><button class="av" data-a="tab" data-v="profile" aria-label="${t('tabP')}">${avatar()}</button></header>
-  <div class="mut sm" style="margin-top:4px">${esc(dF(dt,'wdm'))}${(()=>{const h=hij(d);return h&&h.m===9?`<span class="rmd">🌙 ${t('rmd').replace('{n}',h.d)}</span>`:''})()}</div>${canAsk()&&!S.nSkip?`<section class="card" style="display:flex;align-items:center;gap:12px"><div style="flex:1"><b>${t('nAskT')}</b><div class="mut sm" style="margin-top:2px">${t('nAskS')}</div><button class="btn" style="min-height:44px;font-size:15px;margin-top:10px" data-a="ntfask">${t('ntfOn')}</button></div><button class="chip" style="align-self:flex-start" data-a="ntfskip" aria-label="${t('cancel')}">✕</button></section>`:''}
+  <div class="mut sm" style="margin-top:4px">${esc(dF(dt,'wdm'))}${night?` · 🌙 ${t('dayNight').replace('{t}',ptHM(dayEndMin(cal)))}`:''}${(()=>{const h=hij(d);return h&&h.m===9?`<span class="rmd">🌙 ${t('rmd').replace('{n}',h.d)}</span>`:''})()}</div>${canAsk()&&!S.nSkip?`<section class="card" style="display:flex;align-items:center;gap:12px"><div style="flex:1"><b>${t('nAskT')}</b><div class="mut sm" style="margin-top:2px">${t('nAskS')}</div><button class="btn" style="min-height:44px;font-size:15px;margin-top:10px" data-a="ntfask">${t('ntfOn')}</button></div><button class="chip" style="align-self:flex-start" data-a="ntfskip" aria-label="${t('cancel')}">✕</button></section>`:''}
   <section class="hero"><div class="htop">${ring(S.rank,stepPct(C),118,S.tier||0)}<div><div class="mut" style="font-size:14px">${t('rank')} ${rlab()}</div><div class="lv">${t('r'+S.rank)}</div></div></div>
   <div class="trio">${[[fmt(C.xp),t('pts')],['×'+String(curMult()).replace('.',','),t('bonusP')],[S.freezes,t('frzP')]].map(x=>`<div class="tl"><b>${x[0]}</b><span>${x[1].toLowerCase()}</span></div>`).join('')}</div></section>`+vNews()+(fresh3?'':vCalHome());
   let qh='';
@@ -1549,14 +1588,15 @@ function vHome(C){
   const ids=dailyIds(S.rank,d).map(byId).filter(x=>x&&visible(x));
   const dn=ids.filter(it=>satisfied(it,day.done[it.id])).length,all=dn===ids.length;
   const nb=diffD(S.created||d,d)<14;
-  let foot=all?t('dailyDone'):nb?t('dailyNote'):'';
+  let foot=all?'':nb?t('dailyNote'):'';
   if(nb&&activeFard(d).length)foot+=' '+t('penFoot');
   if(S.pray!=='all'&&S.pray!=='off'&&activeFard(d).length<5){const left=7-(diffD(S.prayStart,d)%7);foot+=' '+t('newPrayer',left)}
   if(isHayd(d)){const n=diffD(S.hayd||d,d)+1;h+=`<section class="card hyd"><div style="display:flex;gap:12px;align-items:flex-start"><span style="font-size:28px">🌙</span><div style="flex:1"><b>${t('hydHome')}</b><div class="mut sm" style="margin-top:4px">${t('hydHomeS')}</div>${n>15?`<div class="sm" style="margin-top:6px;color:var(--red)">${t('hydLong',n)}</div>`:`<div class="mut sm" style="margin-top:6px">${t('hydDay',n)}</div>`}<button class="chip" style="margin-top:10px" data-a="hayd">${t('hydEnd')}</button></div></div></section>`}
   const need=HMIN[S.rank]-(S.habits||[]).length;
   if(need>0)h+=card(t('hMore',need),'',`<button class="btn" data-a="habits">${t('myH')}</button>`,'pen');
   if(!fresh3)h+=vPtAsk()+vFriHome(d);
-  h+=card(t('daily'),`${dn} / ${ids.length}`,`<div class="bar" style="margin-top:10px"><i style="width:${dn/ids.length*100}%"></i></div>${ids.map(it=>rowFor(it,d)).join('')}${foot.trim()?`<p class="mut sm" style="margin:10px 2px 0">${foot.trim()}</p>`:''}${nb?`<p class="hon">🤍 ${t('honFoot')}</p>`:''}<button class="chip" style="margin-top:10px" data-a="habits">${t('myH')} · ${t('hEdit')}</button>${S.pray!=='off'?`<button class="chip" style="margin:10px 0 0 6px" data-a="qibla">🧭 ${t('qbT')}</button>`:''}`,'sheet');
+  const sk=vStreakBar(d,dn,ids.length);
+  h+=`<section class="card sheet">${sk.warn}<div class="hd"><h2 class="h2">${t('daily')}</h2><small>${dn} / ${ids.length}</small></div>${sk.bar}`+`${ids.map(it=>rowFor(it,d)).join('')}${foot.trim()?`<p class="mut sm" style="margin:10px 2px 0">${foot.trim()}</p>`:''}${nb?`<p class="hon">🤍 ${t('honFoot')}</p>`:''}<button class="chip" style="margin-top:10px" data-a="habits">${t('myH')} · ${t('hEdit')}</button>${S.pray!=='off'?`<button class="chip" style="margin:10px 0 0 6px" data-a="qibla">🧭 ${t('qbT')}</button>`:''}</section>`;
   if(fresh3)h+=vIntro()+vPtAsk()+vFriHome(d);
   h+=vOffCard()+qh+(fresh3?vCalHome():'')+vLantern(d)+(fresh3?'':vIntro())+vRcNudge()+vZkHome();
   h+=qtHome();
@@ -1844,9 +1884,13 @@ function showYesterday(){
   const d=pendingY,day=getDay(d);
   const ids=activeFard(d).concat(witrReq(d)?['witr']:[]).filter(id=>!day.done[id]);
   const fi=fastInfo(d);if(fi.k==='ramadan'&&!day.done.fast&&!day.done.fastEx)ids.push('fast');
-  if(!ids.length){finalizeDay(d,null,true);nextPend();return}
-  sheet(`<div class="hd"><h2 class="h2" style="font-size:22px">${d===addD(today(),-1)?t('yTitle'):t('yDay')}${pendQ.length>1?` · ${t('yLeft')} ${pendQ.length}`:''}</h2><small>${esc(dF(pd(d),'num'))}</small></div><p class="mut sm" style="margin:6px 0 4px">${t('yTxt')}</p>
-  ${ids.map(id=>`<button class="row" data-a="ytg" data-id="${id}"><span class="ck">${CK}</span><span class="lb"><span>${id==='fast'?t('f_ramadan'):nm(id)}</span></span></button>`).join('')}
+  /* the other daily tasks too: someone who did them but forgot to mark can keep the streak */
+  const oth=dailyIds(S.rank,d).map(byId).filter(it=>it&&visible(it)&&!ids.includes(it.id)&&!FARD.includes(it.id)&&it.id!=='witr'&&it.id!=='fast'&&!satisfied(it,day.done[it.id])&&!(day.hEnd&&PRG.includes(it.g)));
+  if(!ids.length&&!oth.length){finalizeDay(d,null,true);nextPend();return}
+  const row=(id,lb,v)=>`<button class="row" data-a="ytg" data-id="${id}"${v?` data-v="${v}"`:''}><span class="ck">${CK}</span><span class="lb"><span>${lb}</span></span></button>`;
+  const yd=d===addD(today(),-1);
+  sheet(`<div class="hd"><h2 class="h2" style="font-size:22px">${d===addD(today(),-1)?t('yTitle'):t('yDay')}${pendQ.length>1?` · ${t('yLeft')} ${pendQ.length}`:''}</h2><small>${esc(dF(pd(d),'num'))}</small></div>${ids.length?`<p class="mut sm" style="margin:6px 0 4px">${t('yTxt')}</p>${ids.map(id=>row(id,id==='fast'?t('f_ramadan'):nm(id))).join('')}`:''}
+  ${oth.length?`<p class="sm" style="margin:${ids.length?16:8}px 2px 4px;font-weight:600">${t(yd?'yMore':'yMoreD')}</p><p class="mut sm" style="margin:0 2px 4px">${t('yMoreS')}</p>${oth.map(it=>row(it.id,nm(it.id),it.t==='tier'?it.tiers[0][0]:0)).join('')}`:''}
   <button class="btn" data-a="yok">${t('confirm')}</button>`);
 }
 
@@ -1904,7 +1948,7 @@ document.addEventListener('click',e=>{
   if(a==='exam'){const C=calc();if(!canPromote(C))return;const from=rlab();S.rank++;S.tier=0;const R=RANKS[S.rank];haptic('heavy');sfx('up');render();
     sheet(`<div style="display:flex;justify-content:center;margin-top:6px">${ring(S.rank,1,150,0)}</div><h2 class="big grad" style="text-align:center;font-size:36px;margin-top:12px">${t('rankUp')}</h2><p class="mut" style="text-align:center;font-size:17px">${from} → ${rlab()} · ${t('r'+S.rank)}</p><button class="btn" data-a="rkshare">${t('share')}</button><button class="btn ghost" data-a="close">${t('accept')}</button>`);return}
   if(a==='ytg'){b.classList.toggle('on');return}
-  if(a==='yok'){const sn=JSON.stringify(S),q0=S.qada.length,extra={};document.querySelectorAll('#sheetW .row.on').forEach(x=>extra[x.dataset.id]=true);finalizeDay(pendingY,extra,true);closeSheet();nextPend();if(!pendingY){undoToast(t('unAns'),sn,reAsk);penTip(q0)}return}
+  if(a==='yok'){const sn=JSON.stringify(S),q0=S.qada.length,extra={};document.querySelectorAll('#sheetW .row.on').forEach(x=>extra[x.dataset.id]=x.dataset.v?+x.dataset.v:true);finalizeDay(pendingY,extra,true);closeSheet();nextPend();if(!pendingY){undoToast(t('unAns'),sn,reAsk);penTip(q0)}return}
   if(a==='pentipgo'){closeSheet();tab='home';render();setTimeout(()=>{const c=[...document.querySelectorAll('#view .card')].find(x=>x.querySelector('[data-a="qada"]'));if(c)c.scrollIntoView({block:'center',behavior:'smooth'})},80);return}
   if(a==='oblang'){S.lang=v;renderOb();return}
   if(a==='obg'){S.name=($('#obn')||{}).value||S.name;S.gender=v;renderOb();return}

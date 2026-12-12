@@ -1,8 +1,8 @@
-const C='daraja-v83';
+const C='daraja-v84';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./fonts/sch-ar.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)));self.skipWaiting()});
-const AC='daraja-audio-1';
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x!==AC).map(x=>caches.delete(x)))));self.clients.claim()});
+const AC='daraja-audio-1',DL='daraja-quran-dl';
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x!==AC&&x!==DL).map(x=>caches.delete(x)))));self.clients.claim()});
 /* audio: cache-first (files never change) and answer Range requests with 206, which Safari needs for media */
 async function audioResp(req){
   const c=await caches.open(AC),url=req.url.split('#')[0].split('?')[0];
@@ -14,8 +14,19 @@ async function audioResp(req){
   if(a>=n)return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+n}});
   return new Response(buf.slice(a,b+1),{status:206,headers:{'Content-Type':'audio/mpeg','Content-Range':`bytes ${a}-${b}/${n}`,'Content-Length':String(b-a+1),'Accept-Ranges':'bytes'}});
 }
+/* downloaded Quran surahs: served from the Cache API with Range support (Safari needs 206 for media) */
+async function dlResp(req){
+  const u=new URL(req.url);u.search='';const url=u.href,c=await caches.open(DL),r=await c.match(url);
+  if(!r)return fetch(url,{mode:'cors'});
+  const b=await r.blob(),n=b.size,rg=req.headers.get('range');
+  if(!rg)return new Response(b,{status:200,headers:{'Content-Type':'audio/mpeg','Content-Length':String(n),'Accept-Ranges':'bytes'}});
+  const m=/bytes=(\d*)-(\d*)/.exec(rg);let a=0,e=n-1;if(m){if(m[1]===''&&m[2]!==''){a=Math.max(0,n-(+m[2]))}else{a=+m[1]||0;if(m[2]!=='')e=Math.min(+m[2],n-1)}}
+  if(a>=n)return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+n}});
+  return new Response(b.slice(a,e+1),{status:206,headers:{'Content-Type':'audio/mpeg','Content-Range':`bytes ${a}-${e}/${n}`,'Content-Length':String(e-a+1),'Accept-Ranges':'bytes'}});
+}
 self.addEventListener('fetch',e=>{
   if(e.request.method!=='GET')return;
+  {const U=new URL(e.request.url);if(U.hostname==='cdn.mp3quran.net'&&U.searchParams.has('dl')){e.respondWith(dlResp(e.request).catch(()=>{U.search='';return fetch(U.href,{mode:'cors'})}));return}}
   const same=new URL(e.request.url).origin===location.origin;
   if(!same)return;
   if(/\/audio\/[^/]+\.mp3$/.test(new URL(e.request.url).pathname)){e.respondWith(audioResp(e.request).catch(()=>fetch(e.request)));return}

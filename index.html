@@ -431,7 +431,7 @@ body.krdk #app{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))}
 .krpm{margin-top:6px}.krpm .krav{margin:0 auto;box-shadow:0 10px 30px rgba(0,0,0,.35)}.krpm h2{font-size:22px;margin:14px 0 2px;font-weight:700}.krpm h2 .krar{color:#c9d6f0}.krpm>div{opacity:.72}
 .krdg{color:#8CC0FF}.krldt{opacity:.5}
 .krayw{position:relative;margin-top:12px}
-.kray{--kh:clamp(200px,30vh,270px);position:relative;height:var(--kh);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;font-family:"Sch",serif;line-height:2.1;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent);mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent)}
+.kray{--kh:clamp(170px,25vh,240px);position:relative;height:var(--kh);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;font-family:"Sch",serif;line-height:2.1;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent);mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent)}
 .kray::-webkit-scrollbar{display:none}
 .kray .ls{padding:calc(var(--kh)/2) 6px}
 .kray p{margin:0;padding:7px 0;opacity:.28;transition:opacity .35s ease;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -451,6 +451,60 @@ body.krdk #app{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))}
 .krbig.ld{animation:krpu 1s infinite alternate}@keyframes krpu{to{opacity:.55}}
 .krtd{margin:14px 0 4px;opacity:.75;font-size:14px}
 .krcr{font-size:11px;color:var(--mut);opacity:.7;margin:6px 2px 0}
+
+/* Quran extras */
+.krtb{margin-top:8px;min-height:58px}
+.krtbg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+.krtbg button{display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;color:#8CC0FF;font:inherit;font-size:11px;font-weight:600;padding:2px 0;min-width:0;cursor:pointer}
+.krtbg i{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.08);display:grid;place-items:center;transition:background .2s}
+.krtbg span{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.9}
+.krtbg button.on{color:#fff}.krtbg button.on i{background:rgba(140,192,255,.32)}
+.krpop{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding-top:6px}
+.krpop button{height:36px;padding:0 14px;border-radius:18px;border:0;background:rgba(255,255,255,.1);color:#F2F6FF;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.krpop button.on{background:#2F6BFF}.krpop button.red{color:#FF9C94}
+.krhzw{position:absolute;top:-2px;left:0;right:0;z-index:3;display:flex;justify-content:center;pointer-events:none}
+.krhzb{pointer-events:auto;display:flex;align-items:center;gap:8px;max-width:100%;padding:4px 4px 4px 12px;border-radius:16px;background:rgba(18,44,92,.92);border:1px solid rgba(140,192,255,.28);color:#DCE8FF;font-size:12.5px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.krhzb>span{display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.krhzb svg{flex:none;width:15px;height:15px}
+.krhzb .x{flex:none;width:26px;height:26px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#DCE8FF;display:grid;place-items:center;cursor:pointer}
+.krhzb .go{flex:none;height:26px;padding:0 10px;border-radius:13px;border:0;background:#2F6BFF;color:#fff;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.krhzb.ok{border-color:rgba(120,220,160,.45)}.krhzb.ok>span{color:#A8F0C4}
+.krhzv .sw:not(.on){background:rgba(255,255,255,.2)}
+.krhzv{text-align:left}.krhzv .krhd{text-align:center}
+.krbk2{width:40px;height:40px;border:0;background:none;color:#F2F6FF;display:grid;place-items:center;cursor:pointer}
+.krhzs{text-align:center;opacity:.7;margin:2px 0 10px;font-size:14px}
+.krhzn{opacity:.85;line-height:1.45;margin:14px 2px}
+.krhzrc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 8px;margin-top:6px}
+.krhzrc button{border:0;background:none;color:#F2F6FF;font:inherit;font-size:13px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0;cursor:pointer}.krhzrc span{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.krhzr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 2px;border-bottom:1px solid rgba(255,255,255,.08)}
+.krhzr>span{font-size:15px;font-weight:600}.krhzr.col{flex-direction:column;align-items:stretch}
+.krstp{display:flex;align-items:center;gap:6px}.krstp button{width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#F2F6FF;font-size:20px;line-height:1;cursor:pointer}.krstp b{min-width:34px;text-align:center;font-size:18px}
+.krchs{display:flex;gap:8px}.krchs button{flex:1;height:38px;border-radius:12px;border:0;background:rgba(255,255,255,.08);color:#F2F6FF;font:inherit;font-size:15px;font-weight:600;cursor:pointer}.krchs button.on{background:#2F6BFF;color:#fff}
+.krchs.lt button{background:var(--card2);color:var(--ink);border:1px solid var(--bd);font-size:13.5px}.krchs.lt button.on{background:var(--accG);color:#fff;border-color:transparent}
+.krhzpv{font-family:"Sch",serif;font-size:21px;line-height:2;max-height:110px;overflow-y:auto;margin:10px 0 2px;padding:6px 12px;border-radius:14px;background:rgba(255,255,255,.06);text-align:center}
+.krhzgo{width:100%;justify-content:center;margin-top:16px}
+.krshi{display:block;width:min(100%,330px);margin:8px auto 0;border-radius:18px;box-shadow:0 12px 34px rgba(0,0,0,.4)}
+.krshb{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}.krsv{text-decoration:none;padding:0 22px}.krsv.sec{background:rgba(255,255,255,.12);box-shadow:none}
+.krch{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.krch button{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;border:1px solid var(--bd);background:var(--card2);color:inherit;font:inherit;text-align:left;cursor:pointer;min-width:0}
+.krch i{flex:none;width:34px;height:34px;border-radius:50%;background:rgba(61,123,255,.14);color:var(--acc);display:grid;place-items:center}
+.krch span{min-width:0}.krch b{display:block;font-size:15px;font-weight:600}.krch small{display:block;color:var(--mut);font-size:12.5px}
+.krsr3{margin:0 0 10px}
+.krdlm{display:none;color:var(--acc)}.krsr2.dl .krdlm{display:grid}.krdlm svg{width:16px;height:16px}
+.krbmr{display:flex;align-items:center;border-bottom:1px solid var(--bd)}.krbmr:last-child{border-bottom:0}
+.krbmp{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:11px 2px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.krbmp .krar{font-size:16px;color:var(--mut)}
+.krbmx{flex:none;width:34px;height:34px;border-radius:50%;border:0;background:var(--track);color:var(--mut);display:grid;place-items:center;cursor:pointer}
+.krempty{text-align:center;margin:22px 10px;line-height:1.5}
+.krkth{display:flex;align-items:center;gap:16px;margin-top:14px;padding:14px;border-radius:22px;background:var(--card2);border:1px solid var(--bd)}
+.krkth b{display:block;font-size:18px}.krkth small{display:block;color:var(--mut);font-size:13.5px;margin-top:2px}
+.krktr{flex:none;width:76px;height:76px;border-radius:50%;background:conic-gradient(var(--acc) var(--p),var(--track) 0);display:grid;place-items:center}
+.krktr b{width:62px;height:62px;border-radius:50%;background:var(--card2);display:grid;place-items:center;font-size:17px!important}
+.krktp{margin:4px 2px 0;font-size:13.5px;color:var(--mut)}.krktp.ok{color:var(--acc)}
+.krkg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:14px}
+.krkc{aspect-ratio:1;border-radius:12px;border:1px solid var(--bd);background:var(--card2);color:var(--mut);font:inherit;font-size:13px;font-weight:600;cursor:pointer;padding:0}
+.krkc.pt{background:linear-gradient(0deg,rgba(61,123,255,.18) 40%,var(--card2) 40%);color:var(--ink)}
+.krkc.on{background:var(--accG);color:#fff;border-color:transparent}.krkc.cur{box-shadow:0 0 0 2px var(--acc)}
+.krktf{margin:14px 2px 0;line-height:1.5}.krktrs{display:block;margin:10px auto 0;color:var(--mut)!important;font-size:13.5px!important}
 </style>
 </head>
 <body>
@@ -479,7 +533,19 @@ const fmt=n=>Math.round(n).toLocaleString('ru-RU');
 const tg=(()=>{const w=window.Telegram&&window.Telegram.WebApp;return w&&(w.initData||(w.platform&&w.platform!=='unknown'))?w:null})();
 
 /* ---------------- texts [ru, az, en] ---------------- */
-const T={krSlow:['Звук не загружается. Проверьте интернет или выберите другого чтеца','Səs yüklənmir. İnterneti yoxlayın və ya başqa qari seçin','Audio is not loading. Check your connection or pick another reciter'],krTap:['Телефон не дал включить звук — нажмите ▶ ещё раз','Telefon səsi açmağa icazə vermədi — ▶ düyməsini yenə basın','Your phone blocked playback — tap ▶ again'],krSize:['Размер текста','Mətn ölçüsü','Text size'],krSeek:['Перемотка','İrəli-geri çək','Seek'],krStop:['Закрыть плеер','Pleyeri bağla','Close player'],krWhole:['Сура целиком','Bütöv surə','Full surah'],krPrevS:['Предыдущая сура','Əvvəlki surə','Previous surah'],krNextS:['Следующая сура','Növbəti surə','Next surah'],krAll:['Все чтецы','Bütün qarilər','All reciters'],krRecN:['чтецов','qari','reciters'],krMin:['мин','dəq','min'],krNow:['Сейчас звучит','İndi səslənir','Now playing'],krCont:['Продолжить','Davam et','Continue'],krStart:['Начать слушать','Dinləməyə başla','Start listening'],krPick:['Выберите чтеца и суру','Qari və surə seçin','Choose a reciter and a surah'],krTd:['сегодня','bu gün','today'],krRecT:['Чтецы','Qarilər','Reciters'],krSearch:['Поиск чтеца','Qari axtar','Search reciters'],krYou:['Вы слушаете','Siz dinləyirsiniz','You are listening'],krTop:['Рекомендуем','Tövsiyə edirik','Recommended'],krSurN:['сур','surə','surahs'],krNone:['Ничего не найдено','Heç nə tapılmadı','Nothing found'],krMur:['муратталь','mürəttəl','murattal'],krShuf:['Случайная сура','Təsadüfi surə','Random surah'],krListen:['Слушать','Dinlə','Listen'],krFav:['В избранное','Seçilmişlərə','Favourite'],krMore:['Ещё','Daha','More'],krRecd:['Записано 114 сур','114 surə yazılıb','114 surahs recorded'],krAyS:['аят','ayə','ayah'],krAyOf:['Аят {a} из {b}','{b} ayədən {a}','Ayah {a} of {b}'],krBism:['Басмала','Bəsmələ','Basmala'],krMinz:['Свернуть','Kiçilt','Minimise'],krPrev:['Предыдущий аят','Əvvəlki ayə','Previous ayah'],krNext:['Следующий аят','Növbəti ayə','Next ayah'],krTdL:['Сегодня послушано {a} из {b} минут','Bu gün {b} dəqiqədən {a} dinlənilib','Listened today: {a} of {b} minutes'],duaFL:['перед магрибом','məğribdən əvvəl','before Maghrib'],
+const T={krSlow:['Звук не загружается. Проверьте интернет или выберите другого чтеца','Səs yüklənmir. İnterneti yoxlayın və ya başqa qari seçin','Audio is not loading. Check your connection or pick another reciter'],krTap:['Телефон не дал включить звук — нажмите ▶ ещё раз','Telefon səsi açmağa icazə vermədi — ▶ düyməsini yenə basın','Your phone blocked playback — tap ▶ again'],krHz:['Заучить','Əzbərlə','Memorize'],krSl:['Таймер','Taymer','Timer'],krSlT:['Таймер сна','Yuxu taymeri','Sleep timer'],krDl:['Скачать','Yüklə','Download'],krDlOk:['Скачано','Yüklənib','Saved'],krBm:['Закладка','Əlfəcin','Bookmark'],krShr:['Поделиться','Paylaş','Share'],
+krHzT:['Заучивание','Əzbərləmə','Memorization'],krHzA1:['С аята','Başlanğıc ayə','From ayah'],krHzA2:['До аята','Son ayə','To ayah'],krHzRep:['Повторять каждый аят','Hər ayəni təkrarla','Repeat each ayah'],krHzRr:['Повторить весь отрывок','Bütün hissəni təkrarla','Repeat the whole passage'],krOnce:['1 раз','1 dəfə','Once'],krHzPz:['Пауза, чтобы повторить за чтецом','Qaridən sonra təkrar üçün fasilə','Pause to repeat after the reciter'],krHzGo:['Начать заучивание','Əzbərləməyə başla','Start memorizing'],
+krHzNo:['Для заучивания нужен чтец с подсветкой аятов. Выберите одного из них:','Əzbərləmək üçün ayələri işıqlandıran qari lazımdır. Birini seçin:','Memorizing needs a reciter with ayah highlighting. Choose one:'],
+krHzBar:['Аяты {a}–{b} · повтор {c}/{d}','Ayə {a}–{b} · təkrar {c}/{d}','Ayahs {a}–{b} · repeat {c}/{d}'],krHzRnd:['круг {a}/{b}','dövrə {a}/{b}','round {a}/{b}'],krHzWait:['Повторите за чтецом…','Qaridən sonra təkrarlayın…','Repeat after the reciter…'],krHzDone:['Отрывок пройден','Hissə tamamlandı','Passage complete'],krHzMark:['Отметить','Qeyd et','Mark'],
+krSlOff:['Выкл','Söndür','Off'],krSlEos:['Конец суры','Surənin sonu','End of surah'],krSlEosS:['до конца','sonadək','to end'],krSlDone:['Таймер сна: Коран остановлен','Yuxu taymeri: Quran dayandırıldı','Sleep timer: Quran stopped'],
+krDlDel:['Удалить загрузку','Yükləməni sil','Delete download'],krDlErr:['Не удалось скачать. Проверьте интернет','Yükləmək alınmadı. İnterneti yoxlayın','Download failed. Check your connection'],krDlSp:['Недостаточно места на телефоне','Telefonda yer çatmır','Not enough storage on the phone'],
+krBmAdd:['Добавлено в закладки','Əlfəcinlərə əlavə edildi','Bookmarked'],krBmDel:['Убрано из закладок','Əlfəcinlərdən silindi','Bookmark removed'],krBms:['Закладки','Əlfəcinlər','Bookmarks'],krBmNone:['Пока нет закладок. В плеере нажмите «Закладка», чтобы сохранить аят.','Hələ əlfəcin yoxdur. Pleyerdə «Əlfəcin» düyməsini basın.','No bookmarks yet. Tap Bookmark in the player to save an ayah.'],
+krShT:['Поделиться аятом','Ayəni paylaş','Share ayah'],krShSv:['Сохранить','Saxla','Save'],krShPick:['Нажмите на аят в тексте, чтобы поделиться им','Paylaşmaq üçün mətndə ayəyə toxunun','Tap an ayah in the text to share it'],
+krKt:['Хатм','Xətm','Khatm'],krKtSub:['Прослушать весь Коран','Bütün Quranı dinlə','Listen to the whole Quran'],krKtOf:['{a} из 114 сур','114 surədən {a}','{a} of 114 surahs'],krKtPlan:['План','Plan','Plan'],krKtNoPl:['Без плана','Plansız','No plan'],krKtDays:['{n} дней','{n} gün','{n} days'],
+krKtAhead:['По плану к сегодняшнему дню {a}%. Вы идёте с опережением — машаАллах!','Plana görə bu günə {a}%. Siz qabaqdasınız — maşallah!','Plan for today: {a}%. You are ahead — mashaAllah!'],krKtBehind:['По плану к сегодняшнему дню {a}%. Осталось догнать {b}%','Plana görə bu günə {a}%. Çatmaq üçün qalıb: {b}%','Plan for today: {a}%. {b}% left to catch up'],
+krKtSt:['Начат {d} · завершено хатмов: {n}','Başlanıb {d} · tamamlanmış xətm: {n}','Started {d} · completed: {n}'],krKtRule:['Сура засчитывается, когда прослушано не меньше 85% её звука.','Surənin ən azı 85%-i dinlənildikdə sayılır.','A surah counts once at least 85% of it has been listened to.'],
+krKtSu:['Сура «{a}» прослушана · Хатм {b}/114','«{a}» surəsi dinlənildi · Xətm {b}/114','Surah {a} completed · Khatm {b}/114'],krKtFull:['МашаАллах! Вы прослушали весь Коран','MaşaAllah! Bütün Quranı dinlədiniz','MashaAllah! You have listened to the whole Quran'],krKtReset:['Начать хатм заново','Xətmi yenidən başla','Restart khatm'],krKtResetQ:['Сбросить прогресс хатма?','Xətm irəliləyişi sıfırlansın?','Reset khatm progress?'],
+krSu:['Поиск суры: название или номер','Surə axtar: ad və ya nömrə','Search surah: name or number'],krSize:['Размер текста','Mətn ölçüsü','Text size'],krSeek:['Перемотка','İrəli-geri çək','Seek'],krStop:['Закрыть плеер','Pleyeri bağla','Close player'],krWhole:['Сура целиком','Bütöv surə','Full surah'],krPrevS:['Предыдущая сура','Əvvəlki surə','Previous surah'],krNextS:['Следующая сура','Növbəti surə','Next surah'],krAll:['Все чтецы','Bütün qarilər','All reciters'],krRecN:['чтецов','qari','reciters'],krMin:['мин','dəq','min'],krNow:['Сейчас звучит','İndi səslənir','Now playing'],krCont:['Продолжить','Davam et','Continue'],krStart:['Начать слушать','Dinləməyə başla','Start listening'],krPick:['Выберите чтеца и суру','Qari və surə seçin','Choose a reciter and a surah'],krTd:['сегодня','bu gün','today'],krRecT:['Чтецы','Qarilər','Reciters'],krSearch:['Поиск чтеца','Qari axtar','Search reciters'],krYou:['Вы слушаете','Siz dinləyirsiniz','You are listening'],krTop:['Рекомендуем','Tövsiyə edirik','Recommended'],krSurN:['сур','surə','surahs'],krNone:['Ничего не найдено','Heç nə tapılmadı','Nothing found'],krMur:['муратталь','mürəttəl','murattal'],krShuf:['Случайная сура','Təsadüfi surə','Random surah'],krListen:['Слушать','Dinlə','Listen'],krFav:['В избранное','Seçilmişlərə','Favourite'],krMore:['Ещё','Daha','More'],krRecd:['Записано 114 сур','114 surə yazılıb','114 surahs recorded'],krAyS:['аят','ayə','ayah'],krAyOf:['Аят {a} из {b}','{b} ayədən {a}','Ayah {a} of {b}'],krBism:['Басмала','Bəsmələ','Basmala'],krMinz:['Свернуть','Kiçilt','Minimise'],krPrev:['Предыдущий аят','Əvvəlki ayə','Previous ayah'],krNext:['Следующий аят','Növbəti ayə','Next ayah'],krTdL:['Сегодня послушано {a} из {b} минут','Bu gün {b} dəqiqədən {a} dinlənilib','Listened today: {a} of {b} minutes'],duaFL:['перед магрибом','məğribdən əvvəl','before Maghrib'],
 tabHome:['Статус','Status','Status'],tabQ:['Задания','Tapşırıqlar','Quests'],tabR:['Ранги','Rütbələr','Ranks'],tabP:['Профиль','Profil','Profile'],
 salam:['Ас-саляму алейкум,','Əssəlamu aleykum,','Assalamu alaikum,'],
 rank:['Ранг','Rütbə','Rank'],pts:['очков','xal','pts'],
@@ -638,7 +704,7 @@ deep:['Глубокая работа или учёба, 2 ч','Dərin iş və ya
 m_eidf:['Ид аль-Фитр','Ramazan bayramı','Eid al-Fitr'],m_eida:['Ид аль-Адха','Qurban bayramı','Eid al-Adha'],m_qurb:['Курбан','Qurban','Qurbani'],m_zakat:['Выплатил закят','Zəkat verdim','Paid zakat'],m_jum1:['Первая Джума','İlk cümə','First Jumu’a'],
 m_surah:['Выучена сура','Surə əzbərlədim','Learned a surah'],m_juz:['Джуз Амма наизусть','Amma cüzü əzbər','Juz Amma by heart'],m_hafiz:['Хафиз — весь Коран','Hafiz — bütün Quran','Hafiz — the whole Quran'],m_salah:['Выучен намаз','Namazı öyrəndim','Learned the prayer'],
 m_ram:['Весь Рамадан постом','Bütün Ramazan oruc','Fasted all Ramadan'],m_shaw:['6 дней Шавваля','Şəvvalın 6 günü','6 days of Shawwal'],m_tree:['Посадил дерево','Ağac əkdim','Planted a tree'],m_sadj:['Садака джария','Sədəqeyi-cariyə','Sadaqa jariya'],m_teach:['Научил намазу или Корану','Namaz və ya Quran öyrətdim','Taught prayer or Quran'],
-m_s30:['Серия 30 дней','30 gün seriya','30-day streak'],m_s66:['Серия 66 дней','66 gün seriya','66-day streak'],m_s100:['Серия 100 дней','100 gün seriya','100-day streak'],m_s365:['Серия 365 дней','365 gün seriya','365-day streak'],m_qada:['Все каза восполнены','Bütün qəzaları ödədim','Made up all qada'],
+m_s30:['Серия 30 дней','30 gün seriya','30-day streak'],m_s66:['Серия 66 дней','66 gün seriya','66-day streak'],m_s100:['Серия 100 дней','100 gün seriya','100-day streak'],m_s365:['Серия 365 дней','365 gün seriya','365-day streak'],m_qada:['Все каза восполнены','Bütün qəzaları ödədim','Made up all qada'],m_qlis:['Прослушал весь Коран','Bütün Quranı dinlədim','Listened to the whole Quran'],
 jumua:['Джума-намаз','Cümə namazı','Jumu’a prayer'],duaF:['Час принятия дуа','Duaların qəbul saatı','The hour of answered dua'],ghuslF:['Гусль в пятницу','Cümə qüslü','Friday ghusl'],salF:['Салават','Salavat','Salawat'],kahf:['Сура «Аль-Кахф»','«əl-Kəhf» surəsi','Surah al-Kahf'],
 hajj:['Хадж','Həcc','Hajj'],umrah:['Умра','Ümrə','Umrah'],khatm:['Хатм Корана','Quranı xətm','Completed the Quran'],
 surah_s:['Выучена короткая сура (до 10 аятов)','Qısa surə əzbərlədim (10 ayəyədək)','Memorized a short surah (up to 10 ayahs)'],surah_m:['Выучена сура средней длины','Orta surə əzbərlədim','Memorized a medium surah'],surah_l:['Выучена длинная сура (100+ аятов)','Uzun surə əzbərlədim (100+ ayə)','Memorized a long surah (100+ ayahs)'],
@@ -705,7 +771,7 @@ function catalogue(){
 }
 const byId=id=>catalogue().find(x=>x.id===id);
 const nm=id=>{const it=byId(id);if(it&&it.custom){const c=S.custom.find(x=>x.id===id);return c?esc(c.name):''}const k=(it&&it.nk)||id;return L3(NM[k]||[k])};
-const ACH={hajj:5000,umrah:1500,khatm:500,surah_s:20,surah_m:80,surah_l:300,m_eidf:100,m_eida:100,m_qurb:300,m_zakat:300,m_jum1:100,m_juz:500,m_hafiz:10000,m_salah:200,m_ram:500,m_shaw:150,m_tree:100,m_sadj:300,m_teach:300,m_s30:0,m_s66:0,m_s100:0,m_s365:0,m_qada:500};
+const ACH={m_qlis:300,hajj:5000,umrah:1500,khatm:500,surah_s:20,surah_m:80,surah_l:300,m_eidf:100,m_eida:100,m_qurb:300,m_zakat:300,m_jum1:100,m_juz:500,m_hafiz:10000,m_salah:200,m_ram:500,m_shaw:150,m_tree:100,m_sadj:300,m_teach:300,m_s30:0,m_s66:0,m_s100:0,m_s365:0,m_qada:500};
 const HMIN=[3,4,5,6,7,8];
 const witrReq=d=>S.madhab==='hanafi'&&activeFard(d).length===5;
 function dailyIds(rank,d){
@@ -2641,9 +2707,9 @@ const krAyW=n=>{if(li()===1)return 'ayə';if(li()===2)return n===1?'ayah':'ayahs
 const krSub=s=>{const m=li()===0?KRS[s-1][5]:li()===2?KRS[s-1][6]:'',n=krN(s);return (m?m+' · ':'')+n+' '+krAyW(n)};
 const krImg=(k,h)=>'qr/'+k+(h?'_h':'')+'.jpg';
 const krPad=x=>String(x).padStart(3,'0');
-const krUrl=(r,s,a)=>{const R=krR(r);return R.m?'https://cdn.mp3quran.net/audio/'+R.m+'/'+krPad(s)+'.mp3':KRB+R.f+'/'+(a===0?'001001':krPad(s)+krPad(a))+'.mp3'};
+const krUrl=(r,s,a)=>{const R=krR(r);return R.m?'https://cdn.mp3quran.net/audio/'+R.m+'/'+krPad(s)+'.mp3'+((S.kdl||[]).includes(r+':'+s)?'?dl=1':''):KRB+R.f+'/'+(a===0?'001001':krPad(s)+krPad(a))+'.mp3'};
 const krFull=r=>!!krR(r).m,krWh=()=>!!(KP&&KP.f&&!KP.tm);const KTM={};
-function krTm(r,s){const R=krR(r);if(!R.tm)return Promise.resolve(null);const k=r+s;if(KTM[k])return KTM[k];KTM[k]=fetch('https://www.mp3quran.net/api/v3/ayat_timing?surah='+s+'&read='+R.tm).then(x=>x.json()).then(d=>Array.isArray(d)&&d.length?d.map(x=>[+x.ayah,x.start_time/1000]):null).catch(()=>{delete KTM[k];return null});return KTM[k]}
+function krTm(r,s){const R=krR(r);if(!R.tm)return Promise.resolve(null);const k=r+s;if(KTM[k])return KTM[k];const tu='https://www.mp3quran.net/api/v3/ayat_timing?surah='+s+'&read='+R.tm;KTM[k]=fetch(tu).then(x=>x.ok?x:Promise.reject()).catch(()=>('caches' in window?caches.open('daraja-quran-dl').then(c=>c.match(tu)):null).then(x=>x||Promise.reject())).then(x=>x.json()).then(d=>Array.isArray(d)&&d.length?d.map(x=>[+x.ayah,x.start_time/1000]):null).catch(()=>{delete KTM[k];return null});return KTM[k]}
 const krTime=x=>{x=Math.max(0,x|0);return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
 let KAR=null,KARp=null,KP=null,KPRE=null,KV=null,krSaveT=0,krQ='';
 function krText(){if(KAR)return Promise.resolve(KAR);if(!KARp)KARp=fetch('qr/ar.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{KAR=j;return j}).catch(e=>{KARp=null;throw e});return KARp}
@@ -2674,7 +2740,7 @@ function krMeta(){if(!KP||!('mediaSession' in navigator))return;const r=krR(KP.r
 function krPos(){S.kp={r:KP.r,s:KP.s,a:Math.max(KP.a,krFirst(KP.s))};if(KP.f)S.kp.t=Math.floor(KP.el.currentTime||KP.t0||0)}
 function krLoad(){
   const el=KP.el;KP.ld=1;KP.f=krFull(KP.r);
-  if(KP.f){const u=krUrl(KP.r,KP.s);KP.tm=null;const r=KP.r,s=KP.s;krTm(r,s).then(tm=>{if(KP&&KP.r===r&&KP.s===s&&tm){KP.tm=tm;krAy();krSync()}});
+  if(KP.f){const u=krUrl(KP.r,KP.s);KP.tm=null;const r=KP.r,s=KP.s;KP.lct=null;krTm(r,s).then(tm=>{if(KP&&KP.r===r&&KP.s===s&&tm){KP.tm=tm;if(KP.ja!=null){const ja=KP.ja;KP.ja=null;const go=()=>krJump(ja);if(KP.el.readyState>0)go();else KP.el.addEventListener('loadedmetadata',go,{once:true})}krAy();krSync()}});
     if(el.src!==u){el.src=u;if(KP.t0){const t0=KP.t0;el.addEventListener('loadedmetadata',()=>{try{el.currentTime=t0}catch(_){}},{once:true})}}KP.t0=0;}
   else el.src=krUrl(KP.r,KP.s,KP.a);el.playbackRate=S.krRate||1;el.defaultPlaybackRate=S.krRate||1;
   const p=el.play();if(p)p.catch(krErr);krPos();krMeta();krPre();krSync();krWd(0);
@@ -2698,8 +2764,8 @@ function krBind(el){
   el.addEventListener('playing',()=>{if(!me())return;clearTimeout(KP.wd);KP.ld=0;KP.lt=performance.now();el.playbackRate=S.krRate||1;if('mediaSession' in navigator)try{navigator.mediaSession.playbackState='playing'}catch(_){}krSync()});
   el.addEventListener('pause',()=>{if(!me())return;KP.lt=0;if('mediaSession' in navigator)try{navigator.mediaSession.playbackState='paused'}catch(_){}save();krSync()});
   el.addEventListener('waiting',()=>{if(me()){KP.ld=1;KP.lt=0;krSync();krWd(1)}});
-  el.addEventListener('timeupdate',()=>{if(!me())return;if(KP.f){krAy();if(Date.now()-(KP.ps||0)>5000){KP.ps=Date.now();krPos();if(el.duration&&'mediaSession' in navigator&&navigator.mediaSession.setPositionState)try{navigator.mediaSession.setPositionState({duration:el.duration,position:Math.min(el.currentTime,el.duration),playbackRate:el.playbackRate||1})}catch(_){}}}if(el.paused){if(KP.f)krSync();return}const n=performance.now();if(KP.lt){const dt=(n-KP.lt)/1000;if(dt>0&&dt<4)krAdd(dt)}KP.lt=n});
-  el.addEventListener('ended',()=>{if(!me())return;KP.lt=0;if(S.krRep){el.currentTime=0;const p=el.play();if(p)p.catch(krErr);return}if(KP.f){if(KP.s>=114){krEnd();return}KP.s++;KP.a=krFirst(KP.s);krLoad();return}const n=krNextPos(KP.s,KP.a);if(!n){krEnd();return}KP.s=n[0];KP.a=n[1];krLoad()});
+  el.addEventListener('timeupdate',()=>{if(!me())return;if(KP.f){krAy();if(Date.now()-(KP.ps||0)>5000){KP.ps=Date.now();krPos();if(el.duration&&'mediaSession' in navigator&&navigator.mediaSession.setPositionState)try{navigator.mediaSession.setPositionState({duration:el.duration,position:Math.min(el.currentTime,el.duration),playbackRate:el.playbackRate||1})}catch(_){}}}if(el.paused){if(KP.f)krSync();return}krSlChk();if(KP.hz)krHzChk();{const ct=el.currentTime,d=KP.lct==null?0:ct-KP.lct;KP.lct=ct;if(d>0&&d<2.5)krKtAdd(d)}const n=performance.now();if(KP.lt){const dt=(n-KP.lt)/1000;if(dt>0&&dt<4)krAdd(dt)}KP.lt=n});
+  el.addEventListener('ended',()=>{if(!me())return;KP.lt=0;if(KP.hz&&!KP.hz.done){krHzNext();return}if(KP.sl&&KP.sl.eos){KP.sl=null;krPos();save();toast(t('krSlDone'));krSync();return}if(S.krRep){el.currentTime=0;const p=el.play();if(p)p.catch(krErr);return}if(KP.f){if(KP.s>=114){krEnd();return}KP.s++;KP.a=krFirst(KP.s);krLoad();return}const n=krNextPos(KP.s,KP.a);if(!n){krEnd();return}KP.s=n[0];KP.a=n[1];krLoad()});
   el.addEventListener('error',()=>{if(me())krErr()});
   if('mediaSession' in navigator)try{
     navigator.mediaSession.setActionHandler('play',()=>krPP(true));
@@ -2711,8 +2777,8 @@ function krBind(el){
 }
 function krErr(e){if(e&&e.name==='AbortError')return;if(e&&e.name==='NotAllowedError'){if(KP){KP.ld=0;clearTimeout(KP.wd);krSync()}toast(t('krTap'));return}if(!KP)return;KP.ld=0;try{KP.el.pause()}catch(_){}krSync();toast(t(navigator.onLine?'auFail':'auOff'))}
 function krEnd(){if(!KP)return;try{KP.el.pause()}catch(_){}S.kp={r:KP.r,s:1,a:1};save();krSync()}
-function krPP(on){if(!KP){const p=S.kp||{r:'hus',s:1,a:1};krStart(p.r,p.s,p.a,p.t);return}if(on===undefined)on=KP.el.paused;if(on){if(typeof auStop==='function')auStop();if(!KP.el.src)krLoad();else{const p=KP.el.play();if(p)p.catch(krErr)}}else KP.el.pause();krSync()}
-function krStep(dir){if(!KP)return;
+function krPP(on){if(!KP){const p=S.kp||{r:'hus',s:1,a:1};krStart(p.r,p.s,p.a,p.t);return}if(on===undefined)on=KP.el.paused;if(on&&KP.hz){clearTimeout(KP.hz.wt);KP.hz.wait=0;if(KP.hz.done){KP.hz.done=0;KP.hz.c=0;KP.hz.rc=0;KP.hz.cur=KP.hz.a1;krJump(KP.hz.a1)}krHzLoop()}if(on){if(typeof auStop==='function')auStop();if(!KP.el.src)krLoad();else{const p=KP.el.play();if(p)p.catch(krErr)}}else KP.el.pause();krSync()}
+function krStep(dir){if(!KP)return;if(KP.hz)krHzStop();
   if(KP.f){const el=KP.el;if(dir<0&&(el.currentTime>3||KP.s<=1)){el.currentTime=0;KP.lt=0;krAy();krPos();save();if(KV)KV.man=0;krSync();return}
     const s=KP.s+dir;if(s<1||s>114)return;KP.s=s;KP.a=krFirst(s);krLoad();return}let s=KP.s,a=KP.a+dir;if(a<krFirst(s)){if(s<=1)a=krFirst(s);else{s--;a=krN(s)}}else if(a>krN(s)){if(s>=114)return;s++;a=krFirst(s)}KP.s=s;KP.a=a;krLoad()}
 const krOn=()=>!!(KP&&!KP.el.paused);
@@ -2726,7 +2792,7 @@ function krCard(d){
   const lis=`<button class="row krli ${v?'on':''}" data-a="tg" data-id="q_listen" aria-pressed="${!!v}"><span class="ck">${CK}</span><span class="lb"><span>${nm('q_listen')}</span><i class="krbar"><b style="width:${v?100:pc}%"></b></i><em class="krmin">${v&&sec<KGOAL?'15':m} / 15 ${t('krMin')}</em></span><span class="pt">+${byId('q_listen').p}</span></button>`;
   const go=`<div class="krgo"><button class="krgb" data-a="krpp" aria-label="${t(on?'auPause':'auPlay')}">${on?KI.pause:KI.play}</button><button class="krgt" data-a="${p?'krpl':'krall'}"><b>${t(on?'krNow':p?'krCont':'krStart')}</b><small>${p?krPosTxt(p):t('krPick')}</small></button></div>`;
   return `<section class="card krc"><div class="hd"><h2 class="h2" style="font-size:20px">${t('u_quran')}</h2><button class="krlk" data-a="krall">${t('krAll')} ›</button></div>
-  <button class="krst" data-a="krall"><span class="krsk">${stack}<i>+${KRR.length-4}</i></span><span class="mut sm">${KRR.length} ${t('krRecN')}</span></button>${lis}${go}</section>`;
+  <button class="krst" data-a="krall"><span class="krsk">${stack}<i>+${KRR.length-4}</i></span><span class="mut sm">${KRR.length} ${t('krRecN')}</span></button>${lis}${go}<div class="krch"><button data-a="krkt"><i>${KI2.kt}</i><span><b>${t('krKt')}</b><small>${Object.keys(krKtS().d).length} / 114</small></span></button><button data-a="krbms"><i>${KI2.bm}</i><span><b>${t('krBms')}</b><small>${(S.kbm||[]).length}</small></span></button></div></section>`;
 }
 function krMini(){
   if(!KP)return '';const r=krR(KP.r),on=krOn();
@@ -2748,24 +2814,24 @@ function krAll(){
 }
 function krRec(k,more){
   KV={v:'rec',k,more};const r=krR(k),C=KRC[r.c],fav=(S.krFav||[]).includes(k),p=(KP&&KP.r===k)?{s:KP.s}:null;
-  let list='';for(let s=1;s<=114;s++)list+=`<button class="krsr2${p&&p.s===s?' cur':''}" data-a="krsu" data-v="${k}:${s}"><span class="krno">${s}</span><span class="krsn"><b>${esc(krSur(s))} <span class="krar" lang="ar">(${esc(KRS[s-1][0])})</span></b><small>${esc(krSub(s))}</small></span><span class="krpl">${KI.play}</span></button>`;
+  let list='';for(let s=1;s<=114;s++)list+=`<button class="krsr2${p&&p.s===s?' cur':''}${krIsDl(k,s)?' dl':''}" data-a="krsu" data-v="${k}:${s}" data-q="${esc(krSq(s))}"><span class="krno">${s}</span><span class="krsn"><b>${esc(krSur(s))} <span class="krar" lang="ar">(${esc(KRS[s-1][0])})</span></b><small>${esc(krSub(s))}</small></span><span class="krdlm">${KI2.ok}</span><span class="krpl">${KI.play}</span></button>`;
   sheetIn(`<div class="krhero"><img src="${krImg(k,1)}" alt=""><button class="krbk" data-a="krall" aria-label="${t('back')}">${KI.back}</button><button class="krbk krx" data-a="close" aria-label="${t('cancel')}">✕</button><div class="krhn"><h2>${esc(L3(r.n))}</h2><div>${C[0]} ${C[1+li()]} · ${t('krMur')}</div></div></div>
   <div class="krbt"><button class="krcb" data-a="krsh" data-v="${k}" aria-label="${t('krShuf')}">${KI.shuf}</button><button class="krlb" data-a="krls" data-v="${k}">${KI.play} ${t('krListen')}</button><button class="krcb${fav?' on':''}" data-a="krfv" data-v="${k}" aria-label="${t('krFav')}" aria-pressed="${fav}">${KI.star}</button></div>
   <p class="krbio">${more||L3(r.b).length<96?esc(L3(r.b)):esc(L3(r.b).slice(0,L3(r.b).lastIndexOf(' ',90)))+`… <button data-a="krmore" data-v="${k}">${t('krMore')}</button>`}</p>${r.cr?`<p class="krcr">${esc(r.cr)}</p>`:''}
-  <h3 class="krh3">${t('krRecd')}</h3><div class="krls">${list}</div><div class="krmiw">${krMini()}</div>`);
-  krCls('krsx');
+  <h3 class="krh3">${t('krRecd')}</h3><label class="krsr krsr3">${KI2.srch}<input id="krsq" type="search" placeholder="${t('krSu')}" autocomplete="off"></label><div class="krls">${list}</div><p id="krsqn" class="mut sm krempty" hidden>${t('krNone')}</p><div class="krmiw">${krMini()}</div>`);
+  krCls('krsx');krRecSearch();
 }
 function krPlayer(){
-  KV={v:'pl'};if(!KP){const p=S.kp||{r:'hus',s:1,a:1};krStart(p.r,p.s,p.a,p.t)}
+  KV={v:'pl',pop:null};if(!KP){const p=S.kp||{r:'hus',s:1,a:1};krStart(p.r,p.s,p.a,p.t)}
   const r=krR(KP.r),n=krN(KP.s),sec=krSec(),pc=Math.min(100,sec/KGOAL*100),on=krOn(),rate=S.krRate||1;
   const wh=krWh(),el=KP.el,du=el.duration||0,ct=el.currentTime||0;
   const ar=krArH(),pg=KP.f?(du?ct/du*100:0):Math.max(KP.a,0)/n*100;
   sheetIn(`<div class="krp"><div class="krpt"><span class="krpl2"><button data-a="close" aria-label="${t('krMinz')}">${KI.down}</button><button class="krsz${S.krBig?' on':''}" data-a="krsz" aria-pressed="${!!S.krBig}" aria-label="${t('krSize')}">Aa</button></span><span class="krhdt">${krHead()}</span><span class="krrg" style="--p:${pc}%"><b>${krMinTxt()}/15</b></span></div>
-  <div class="krpm">${krAv(r.k,124)}<h2>${KP.s}. ${esc(krSur(KP.s))} <span class="krar" lang="ar">(${esc(KRS[KP.s-1][0])})</span></h2><div>${esc(L3(r.n))}</div></div>
-  <div class="krayw"><div class="kray${wh?' krwh':''}${S.krBig?' krbg':''}" dir="rtl" lang="ar">${ar}</div></div>
+  <div class="krpm">${krAv(r.k,100)}<h2>${KP.s}. ${esc(krSur(KP.s))} <span class="krar" lang="ar">(${esc(KRS[KP.s-1][0])})</span></h2><div>${esc(L3(r.n))}</div></div>
+  <div class="krayw"><div class="krhzw">${krHzBar()}</div><div class="kray${wh?' krwh':''}${S.krBig?' krbg':''}" dir="rtl" lang="ar">${ar}</div></div>
   <div class="krsb" role="slider" aria-label="${t('krSeek')}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pg|0}"><div class="krpb"><i style="width:${pg.toFixed(1)}%"></i></div><b style="left:${pg.toFixed(1)}%"></b></div><div class="krpx"><span>${KP.f?krTime(ct):KP.a}</span><span>${KP.f?(du?krTime(du):'–:––'):n}</span></div>
   <div class="krct"><button class="${S.krRep?'on':''}" data-a="krrep" aria-pressed="${!!S.krRep}" aria-label="${t('auRep')}">${KI.rep}</button><button data-a="krpv" aria-label="${t(KP.f?'krPrevS':'krPrev')}">${KI.prev}</button><button class="krbig${KP.ld&&!KP.el.paused?' ld':''}" data-a="krpp" aria-label="${t(on?'auPause':'auPlay')}">${on?KI.pause:KI.play}</button><button data-a="krnx" aria-label="${t(KP&&KP.f?'krNextS':'krNext')}">${KI.next}</button><button class="krrt" data-a="krrt">${rate}×</button></div>
-  <p class="krtd">${t('krTdL').replace('{a}',krMinTxt()).replace('{b}',15)}</p></div>`);
+  <div class="krtb">${krTbH()}</div><p class="krtd">${t('krTdL').replace('{a}',krMinTxt()).replace('{b}',15)}</p></div>`);
   krCls('krsh');KV.key=krKey();KV.a=KP.a;KV.on=on;KV.ld=KP.ld;KV.man=0;KV.s=KP.s;KV.r=KP.r;KV.wh=wh;KV.kar=!!KAR;
   const box=$('#sheetW .kray');if(box){const m=()=>{if(KV)KV.man=Date.now()};['touchstart','touchmove','wheel','pointerdown'].forEach(ev=>box.addEventListener(ev,m,{passive:true}))}
   requestAnimationFrame(()=>krLyr(true));
@@ -2790,6 +2856,7 @@ function krPlUpd(w){
     KV.s=KP.s;KV.r=KP.r;KV.wh=wh;KV.kar=!!KAR;KV.a=null;KV.man=0;requestAnimationFrame(()=>krLyr(true))}}
   if(KV.a!==KP.a){KV.a=KP.a;const h=w.querySelector('.krhdt'),y=w.querySelector('.kray');if(h)h.textContent=krHead();if(y&&!y.classList.contains('krwh')){y.querySelectorAll('p.cur').forEach(p=>p.classList.remove('cur'));const p=y.querySelector(`p[data-v="${KP.a}"]`);if(p)p.classList.add('cur');KV.man=0}}
   krLyr();
+  {const tb=w.querySelector('.krtb'),h=krTbH();if(tb&&tb.dataset.h!==h){tb.dataset.h=h;tb.innerHTML=h}const hb=w.querySelector('.krhzw'),hh=krHzBar();if(hb&&hb.dataset.h!==hh){hb.dataset.h=hh;hb.innerHTML=hh}}
   {const rp=w.querySelector('[data-a="krrep"]'),rt=w.querySelector('.krrt');if(rp){rp.classList.toggle('on',!!S.krRep);rp.setAttribute('aria-pressed',!!S.krRep)}if(rt)rt.textContent=(S.krRate||1)+'×'}
   const on=krOn(),bg=w.querySelector('.krbig');if(bg){if(KV.on!==on){KV.on=on;bg.innerHTML=on?KI.pause:KI.play;bg.setAttribute('aria-label',t(on?'auPause':'auPlay'))}bg.classList.toggle('ld',!!(KP.ld&&!KP.el.paused))}
   if(KV.drag)return;const el=KP.el,du=el.duration||0,pg=KP.f?(du?el.currentTime/du*100:0):Math.max(KP.a,0)/krN(KP.s)*100,pb=w.querySelector('.krpb i'),kb=w.querySelector('.krsb>b'),sb=w.querySelector('.krsb'),px=w.querySelectorAll('.krpx span');
@@ -2801,7 +2868,7 @@ function krSeekShow(sb,f){const p=(f*100).toFixed(1)+'%',i=sb.querySelector('.kr
 document.addEventListener('pointerdown',e=>{const sb=e.target.closest&&e.target.closest('.krsb');if(!sb||!KP)return;e.preventDefault();KV.drag=1;sb.classList.add('dr');let f=krSeekAt(sb,e.clientX);krSeekShow(sb,f);
   const mv=ev=>{f=krSeekAt(sb,ev.clientX);krSeekShow(sb,f)},up=()=>{document.removeEventListener('pointermove',mv);document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',up);sb.classList.remove('dr');if(KV)KV.drag=0;krSeekTo(f)};
   document.addEventListener('pointermove',mv);document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up)});
-function krSeekTo(f){if(!KP)return;const el=KP.el,du=el.duration;if(KP.f){if(!du)return;try{el.currentTime=Math.min(du-.3,f*du)}catch(_){}KP.lt=0;krAy();krPos();save()}else{const n=krN(KP.s);KP.a=Math.max(krFirst(KP.s),Math.min(n,Math.round(f*n)));krLoad()}krSync()}
+function krSeekTo(f){if(!KP)return;const el=KP.el,du=el.duration;if(KP.f){if(!du)return;try{el.currentTime=Math.min(du-.3,f*du)}catch(_){}KP.lt=0;KP.lct=null;krAy();krHzFollow();krPos();save()}else{const n=krN(KP.s);KP.a=Math.max(krFirst(KP.s),Math.min(n,Math.round(f*n)));krLoad()}krSync()}
 const krCls=c=>{const sh=$('#sheetW .sh');if(!sh)return;sh.classList.remove('krsh','krsx');if(c)sh.classList.add(c)};
 const krKey=()=>KP?'pl':'';
 function krSync(){
@@ -2812,8 +2879,174 @@ function krSync(){
 }
 function krDock(){let el=$('#krdock');if(!el){el=document.createElement('div');el.id='krdock';document.body.appendChild(el)}
   const show=!!KP&&$('#sheetW').hidden&&!$('#tabs').hidden;el.hidden=!show;document.body.classList.toggle('krdk',show);if(show){const h=krMini();if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h}}else el.dataset.h=''}
+/* ===== Quran extras: memorize, sleep timer, downloads, bookmarks, share, khatm ===== */
+const KI2={
+ hz:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></svg>',
+ sl:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>',
+ dl:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>',
+ ok:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+ bm:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h11v17L12 16.5l-5.5 4z"/></svg>',
+ sh:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 12v7.5h14V12"/></svg>',
+ kt:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5" opacity=".35"/><path d="M12 3.5a8.5 8.5 0 0 1 8.5 8.5"/></svg>',
+ x:'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+ srch:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>'};
+const krTmI=a=>KP&&KP.tm?KP.tm.findIndex(x=>x[0]===a):-1;
+function krJump(a){const i=krTmI(a);if(i<0)return false;try{KP.el.currentTime=KP.tm[i][1]+.01}catch(_){}KP.lt=0;KP.lct=null;krAy();return true}
+const krAyEnd=a=>{const i=krTmI(a);if(i<0)return 0;return i+1<KP.tm.length?KP.tm[i+1][1]:(KP.el.duration||1e9)};
+
+/* --- memorize: repeat each ayah N times, the passage M times, optional pause to repeat after the reciter --- */
+let KHZT=0;
+function krHzLoop(){clearInterval(KHZT);KHZT=setInterval(krHzChk,100)}
+function krHzChk(){const h=KP&&KP.hz;if(!h||h.done){clearInterval(KHZT);return}if(h.wait||KP.el.paused||!KP.tm)return;if(KP.el.currentTime>=krAyEnd(h.cur)-.12)krHzNext()}
+function krHzNext(){const h=KP.hz,i=krTmI(h.cur),len=i<0?3:krAyEnd(h.cur)-KP.tm[i][1];h.c++;
+  if(h.c>=h.rep){h.c=0;if(h.cur<h.a2&&i>=0&&i+1<KP.tm.length)h.cur=KP.tm[i+1][0];else{h.rc++;if(h.rr&&h.rc>=h.rr){h.done=1;try{KP.el.pause()}catch(_){}krJump(h.a1);toast('✓ '+t('krHzDone'));haptic('medium');sfx('tick');krSync();return}h.cur=h.a1}}
+  krJump(h.cur);
+  if(h.pz){h.wait=1;try{KP.el.pause()}catch(_){}clearTimeout(h.wt);h.wt=setTimeout(()=>{if(KP&&KP.hz===h&&h.wait){h.wait=0;const p=KP.el.play();if(p)p.catch(krErr);krSync()}},Math.min(30,Math.max(2,len))*1000)}
+  krSync()}
+function krHzStop(){if(KP&&KP.hz){clearTimeout(KP.hz.wt);KP.hz=null}clearInterval(KHZT);krSync()}
+function krHzFollow(){const h=KP&&KP.hz;if(!h)return;if(KP.a>=h.a1&&KP.a<=h.a2){h.cur=Math.max(h.a1,KP.a);h.c=0;h.done=0;h.wait=0;clearTimeout(h.wt);krHzLoop()}else krHzStop()}
+function krHzBar(){const h=KP&&KP.hz;if(!h)return '';
+  if(h.done)return `<div class="krhzb ok"><span>✓ ${t('krHzDone')}</span>${getDay(today()).done.q_hifz?'':`<button class="go" data-a="krhzok">${t('krHzMark')} +${byId('q_hifz').p}</button>`}<button class="x" data-a="krhzx" aria-label="${t('cancel')}">${KI2.x}</button></div>`;
+  return `<div class="krhzb"><span>${KI2.hz} ${h.wait?t('krHzWait'):t('krHzBar').replace('{a}',h.a1).replace('{b}',h.a2).replace('{c}',h.c+1).replace('{d}',h.rep)+(h.rr!==1?' · '+t('krHzRnd').replace('{a}',h.rc+1).replace('{b}',h.rr||'∞'):'')}</span><button class="x" data-a="krhzx" aria-label="${t('cancel')}">${KI2.x}</button></div>`}
+function krHzV(){
+  const R=krR(KP.r),n=krN(KP.s),O=S.khz||(S.khz={rep:3,rr:1,pz:0});
+  if(!KV||KV.v!=='hz'||KV.s!==KP.s){const a1=Math.max(1,KP.a||1);KV={v:'hz',s:KP.s,a1,a2:Math.min(n,a1+2)}}
+  const hd=`<div class="krhd"><button class="krbk2" data-a="krpl" aria-label="${t('back')}">${KI.back}</button><h2 class="h2">${t('krHzT')}</h2><span></span></div><p class="krhzs">${KP.s}. ${esc(krSur(KP.s))} · ${esc(L3(R.sh))}</p>`;
+  if(!R.tm){sheetIn(`<div class="krp krhzv">${hd}<p class="krhzn">${t('krHzNo')}</p><div class="krhzrc">${KRR.filter(r=>r.tm).map(r=>`<button data-a="krhzrc" data-v="${r.k}">${krAv(r.k,52)}<span>${esc(L3(r.sh))}</span></button>`).join('')}</div></div>`);krCls('krsh');return}
+  if(!KP.tm){sheetIn(`<div class="krp krhzv">${hd}<p class="krhzn">…</p></div>`);krCls('krsh');krTm(KP.r,KP.s).then(tm=>{if(tm&&KP&&!KP.tm)KP.tm=tm;if(KV&&KV.v==='hz')krHzV()});return}
+  const ch=(a,vals,cur)=>`<div class="krchs">${vals.map(v=>`<button class="${v===cur?'on':''}" data-a="${a}" data-v="${v}">${v===0?'∞':v===1&&a==='krhzrr'?t('krOnce'):v}</button>`).join('')}</div>`;
+  const st=(w,v)=>`<div class="krstp"><button data-a="krhza" data-v="${w}:-1" aria-label="−">−</button><b>${v}</b><button data-a="krhza" data-v="${w}:1" aria-label="+">+</button></div>`;
+  const prev=KAR?Array.from({length:KV.a2-KV.a1+1},(_,i)=>KV.a1+i).map(a=>`${esc(krAr(KP.s,a))} <span class="krdg">﴿${krDig(a)}﴾</span>`).join(' '):'…';
+  sheetIn(`<div class="krp krhzv">${hd}
+  <div class="krhzr"><span>${t('krHzA1')}</span>${st(1,KV.a1)}</div><div class="krhzr"><span>${t('krHzA2')}</span>${st(2,KV.a2)}</div>
+  <div class="krhzpv" dir="rtl" lang="ar">${prev}</div>
+  <div class="krhzr col"><span>${t('krHzRep')}</span>${ch('krhzr',[1,3,5,10],O.rep)}</div>
+  <div class="krhzr col"><span>${t('krHzRr')}</span>${ch('krhzrr',[1,3,0],O.rr)}</div>
+  <div class="krhzr"><span>${t('krHzPz')}</span>${swB(!!O.pz,'krhzp','',t('krHzPz'))}</div>
+  <button class="krlb krhzgo" data-a="krhzgo">${KI2.hz} ${t('krHzGo')}</button></div>`);
+  krCls('krsh');
+}
+function krHzGo(){const O=S.khz;if(!KP.tm)return;KP.hz={a1:KV.a1,a2:KV.a2,rep:O.rep,rr:O.rr,pz:O.pz,cur:KV.a1,c:0,rc:0};krJump(KV.a1);if(typeof auStop==='function')auStop();const p=KP.el.play();if(p)p.catch(krErr);krHzLoop();krPlayer()}
+
+/* --- sleep timer --- */
+let KSLT=0;
+function krSlSet(v){clearTimeout(KSLT);KP.sl=v==='e'?{eos:1}:+v?{until:Date.now()+v*60000}:null;if(KP.sl&&KP.sl.until)KSLT=setTimeout(krSlChk,v*60000+300);KV.pop=null;krSync()}
+function krSlChk(){if(KP&&KP.sl&&KP.sl.until&&Date.now()>=KP.sl.until){KP.sl=null;clearTimeout(KSLT);try{KP.el.pause()}catch(_){}krPos();save();toast(t('krSlDone'));krSync()}}
+
+/* --- downloads (whole surah files, kept in the Cache API; the service worker serves them with Range support) --- */
+const KDL='daraja-quran-dl',KDLP={};
+const krDlK=(r,s)=>r+':'+s,krIsDl=(r,s)=>(S.kdl||[]).includes(krDlK(r,s));
+const krRaw=(r,s)=>'https://cdn.mp3quran.net/audio/'+krR(r).m+'/'+krPad(s)+'.mp3';
+const krTmU=(r,s)=>'https://www.mp3quran.net/api/v3/ayat_timing?surah='+s+'&read='+krR(r).tm;
+async function krDl(r,s){const k=krDlK(r,s);if(KDLP[k]!=null||krIsDl(r,s)||!('caches' in window))return;KDLP[k]=0;krSync();const url=krRaw(r,s);
+  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+    const res=await fetch(url,{mode:'cors'});if(!res.ok)throw new Error('http');const tot=+res.headers.get('content-length')||0,parts=[];let got=0,lu=0;
+    if(res.body&&res.body.getReader){const rd=res.body.getReader();for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;if(tot){KDLP[k]=Math.min(99,Math.floor(got/tot*100));if(Date.now()-lu>400){lu=Date.now();krSync()}}}}else parts.push(await res.blob());
+    const blob=new Blob(parts,{type:'audio/mpeg'}),c=await caches.open(KDL);
+    await c.put(url,new Response(blob,{headers:{'Content-Type':'audio/mpeg','Content-Length':String(blob.size)}}));
+    if(krR(r).tm){try{const tr=await fetch(krTmU(r,s));if(tr.ok)await c.put(krTmU(r,s),tr)}catch(_){}}
+    S.kdl=(S.kdl||[]).filter(x=>x!==k).concat(k);save();delete KDLP[k];toast('✓ '+t('krDlOk')+' · '+krSur(s));haptic('light');
+  }catch(e){delete KDLP[k];toast(t(e&&e.name==='QuotaExceededError'?'krDlSp':'krDlErr'))}
+  krSync();if(KV&&KV.v==='rec'&&KV.k===r)krRecMarks()}
+async function krDlDel(r,s){const k=krDlK(r,s);S.kdl=(S.kdl||[]).filter(x=>x!==k);save();try{const c=await caches.open(KDL);await c.delete(krRaw(r,s));if(krR(r).tm)await c.delete(krTmU(r,s))}catch(_){}krSync()}
+
+/* --- bookmarks --- */
+const krBmI=(s,a)=>(S.kbm||[]).findIndex(b=>b.s===s&&b.a===a);
+function krBmT(){const wh=krWh(),a=wh?0:KP.a,i=krBmI(KP.s,a);S.kbm=S.kbm||[];
+  if(i>=0){S.kbm.splice(i,1);toast(t('krBmDel'))}else{const b={r:KP.r,s:KP.s,a,d:today()};if(wh)b.t=Math.floor(KP.el.currentTime||0);S.kbm.unshift(b);S.kbm=S.kbm.slice(0,300);toast('☆ '+t('krBmAdd'));haptic('light')}
+  save();krSync()}
+function krBmV(){KV={v:'bm'};const L=S.kbm||[];
+  const rows=L.map((b,i)=>{const x=KAR&&b.a?krAr(b.s,b.a):'';return `<div class="krbmr"><button class="krbmp" data-a="krbmgo" data-v="${i}"><span class="krno">${b.s}</span><span class="krsn"><b>${esc(krSur(b.s))} · ${b.a?t('krAyS')+' '+b.a:krTime(b.t||0)}</b><small>${x?`<span class="krar" lang="ar" dir="rtl">${esc(x.length>70?x.slice(0,x.lastIndexOf(' ',70))+' …':x)}</span>`:esc(L3(krR(b.r).sh))}</small></span></button><button class="krbmx" data-a="krbmdel" data-v="${i}" aria-label="${t('krBmDel')}">${KI2.x}</button></div>`}).join('');
+  sheetIn(`<div class="krhd"><span></span><h2 class="h2">${t('krBms')}</h2><button class="zx" data-a="close" aria-label="${t('cancel')}">✕</button></div>${L.length?`<div class="krls" style="margin-top:14px">${rows}</div>`:`<p class="mut sm krempty">${t('krBmNone')}</p>`}<div class="krmiw">${krMini()}</div>`);
+  krCls('');if(!KAR&&L.length)krText().then(()=>{if(KV&&KV.v==='bm')krBmV()}).catch(()=>{})}
+
+/* --- share an ayah as a picture --- */
+async function krShare(s,a){
+  try{await krText()}catch(_){}if(!KAR){toast(t('auOff'));return}
+  try{await document.fonts.load('60px "Sch"')}catch(_){}
+  const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
+  const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#1B4383');bg.addColorStop(.5,'#0E2650');bg.addColorStop(1,'#071530');g.fillStyle=bg;g.fillRect(0,0,W,H);
+  const gl=g.createRadialGradient(W/2,380,40,W/2,380,620);gl.addColorStop(0,'rgba(120,170,255,.22)');gl.addColorStop(1,'rgba(120,170,255,0)');g.fillStyle=gl;g.fillRect(0,0,W,H);
+  g.textAlign='center';g.textBaseline='alphabetic';
+  const sys='-apple-system,"SF Pro Display","Segoe UI",Roboto,Arial,sans-serif';
+  g.fillStyle='#8CC0FF';g.font=`700 30px ${sys}`;if('letterSpacing' in g)g.letterSpacing='8px';g.fillText('DARAJA',W/2,120);if('letterSpacing' in g)g.letterSpacing='0px';
+  const txt=krAr(s,a)+(a?' ﴿'+krDig(a)+'﴾':''),words=txt.split(' ');let fs=70,lines=[],lh=0;
+  g.direction='rtl';
+  for(;fs>=30;fs-=3){g.font=`${fs}px "Sch",serif`;lines=[];let cur='';for(const w of words){const tt=cur?cur+' '+w:w;if(g.measureText(tt).width>900&&cur){lines.push(cur);cur=w}else cur=tt}if(cur)lines.push(cur);lh=fs*1.95;if(lines.length*lh<=860)break}
+  const top=(H-lines.length*lh)/2+lh*.62-20;g.fillStyle='#F4F8FF';lines.forEach((l,i)=>g.fillText(l,W/2,top+i*lh));
+  g.direction='ltr';g.fillStyle='rgba(140,192,255,.35)';g.fillRect(W/2-60,H-230,120,3);
+  g.fillStyle='#F4F8FF';g.font=`600 38px ${sys}`;g.fillText(krSur(s)+(a?' · '+t('krAyS')+' '+a:''),W/2,H-165);
+  g.fillStyle='#8CC0FF';g.direction='rtl';g.font=`40px "Sch",serif`;g.fillText(KRS[s-1][0],W/2,H-108);g.direction='ltr';
+  g.fillStyle='rgba(242,246,255,.45)';g.font=`400 26px ${sys}`;g.fillText('daraja-app.github.io',W/2,H-55);
+  const blob=await new Promise(r=>cv.toBlob(r,'image/png'));if(!blob)return;
+  const file=new File([blob],'daraja-'+s+'-'+a+'.png',{type:'image/png'}),url=URL.createObjectURL(blob);
+  if(KV&&KV.url)URL.revokeObjectURL(KV.url);
+  KV={v:'sh',s,a,url,file};const can=!!(navigator.canShare&&navigator.canShare({files:[file]}));
+  sheetIn(`<div class="krp"><div class="krhd"><button class="krbk2" data-a="krpl" aria-label="${t('back')}">${KI.back}</button><h2 class="h2">${t('krShT')}</h2><span></span></div>
+  <img class="krshi" src="${url}" alt="">
+  <div class="krshb">${can?`<button class="krlb" data-a="krshgo">${KI2.sh} ${t('krShr')}</button>`:''}<a class="krlb krsv${can?' sec':''}" href="${url}" download="daraja-${s}-${a}.png">${KI2.dl} ${t('krShSv')}</a></div></div>`);
+  krCls('krsh')}
+
+/* --- khatm: listen to the whole Quran --- */
+const krKtS=()=>S.kt||(S.kt={st:today(),d:{},sec:{},n:0,pl:0});
+function krKtAdd(d){if(!KP||!KP.f||KP.hz)return;const du=KP.el.duration;if(!du||!isFinite(du))return;const k=krKtS(),s=KP.s;if(k.d[s])return;
+  k.sec[s]=Math.round(((k.sec[s]||0)+d)*10)/10;
+  if(k.sec[s]>=.85*du){k.d[s]=1;delete k.sec[s];const c=Object.keys(k.d).length;
+    if(c>=114){k.n=(k.n||0)+1;k.d={};k.sec={};k.st=today();toast('🤍 '+t('krKtFull'));haptic('heavy');sfx('done');save();checkMed();if($('#sheetW').hidden)render()}
+    else{toast('✓ '+t('krKtSu').replace('{a}',krSur(s)).replace('{b}',c));haptic('light');save()}}}
+function krKtW(){if(!KAR)return null;if(!krKtW.w){krKtW.w=KAR.map(a=>a.reduce((x,y)=>x+y.length,0));krKtW.t=krKtW.w.reduce((x,y)=>x+y,0)}return krKtW}
+function krKt(){KV={v:'kt'};const k=krKtS(),c=Object.keys(k.d).length,W=krKtW();
+  const pc=W?Object.keys(k.d).reduce((x,s)=>x+W.w[s-1],0)/W.t*100:c/114*100,cur=KP?KP.s:(S.kp&&S.kp.s);
+  let plan='';if(k.pl){const ex=Math.min(100,(diffD(k.st,today())+1)/k.pl*100);plan=`<p class="krktp ${pc>=ex?'ok':''}">${pc>=ex?t('krKtAhead').replace('{a}',Math.round(ex)):t('krKtBehind').replace('{a}',Math.round(ex)).replace('{b}',Math.max(1,Math.round(ex-pc)))}</p>`}
+  let grid='';for(let s=1;s<=114;s++)grid+=`<button class="krkc${k.d[s]?' on':k.sec[s]?' pt':''}${cur===s?' cur':''}" data-a="krktp" data-v="${s}" aria-label="${esc(krSur(s))}">${s}</button>`;
+  sheetIn(`<div class="krhd"><span></span><h2 class="h2">${t('krKt')}</h2><button class="zx" data-a="close" aria-label="${t('cancel')}">✕</button></div>
+  <div class="krkth"><span class="krktr" style="--p:${pc.toFixed(1)}%"><b>${pc>0&&pc<1?'<1':Math.floor(pc)}%</b></span><span><b>${t('krKtOf').replace('{a}',c)}</b><small>${t('krKtSub')}</small></span></div>
+  <div class="krhzr col"><span>${t('krKtPlan')}</span><div class="krchs lt">${[0,30,60,90].map(v=>`<button class="${(k.pl||0)===v?'on':''}" data-a="krktpl" data-v="${v}">${v?t('krKtDays').replace('{n}',v):t('krKtNoPl')}</button>`).join('')}</div></div>${plan}
+  <div class="krkg">${grid}</div><p class="mut sm krktf">${t('krKtRule')}<br>${t('krKtSt').replace('{d}',esc(dF(pd(k.st),'num'))).replace('{n}',k.n||0)}</p>
+  ${c?`<button class="krlk krktrs" data-a="krktrs">${t('krKtReset')}</button>`:''}<div class="krmiw">${krMini()}</div>`);
+  krCls('');if(!KAR)krText().then(()=>{if(KV&&KV.v==='kt')krKt()}).catch(()=>{})}
+
+/* --- player toolbar --- */
+function krTbH(){if(!KP)return '';const wh=krWh(),k=krDlK(KP.r,KP.s),dl=krIsDl(KP.r,KP.s),dp=KDLP[k],bm=krBmI(KP.s,wh?0:KP.a)>=0,sl=KP.sl;
+  if(KV&&KV.pop==='sl')return `<div class="krpop">${[[0,t('krSlOff')],[15,'15 '+t('krMin')],[30,'30 '+t('krMin')],[60,'60 '+t('krMin')],['e',t('krSlEos')]].map(([v,l])=>`<button class="${(v===0&&!sl)||(v==='e'&&sl&&sl.eos)?'on':''}" data-a="krslv" data-v="${v}">${l}</button>`).join('')}</div>`;
+  if(KV&&KV.pop==='dl')return `<div class="krpop"><button class="red" data-a="krdldel">${t('krDlDel')}</button><button data-a="krpopx">${t('cancel')}</button></div>`;
+  const B=(a,ic,l,on,lab)=>`<button class="${on?'on':''}" data-a="${a}" aria-label="${esc(lab||l)}"><i>${ic}</i><span>${l}</span></button>`;
+  return `<div class="krtbg">${B('krhz',KI2.hz,t('krHz'),!!KP.hz)}${B('krsl',KI2.sl,sl?(sl.eos?t('krSlEosS'):Math.max(1,Math.ceil((sl.until-Date.now())/60000))+' '+t('krMin')):t('krSl'),!!sl,t('krSlT'))}${B('krdl',dl?KI2.ok:KI2.dl,dp!=null?dp+'%':t(dl?'krDlOk':'krDl'),dl||dp!=null)}${B('krbm',KI2.bm,t('krBm'),bm)}${B('krshr',KI2.sh,t('krShr'),0)}</div>`}
+
+/* --- surah search + download marks on the reciter page --- */
+function krRecMarks(){const w=$('#sheetW');if(!KV||KV.v!=='rec')return;w.querySelectorAll('.krsr2').forEach(b=>{const s=+b.dataset.v.split(':')[1],on=krIsDl(KV.k,s);b.classList.toggle('dl',on)})}
+function krRecSearch(){const q=$('#krsq');if(!q)return;q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();let n=0;$('#sheetW').querySelectorAll('.krsr2').forEach(b=>{const ok=!v||b.dataset.q.includes(v)||String(b.dataset.v.split(':')[1])===v;b.style.display=ok?'':'none';if(ok)n++});const e=$('#krsqn');if(e)e.hidden=!!n})}
+const krSq=s=>[s,KRS[s-1][0],KRS[s-1][1],KRS[s-1][2],KRS[s-1][3],KRS[s-1][5],KRS[s-1][6]].join(' ').toLowerCase();
+
+function krClick2(a,v,b){
+  if(a==='krhz'){if(!KP)return true;if(KP.hz){krHzStop();return true}krHzV();return true}
+  if(a==='krhzrc'){krStart(v,KP?KP.s:1);KV=null;krHzV();return true}
+  if(a==='krhza'){const [w,d]=v.split(':').map(Number),n=krN(KP.s);if(w===1){KV.a1=Math.min(n,Math.max(1,KV.a1+d));if(KV.a2<KV.a1)KV.a2=KV.a1}else{KV.a2=Math.min(n,Math.max(KV.a1,KV.a2+d))}krHzV();return true}
+  if(a==='krhzr'){S.khz.rep=+v;save();krHzV();return true}
+  if(a==='krhzrr'){S.khz.rr=+v;save();krHzV();return true}
+  if(a==='krhzp'){S.khz.pz=S.khz.pz?0:1;save();krHzV();return true}
+  if(a==='krhzgo'){krHzGo();return true}
+  if(a==='krhzx'){krHzStop();return true}
+  if(a==='krhzok'){const day=getDay(today());if(!day.done.q_hifz){day.done.q_hifz=true;toast('✓ '+nm('q_hifz')+' · +'+byId('q_hifz').p);haptic('medium');sfx('tick')}save();krHzStop();render();return true}
+  if(a==='krsl'){if(!KP)return true;KV.pop=KV.pop==='sl'?null:'sl';krSync();return true}
+  if(a==='krslv'){krSlSet(v);return true}
+  if(a==='krdl'){if(!KP)return true;if(krIsDl(KP.r,KP.s)){KV.pop='dl';krSync()}else krDl(KP.r,KP.s);return true}
+  if(a==='krdldel'){KV.pop=null;krDlDel(KP.r,KP.s);return true}
+  if(a==='krpopx'){KV.pop=null;krSync();return true}
+  if(a==='krbm'){if(KP)krBmT();return true}
+  if(a==='krshr'){if(!KP)return true;if(krWh()){toast(t('krShPick'));return true}krShare(KP.s,KP.a);return true}
+  if(a==='krshgo'){if(KV&&KV.file&&navigator.share)navigator.share({files:[KV.file]}).catch(()=>{});return true}
+  if(a==='krbms'){krBmV();return true}
+  if(a==='krbmgo'){const bk=(S.kbm||[])[+v];if(!bk)return true;krStart(bk.r,bk.s,null,bk.t);if(bk.a)KP.ja=bk.a;krPlayer();return true}
+  if(a==='krbmdel'){(S.kbm||[]).splice(+v,1);save();krBmV();return true}
+  if(a==='krkt'){krKt();return true}
+  if(a==='krktp'){const s=+v;krStart(KP?KP.r:(S.kp&&S.kp.r)||'hus',s);krPlayer();return true}
+  if(a==='krktpl'){const k=krKtS();k.pl=+v;if(+v&&!Object.keys(k.d).length)k.st=today();save();krKt();return true}
+  if(a==='krktrs'){if(confirm(t('krKtResetQ'))){const k=krKtS();k.d={};k.sec={};k.st=today();save();krKt()}return true}
+  return false}
 function krClick(a,v,b){
   if(!a.startsWith('kr'))return false;
+  if(krClick2(a,v,b))return true;
   if(a==='krall'){krAll();return true}
   if(a==='krrec'){krRec(v);return true}
   if(a==='krmore'){const sc=$('#sheetW .sh').scrollTop;krRec(v,1);$('#sheetW .sh').scrollTop=sc;return true}
@@ -2822,7 +3055,7 @@ function krClick(a,v,b){
   if(a==='krpp'){krPP();if(KV&&KV.v==='pl'&&!$('#sheetW').hidden)krSync();return true}
   if(a==='krnx'){if(!KP)krPP();else krStep(1);return true}
   if(a==='krpv'){krStep(-1);return true}
-  if(a==='kraj'){if(KP&&KP.f&&KP.tm){const n=+v,e=KP.tm.find(x=>x[0]===n);if(e){KP.el.currentTime=e[1]+.01;KP.lt=0;krAy();if(KV)KV.man=0;krSync();if(KP.el.paused)krPP(true)}}return true}
+  if(a==='kraj'){if(KP&&krWh()){krShare(KP.s,+v);return true}if(KP&&KP.f&&KP.tm){const n=+v,e=KP.tm.find(x=>x[0]===n);if(e){KP.el.currentTime=e[1]+.01;KP.lt=0;KP.lct=null;krAy();krHzFollow();if(KV)KV.man=0;krSync();if(KP.el.paused)krPP(true)}}return true}
   if(a==='krsz'){S.krBig=S.krBig?0:1;if(!S.krBig)delete S.krBig;save();const y=$('#sheetW .kray'),z=$('#sheetW .krsz');if(y)y.classList.toggle('krbg',!!S.krBig);if(z){z.classList.toggle('on',!!S.krBig);z.setAttribute('aria-pressed',!!S.krBig)}if(KV)KV.man=0;krLyr(true);return true}
   if(a==='krrep'){S.krRep=S.krRep?0:1;save();krSync();return true}
   if(a==='krrt'){const R=[1,1.25,0.75],i=R.indexOf(S.krRate||1);S.krRate=R[(i+1)%R.length];if(S.krRate===1)delete S.krRate;if(KP){KP.el.playbackRate=S.krRate||1;KP.el.defaultPlaybackRate=S.krRate||1}save();krSync();return true}
@@ -2976,7 +3209,7 @@ const MED=[
  {id:'m_jum1',ic:'mosque',men:1,auto:1},{id:'hajj',ic:'kaaba'},{id:'umrah',ic:'umrah',rep:'many'},{id:'khatm',ic:'quran',rep:'many'},
  {id:'m_surah',ic:'book',rep:'many',multi:['surah_s','surah_m','surah_l']},{id:'m_juz',ic:'b30'},{id:'m_hafiz',ic:'hafiz'},{id:'m_salah',ic:'mat'},
  {id:'m_ram',ic:'ramz',auto:1,rep:'year'},{id:'m_shaw',ic:'six',auto:1,rep:'year'},{id:'m_tree',ic:'tree',rep:'gap'},{id:'m_sadj',ic:'drop',rep:'gap',sec:1},{id:'m_teach',ic:'teach',rep:'gap'},
- {id:'m_s30',ic:'flame',auto:1,tr:'mtb',n:30},{id:'m_s66',ic:'flame',auto:1,tr:'mts',n:66},{id:'m_s100',ic:'flame',auto:1,tr:'mtg',n:100},{id:'m_s365',ic:'flame',auto:1,tr:'mtd',n:365},{id:'m_qada',ic:'check',auto:1}];
+ {id:'m_s30',ic:'flame',auto:1,tr:'mtb',n:30},{id:'m_s66',ic:'flame',auto:1,tr:'mts',n:66},{id:'m_s100',ic:'flame',auto:1,tr:'mtg',n:100},{id:'m_s365',ic:'flame',auto:1,tr:'mtd',n:365},{id:'m_qada',ic:'check',auto:1},{id:'m_qlis',ic:'quran',auto:1}];
 const medIds=m=>m.multi||[m.id];
 const medEnt=m=>{const L=medIds(m);return (S.ach||[]).filter(a=>L.includes(a.id))};
 const medPts=m=>m.multi?'+20…300':ACH[m.id]?'+'+fmt(ACH[m.id]):t('mdNoPts');
@@ -3058,6 +3291,7 @@ function checkMed(){
   const add=(id,d,y)=>{const e={id,d:d||today()};if(y!==undefined)e.y=y;S.ach.push(e);got.push(id)};
   for(const m of MED)if(m.tr&&!has(m.id)&&(S.bestStreak||0)>=m.n)add(m.id);
   {const d=Object.keys(S.days).sort().find(k=>S.days[k].done.jumua);if(!has('m_jum1')&&S.gender==='m'&&d)add('m_jum1',d);else if(has('m_jum1')&&!d){S.ach=S.ach.filter(x=>x.id!=='m_jum1');save()}}
+  {const n=(S.kt&&S.kt.n)||0;for(let i=S.ach.filter(a=>a.id==='m_qlis').length;i<n;i++)add('m_qlis')}
   if(!has('m_qada')&&S.qt&&S.qt.set){const ks=Object.keys(S.qt.set).filter(k=>S.qt.set[k]>0);if(ks.length&&ks.every(k=>(S.qt.done&&S.qt.done[k]||0)>=S.qt.set[k]))add('m_qada')}
   const th=hij(today());
   if(th){const R={},W={};

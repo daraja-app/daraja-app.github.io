@@ -2739,7 +2739,7 @@ function krMeta(){if(!KP||!('mediaSession' in navigator))return;const r=krR(KP.r
   try{navigator.mediaSession.metadata=new MediaMetadata({title:krSur(KP.s)+(KP.a?' · '+t('krAyS')+' '+KP.a:''),artist:'DARAJA · '+L3(r.sh),album:t('u_quran'),artwork:[{src:new URL(krImg(r.k),location.href).href,sizes:'240x240',type:'image/jpeg'}]})}catch(_){}}
 function krPos(){S.kp={r:KP.r,s:KP.s,a:Math.max(KP.a,krFirst(KP.s))};if(KP.f)S.kp.t=Math.floor(KP.el.currentTime||KP.t0||0)}
 function krLoad(){
-  const el=KP.el;KP.ld=1;KP.f=krFull(KP.r);
+  const el=KP.el;el.muted=false;KP.ld=1;KP.f=krFull(KP.r);
   if(KP.f){const u=krUrl(KP.r,KP.s);KP.tm=null;const r=KP.r,s=KP.s;KP.lct=null;krTm(r,s).then(tm=>{if(KP&&KP.r===r&&KP.s===s&&tm){KP.tm=tm;if(KP.ja!=null){const ja=KP.ja;KP.ja=null;const go=()=>krJump(ja);if(KP.el.readyState>0)go();else KP.el.addEventListener('loadedmetadata',go,{once:true})}krAy();krSync()}});
     if(el.src!==u){el.src=u;if(KP.t0){const t0=KP.t0;el.addEventListener('loadedmetadata',()=>{try{el.currentTime=t0}catch(_){}},{once:true})}}KP.t0=0;}
   else el.src=krUrl(KP.r,KP.s,KP.a);el.playbackRate=S.krRate||1;el.defaultPlaybackRate=S.krRate||1;
@@ -2893,17 +2893,42 @@ const KI2={
 const krTmI=a=>KP&&KP.tm?KP.tm.findIndex(x=>x[0]===a):-1;
 function krJump(a){const i=krTmI(a);if(i<0)return false;try{KP.el.currentTime=KP.tm[i][1]+.01}catch(_){}KP.lt=0;KP.lct=null;krAy();return true}
 const krAyEnd=a=>{const i=krTmI(a);if(i<0)return 0;return i+1<KP.tm.length?KP.tm[i+1][1]:(KP.el.duration||1e9)};
+/* --- memorize: exact ayah cuts. Timing marks are approximate, so for each boundary we read ~2 s of the mp3 around it
+   (byte range, files are CBR), decode it and find the real pause: the ayah ends inside the pause, the next one starts just before the voice. --- */
+const KCUT={};let KCTX=null;
+function krCut(a,w){const c=KP&&KCUT[KP.r+':'+KP.s],i=krTmI(a);if(i<0)return w?krAyEnd(a):0;
+  if(!w){const v=c&&c[a];return v&&v[1]!=null?v[1]:KP.tm[i][1]+.01}
+  if(i+1>=KP.tm.length)return (KP.el.duration||1e9)-.05;const v=c&&c[KP.tm[i+1][0]];return v&&v[0]!=null?v[0]:KP.tm[i+1][1]}
+async function krRng(u,a,b){const r=await fetch(u,{headers:{Range:'bytes='+a+'-'+b}});if(r.status!==206)throw 0;return new Uint8Array(await r.arrayBuffer())}
+async function krCutHead(u){const h=await krRng(u,0,9);let o=0;if(h[0]===73&&h[1]===68&&h[2]===51)o=((h[6]&127)<<21|(h[7]&127)<<14|(h[8]&127)<<7|(h[9]&127))+10+(h[5]&16?10:0);
+  const f=await krRng(u,o,o+3);if(f[0]!==255||(f[1]&224)!==224)throw 0;const br=[0,32,40,48,56,64,80,96,112,128,160,192,224,256,320][f[2]>>4],sr=[44100,48000,32000][(f[2]>>2)&3];if(!br||!sr)throw 0;return{o,B:br*125,sr,h1:f[1],h2:f[2]&252}}
+function krDec(buf){return new Promise((ok,no)=>{try{if(!KCTX)KCTX=new(window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,44100,44100);const p=KCTX.decodeAudioData(buf,ok,no);if(p&&p.catch)p.catch(no)}catch(e){no(e)}})}
+async function krCut1(u,H,t){const t0=Math.max(0,t-1.15),a=H.o+Math.floor(t0*H.B),d=await krRng(u,a,H.o+Math.ceil((t+.95)*H.B));
+  let i=0;for(;i<d.length-4;i++)if(d[i]===255&&d[i+1]===H.h1&&(d[i+2]&252)===H.h2)break;if(i>=d.length-4)throw 0;
+  const ab=await krDec(d.slice(i).buffer),x=ab.getChannelData(0),sr=ab.sampleRate,T0=(a+i-H.o)/H.B,F=Math.round(sr*.02),n=Math.floor(x.length/F),e=new Float32Array(n);
+  for(let k=0;k<n;k++){let q=0;for(let j=k*F;j<k*F+F;j++)q+=x[j]*x[j];e[k]=Math.sqrt(q/F)}
+  const sm=e.map((v,k)=>((e[k-1]??v)+v+(e[k+1]??v))/3),fr=s=>Math.round((s-T0)/.02),lo=Math.max(2,fr(t-.9)),hi=Math.min(n-2,fr(t+.7));if(hi-lo<10)throw 0;
+  let m=lo;for(let k=lo;k<=hi;k++)if(sm[k]<sm[m])m=k;const srt=Array.from(sm.slice(lo,hi+1)).sort((p,q)=>p-q),top=srt[Math.floor(srt.length*.9)],q=sm[m]+.12*(top-sm[m]);
+  let L=m,R=m;while(L>lo&&sm[L-1]<q)L--;while(R<hi&&sm[R+1]<q)R++;const tL=T0+L*.02,tR=T0+(R+1)*.02;if(tR-tL<.06||top<.003)throw 0;
+  return[tL+Math.min(.3,(tR-tL)*.5),Math.max(tL,tR-.18)]}
+async function krHzCuts(){const h=KP&&KP.hz;if(!h||!KP.tm)return;const r=KP.r,s=KP.s,k=r+':'+s,C=KCUT[k]||(KCUT[k]={}),u=krUrl(r,s);if(C.$bad)return;
+  try{const H=C.$h||(C.$h=await krCutHead(u));const i1=krTmI(h.a1),i2=krTmI(h.a2);
+    for(let i=Math.max(1,i1);i<=Math.min(KP.tm.length-1,i2+1);i++){const ay=KP.tm[i][0],t=KP.tm[i][1];if(C[ay]||t<.5)continue;
+      if(!KP||KP.r!==r||KP.s!==s||!KP.hz)return;try{C[ay]=await krCut1(u,H,t)}catch(_){C[ay]=[null,null]}}}catch(_){C.$bad=1}}
+function krKP(){return KP}
+let KHZM=0;function krHzSeek(a){const el=KP.el;el.muted=true;clearTimeout(KHZM);try{el.currentTime=krCut(a)}catch(_){}KP.lt=0;KP.lct=null;krAy();
+  const um=()=>{clearTimeout(KHZM);KHZM=setTimeout(()=>{el.muted=false},60)};el.addEventListener('seeked',um,{once:true});KHZM=setTimeout(()=>{el.muted=false},600)}
 
 /* --- memorize: repeat each ayah N times, the passage M times, optional pause to repeat after the reciter --- */
 let KHZT=0;
-function krHzLoop(){clearInterval(KHZT);KHZT=setInterval(krHzChk,100)}
-function krHzChk(){const h=KP&&KP.hz;if(!h||h.done){clearInterval(KHZT);return}if(h.wait||KP.el.paused||!KP.tm)return;if(KP.el.currentTime>=krAyEnd(h.cur)-.12)krHzNext()}
-function krHzNext(){const h=KP.hz,i=krTmI(h.cur),len=i<0?3:krAyEnd(h.cur)-KP.tm[i][1];h.c++;
-  if(h.c>=h.rep){h.c=0;if(h.cur<h.a2&&i>=0&&i+1<KP.tm.length)h.cur=KP.tm[i+1][0];else{h.rc++;if(h.rr&&h.rc>=h.rr){h.done=1;try{KP.el.pause()}catch(_){}krJump(h.a1);toast('✓ '+t('krHzDone'));haptic('medium');sfx('tick');krSync();return}h.cur=h.a1}}
-  krJump(h.cur);
+function krHzLoop(){clearInterval(KHZT);KHZT=setInterval(krHzChk,25)}
+function krHzChk(){const h=KP&&KP.hz;if(!h||h.done){clearInterval(KHZT);return}if(h.wait||KP.el.paused||!KP.tm)return;if(KP.el.currentTime>=krCut(h.cur,1)-.04){KP.el.muted=true;krHzNext()}}
+function krHzNext(){const h=KP.hz,i=krTmI(h.cur),len=i<0?3:krCut(h.cur,1)-krCut(h.cur);h.c++;
+  if(h.c>=h.rep){h.c=0;if(h.cur<h.a2&&i>=0&&i+1<KP.tm.length)h.cur=KP.tm[i+1][0];else{h.rc++;if(h.rr&&h.rc>=h.rr){h.done=1;try{KP.el.pause()}catch(_){}krHzSeek(h.a1);toast('✓ '+t('krHzDone'));haptic('medium');sfx('tick');krSync();return}h.cur=h.a1}}
+  krHzSeek(h.cur);
   if(h.pz){h.wait=1;try{KP.el.pause()}catch(_){}clearTimeout(h.wt);h.wt=setTimeout(()=>{if(KP&&KP.hz===h&&h.wait){h.wait=0;const p=KP.el.play();if(p)p.catch(krErr);krSync()}},Math.min(30,Math.max(2,len))*1000)}
   krSync()}
-function krHzStop(){if(KP&&KP.hz){clearTimeout(KP.hz.wt);KP.hz=null}clearInterval(KHZT);krSync()}
+function krHzStop(){if(KP&&KP.hz){clearTimeout(KP.hz.wt);KP.hz=null;clearTimeout(KHZM);KP.el.muted=false}clearInterval(KHZT);krSync()}
 function krHzFollow(){const h=KP&&KP.hz;if(!h)return;if(KP.a>=h.a1&&KP.a<=h.a2){h.cur=Math.max(h.a1,KP.a);h.c=0;h.done=0;h.wait=0;clearTimeout(h.wt);krHzLoop()}else krHzStop()}
 function krHzBar(){const h=KP&&KP.hz;if(!h)return '';
   if(h.done)return `<div class="krhzb ok"><span>✓ ${t('krHzDone')}</span>${getDay(today()).done.q_hifz?'':`<button class="go" data-a="krhzok">${t('krHzMark')} +${byId('q_hifz').p}</button>`}<button class="x" data-a="krhzx" aria-label="${t('cancel')}">${KI2.x}</button></div>`;
@@ -2926,7 +2951,7 @@ function krHzV(){
   <button class="krlb krhzgo" data-a="krhzgo">${KI2.hz} ${t('krHzGo')}</button></div>`);
   krCls('krsh');
 }
-function krHzGo(){const O=S.khz;if(!KP.tm)return;KP.hz={a1:KV.a1,a2:KV.a2,rep:O.rep,rr:O.rr,pz:O.pz,cur:KV.a1,c:0,rc:0};krJump(KV.a1);if(typeof auStop==='function')auStop();const p=KP.el.play();if(p)p.catch(krErr);krHzLoop();krPlayer()}
+function krHzGo(){const O=S.khz;if(!KP.tm)return;KP.hz={a1:KV.a1,a2:KV.a2,rep:O.rep,rr:O.rr,pz:O.pz,cur:KV.a1,c:0,rc:0};krHzSeek(KV.a1);krHzCuts();if(typeof auStop==='function')auStop();const p=KP.el.play();if(p)p.catch(krErr);krHzLoop();krPlayer()}
 
 /* --- sleep timer --- */
 let KSLT=0;

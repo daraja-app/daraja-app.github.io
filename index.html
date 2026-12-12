@@ -757,7 +757,7 @@ l_aqida:['Урок по акыде','Əqidə dərsi','Aqidah lesson'],l_fiqh:['�
 silat:['Связь с родственниками (звонок, визит)','Qohumlarla əlaqə (zəng, ziyarət)','Ties with relatives (call, visit)'],helpn:['Помочь кому-то','Kiməsə kömək etmək','Help someone'],feed:['Накормить кого-то','Kimisə yedirtmək','Feed someone'],tongue:['День без гыйбы и сплетен','Qeybətsiz və dedi-qodusuz gün','A day without backbiting or gossip'],sadaqa:['Садака (любая сумма)','Sədəqə (istənilən məbləğ)','Sadaqa (any amount)'],parents:['Добро родителям','Valideynlərə yaxşılıq','Kindness to parents'],
 water:['Вода 2 литра','2 litr su','2 litres of water'],sleep:['Сон 7–9 часов','7–9 saat yuxu','Sleep 7–9 hours'],early:['Лёг спать до 23:00','23:00-dan əvvəl yatdım','In bed before 23:00'],
 steps:['Шаги','Addım','Steps'],workout:['Тренировка, минут','Məşq, dəqiqə','Workout, minutes'],cold:['Холодный душ','Soyuq duş','Cold shower'],nosugar:['День без сахара','Şəkərsiz gün','No-sugar day'],
-read:['Чтение книги, 20 мин','Kitab, 20 dəq','Reading, 20 min'],noshorts:['День без коротких видео','Qısa videosuz gün','No short-video day'],
+read:['Чтение','Mütaliə','Reading'],noshorts:['День без коротких видео','Qısa videosuz gün','No short-video day'],
 deep:['Глубокая работа или учёба, 2 ч','Dərin iş və ya dərs, 2 saat','Deep work or study, 2 h'],skill:['Новый навык, 1 ч','Yeni bacarıq, 1 saat','New skill, 1 h'],budget:['Записал расходы','Xərcləri yazdım','Logged expenses'],
 m_eidf:['Ид аль-Фитр','Ramazan bayramı','Eid al-Fitr'],m_eida:['Ид аль-Адха','Qurban bayramı','Eid al-Adha'],m_qurb:['Курбан','Qurban','Qurbani'],m_zakat:['Выплатил закят','Zəkat verdim','Paid zakat'],m_jum1:['Первая Джума','İlk cümə','First Jumu’a'],
 m_surah:['Выучена сура','Surə əzbərlədim','Learned a surah'],m_juz:['Джуз Амма наизусть','Amma cüzü əzbər','Juz Amma by heart'],m_hafiz:['Хафиз — весь Коран','Hafiz — bütün Quran','Hafiz — the whole Quran'],m_salah:['Выучен намаз','Namazı öyrəndim','Learned the prayer'],
@@ -786,7 +786,7 @@ if(S.habits)S.habits=S.habits.filter(x=>x!=='salawat');
 if(S.penIst)S.penIst=0;
 if(S.custom)for(const c of S.custom)if(c.p>10&&c.p0==null){c.p0=c.p;c.p=10}
 if(S.onboarded&&!S.habits){const L=[['water','sleep','quran'],['s_fajr'],['adh_m','steps','read'],['adh_e','workout'],['istighfar','ilm'],['duha']];S.habits=L.slice(0,S.rank+1).flat().concat(S.custom.filter(c=>c.daily).map(c=>c.id));S.hSet=today()}
-let tab='home',seg='ibadah',obStep=0,OBH=null,avMore=false;
+let tab='home',seg='ibadah',segPick=0,obStep=0,OBH=null,avMore=false;
 const li=()=>({ru:0,az:1,en:2}[S.lang]||0);
 const t=(k,n)=>{const a=T[k];if(!a)return k;const v=a[li()]??a[0];return n===undefined?v:v.replace('{n}',fmt(n))};
 const L3=a=>a[li()]??a[0];
@@ -1626,8 +1626,10 @@ function vWeight(C){
 }
 function vQuests(C){
   const d=today();
-  if(!SEGS[seg])seg='ibadah';
-  let h=`<h1 class="h1 grad">${t('tabQ')}</h1><div class="seg">${Object.keys(SEGS).map(k=>`<button class="pill ${seg===k?'on':''}" data-a="seg" data-v="${k}">${t('s_'+k)}</button>`).join('')}</div>`;
+  /* someone who does not pray: worship goes last, and the tab opens on the next section */
+  const off=S.pray==='off',SK=Object.keys(SEGS).filter(k=>!off||k!=='ibadah').concat(off?['ibadah']:[]);
+  if(!SEGS[seg]||(off&&seg==='ibadah'&&!segPick))seg=SK[0];
+  let h=`<h1 class="h1 grad">${t('tabQ')}</h1><div class="seg">${SK.map(k=>`<button class="pill ${seg===k?'on':''}" data-a="seg" data-v="${k}">${t('s_'+k)}</button>`).join('')}</div>`;
   if(seg==='ibadah')h+=`<div class="sub">${Object.keys(SUBS).map(k=>`<button class="chip ${sub===k?'sel':''}" data-a="sub" data-v="${k}">${t('u_'+k)}</button>`).join('')}</div>`;
   const hd=isHayd(d);
   if(hd&&seg==='ibadah'&&(sub==='namaz'||sub==='fast'))h+=`<section class="card hyd"><b>🌙 ${t('hydHome')}</b><div class="mut sm" style="margin-top:4px">${t('hydHomeS')}</div></section>`;
@@ -1901,7 +1903,7 @@ document.addEventListener('click',e=>{
   if(a==='undo'){doUndo();return}
   if(netClick(a,v,b)||titleClick(a,v)||missClick(a,v,b)||zkClick(a,v,b)||helpClick(a)||bkClick(a)||gClick(a,v)||fbClick(a,v)||qtClick(a,v)||krClick(a,v,b))return;
   if(a==='tab'){tab=v;render();scrollTo(0,0);return}
-  if(a==='seg'){seg=v;render();return}
+  if(a==='seg'){seg=v;segPick=1;render();return}
   if(a==='sub'){sub=v;render();return}
   if(a==='hsub'){hsub=v;render();return}
   if(a==='tg'){const day=getDay(d);day.done[id]=!day.done[id];if(!day.done[id])delete day.done[id];if(id==='jumua'){if(day.done.jumua&&!day.done.dhuhr){day.done.dhuhr=true;day.jz=1}else if(!day.done.jumua&&day.jz){delete day.done.dhuhr;delete day.jz}}haptic();sfx(day.done[id]?'tick':'untick');render();return}

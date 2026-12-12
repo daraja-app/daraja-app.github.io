@@ -1797,7 +1797,11 @@ const haptic=(k='light')=>{
 };
 /* soft UI sounds (no music): short synthesized blips, respect the iPhone silent switch */
 let AC=null;
-function actx(){if(S.snd===0)return null;try{if(!AC){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch(e){}AC=new A()}if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}}
+/* iPhone: 'ambient' lets UI sounds mix with the user's music but obeys the silent switch — so while Quran or adhkar audio plays the page must be 'playback' */
+const mPlaying=()=>(typeof KP!=='undefined'&&KP&&!KP.el.paused)||(typeof AU!=='undefined'&&AU&&!AU.el.paused);
+function mSess(on){try{if(navigator.audioSession){const ty=on||mPlaying()?'playback':AC?'ambient':'auto';if(navigator.audioSession.type!==ty)navigator.audioSession.type=ty}}catch(e){}
+  if(on&&typeof KBX!=='undefined'&&KBX&&KBX.state!=='running')try{KBX.resume().catch(()=>{})}catch(e){}}
+function actx(){if(S.snd===0)return null;try{if(!AC){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;AC=new A();mSess(0)}if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}}
 function tone(f,st,dur,vol,f2){const c=actx();if(!c)return;const o=c.createOscillator(),g=c.createGain(),t0=c.currentTime+st+.01;o.type='sine';o.frequency.setValueAtTime(f,t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+dur);g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(vol,t0+.01);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);o.connect(g);g.connect(c.destination);o.start(t0);o.stop(t0+dur+.03)}
 const SFX={tick:()=>tone(1250,0,.07,.10,820),untick:()=>tone(520,0,.06,.05,400),done:()=>{tone(700,0,.16,.09);tone(1050,.1,.28,.09)},up:()=>{tone(587,0,.2,.08);tone(880,.12,.24,.08);tone(1175,.26,.45,.09)}};
 let sfxLock=0;
@@ -2716,20 +2720,20 @@ function auTick(){if(!AU)return;const w=document.querySelector('#sheetW:not([hid
 function auStop(){if(!AU)return;const a=AU.el;AU=null;try{a.pause();a.removeAttribute('src');a.load()}catch(_){}if('mediaSession' in navigator)try{navigator.mediaSession.playbackState='none'}catch(_){}}
 function auToggle(k){
   if(typeof KP!=='undefined'&&KP&&!KP.el.paused)KP.el.pause();
-  if(AU&&AU.k===k){if(AU.el.paused){AU.el.play().catch(auErr)}else AU.el.pause();return}
+  if(AU&&AU.k===k){if(AU.el.paused){mSess(1);AU.el.play().catch(auErr)}else AU.el.pause();return}
   auStop();
   const el=new Audio();el.preload='auto';AU={k,el,ld:1};
   el.loop=!!S.auRep;el.src='audio/'+k+'.mp3';el.playbackRate=S.auRate||1;el.defaultPlaybackRate=S.auRate||1;
   const me=()=>AU&&AU.el===el;
-  el.addEventListener('playing',()=>{if(!me())return;AU.ld=0;el.playbackRate=S.auRate||1;auSync()});
-  el.addEventListener('pause',()=>{if(me())auSync()});
+  el.addEventListener('playing',()=>{if(!me())return;mSess(1);AU.ld=0;el.playbackRate=S.auRate||1;auSync()});
+  el.addEventListener('pause',()=>{if(me()){auSync();setTimeout(()=>mSess(0),0)}});
   el.addEventListener('waiting',()=>{if(me()){AU.ld=1;auSync()}});
   el.addEventListener('loadedmetadata',()=>{if(me())auSync()});
   el.addEventListener('timeupdate',()=>{if(me())auTick()});
   el.addEventListener('ended',()=>{if(!me())return;el.currentTime=0;auSync()});
   el.addEventListener('error',()=>{if(me())auErr()});
   if('mediaSession' in navigator)try{navigator.mediaSession.metadata=new MediaMetadata({title:AUT[k]?L3(AUT[k]):(AUN||'DARAJA'),artist:'DARAJA',album:'DARAJA',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]})}catch(_){}
-  el.play().catch(auErr);auSync();
+  mSess(1);el.play().catch(auErr);auSync();
 }
 const AUT={kursi:['Аят аль-Курси','Ayətül-Kürsi','Ayat al-Kursi'],ikhlas:['Сура «аль-Ихлас»','«əl-İxlas» surəsi','Surah al-Ikhlas'],falaq:['Сура «аль-Фалак»','«əl-Fələq» surəsi','Surah al-Falaq'],nas:['Сура «ан-Нас»','«ən-Nas» surəsi','Surah an-Nas'],quls:['«аль-Ихлас», «аль-Фалак», «ан-Нас»','«İxlas», «Fələq», «Nas»','al-Ikhlas, al-Falaq, an-Nas'],baqara:['«аль-Бакара», 285–286','«əl-Bəqərə», 285–286','al-Baqarah 285–286']};
 function auErr(e){if(e&&e.name==='AbortError')return;if(!AU)return;const off=!navigator.onLine;auStop();auSync();toast(t(off?'auOff':'auFail'))}
@@ -2811,7 +2815,7 @@ function krLoad(){
   if(KP.f){const u=krUrl(KP.r,KP.s);KP.tm=null;const r=KP.r,s=KP.s;KP.lct=null;krTm(r,s).then(tm=>{if(KP&&KP.r===r&&KP.s===s&&tm){KP.tm=tm;if(KP.ja!=null){const ja=KP.ja;KP.ja=null;const go=()=>krJump(ja);if(KP.el.readyState>0)go();else KP.el.addEventListener('loadedmetadata',go,{once:true})}krAy();krSync()}});
     if(el.src!==u){el.src=u;if(KP.t0){const t0=KP.t0;el.addEventListener('loadedmetadata',()=>{try{el.currentTime=t0}catch(_){}},{once:true})}}KP.t0=0;}
   else el.src=krUrl(KP.r,KP.s,KP.a);el.playbackRate=S.krRate||1;el.defaultPlaybackRate=S.krRate||1;
-  const p=el.play();if(p)p.catch(krErr);krPos();krMeta();krPre();krSync();krWd(0);
+  mSess(1);const p=el.play();if(p)p.catch(krErr);krPos();krMeta();krPre();krSync();krWd(0);
 }
 /* watchdog: if sound has not started in 12 s, retry once, then tell the user instead of spinning forever */
 function krWd(n){if(!KP)return;clearTimeout(KP.wd);const tok=KP.el.src;KP.wd=setTimeout(()=>{if(!KP||KP.el.src!==tok||KP.el.paused&&!KP.ld||!KP.ld)return;
@@ -2829,8 +2833,8 @@ function krStart(r,s,a,t0){
 }
 function krBind(el){
   const me=()=>KP&&KP.el===el;
-  el.addEventListener('playing',()=>{if(!me())return;clearTimeout(KP.wd);KP.ld=0;KP.lt=performance.now();el.playbackRate=S.krRate||1;if('mediaSession' in navigator)try{navigator.mediaSession.playbackState='playing'}catch(_){}krSync()});
-  el.addEventListener('pause',()=>{if(!me())return;KP.lt=0;if('mediaSession' in navigator)try{navigator.mediaSession.playbackState='paused'}catch(_){}save();krSync()});
+  el.addEventListener('playing',()=>{if(!me())return;mSess(1);clearTimeout(KP.wd);KP.ld=0;KP.lt=performance.now();el.playbackRate=S.krRate||1;if('mediaSession' in navigator)try{navigator.mediaSession.playbackState='playing'}catch(_){}krSync()});
+  el.addEventListener('pause',()=>{if(!me())return;setTimeout(()=>mSess(0),0);KP.lt=0;if('mediaSession' in navigator)try{navigator.mediaSession.playbackState='paused'}catch(_){}save();krSync()});
   el.addEventListener('waiting',()=>{if(me()){KP.ld=1;KP.lt=0;krSync();krWd(1)}});
   el.addEventListener('timeupdate',()=>{if(!me())return;if(KP.f){krAy();if(Date.now()-(KP.ps||0)>5000){KP.ps=Date.now();krPos();if(el.duration&&'mediaSession' in navigator&&navigator.mediaSession.setPositionState)try{navigator.mediaSession.setPositionState({duration:el.duration,position:Math.min(el.currentTime,el.duration),playbackRate:el.playbackRate||1})}catch(_){}}}if(el.paused){if(KP.f)krSync();return}krSlChk();if(KP.hz)krHzChk();{const ct=el.currentTime,d=KP.lct==null?0:ct-KP.lct;KP.lct=ct;if(d>0&&d<2.5)krKtAdd(d)}const n=performance.now();if(KP.lt){const dt=(n-KP.lt)/1000;if(dt>0&&dt<4)krAdd(dt)}KP.lt=n});
   el.addEventListener('ended',()=>{if(!me())return;KP.lt=0;if(KP.hz&&!KP.hz.done){krHzNext();return}if(KP.sl&&KP.sl.eos){KP.sl=null;krPos();save();toast(t('krSlDone'));krSync();return}if(S.krRep){el.currentTime=0;const p=el.play();if(p)p.catch(krErr);return}if(KP.f){if(KP.s>=114){krEnd();return}KP.s++;KP.a=krFirst(KP.s);krLoad();return}const n=krNextPos(KP.s,KP.a);if(!n){krEnd();return}KP.s=n[0];KP.a=n[1];krLoad()});
@@ -2848,7 +2852,7 @@ function krErr(e){if(e&&e.name==='AbortError')return;if(e&&e.name==='NotAllowedE
 function krRetry(){const el=KP.el,ct=el.currentTime;KP.wo=0;KP.ld=1;try{el.load()}catch(_){}if(ct)el.addEventListener('loadedmetadata',()=>{try{el.currentTime=ct}catch(_){}},{once:true});const p=el.play();if(p)p.catch(krErr);krSync();krWd(1)}
 window.addEventListener('online',()=>{if(KP&&KP.wo&&KP.el.paused)krRetry()});
 function krEnd(){if(!KP)return;try{KP.el.pause()}catch(_){}S.kp={r:KP.r,s:1,a:1};save();krSync()}
-function krPP(on){if(!KP){const p=S.kp||{r:'hus',s:1,a:1};krStart(p.r,p.s,p.a,p.t);return}if(on===undefined)on=KP.el.paused;if(on&&KP.hz){clearTimeout(KP.hz.wt);KP.hz.wait=0;if(KP.hz.done){KP.hz.done=0;KP.hz.c=0;KP.hz.rc=0;KP.hz.cur=KP.hz.a1;krJump(KP.hz.a1)}krHzLoop()}if(on){if(typeof auStop==='function')auStop();if(!KP.el.src)krLoad();else if(KP.el.error||KP.wo)krRetry();else{const p=KP.el.play();if(p)p.catch(krErr)}}else{KP.wo=0;KP.el.pause()}krSync()}
+function krPP(on){if(!KP){const p=S.kp||{r:'hus',s:1,a:1};krStart(p.r,p.s,p.a,p.t);return}if(on===undefined)on=KP.el.paused;if(on&&KP.hz){clearTimeout(KP.hz.wt);KP.hz.wait=0;if(KP.hz.done){KP.hz.done=0;KP.hz.c=0;KP.hz.rc=0;KP.hz.cur=KP.hz.a1;krJump(KP.hz.a1)}krHzLoop()}if(on){if(typeof auStop==='function')auStop();if(!KP.el.src)krLoad();else if(KP.el.error||KP.wo){mSess(1);krRetry()}else{mSess(1);const p=KP.el.play();if(p)p.catch(krErr)}}else{KP.wo=0;KP.el.pause()}krSync()}
 function krStep(dir){if(!KP)return;if(KP.hz)krHzStop();
   if(KP.f){const el=KP.el;if(dir<0&&(el.currentTime>3||KP.s<=1)){el.currentTime=0;KP.lt=0;krAy();krPos();save();if(KV)KV.man=0;krSync();return}
     const s=KP.s+dir;if(s<1||s>114)return;KP.s=s;KP.a=krFirst(s);krLoad();return}let s=KP.s,a=KP.a+dir;if(a<krFirst(s)){if(s<=1)a=krFirst(s);else{s--;a=krN(s)}}else if(a>krN(s)){if(s>=114)return;s++;a=krFirst(s)}KP.s=s;KP.a=a;krLoad()}

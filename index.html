@@ -284,10 +284,11 @@ button{cursor:pointer;-webkit-user-select:none;user-select:none}
 .skc.ok{background:rgba(52,199,89,.16);color:#1E9E4A}
 .skp{margin:8px 2px 0;font-size:13px;color:var(--shMut,var(--mut))}
 .skw{margin:-2px 0 12px;padding:10px 12px;border-radius:14px;background:rgba(255,159,10,.12);border:1px solid rgba(255,159,10,.35);font-size:14px;line-height:1.35;color:var(--shInk,var(--ink))}.skw b{color:#E08600}
-.nst{gap:12px;padding:10px 0}.nst>span.nic:first-child{flex:none}.nic{flex:none;width:26px;text-align:center;font-size:19px;line-height:1}
+.nst{gap:12px;padding:10px 0}.nst>span.ntx:first-child{flex:1}
 .ntx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.ntx>span{font-size:15px;line-height:1.25}.ntx small{font-size:12.5px;line-height:1.3;color:var(--mut)}
-.tmc{position:relative;display:inline-block;padding:1px 8px;margin-right:1px;border-radius:7px;background:var(--inBg);border:1px solid var(--bd);color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
-.nst .tmc input{min-height:0;max-width:none;font-size:16px;position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;padding:0;margin:0;cursor:pointer}
+.ngh{font-size:12.5px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;color:var(--mut);margin:16px 2px 2px;padding-bottom:6px;border-bottom:1px solid var(--bd)}
+.tmr{position:relative;flex:none;padding:6px 10px;border-radius:10px;background:var(--inBg);border:1px solid var(--bd);color:var(--ink);font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
+.nst .tmr input{min-height:0;max-width:none;font-size:16px;position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;padding:0;margin:0;cursor:pointer}
 .nst .sw{flex:none}
 .rseg{display:flex;gap:4px;margin-top:14px;padding:3px;border-radius:15px;background:var(--inBg);border:1px solid var(--bd)}
 .rseg button{flex:1;position:relative;min-height:38px;border:0;border-radius:12px;background:none;color:var(--mut);font-size:14px;font-weight:600;padding:0 4px}
@@ -571,8 +572,8 @@ const tg=(()=>{const w=window.Telegram&&window.Telegram.WebApp;return w&&(w.init
 
 /* ---------------- texts [ru, az, en] ---------------- */
 const T={
-ntfRemO:['Напоминание о заданиях','Tapşırıq xatırlatması','Task reminder'],ntfRemNO:['если день ещё не закрыт','gün hələ bağlanmayıbsa','if the day is not closed yet'],ntfPtrO:['Напомнить, если не отмечен','Qeyd olunmayıbsa xatırlat','Remind if not marked'],ntfPtrNO:['За 30 мин до конца времени','Vaxtın bitməsinə 30 dəq qalmış','30 min before the time ends'],
-ntfEveNO:['через 30 мин после Асра, если ещё не прочитаны','Əsrdən 30 dəq sonra, hələ oxunmayıbsa','30 min after Asr, if not read yet'],ntfCalNO:['накануне особых дней, 18:00','xüsusi günlərdən bir gün əvvəl, 18:00','the day before special days, 18:00'],ntfWkO:['Итоги недели (воскр. 20:00)','Həftənin yekunu (bazar 20:00)','Weekly results (Sun 20:00)'],
+ngDay:['День','Gün','Day'],ngPr:['Намаз','Namaz','Prayer'],ngOth:['Другое','Digər','Other'],
+
 
 yMore:['Что ещё вы сделали вчера?','Dünən daha nə etdiniz?','What else did you do yesterday?'],yMoreD:['Что ещё вы сделали в этот день?','O gün daha nə etdiniz?','What else did you do that day?'],
 yMoreS:['Если забыли отметить — отметьте сейчас, и серия сохранится. Только то, что действительно сделали.','Qeyd etməyi unutmusunuzsa, indi qeyd edin — seriya qorunacaq. Yalnız həqiqətən etdiklərinizi.','Forgot to mark something? Mark it now and the streak stays. Only what you truly did.'],
@@ -1976,7 +1977,7 @@ document.addEventListener('change',e=>{
   if(e.target.id==='pn'){const n=e.target.value.replace(/\s+/g,' ').trim(),er=nameErr(n);if(er){toast(t(er));e.target.value=S.name;return}S.name=n;render()}
   if(e.target.id==='pm'){S.madhab=e.target.value;CAT=null;render()}
   if(e.target.id==='pp'){S.pray=e.target.value;S.prayStart=today();render()}
-  if((e.target.id==='nrem'||e.target.id==='nmorn')&&/^\d\d:\d\d$/.test(e.target.value)){nP()[e.target.id==='nrem'?'rem':'morn']=e.target.value;save();prefsSoon();const l=e.target.parentNode.classList.contains('tmc')&&e.target.previousElementSibling;if(l)l.textContent=e.target.value}
+  if((e.target.id==='nrem'||e.target.id==='nmorn')&&/^\d\d:\d\d$/.test(e.target.value)){nP()[e.target.id==='nrem'?'rem':'morn']=e.target.value;save();prefsSoon();const l=e.target.parentNode.classList.contains('tmr')&&e.target.previousElementSibling;if(l)l.textContent=e.target.value}
 });
 document.addEventListener('input',e=>{if(e.target.id==='fcode')frCode=e.target.value});
 document.addEventListener('submit',e=>{
@@ -2027,8 +2028,8 @@ e_sent:['Заявка уже отправлена','Sorğu artıq göndərilib',
 reqSent:['Заявка отправлена','Sorğu göndərildi','Request sent'],nowFr:['Теперь вы друзья','İndi dostsunuz','You are friends now'],delFr:['Удалить из друзей','Dostlardan sil','Remove friend'],
 weekP:['Неделя','Həftə','Week'],fWk:['Очки за эту неделю','Bu həftənin xalları','Points this week'],fAll:['Очки за всё время','Bütün vaxtın xalları','All-time points'],
 ntf:['Уведомления','Bildirişlər','Notifications'],ntfOn:['Включить уведомления','Bildirişləri aç','Turn on notifications'],nAskT:['Не пропускайте свой день','Gününüzü buraxmayın','Don’t miss your day'],nAskS:['Напомним в 21:00, если задания не закрыты, и сообщим о заявках друзей. Выключить можно в профиле.','Tapşırıqlar bağlanmayıbsa 21:00-da xatırladacağıq və dost sorğuları barədə xəbər verəcəyik. Profildə söndürmək olar.','We will remind you at 21:00 if tasks are open and tell you about friend requests. You can turn it off in Profile.'],ntfFr:['Заявки в друзья','Dostluq sorğuları','Friend requests'],
-ntfRem:['Вечернее напоминание','Axşam xatırlatması','Evening reminder'],ntfRemN:['не всё сделано','hamısı edilməyibsə','if not all done'],
-ntfPt:['Время намаза','Namaz vaxtı','Prayer times'],ntfPtr:['Если намаз не отмечен','Namaz qeyd olunmayıbsa','If a prayer is not marked'],ntfPtrN:['за 30 мин до конца времени','vaxtın bitməsinə 30 dəq qalmış','30 min before its time ends'],ntfPtNo:['Укажите город, чтобы получать уведомления','Bildiriş üçün şəhəri seçin','Choose your city to get them'],ptTick:['✓ Отмечено: {p}','✓ Qeyd olundu: {p}','✓ Marked: {p}'],ntfMorn:['Утреннее напоминание','Səhər xatırlatması','Morning reminder'],ntfWk:['Итоги недели','Həftənin yekunu','Weekly results'],ntfWkN:['воскресенье, 20:00','bazar, 20:00','Sunday, 20:00'],ntfFrN:['новые заявки и ответы','yeni sorğular və cavablar','new requests and replies'],ntfMornN:['план на день','günün planı','plan for the day'],
+ntfRem:['Вечером','Axşam xatırlatması','Evening reminder'],ntfRemN:['не всё сделано','hamısı edilməyibsə','if not all done'],
+ntfPt:['Время намаза','Namaz vaxtı','Prayer times'],ntfPtr:['Если намаз не отмечен','Namaz qeyd olunmayıbsa','If a prayer is not marked'],ntfPtrN:['за 30 мин до конца времени','vaxtın bitməsinə 30 dəq qalmış','30 min before its time ends'],ntfPtNo:['Укажите город, чтобы получать уведомления','Bildiriş üçün şəhəri seçin','Choose your city to get them'],ptTick:['✓ Отмечено: {p}','✓ Qeyd olundu: {p}','✓ Marked: {p}'],ntfMorn:['Утром','Səhər xatırlatması','Morning reminder'],ntfWk:['Итоги недели','Həftənin yekunu','Weekly results'],ntfWkN:['воскресенье, 20:00','bazar, 20:00','Sunday, 20:00'],ntfFrN:['новые заявки и ответы','yeni sorğular və cavablar','new requests and replies'],ntfMornN:['план на день','günün planı','plan for the day'],
 ntfTest:['Проверить','Yoxla','Send a test'],ntfOk:['Уведомления включены','Bildirişlər açıldı','Notifications are on'],
 ntfFail:['Не удалось включить уведомления','Bildirişləri açmaq alınmadı','Could not turn on notifications'],
 ntfDenied:['Уведомления запрещены. Разрешите: Настройки iPhone → Уведомления → DARAJA.','Bildirişlər qadağandır. İcazə verin: iPhone Ayarları → Bildirişlər → DARAJA.','Notifications are blocked. Allow them in iPhone Settings → Notifications → DARAJA.'],
@@ -2254,38 +2255,26 @@ function vNtf(){
   if(tg)b=`<p class="mut sm" style="margin:0">${t('ntfTg')}</p>`;
   else if(!pushOK()||(isIOS&&!isSA()))b=`<p class="mut sm" style="margin:0">${isIOS?t(isSA()?'ntfIos':'ntfIos2'):t('ntfNo')}</p>`;
   else{
-    /* iPhone keeps the original layout; Android and others get the aligned one */
-    if(isIOS){
-    b=`<div class="set" style="border-top:0"><span style="flex:1">${t('ntfOn')}</span>${swB(n.on&&Notification.permission==='granted','ntf','',t('ntfOn'))}</div>`;
+    /* one calm list for every phone: title + one short line, time and switch on the right, rows grouped under small headers */
+    const nr=(ti,sub,right,first)=>`<div class="set nst"${first?' style="border-top:0"':''}><span class="ntx"><span>${ti}</span>${sub?`<small>${sub}</small>`:''}</span>${right}</div>`;
+    const gh=k=>`<div class="ngh">${t(k)}</div>`;
+    const tmr=(id,v,lb)=>v?`<label class="tmr"><span>${v}</span><input type="time" id="${id}" value="${v}" aria-label="${esc(lb)}"></label>`:'';
+    b=nr(t('ntfOn'),'',swB(n.on&&Notification.permission==='granted','ntf','',t('ntfOn')),1);
     if(n.on&&Notification.permission==='granted'){
-      b+=`<div class="set"><span style="flex:1">${t('ntfFr')}</span>${swB(n.fr,'nsw','fr',t('ntfFr'))}</div>
-      <div class="set"><span style="flex:1">${t('ntfRemO')}<small class="mut" style="display:block;font-size:12px">${t('ntfRemNO')}</small></span>${n.rem?`<input type="time" id="nrem" class="tm" value="${n.rem}">`:''}${swB(n.rem,'ntm','rem',t('ntfRemO'))}</div>
-      <div class="set"><span style="flex:1">${t('ntfMorn')}</span>${n.morn?`<input type="time" id="nmorn" class="tm" value="${n.morn}">`:''}${swB(n.morn,'ntm','morn',t('ntfMorn'))}</div>
-      ${S.pray==='off'?'':S.pt?`<div class="set"><span style="flex:1">🕌 ${t('ntfPt')}<small class="mut" style="display:block;font-size:12px">${ptPlace()} · ${t('ptm_'+ptMeth())}</small></span>${swB(n.pt,'nsw','pt',t('ntfPt'))}</div>
-      <div class="set"><span style="flex:1">${t('ntfPtrO')}<small class="mut" style="display:block;font-size:12px">${t('ntfPtrNO')}</small></span>${swB(n.ptr,'nsw','ptr',t('ntfPtrO'))}</div>
-      <div class="set"><span style="flex:1">🌇 ${t('ntfEve')}<small class="mut" style="display:block;font-size:12px">${t('ntfEveNO')}</small></span>${swB(n.eve,'nsw','eve',t('ntfEve'))}</div>`:`<div class="set"><span style="flex:1">🕌 ${t('ntfPt')}<small class="mut" style="display:block;font-size:12px">${t('ntfPtNo')}</small></span><button class="chip" data-a="ptcities">📍 ${t('ptCity')}</button></div>`}
-      <div class="set"><span style="flex:1">🌙 ${t('ntfCal')}<small class="mut" style="display:block;font-size:12px">${t('ntfCalNO')}</small></span>${swB(n.cal,'nsw','cal',t('ntfCal'))}</div>
-      <div class="set"><span style="flex:1">${t('ntfWkO')}</span>${swB(n.wk,'nsw','wk',t('ntfWkO'))}</div>
+      b+=gh('ngDay')
+      +nr(t('ntfMorn'),t('ntfMornN'),tmr('nmorn',n.morn,t('ntfMorn'))+swB(n.morn,'ntm','morn',t('ntfMorn')),1)
+      +nr(t('ntfRem'),t('ntfRemN'),tmr('nrem',n.rem,t('ntfRem'))+swB(n.rem,'ntm','rem',t('ntfRem')))
+      +(S.pray==='off'?'':gh('ngPr')+(S.pt?nr(t('ntfPt'),ptPlace()+' · '+t('ptm_'+ptMeth()),swB(n.pt,'nsw','pt',t('ntfPt')),1)
+        +nr(t('ntfPtr'),t('ntfPtrN'),swB(n.ptr,'nsw','ptr',t('ntfPtr')))
+        +nr(t('ntfEve'),t('ntfEveN'),swB(n.eve,'nsw','eve',t('ntfEve')))
+        :nr(t('ntfPt'),t('ntfPtNo'),`<button class="chip" data-a="ptcities">📍 ${t('ptCity')}</button>`,1)))
+      +gh('ngOth')
+      +nr(t('ntfFr'),t('ntfFrN'),swB(n.fr,'nsw','fr',t('ntfFr')),1)
+      +nr(t('ntfCal'),t('ntfCalN'),swB(n.cal,'nsw','cal',t('ntfCal')))
+      +nr(t('ntfWk'),t('ntfWkN'),swB(n.wk,'nsw','wk',t('ntfWk')))+`
       <button class="chip" style="margin:6px 0 10px" data-a="ntest">${t('ntfTest')}</button>`;
     }
-  }else{
-    /* one layout for every row: icon · title + one short line · switch (a time sits in that line, so nothing wraps) */
-    const nr=(ic,ti,sub,sw,first)=>`<div class="set nst"${first?' style="border-top:0"':''}><span class="nic" aria-hidden="true">${ic}</span><span class="ntx"><span>${ti}</span>${sub?`<small>${sub}</small>`:''}</span>${sw}</div>`;
-    const tmc=(id,v,lb)=>`<label class="tmc"><span>${v}</span><input type="time" id="${id}" value="${v}" aria-label="${esc(lb)}"></label>`;
-    b=nr('🔔',t('ntfOn'),'',swB(n.on&&Notification.permission==='granted','ntf','',t('ntfOn')),1);
-    if(n.on&&Notification.permission==='granted'){
-      b+=nr('👥',t('ntfFr'),t('ntfFrN'),swB(n.fr,'nsw','fr',t('ntfFr')))
-      +nr('🌆',t('ntfRem'),(n.rem?tmc('nrem',n.rem,t('ntfRem'))+' · ':'')+t('ntfRemN'),swB(n.rem,'ntm','rem',t('ntfRem')))
-      +nr('🌅',t('ntfMorn'),(n.morn?tmc('nmorn',n.morn,t('ntfMorn'))+' · ':'')+t('ntfMornN'),swB(n.morn,'ntm','morn',t('ntfMorn')))
-      +(S.pray==='off'?'':S.pt?nr('🕌',t('ntfPt'),ptPlace()+' · '+t('ptm_'+ptMeth()),swB(n.pt,'nsw','pt',t('ntfPt')))
-        +nr('⏳',t('ntfPtr'),t('ntfPtrN'),swB(n.ptr,'nsw','ptr',t('ntfPtr')))
-        +nr('🌇',t('ntfEve'),t('ntfEveN'),swB(n.eve,'nsw','eve',t('ntfEve')))
-        :nr('🕌',t('ntfPt'),t('ntfPtNo'),`<button class="chip" data-a="ptcities">📍 ${t('ptCity')}</button>`))
-      +nr('🌙',t('ntfCal'),t('ntfCalN'),swB(n.cal,'nsw','cal',t('ntfCal')))
-      +nr('🏆',t('ntfWk'),t('ntfWkN'),swB(n.wk,'nsw','wk',t('ntfWk')))+`
-      <button class="chip" style="margin:6px 0 10px" data-a="ntest">${t('ntfTest')}</button>`;
-    }
-  }}
+  }
   return card(t('ntf'),'',b)+card(t('tabT'),'',`<div class="set" style="border-top:0"><span style="flex:1">${t('pubT')}</span>${swB(S.pub!==0,'pub','',t('pubT'))}</div><p class="mut sm" style="margin:4px 0 0">${t('pubN')}</p><button class="chip" style="margin-top:10px" data-a="fblist">🚫 ${t('blkList')}</button>`);
 }
 async function openSusp(){

@@ -1,4 +1,4 @@
-const C='daraja-v102';
+const C='daraja-v103';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./fonts/sch-ar.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)));self.skipWaiting()});
 const AC='daraja-audio-1',DL='daraja-quran-dl';
@@ -29,6 +29,7 @@ self.addEventListener('fetch',e=>{
   {const U=new URL(e.request.url);if(U.hostname==='cdn.mp3quran.net'&&U.searchParams.has('dl')){e.respondWith(dlResp(e.request).catch(()=>{U.search='';return fetch(U.href,{mode:'cors'})}));return}}
   const same=new URL(e.request.url).origin===location.origin;
   if(!same)return;
+  if(/^\/tr-[a-z]+\//.test(new URL(e.request.url).pathname))return;
   if(/\/(audio\/[^/]+\.mp3|snd\/[^/]+\.m4a)$/.test(new URL(e.request.url).pathname)){e.respondWith(audioResp(e.request).catch(()=>fetch(e.request)));return}
   e.respondWith((same?fetch(e.request.url,{cache:'no-cache',credentials:'same-origin'}):fetch(e.request)).then(r=>{
     if(new URL(e.request.url).origin===location.origin&&r.ok){const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp))}

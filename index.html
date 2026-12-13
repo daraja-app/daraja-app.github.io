@@ -3114,7 +3114,7 @@ function krDock(){let el=$('#krdock');if(!el){el=document.createElement('div');e
   const show=!!KP&&$('#sheetW').hidden&&!$('#tabs').hidden;el.hidden=!show;document.body.classList.toggle('krdk',show);if(show){const h=krMini();if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h}}else el.dataset.h=''}
 /* ===== Meanings of the Quran: translation player (text + voiced translation, no Arabic) ===== */
 const TRL=['ru','az','en'],TRN={ru:['Русский','Rusca','Russian'],az:['Азербайджанский','Azərbaycanca','Azerbaijani'],en:['Английский','İngiliscə','English']};
-const TRA={ru:'/tr-ru/'};
+const TRA={ru:'/tr-ru/',en:'/tr-en/'};
 let TR=null,TRV=null;const TRX={};
 const trL=()=>S.trl||TRL[li()];
 const trAu=l=>!!TRA[l];

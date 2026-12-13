@@ -3036,7 +3036,6 @@ function krDock(){let el=$('#krdock');if(!el){el=document.createElement('div');e
   const show=!!KP&&$('#sheetW').hidden&&!$('#tabs').hidden;el.hidden=!show;document.body.classList.toggle('krdk',show);if(show){const h=krMini();if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h}}else el.dataset.h=''}
 /* ===== Meanings of the Quran: translation player (text + voiced translation, no Arabic) ===== */
 const TRL=['ru','az','en'],TRN={ru:['Русский','Rusca','Russian'],az:['Азербайджанский','Azərbaycanca','Azerbaijani'],en:['Английский','İngiliscə','English']};
-const TRW={ru:['«Аль-Мунтахаб» · учёные Аль-Азхара','«Əl-Müntəxəb» · Əl-Əzhər alimləri','Al-Muntakhab · Al-Azhar scholars'],az:['В. Мамедалиев, З. Буньядов','V. Məmmədəliyev, Z. Bünyadov','V. Mammadaliyev, Z. Bunyadov'],en:['Абдальхакк и Аиша Бьюли','Əbdülhəqq və Aişə Byuli','Abdalhaqq and Aisha Bewley']};
 const TRA={ru:'/tr-ru/'};
 let TR=null,TRV=null;const TRX={};
 const trL=()=>S.trl||TRL[li()];
@@ -3047,10 +3046,10 @@ const trOn=()=>!!(TR&&TR.on);
 function trCard(){const p=trPos(),l=trL(),on=trOn();
   return `<section class="card trc"><div class="hd"><h2 class="h2" style="font-size:20px">${t('trT')}</h2><button class="krlk" data-a="tqls">${t('trAll')} ›</button></div><p class="trs">${t('trS')}</p>
   <div class="krgo"><button class="krgb" data-a="tqpp" aria-label="${t(on?'auPause':'auPlay')}">${on?KI.pause:KI.play}</button><button class="krgt" data-a="${p?'tqpl':'tqls'}"><b>${t(on?'krNow':p?'krCont':'krStart')}</b><small>${p?esc(krSur(p.s))+' · '+t('krAyS')+' '+p.a:t('krPick')}</small></button></div>
-  <p class="trw">${trAu(l)?'🔊 ':''}${esc(L3(TRW[l]))}</p></section>`}
+  </section>`}
 function trList(){TRV={v:'ls'};const p=trPos();let list='';
   for(let s=1;s<=114;s++)list+=`<button class="krsr2${p&&p.s===s?' cur':''}" data-a="tqsu" data-v="tr:${s}" data-q="${esc(krSq(s))}"><span class="krno">${s}</span><span class="krsn"><b>${esc(krSur(s))}</b><small>${esc(krSub(s))}</small></span><span class="krpl">${KI.play}</span></button>`;
-  sheetIn(`<div class="krhd"><span></span><h2 class="h2">${t('trT')}</h2><button class="zx" data-a="close" aria-label="${t('cancel')}">✕</button></div><p class="mut sm" style="text-align:center;margin:2px 0 10px">${esc(TRN[trL()][li()])} · ${esc(L3(TRW[trL()]))}</p>
+  sheetIn(`<div class="krhd"><span></span><h2 class="h2">${t('trT')}</h2><button class="zx" data-a="close" aria-label="${t('cancel')}">✕</button></div><p class="mut sm" style="text-align:center;margin:2px 0 10px">${esc(TRN[trL()][li()])}</p>
   <label class="krsr krsr3">${KI2.srch}<input id="krsq" type="search" placeholder="${t('krSu')}" autocomplete="off"></label><div class="krls">${list}</div><p id="krsqn" class="mut sm krempty" hidden>${t('krNone')}</p>`);
   krCls('');krRecSearch()}
 function trEl(){if(TR&&TR.el)return TR.el;const el=new Audio();el.preload='auto';
@@ -3086,7 +3085,7 @@ function trPlayer(){if(!TR){const p=S.trp||{s:1,a:1};trInit(p.s,p.a)}TR.l=trL();
   <div class="krct"><button class="${S.krRep?'on':''}" data-a="tqrep" aria-pressed="${!!S.krRep}" aria-label="${t('auRep')}">${KI.rep}</button><button data-a="tqpv" aria-label="${t('krPrev')}">${KI.prev}</button><button class="krbig${TR.ld&&on?' ld':''}" data-a="tqpp" aria-label="${t(on?'auPause':'auPlay')}">${on?KI.pause:KI.play}</button><button data-a="tqnx" aria-label="${t('krNext')}">${KI.next}</button><button class="krrt" data-a="tqrt">${rate}×</button></div>
   <p class="trft">${t('trNote')}${trAu(l)?' '+t('trSyn'):''}</p></div>`);
   krCls('krsh');trBox(1)}
-function trLgH(){const l=trL();if(TRV&&TRV.pick)return TRL.map(x=>`<button class="trlo${x===l?' on':''}" data-a="tqlgs" data-v="${x}">${esc(TRN[x][li()])}${trAu(x)?' 🔊':''}</button>`).join('');return `<button class="lpill" data-a="tqlg">${esc(TRN[l][li()])} · ${esc(L3(TRW[l]))} ▾</button>`}
+function trLgH(){const l=trL();if(TRV&&TRV.pick)return TRL.map(x=>`<button class="trlo${x===l?' on':''}" data-a="tqlgs" data-v="${x}">${esc(TRN[x][li()])}${trAu(x)?' 🔊':''}</button>`).join('');return `<button class="lpill" data-a="tqlg">${esc(TRN[l][li()])} ▾</button>`}
 function trBox(force){const w=$('#sheetW');if(!TR||!TRV||TRV.v!=='pl'||w.hidden)return;const box=w.querySelector('.trbox');if(!box)return;const {l,s}=TR;
   if(force||box.dataset.k!==l+s){trTxt(l,s).then(A=>{if(!TR||TR.s!==s||TR.l!==l)return;box.dataset.k=l+s;box.innerHTML='<div class="ls">'+A.map((x,i)=>`<p data-a="tqaj" data-v="${i+1}"${x.length>260?' data-l="1"':''}${i+1===TR.a?' class="cur"':''}><i>${i+1}</i>${esc(x)}</p>`).join('')+'</div>';if(!box.dataset.m){box.dataset.m=1;const m=()=>{if(TRV)TRV.man=Date.now()};['touchstart','touchmove','wheel','pointerdown'].forEach(ev=>box.addEventListener(ev,m,{passive:true}))}trScr(1)}).catch(()=>{box.innerHTML=`<div class="ls"><p class="cur">${t('auOff')}</p></div>`});return}
   if(box.dataset.a!==String(TR.a)){box.dataset.a=TR.a;if(TRV)TRV.man=0;box.querySelectorAll('p.cur').forEach(p=>p.classList.remove('cur'));const p=box.querySelector(`p[data-v="${TR.a}"]`);if(p)p.classList.add('cur')}trScr()}

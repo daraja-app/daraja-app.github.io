@@ -819,6 +819,11 @@ rankUp:['Повышение ранга','Rütbə yüksəldi','Rank up'],
 };
 const MZ={hanafi:['Ханафитский','Hənəfi','Hanafi'],shafii:['Шафиитский','Şafii','Shafi\'i'],maliki:['Маликитский','Maliki','Maliki'],hanbali:['Ханбалитский','Hənbəli','Hanbali'],jafari:['Шиитский','Şiə','Shia']};
 const NM={
+fo_first:['Первый росток','İlk cücərti','First sprout'],fo_oasis:['Оазис','Vahə','Oasis'],fo_hours:['Часы пользы','Faydalı saatlar','Hours of benefit'],fo_daily:['Фокус каждый день','Hər gün fokus','Focus every day'],fo_pray:['Намаз в приоритете','Namaz önəmlidir','Prayer comes first'],fo_zikr:['Пальмы в Раю','Cənnətdə xurmalar','Palms in Paradise'],
+fo_oasis1:['Оазис · 10 деревьев','Vahə · 10 ağac','Oasis · 10 trees'],fo_oasis2:['Оазис · 50 деревьев','Vahə · 50 ağac','Oasis · 50 trees'],fo_oasis3:['Оазис · 100 деревьев','Vahə · 100 ağac','Oasis · 100 trees'],fo_oasis4:['Оазис · 365 деревьев','Vahə · 365 ağac','Oasis · 365 trees'],
+fo_hours1:['Часы пользы · 10 ч','Faydalı saatlar · 10 saat','Hours of benefit · 10 h'],fo_hours2:['Часы пользы · 50 ч','Faydalı saatlar · 50 saat','Hours of benefit · 50 h'],fo_hours3:['Часы пользы · 100 ч','Faydalı saatlar · 100 saat','Hours of benefit · 100 h'],fo_hours4:['Часы пользы · 300 ч','Faydalı saatlar · 300 saat','Hours of benefit · 300 h'],
+fo_daily1:['Фокус 7 дней подряд','7 gün ardıcıl fokus','Focus 7 days in a row'],fo_daily2:['Фокус 30 дней подряд','30 gün ardıcıl fokus','Focus 30 days in a row'],fo_daily3:['Фокус 100 дней подряд','100 gün ardıcıl fokus','Focus 100 days in a row'],
+fo_zikr1:['Пальмы в Раю · 100','Cənnətdə xurmalar · 100','Palms in Paradise · 100'],fo_zikr2:['Пальмы в Раю · 1000','Cənnətdə xurmalar · 1000','Palms in Paradise · 1000'],fo_zikr3:['Пальмы в Раю · 10 000','Cənnətdə xurmalar · 10 000','Palms in Paradise · 10,000'],
 fajr:['Фаджр','Sübh','Fajr'],dhuhr:['Зухр','Zöhr','Dhuhr'],asr:['Аср','Əsr','Asr'],maghrib:['Магриб','Şam','Maghrib'],isha:['Иша','Xiftən','Isha'],
 jamaat:['Намазов в джамаате','Camaatla namaz','Prayers in congregation'],witr:['Витр','Vitr','Witr'],shafwitr:['Шафъ и витр','Şəf və vitr','Shaf\' and witr'],
 s_fajr:['2 ракаата перед Фаджром','Sübhdən əvvəl 2 rükət','2 before Fajr'],s_dhuhr_b4:['4 ракаата перед Зухром','Zöhrdən əvvəl 4 rükət','4 before Dhuhr'],s_dhuhr_b2:['2 ракаата перед Зухром','Zöhrdən əvvəl 2 rükət','2 before Dhuhr'],
@@ -914,7 +919,7 @@ function catalogue(){
 }
 const byId=id=>catalogue().find(x=>x.id===id);
 const nm=id=>{const it=byId(id);if(it&&it.custom){const c=S.custom.find(x=>x.id===id);return c?esc(c.name):''}const k=(it&&it.nk)||id;return L3(NM[k]||[k])};
-const ACH={m_qlis:300,hajj:5000,umrah:1500,khatm:500,surah_s:20,surah_m:80,surah_l:300,m_eidf:100,m_eida:100,m_qurb:300,m_zakat:300,m_jum1:100,m_juz:500,m_hafiz:10000,m_salah:200,m_ram:500,m_shaw:150,m_tree:100,m_sadj:300,m_teach:300,m_s30:0,m_s66:0,m_s100:0,m_s365:0,m_qada:500};
+const ACH={fo_first:50,fo_oasis1:100,fo_oasis2:200,fo_oasis3:300,fo_oasis4:500,fo_hours1:100,fo_hours2:200,fo_hours3:300,fo_hours4:500,fo_daily1:100,fo_daily2:300,fo_daily3:500,fo_pray:200,fo_zikr1:100,fo_zikr2:300,fo_zikr3:500,m_qlis:300,hajj:5000,umrah:1500,khatm:500,surah_s:20,surah_m:80,surah_l:300,m_eidf:100,m_eida:100,m_qurb:300,m_zakat:300,m_jum1:100,m_juz:500,m_hafiz:10000,m_salah:200,m_ram:500,m_shaw:150,m_tree:100,m_sadj:300,m_teach:300,m_s30:0,m_s66:0,m_s100:0,m_s365:0,m_qada:500};
 const HMIN=[3,4,5,6,7,8];
 const witrReq=d=>S.madhab==='hanafi'&&activeFard(d).length===5;
 function dailyIds(rank,d){
@@ -1328,15 +1333,15 @@ function calc(){
   let xp=0,tah=0,ok=0;const st={iman:0,body:0,mind:0,disc:0,dunya:0};
   /* running balance by day: a penalty can take points down to 0, never below (same rule as the server) */
   for(const d of Object.keys(S.days).sort()){const r=dayEarn(d);xp=Math.max(0,xp+r.pts);for(const k in r.st)st[k]+=r.st[k];const dn=S.days[d].done;if(dn.tahajjud||dn.j_layl)tah++;if(S.days[d].ok)ok++}
-  for(const a of S.ach){xp+=ACH[a.id]||0;st.iman+=ACH[a.id]||0}
+  let fx=0;for(const a of S.ach){xp+=ACH[a.id]||0;if(a.id.startsWith('fo_'))fx+=ACH[a.id]||0;else st.iman+=ACH[a.id]||0}
   const wi=wInfo();if(wi){xp+=wi.pts;st.body+=wi.pts}
   xp+=S.qadaPts||0;
   xp+=S.bonus||0;
   st.disc=ok*10+S.bestNoMiss*2+S.bestStreak*3;
   const cnt=id=>S.ach.filter(a=>a.id===id).length;
-  return {xp:Math.max(0,xp),st,tah,khatm:cnt('khatm'),hajj:cnt('hajj'),umrah:cnt('umrah'),wi,daysIn:diffD(S.created,today())+1};
+  return {xp:Math.max(0,xp),rx:Math.max(0,xp-fx),st,tah,khatm:cnt('khatm'),hajj:cnt('hajj'),umrah:cnt('umrah'),wi,daysIn:diffD(S.created,today())+1};
 }
-const reqVal=(k,C)=>k==='streak'?S.bestStreak:k==='nomiss'?S.bestNoMiss:k==='tah'?C.tah:k==='khatm'?C.khatm:k==='days'?C.daysIn:C.xp;
+const reqVal=(k,C)=>k==='streak'?S.bestStreak:k==='nomiss'?S.bestNoMiss:k==='tah'?C.tah:k==='khatm'?C.khatm:k==='days'?C.daysIn:C.rx;
 const reqRows=R=>[['xp',R.x],['days',R.days]].concat(R.req);
 function canPromote(C){const n=RANKS[S.rank+1];return !!n&&(S.tier||0)>=2&&reqRows(n).every(r=>reqVal(r[0],C)>=r[1])}
 const TIERS=['III','II','I'];
@@ -1763,7 +1768,7 @@ function vRanks(C){
   const nx=RANKS[S.rank+1],ns=nextStep();
   let h=`<h1 class="h1 grad">${t('tabR')}</h1>`;
   if(ns){const R=ns.R,left=Math.max(0,R.days-C.daysIn);
-    h+=`<section class="hero"><div class="htop">${ring(ns.rank,C.xp/R.x,96,ns.tier)}<div><div class="mut" style="font-size:14px">${t(ns.main?'nextRank':'nextStep')}</div><div class="lv" style="font-size:24px">${rlab(ns.rank,ns.tier)} · ${t('r'+ns.rank)}</div><div class="mut sm">${fmt(Math.max(0,R.x-C.xp))} ${t('pts')}${left?' · '+t('daysLeft',left):''}</div><div class="mut sm" style="margin-top:2px">${t('nowAt')}: ${rlab()}</div></div></div>${ns.main&&canPromote(C)?`<button class="btn" data-a="exam">${t('exam')}</button>`:''}</section>`}
+    h+=`<section class="hero"><div class="htop">${ring(ns.rank,C.rx/R.x,96,ns.tier)}<div><div class="mut" style="font-size:14px">${t(ns.main?'nextRank':'nextStep')}</div><div class="lv" style="font-size:24px">${rlab(ns.rank,ns.tier)} · ${t('r'+ns.rank)}</div><div class="mut sm">${fmt(Math.max(0,R.x-C.xp))} ${t('pts')}${left?' · '+t('daysLeft',left):''}</div><div class="mut sm" style="margin-top:2px">${t('nowAt')}: ${rlab()}</div></div></div>${ns.main&&canPromote(C)?`<button class="btn" data-a="exam">${t('exam')}</button>`:''}</section>`}
   else h+=`<section class="hero"><div class="htop">${ring(5,1,96,2)}<div><div class="lv">S I · ${t('r5')}</div></div></div></section>`;
   h+=`<button class="chip" style="margin-top:12px" data-a="pshare">↗ ${t('shMore')}</button>`;
   let lad='';
@@ -3317,9 +3322,9 @@ function foClick(a,v,b){if(!a.startsWith('fo'))return false;const f=fo();
  if(a==='fogo'){f.fail=0;foAuOff();foStart();return true}
  if(a==='foagain'){f.fail=0;save();foDraw();return true}
  if(a==='foend'){FBK=null;f.last=0;save();FV.v='g';foDraw();return true}
- if(a==='fores'){const r=f.r;if(r&&r.pa){r.pz=(r.pz||0)+Date.now()-r.pa;r.pa=0;r.pr=0;r.lp=Date.now();save();if(f.strict)foWake(1);else foAuOn();haptic('medium');foDraw()}return true}
+ if(a==='fores'){const r=f.r;if(r&&r.pa){r.pz=(r.pz||0)+Date.now()-r.pa;r.pa=0;r.pr=0;r.lp=Date.now();f.prc=(f.prc||0)+1;save();if(f.strict)foWake(1);else foAuOn();haptic('medium');foDraw()}return true}
  if(a==='fogv'){const r=f.r;if(!r)return true;if(foEl(r)<1e4){foFail('cancel');return true}if(!FCF){FCF=1;b.textContent=t('foGive2');haptic('medium');setTimeout(()=>{FCF=0;const x=$('#foCf');if(x&&f.r)x.textContent=t('foGive')},3500);return true}FCF=0;foFail('give');return true}
- if(a==='fozk'){if(!FBK)return true;FBK.c++;haptic();foDraw();return true}
+ if(a==='fozk'){if(!FBK)return true;FBK.c++;f.zk=(f.zk||0)+1;save();haptic();foDraw();return true}
  if(a==='fobuy'){const p=FOP[v];if(!f.un.includes(v)&&(f.dt||0)>=p){f.dt-=p;f.un.push(v);f.tr=v;save();sfx('done');haptic('heavy');toast('✓ '+foTrN(v));foDraw()}return true}
  return false}
 
@@ -3740,6 +3745,10 @@ function zkClick(a,v,b){
 }
 /* ---------------- medals ---------------- */
 const MIC={
+ sprout:'<path d="M60 100V58" stroke="currentColor" stroke-width="8" stroke-linecap="round" fill="none"/><path d="M60 62C58 38 40 26 16 28C18 52 36 64 60 62z" fill="currentColor"/><path d="M60 54C62 30 80 18 104 20C102 44 84 56 60 54z" fill="currentColor"/><path d="M34 104h52" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>',
+ palm:'<path d="M56 104C60 82 60 62 58 46h8C70 62 70 82 66 104z" fill="currentColor"/><path d="M62 44C48 26 26 24 8 34C28 32 42 38 62 46zM62 44C74 26 96 22 112 32C92 32 78 38 62 46zM62 44C56 24 62 10 76 4C68 18 66 30 64 46zM62 44C80 44 96 56 102 72C88 60 76 54 62 48zM62 44C44 44 28 56 22 72C36 60 48 54 62 48z" fill="currentColor"/><circle cx="54" cy="54" r="5" fill="currentColor"/><circle cx="70" cy="54" r="5" fill="currentColor"/><circle cx="62" cy="58" r="5" fill="currentColor"/><path d="M30 106h64" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>',
+ hglass:'<path d="M30 8h60M30 102h60" stroke="currentColor" stroke-width="9" stroke-linecap="round"/><path d="M38 12h44c0 22-14 32-18 43c4 11 18 21 18 43H38c0-22 14-32 18-43c-4-11-18-21-18-43z" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/><path d="M46 30h28c-4 8-10 13-14 18c-4-5-10-10-14-18zM60 70c8 6 16 12 18 24H42c2-12 10-18 18-24z" fill="currentColor"/>',
+ beads:'<g fill="currentColor">'+Array.from({length:16},(_,i)=>{const a=(i/16)*6.283-1.57,x=60+34*Math.cos(a),y=44+34*Math.sin(a);return i===4?'':'<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="7"/>'}).join('')+'<path d="M60 78v12" stroke="currentColor" stroke-width="6"/><path d="M52 90h16l4 16H48z"/></g>',
  moon:'<path d="M64 12A44 44 0 1 0 100 84A40 40 0 1 1 64 12z" fill="currentColor"/><path d="M96 26l3 7l7 1l-5 5l1 7l-6-3l-6 3l1-7l-5-5l7-1z" fill="currentColor"/>',
  lamp:'<path d="M60 4v12M46 16h28l8 16H38zM38 32h44l-6 50H44zM44 82h32l-4 12H48z" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>',
  ram:'<ellipse cx="56" cy="58" rx="34" ry="22" fill="currentColor"/><circle cx="94" cy="46" r="13" fill="currentColor"/><path d="M90 34c-4-12 10-16 14-6" fill="none" stroke="currentColor" stroke-width="5"/><path d="M34 76v20M50 78v20M64 78v20M78 76v20" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>',
@@ -3765,10 +3774,16 @@ const MED=[
  {id:'m_jum1',ic:'mosque',men:1,auto:1},{id:'hajj',ic:'kaaba'},{id:'umrah',ic:'umrah',rep:'many'},{id:'khatm',ic:'quran',rep:'many'},
  {id:'m_surah',ic:'book',rep:'many',multi:['surah_s','surah_m','surah_l']},{id:'m_juz',ic:'b30'},{id:'m_hafiz',ic:'hafiz'},{id:'m_salah',ic:'mat'},
  {id:'m_ram',ic:'ramz',auto:1,rep:'year'},{id:'m_shaw',ic:'six',auto:1,rep:'year'},{id:'m_tree',ic:'tree',rep:'gap'},{id:'m_sadj',ic:'drop',rep:'gap',sec:1},{id:'m_teach',ic:'teach',rep:'gap'},
- {id:'m_s30',ic:'flame',auto:1,tr:'mtb',n:30},{id:'m_s66',ic:'flame',auto:1,tr:'mts',n:66},{id:'m_s100',ic:'flame',auto:1,tr:'mtg',n:100},{id:'m_s365',ic:'flame',auto:1,tr:'mtd',n:365},{id:'m_qada',ic:'check',auto:1},{id:'m_qlis',ic:'quran',auto:1}];
+ {id:'m_s30',ic:'flame',auto:1,tr:'mtb',n:30},{id:'m_s66',ic:'flame',auto:1,tr:'mts',n:66},{id:'m_s100',ic:'flame',auto:1,tr:'mtg',n:100},{id:'m_s365',ic:'flame',auto:1,tr:'mtd',n:365},{id:'m_qada',ic:'check',auto:1},{id:'m_qlis',ic:'quran',auto:1},
+ {id:'fo_first',ic:'sprout',auto:1,fo:1},{id:'fo_oasis',ic:'palm',auto:1,fo:1,multi:['fo_oasis1','fo_oasis2','fo_oasis3','fo_oasis4']},{id:'fo_hours',ic:'hglass',auto:1,fo:1,multi:['fo_hours1','fo_hours2','fo_hours3','fo_hours4']},{id:'fo_daily',ic:'flame',auto:1,fo:1,multi:['fo_daily1','fo_daily2','fo_daily3']},{id:'fo_pray',ic:'mosque',auto:1,fo:1},{id:'fo_zikr',ic:'beads',auto:1,fo:1,multi:['fo_zikr1','fo_zikr2','fo_zikr3']}];
+const FOM={fo_first:[1],fo_oasis:[10,50,100,365],fo_hours:[10,50,100,300],fo_daily:[7,30,100],fo_pray:[10],fo_zikr:[100,1000,10000]};
+function foMedVal(id){const f=S.fo;if(!f)return 0;const ok=(f.g||[]).filter(x=>x[3]);
+ if(id==='fo_first'||id==='fo_oasis')return ok.length;if(id==='fo_hours')return Math.floor(ok.reduce((m,x)=>m+x[1],0)/60);if(id==='fo_pray')return f.prc||0;if(id==='fo_zikr')return f.zk||0;
+ if(id==='fo_daily'){const D=[...new Set(ok.map(x=>x[0]))].sort();let b=0,c=0,p=null;for(const d of D){c=p&&addD(p,1)===d?c+1:1;b=Math.max(b,c);p=d}return b}return 0}
+function foMedSub(m,E){const L=FOM[m.id],n=foMedVal(m.id),nx=L[E.length];if(nx==null)return L.length>1?'✓ '+fmt(L[L.length-1]):'✓';return fmt(Math.min(n,nx))+' / '+fmt(nx)}
 const medIds=m=>m.multi||[m.id];
 const medEnt=m=>{const L=medIds(m);return (S.ach||[]).filter(a=>L.includes(a.id))};
-const medPts=m=>m.multi?'+20…300':ACH[m.id]?'+'+fmt(ACH[m.id]):t('mdNoPts');
+const medPts=m=>m.multi?(()=>{const v=m.multi.map(x=>ACH[x]||0);return '+'+fmt(Math.min(...v))+'…'+fmt(Math.max(...v))})():ACH[m.id]?'+'+fmt(ACH[m.id]):t('mdNoPts');
 const medSvg=(ic,cls)=>`<svg class="${cls||'ic'}" viewBox="0 0 120 110" aria-hidden="true">${MIC[ic]||MIC.med}</svg>`;
 const medVis=()=>MED.filter(m=>!(m.men&&S.gender!=='m'));
 function medYear(m){
@@ -3787,6 +3802,7 @@ function medBlock(m){
 }
 function medML(){return medVis().filter(m=>!m.sec).map(m=>[m.id,medEnt(m).length]).filter(x=>x[1]>0).map(x=>x[0]+':'+x[1]).join(',').slice(0,400)}
 function medSub(m,E){
+  if(m.fo)return foMedSub(m,E);
   if(!E.length)return medPts(m);
   if(m.rep==='year'){const ys=E.map(e=>(e.d||'').slice(0,4)).filter(Boolean);return ys.length>2?'× '+ys.length:ys.join(', ')}
   if(m.tr)return medPts(m)==='+0'?'':(E[0].d?ddmm(E[0].d):'');
@@ -3848,6 +3864,7 @@ function checkMed(){
   for(const m of MED)if(m.tr&&!has(m.id)&&(S.bestStreak||0)>=m.n)add(m.id);
   {const d=Object.keys(S.days).sort().find(k=>S.days[k].done.jumua);if(!has('m_jum1')&&S.gender==='m'&&d)add('m_jum1',d);else if(has('m_jum1')&&!d){S.ach=S.ach.filter(x=>x.id!=='m_jum1');save()}}
   {const n=(S.kt&&S.kt.n)||0;for(let i=S.ach.filter(a=>a.id==='m_qlis').length;i<n;i++)add('m_qlis')}
+  for(const k in FOM){const L=FOM[k],v=foMedVal(k),ids=L.length>1?L.map((_,i)=>k+(i+1)):[k];L.forEach((need,i)=>{if(v>=need&&!has(ids[i]))add(ids[i])})}
   if(!has('m_qada')&&S.qt&&S.qt.set){const ks=Object.keys(S.qt.set).filter(k=>S.qt.set[k]>0);if(ks.length&&ks.every(k=>(S.qt.done&&S.qt.done[k]||0)>=S.qt.set[k]))add('m_qada')}
   const th=hij(today());
   if(th){const R={},W={};

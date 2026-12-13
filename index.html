@@ -3118,10 +3118,12 @@ function krDock(){let el=$('#krdock');if(!el){el=document.createElement('div');e
   const show=!!KP&&$('#sheetW').hidden&&!$('#tabs').hidden;el.hidden=!show;document.body.classList.toggle('krdk',show);if(show){const h=krMini();if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h}}else el.dataset.h=''}
 /* ===== Meanings of the Quran: translation player (text + voiced translation, no Arabic) ===== */
 const TRL=['ru','az','en'],TRN={ru:['Русский','Rusca','Russian'],az:['Азербайджанский','Azərbaycanca','Azerbaijani'],en:['Английский','İngiliscə','English']};
-const TRA={ru:'/tr-ru/',en:'/tr-en/'};
+const TRA={ru:'/tr-ru/',en:'/tr-en/',az:'/tr-az/'};
+/* surahs already voiced, for a translation still being voiced (absent = all) */
+const TRR={az:[]};
 let TR=null,TRV=null;const TRX={};
 const trL=()=>S.trl||TRL[li()];
-const trAu=l=>!!TRA[l];
+const trAu=(l,s)=>!!TRA[l]&&(s==null||!TRR[l]||TRR[l].includes(s));
 function trTxt(l,s){const k=l+s;if(TRX[k])return Promise.resolve(TRX[k]);return fetch('tr/'+l+'/'+s+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>TRX[k]=a)}
 const trPos=()=>TR?{s:TR.s,a:TR.a}:(S.trp||null);
 const trOn=()=>!!(TR&&TR.on);
@@ -3147,9 +3149,9 @@ function trInit(s,a){if(!TR)TR={on:0,el:null};TR.l=trL();TR.s=s;TR.a=a;if(trAu(T
 function trSave(){if(TR){S.trp={s:TR.s,a:TR.a};save()}}
 function trGo(){if(!TR)return;clearTimeout(TR.tm);const {l,s,a}=TR,k=TR.k=Date.now();trSave();
   trTxt(l,s).then(A=>{if(!TR||TR.k!==k||!TR.on)return;const x=A[a-1]||'';
-    if(trAu(l)){const el=TR.el||(TR.el=trEl()),u=TRA[l]+String(s).padStart(3,'0')+String(a).padStart(3,'0')+'.mp3';TR.ld=1;el.src=u;el.playbackRate=el.defaultPlaybackRate=S.krRate||1;mSess(1);const p=el.play();if(p)p.catch(trErr);
-      const n=trNext(s,a,A.length);if(n){const pr=new Audio();pr.preload='auto';pr.src=TRA[l]+String(n[0]).padStart(3,'0')+String(n[1]).padStart(3,'0')+'.mp3';TR.pre=pr}}
-    else trTimer(x,k);
+    if(trAu(l,s)){const el=TR.el||(TR.el=trEl()),u=TRA[l]+String(s).padStart(3,'0')+String(a).padStart(3,'0')+'.mp3';TR.ld=1;el.src=u;el.playbackRate=el.defaultPlaybackRate=S.krRate||1;mSess(1);const p=el.play();if(p)p.catch(trErr);
+      const n=trNext(s,a,A.length);if(n&&trAu(l,n[0])){const pr=new Audio();pr.preload='auto';pr.src=TRA[l]+String(n[0]).padStart(3,'0')+String(n[1]).padStart(3,'0')+'.mp3';TR.pre=pr}}
+    else{if(TR.el)try{TR.el.pause()}catch(_){}trTimer(x,k)}
     trMeta();trSync()}).catch(()=>{if(TR&&TR.k===k)trErr()})}
 function trTimer(x,k){const w=x.split(/\s+/).length,ms=Math.max(3500,w/2.3*1000)/(S.krRate||1);TR.t0=Date.now();TR.ms=ms;clearInterval(TR.iv);TR.iv=setInterval(()=>{if(TR&&TR.on&&TRV&&TRV.v==='pl')trScr()},1000);TR.tm=setTimeout(()=>{if(TR&&TR.on&&TR.k===k){if(S.krRep)trGo();else trStep(1,1)}},ms)}
 function trNext(s,a,n){if(a<n)return [s,a+1];if(s<114)return [s+1,1];return null}
@@ -3165,13 +3167,13 @@ function trPlayer(){if(!TR){const p=S.trp||{s:1,a:1};trInit(p.s,p.a)}TR.l=trL();
   <div class="trbox"><div class="ls"><p class="cur krldt">…</p></div></div>
   <div class="krsb trsb" role="slider" aria-label="${t('krSeek')}" aria-valuemin="1" aria-valuemax="${n}" aria-valuenow="${TR.a}"><div class="krpb"><i style="width:${(TR.a/n*100).toFixed(1)}%"></i></div><b style="left:${(TR.a/n*100).toFixed(1)}%"></b><span class="trbub"></span></div><div class="krpx"><span>${TR.a}</span><span>${n}</span></div>
   <div class="krct"><button class="${S.krRep?'on':''}" data-a="tqrep" aria-pressed="${!!S.krRep}" aria-label="${t('auRep')}">${KI.rep}</button><button data-a="tqpv" aria-label="${t('krPrev')}">${KI.prev}</button><button class="krbig${TR.ld&&on?' ld':''}" data-a="tqpp" aria-label="${t(on?'auPause':'auPlay')}">${on?KI.pause:KI.play}</button><button data-a="tqnx" aria-label="${t('krNext')}">${KI.next}</button><button class="krrt" data-a="tqrt">${rate}×</button></div>
-  <p class="trft">${t('trNote')}${trAu(l)?' '+t('trSyn'):''}</p></div>`);
+  <p class="trft">${t('trNote')}${trAu(l,TR.s)?' '+t('trSyn'):''}</p></div>`);
   krCls('krsh');trBox(1)}
 function trLgH(){const l=trL();if(TRV&&TRV.pick)return TRL.map(x=>`<button class="trlo${x===l?' on':''}" data-a="tqlgs" data-v="${x}">${esc(TRN[x][li()])}${trAu(x)?' 🔊':''}</button>`).join('');return `<button class="lpill" data-a="tqlg">${esc(TRN[l][li()])} ▾</button>`}
 function trBox(force){const w=$('#sheetW');if(!TR||!TRV||TRV.v!=='pl'||w.hidden)return;const box=w.querySelector('.trbox');if(!box)return;const {l,s}=TR;
   if(force||box.dataset.k!==l+s){trTxt(l,s).then(A=>{if(!TR||TR.s!==s||TR.l!==l)return;box.dataset.k=l+s;box.innerHTML='<div class="ls">'+A.map((x,i)=>`<p data-a="tqaj" data-v="${i+1}"${x.length>260?' data-l="1"':''}${i+1===TR.a?' class="cur"':''}><i>${i+1}</i>${esc(x)}</p>`).join('')+'</div>';if(!box.dataset.m){box.dataset.m=1;const m=()=>{if(TRV)TRV.man=Date.now()};['touchstart','touchmove','wheel','pointerdown'].forEach(ev=>box.addEventListener(ev,m,{passive:true}))}trScr(1)}).catch(()=>{box.innerHTML=`<div class="ls"><p class="cur">${t('auOff')}</p></div>`});return}
   if(box.dataset.a!==String(TR.a)){box.dataset.a=TR.a;if(TRV)TRV.man=0;box.querySelectorAll('p.cur').forEach(p=>p.classList.remove('cur'));const p=box.querySelector(`p[data-v="${TR.a}"]`);if(p)p.classList.add('cur')}trScr()}
-function trF(){if(!TR)return 0;if(trAu(TR.l)&&TR.el){const d=TR.el.duration;return d?TR.el.currentTime/d:0}return TR.ms?(Date.now()-TR.t0)/TR.ms:0}
+function trF(){if(!TR)return 0;if(trAu(TR.l,TR.s)&&TR.el){const d=TR.el.duration;return d?TR.el.currentTime/d:0}return TR.ms?(Date.now()-TR.t0)/TR.ms:0}
 function trScr(now){const box=$('#sheetW .trbox'),cur=box&&box.querySelector('p.cur');if(!cur)return;if(!now&&TRV&&Date.now()-(TRV.man||0)<4000)return;const bh=box.clientHeight,ch=cur.offsetHeight;let y;
   if(ch<=bh*.72)y=cur.offsetTop+ch/2-bh/2;else{const f=Math.min(1,Math.max(0,(trF()-.1)/.8));y=cur.offsetTop-bh*.14+f*(ch-bh*.72)}
   if(Math.abs(box.scrollTop-y)>2)box.scrollTo({top:Math.max(0,y),behavior:now||KRM.matches?'auto':'smooth'})}

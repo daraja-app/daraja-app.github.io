@@ -563,7 +563,7 @@ body.krdk #app{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))}
 .fochs{display:flex;flex-wrap:wrap;gap:8px}.fochs.g2{display:grid;grid-template-columns:1fr 1fr}.fochs.g4{display:grid;grid-template-columns:repeat(4,1fr)}#fo .fochs.g2 .chip,#fo .fochs.g4 .chip{width:100%;padding-left:4px;padding-right:4px}
 .foset{display:flex;align-items:center;gap:12px;width:100%;margin-top:14px;padding:12px 2px 0;border:0;border-top:1px solid rgba(255,255,255,.08);background:none;color:inherit;text-align:left;cursor:pointer;font:inherit}.foset span{flex:1}.foset b{display:block;font-size:15px}.foset small{display:block;color:rgba(255,255,255,.55);font-size:12.5px;margin-top:2px}
 .foset i{flex:none;width:50px;height:30px;border-radius:15px;background:rgba(255,255,255,.18);position:relative;transition:.2s}.foset i:after{content:'';position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}.foset i.on{background:#34C759}.foset i.on:after{left:23px}
-.foar{font-family:"Sch","Geeza Pro","Noto Naskh Arabic","Amiri",serif;font-size:30px;line-height:1.9;margin-top:6px;text-align:center}.fotl{font-size:15px;font-weight:600;margin:2px 0 2px}.fozk{text-align:center;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}.fozt{font-size:26px;font-weight:800;margin-top:8px}
+.foar{font-family:"Sch","Geeza Pro","Noto Naskh Arabic","Amiri",serif;font-size:30px;line-height:1.9;margin-top:6px;text-align:center}.fotl{font-size:15px;font-weight:600;margin:2px 0 2px}.fozf{display:grid;place-items:center;border-radius:50%;border:8px solid rgba(63,174,99,.55);box-shadow:0 0 30px rgba(63,174,99,.18) inset}.fohd2{padding:14px 16px;border-radius:18px;background:rgba(255,200,112,.08);border:1px solid rgba(255,200,112,.18);margin-bottom:12px;text-align:center}.fohd2 p{margin:0;font-size:15px;line-height:1.45;color:#F6E7C8}.fohd2 small{display:block;margin-top:6px;color:rgba(246,231,200,.6);font-size:12.5px}.fozk{text-align:center;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}.fozt{font-size:26px;font-weight:800;margin-top:8px}
 .fozr{position:relative;width:150px;height:150px;margin:10px auto 6px}.fozr b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:40px}.fozr small{font-size:13px;color:rgba(255,255,255,.55);font-weight:600}
 .fost3{display:flex;gap:8px;margin-bottom:12px}.fost3 div{flex:1;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.07)}.fost3 b{display:block;font-size:18px;white-space:nowrap}.fost3 small{color:rgba(255,255,255,.55);font-size:12px}
 .fooa{position:relative;border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#040C20 0%,#0D2347 25%,#2A2F5A 60%,#3B3358 100%);margin-bottom:12px}.fooa>svg{position:absolute;inset:0}
@@ -636,6 +636,9 @@ foNext:['Следующая сессия','Növbəti sessiya','Next session'],fo
 foWhat:['Чем займётесь','Nə ilə məşğul olacaqsınız','What are you doing'],foLen:['Длительность','Müddət','Duration'],foTree:['Дерево','Ağac','Tree'],
 foStrict:['Строгий режим','Ciddi rejim','Strict mode'],foStrictS:['Дерево засохнет, если выйти из приложения больше чем на 10 секунд. Блокировать телефон тоже нельзя','Tətbiqdən 10 saniyədən çox çıxsanız, ağac quruyacaq. Telefonu kilidləmək də olmaz','The tree withers if you leave the app for more than 10 seconds. Locking the phone counts too'],
 foLock:['Можно заблокировать телефон — таймер будет на экране блокировки','Telefonu kilidləyə bilərsiniz — taymer kilid ekranında olacaq','You can lock your phone — the timer stays on the lock screen'],
+foTimes:['раз','dəfə','times'],
+foHad:['«Кто скажет: „Субхана-Ллахи-ль-‘Азыми ва би-хамдихи“, тому будет посажена пальма в Раю»','«Kim „Sübhanəllahil-Azim və bihəmdihi“ desə, onun üçün Cənnətdə bir xurma ağacı əkilər»','“Whoever says ‘SubhanAllahil-‘Azim wa bihamdihi’, a palm tree is planted for him in Paradise.”'],
+foHadS:['ат-Тирмизи, 3464','ət-Tirmizi, 3464','At-Tirmidhi, 3464'],
 foBrkN:['Время перерыва','Fasilə vaxtı','Time for a break'],
 foZtl:['Субхана-Ллахи-ль-‘Азыми ва би-хамдихи','Sübhanəllahil-Azim və bihəmdihi','SubhanAllahil-‘Azim wa bihamdihi'],
 foZmn:['Пречист Аллах Великий, и хвала Ему','Uca Allah pakdır və Ona həmd olsun','Glory be to Allah the Magnificent, and praise be to Him'],
@@ -3171,7 +3174,7 @@ function trSync(){const w=$('#sheetW');
   const c=document.querySelector('#view .trc');if(c){const on=trOn(),p=trPos(),gb=c.querySelector('.krgb'),tt=c.querySelector('.krgt');if(gb){gb.innerHTML=on?KI.pause:KI.play;gb.setAttribute('aria-label',t(on?'auPause':'auPlay'))}if(tt&&p){tt.dataset.a='tqpl';tt.innerHTML=`<b>${t(on?'krNow':'krCont')}</b><small>${esc(krSur(p.s))} · ${t('krAyS')} ${p.a}</small>`}}}
 /* ===== Фокус: ночной оазис ===== */
 const FOT=['palm','olive','fig','pom','vine'],FOP={palm:0,olive:60,fig:120,pom:200,vine:300},FOG=['st','wk','rd','qr'],FOD=[15,25,45,60];
-const FOZN=33;let FAU=null;
+let FAU=null;
 let FV=null,FTI=0,FWL=null,FCF=0,FBK=null;
 function fo(){if(!S.fo)S.fo={d:25,tg:'st',strict:0,dt:0,un:['palm'],tr:'palm',g:[],v:2};const f=S.fo;if(!f.g)f.g=[];if(!f.un)f.un=['palm'];if(f.v!==2){f.v=2;f.strict=0}return f}
 function foLf(x,y,a,L,w,c){const r=a*Math.PI/180,ex=x+Math.cos(r)*L,ey=y+Math.sin(r)*L+L*.28,mx=x+Math.cos(r)*L*.55,my=y+Math.sin(r)*L*.55-L*.12,n=-Math.sin(r),m=Math.cos(r);
@@ -3269,11 +3272,12 @@ function foFocusH(){const f=fo(),r=f.r;
   ${np?`<div class="fopr">🕌 ${t('foPrAt').replace('{t}',ptHM(Math.round((np.ts-new Date().setHours(0,0,0,0))/6e4))).replace('{p}',nm(np.k))}</div>`:''}
   <button class="btn ghost" data-a="fogv" id="foCf">${FCF?t('foGive2'):el<1e4?t('foCancel'):t('foGive')}</button>`}
  if(f.fail){const k=f.fail.k;return `<div class="focd">${foScene(k,3,230,1,270)}<div class="fobig">${t('foDead')}</div><div class="mut sm" style="text-align:center;margin-top:4px">${t(f.fail.why==='left'?'foDeadL':'foDeadG')}</div></div><button class="btn" data-a="foagain">${t('foAgain')}</button>`}
- if(FBK&&f.last){const L=f.last,c=FBK.c,k=c%FOZN,rd=Math.floor(c/FOZN);
+ if(FBK&&f.last){const L=f.last,c=FBK.c;
   return `<div class="focd" style="text-align:center">${foScene(L.k,4,190,0,210)}<div class="fobig">${t('foGrew_'+L.k)}</div><div class="mut sm" style="margin-top:4px">${L.dur} ${t('foMin')} · ${foTgN(L.tg)} · +${L.got} 🟤</div></div>
   <div class="focd fozk" data-a="fozk" role="button"><div class="mut sm" id="foBt">${t('foBrk').replace('{t}','05:00')}</div>
   <div class="foar" dir="rtl" lang="ar">سُبْحَانَ اللهِ العَظِيمِ وَبِحَمْدِهِ</div><div class="fotl">${t('foZtl')}</div><div class="mut sm">${t('foZmn')}</div>
-  <div class="fozr"><svg width="150" height="150"><circle cx="75" cy="75" r="66" stroke="rgba(255,255,255,.1)" stroke-width="8" fill="none"/><circle cx="75" cy="75" r="66" stroke="#3FAE63" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="415" stroke-dashoffset="${(415*(1-(k||(c?FOZN:0))/FOZN)).toFixed(1)}" transform="rotate(-90 75 75)"/></svg><b>${c}<small>${rd&&!k?'✓ '+rd+' × '+FOZN:t('foTap')}</small></b></div></div>
+  <div class="fozr fozf"><b>${c}<small>${t('foTimes')}</small></b></div><div class="mut sm">${t('foTap')}</div></div>
+  <div class="fohd2"><p>${t('foHad')}</p><small>${t('foHadS')}</small></div>
   <button class="btn" data-a="fogo">${t('foNext')}</button><button class="btn ghost" data-a="foend">${t('foEnd')}</button>`}
  const un=f.un.filter(k=>FOT.includes(k));
  return `<div class="focd">${foScene(un.includes(f.tr)?f.tr:'palm',0,230,0,250)}
@@ -3315,7 +3319,7 @@ function foClick(a,v,b){if(!a.startsWith('fo'))return false;const f=fo();
  if(a==='foend'){FBK=null;f.last=0;save();FV.v='g';foDraw();return true}
  if(a==='fores'){const r=f.r;if(r&&r.pa){r.pz=(r.pz||0)+Date.now()-r.pa;r.pa=0;r.pr=0;r.lp=Date.now();save();if(f.strict)foWake(1);else foAuOn();haptic('medium');foDraw()}return true}
  if(a==='fogv'){const r=f.r;if(!r)return true;if(foEl(r)<1e4){foFail('cancel');return true}if(!FCF){FCF=1;b.textContent=t('foGive2');haptic('medium');setTimeout(()=>{FCF=0;const x=$('#foCf');if(x&&f.r)x.textContent=t('foGive')},3500);return true}FCF=0;foFail('give');return true}
- if(a==='fozk'){if(!FBK)return true;FBK.c++;haptic();if(FBK.c%FOZN===0)sfx('tick');foDraw();return true}
+ if(a==='fozk'){if(!FBK)return true;FBK.c++;haptic();foDraw();return true}
  if(a==='fobuy'){const p=FOP[v];if(!f.un.includes(v)&&(f.dt||0)>=p){f.dt-=p;f.un.push(v);f.tr=v;save();sfx('done');haptic('heavy');toast('✓ '+foTrN(v));foDraw()}return true}
  return false}
 

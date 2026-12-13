@@ -543,10 +543,8 @@ body.krdk #app{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))}
 .krvp{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:16px;font-weight:700;color:#E6EEFF;pointer-events:none;font-variant-numeric:tabular-nums}
 .krbgn{font-size:12.5px;line-height:1.45;color:#8FA2C8;margin:14px 0 0}
 .krbgc{margin:14px 0 6px;font-size:12px;color:#7F93BA}.krbgc summary{cursor:pointer;font-weight:600}.krbgc ul{margin:8px 0 0;padding-left:18px;line-height:1.6}.krbgc a{color:#8CC0FF}.krbgc p{margin:6px 0 0}
-#fo{position:fixed;inset:0;z-index:35;overflow-y:auto;overscroll-behavior:contain;background:linear-gradient(180deg,#040C20 0%,#0B1D44 55%,#081631 100%);color:#F2F6FF}
-#fo[hidden]{display:none}
-.foon body{overflow:hidden}
-.fow{max-width:440px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top,0px)) 18px calc(30px + env(safe-area-inset-bottom,0px))}
+html.fotab #bg{background:linear-gradient(180deg,#040C20 0%,#0B1D44 55%,#081631 100%)}
+.fow{max-width:440px;margin:0 auto;color:#F2F6FF}
 .fohd{display:flex;align-items:center;gap:12px;margin-bottom:14px}.fohd .zx{flex:none}
 .foseg,.foseg2{flex:1;display:flex;background:rgba(255,255,255,.08);border-radius:12px;padding:3px}.foseg button,.foseg2 button{flex:1;border:0;background:none;color:rgba(255,255,255,.65);font:600 15px/1 inherit;padding:9px 0;border-radius:9px;cursor:pointer}.foseg button.on,.foseg2 button.on{background:#2F6BFF;color:#fff}
 .foseg2{margin-bottom:12px}
@@ -560,7 +558,7 @@ body.krdk #app{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))}
 .fobig{font-size:22px;font-weight:800;text-align:center;margin-top:12px}
 .fopr{padding:11px 14px;border-radius:14px;background:rgba(111,160,255,.12);font-size:13.5px;color:#BFD3FF;margin-bottom:12px}.fopr.big{margin:12px 0 0;text-align:center;font-size:17px;font-weight:700}
 .folb{font-size:13px;color:rgba(255,255,255,.55);margin:14px 2px 8px}
-.fochs{display:flex;flex-wrap:wrap;gap:8px}.fochs.g2{display:grid;grid-template-columns:1fr 1fr}.fochs.g4{display:grid;grid-template-columns:repeat(4,1fr)}#fo .fochs.g2 .chip,#fo .fochs.g4 .chip{width:100%;padding-left:4px;padding-right:4px}
+.fochs{display:flex;flex-wrap:wrap;gap:8px}.fochs.g2{display:grid;grid-template-columns:1fr 1fr}.fochs.g4{display:grid;grid-template-columns:repeat(4,1fr)}.fow .fochs.g2 .chip,.fow .fochs.g4 .chip{width:100%;padding-left:4px;padding-right:4px}
 .foset{display:flex;align-items:center;gap:12px;width:100%;margin-top:14px;padding:12px 2px 0;border:0;border-top:1px solid rgba(255,255,255,.08);background:none;color:inherit;text-align:left;cursor:pointer;font:inherit}.foset span{flex:1}.foset b{display:block;font-size:15px}.foset small{display:block;color:rgba(255,255,255,.55);font-size:12.5px;margin-top:2px}
 .foset i{flex:none;width:50px;height:30px;border-radius:15px;background:rgba(255,255,255,.18);position:relative;transition:.2s}.foset i:after{content:'';position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}.foset i.on{background:#34C759}.foset i.on:after{left:23px}
 .foar{font-family:"Sch","Geeza Pro","Noto Naskh Arabic","Amiri",serif;font-size:30px;line-height:1.9;margin-top:6px;text-align:center}.fotl{font-size:15px;font-weight:600;margin:2px 0 2px}.fodt{width:1.3em;height:1.3em;vertical-align:-.28em;display:inline-block}.fozf{display:grid;place-items:center;border-radius:50%;border:8px solid rgba(63,174,99,.55);box-shadow:0 0 30px rgba(63,174,99,.18) inset}.fohd2{padding:14px 16px;border-radius:18px;background:rgba(255,200,112,.08);border:1px solid rgba(255,200,112,.18);margin-bottom:12px;text-align:center}.fohd2 p{margin:0;font-size:15px;line-height:1.45;color:#F6E7C8}.fohd2 small{display:block;margin-top:6px;color:rgba(246,231,200,.6);font-size:12.5px}.fozk{text-align:center;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}.fozt{font-size:26px;font-weight:800;margin-top:8px}
@@ -571,11 +569,11 @@ body.krdk #app{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))}
 .foem{position:absolute;left:0;right:0;top:46%;text-align:center;color:rgba(255,255,255,.7);font-size:15px}
 .foun{display:flex;align-items:center;gap:12px}.foun b{display:block}.foun small{display:block;color:rgba(255,255,255,.55);font-size:12.5px}
 .focard .fohi{width:44px;height:44px;flex:none;border-radius:12px;background:linear-gradient(180deg,#0B1D44,#2A3F6E);display:grid;place-items:end center;overflow:hidden}
-#fo .btn{margin-top:0;margin-bottom:10px}
-#fo .chip{background:rgba(255,255,255,.08);color:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.1);padding:8px 14px;min-height:38px;border-radius:19px;font-size:14px;font-weight:600}#fo .chip.sel{background:#2F6BFF;color:#fff;border-color:#2F6BFF}
-#fo .zx{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.15)}
-#fo .btn.ghost{background:rgba(255,255,255,.08);color:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.1)}
-#fo .mut{color:rgba(255,255,255,.6)}
+.fow .btn{margin-top:0;margin-bottom:10px}
+.fow .chip{background:rgba(255,255,255,.08);color:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.1);padding:8px 14px;min-height:38px;border-radius:19px;font-size:14px;font-weight:600}.fow .chip.sel{background:#2F6BFF;color:#fff;border-color:#2F6BFF}
+.fow .zx{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.15)}
+.fow .btn.ghost{background:rgba(255,255,255,.08);color:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.1)}
+.fow .mut{color:rgba(255,255,255,.6)}
 </style>
 </head>
 <body>
@@ -1672,7 +1670,7 @@ function vHome(C){
   let h=vInApp()+`<header style="display:flex;justify-content:space-between;align-items:center;gap:12px">
   <div><div class="mut" style="font-size:15px">${t('salam')}</div><h1 class="h1 grad" style="font-size:30px">${esc(S.name||'—')}</h1></div><button class="av" data-a="tab" data-v="profile" aria-label="${t('tabP')}">${avatar()}</button></header>
   <div class="mut sm" style="margin-top:4px">${esc(dF(dt,'wdm'))}${night?` · 🌙 ${t('dayNight').replace('{t}',ptHM(dayEndMin(cal)))}`:''}${(()=>{const h=hij(d);return h&&h.m===9?`<span class="rmd">🌙 ${t('rmd').replace('{n}',h.d)}</span>`:''})()}</div>${canAsk()&&!S.nSkip?`<section class="card" style="display:flex;align-items:center;gap:12px"><div style="flex:1"><b>${t('nAskT')}</b><div class="mut sm" style="margin-top:2px">${t('nAskS')}</div><button class="btn" style="min-height:44px;font-size:15px;margin-top:10px" data-a="ntfask">${t('ntfOn')}</button></div><button class="chip" style="align-self:flex-start" data-a="ntfskip" aria-label="${t('cancel')}">✕</button></section>`:''}
-  <section class="hero"><div class="htop">${ring(S.rank,stepPct(C),118,S.tier||0)}<div><div class="mut" style="font-size:14px">${t('rank')} ${rlab()}</div><div class="lv">${t('r'+S.rank)}</div></div></div>
+  <section class="hero"><div class="htop" data-a="tab" data-v="ranks" role="button" style="cursor:pointer">${ring(S.rank,stepPct(C),118,S.tier||0)}<div><div class="mut" style="font-size:14px">${t('rank')} ${rlab()}</div><div class="lv">${t('r'+S.rank)}</div></div></div>
   <div class="trio">${[[fmt(C.xp),t('pts')],['×'+String(curMult()).replace('.',','),t('bonusP')],[S.freezes,t('frzP')]].map(x=>`<div class="tl"><b>${x[0]}</b><span>${x[1].toLowerCase()}</span></div>`).join('')}</div></section>`+vNews()+(fresh3?'':vCalHome());
   let qh='';
   if(penaltyActive()){
@@ -1861,10 +1859,11 @@ function renderOb(){
 const IC={home:'<path d="M4 11l8-6.5 8 6.5V20h-5.5v-5h-5v5H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
 quests:'<path d="M9 6h11M9 12h11M9 18h11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="4.5" cy="6" r="1.3" fill="currentColor"/><circle cx="4.5" cy="12" r="1.3" fill="currentColor"/><circle cx="4.5" cy="18" r="1.3" fill="currentColor"/>',
 top:'<path d="M8 4h8v5a4 4 0 0 1-8 0z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M10 17h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+focus:'<path d="M12.4 21c.2-4.2-.2-7.6-1-10.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M11.4 10.6C9.6 7.6 6.6 6.8 3.6 8c2.6.2 4.6 1.2 7.8 2.6zM11.4 10.6c1.2-3.4 4.4-5 7.6-4.2-2.4.6-4.6 2-7.6 4.2zM11.4 10.6C10.8 6.8 12.2 4 15 3c-1.4 2-2.4 4.2-3.6 7.6zM11.4 10.6c2.8-.8 5.8.4 7.4 3.2-2.4-1-4.6-1.6-7.4-3.2zM11.4 10.6c-2.6.4-4.8 2.2-5.6 5-.2-.1 2-3.4 5.6-5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 21h11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
 ranks:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
 profile:'<circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="1.8"/>'};
 let lastAll=null;
-const LAB={home:'tabHome',quests:'tabQ',top:'tabT',ranks:'tabR',profile:'tabP'};
+const LAB={home:'tabHome',quests:'tabQ',focus:'foTab',top:'tabT',ranks:'tabR',profile:'tabP'};
 function render(){
   document.documentElement.lang=S.lang;
   if(!S.onboarded){renderOb();$('#tabs').hidden=true;save();return}
@@ -1875,8 +1874,8 @@ function render(){
   const C=calc();
   {const ids=dailyIds(S.rank,today()).map(byId).filter(x=>x&&visible(x)),dy=S.days[today()],ad=!!dy&&ids.length>0&&ids.every(it=>satisfied(it,dy.done[it.id]));if(lastAll===false&&ad){sfx('done');haptic('medium');setTimeout(()=>burst(document.querySelector('.card.sheet .bar'),22),80);if(S.honD!==today()){S.honD=today();setTimeout(honAsk,900)}}lastAll=ad}
   checkSteps(C);
-  $('#view').innerHTML=tab==='home'?vHome(C):tab==='quests'?vQuests(C):tab==='ranks'?vRanks(C):tab==='top'?vTop():vProfile(C);
-  $('#tabs').innerHTML=Object.keys(IC).map(k=>`<button class="tb ${tab===k?'on':''}" data-a="tab" data-v="${k}" aria-label="${t(LAB[k])}"${tab===k?' aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg><span>${t(LAB[k])}</span></button>`).join('');
+  $('#view').innerHTML=tab==='home'?vHome(C):tab==='quests'?vQuests(C):tab==='ranks'?vRanks(C):tab==='focus'?vFocus():tab==='top'?vTop():vProfile(C);document.documentElement.classList.toggle('fotab',tab==='focus');if(tab==='focus')setTimeout(foTick,0);
+  $('#tabs').innerHTML=['home','quests','focus','top','profile'].map(k=>`<button class="tb ${tab===k?'on':''}" data-a="tab" data-v="${k}" aria-label="${t(LAB[k])}"${tab===k?' aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg><span>${t(LAB[k])}</span></button>`).join('');
   updBadge();
   checkTitles(C);
   checkMs(C);
@@ -3242,7 +3241,7 @@ function foTick(){const f=fo(),r=f.r;
   if(p){r.pa=now;r.pr=p.k;save();foWake(0);foBell(t('foPrNow').replace('{p}',nm(p.k)),t('foPrS'));haptic('medium');if(FV)foDraw();return}
   if(!f.strict&&FAU&&FAU.dataset.k==='run'){if(mPlaying()){if(!FAU.paused)FAU.pause()}else if(FAU.paused&&!document.hidden)FAU.play().then(()=>foMs(1)).catch(()=>{})}
   if(foEl(r,now)>=r.dur*6e4){foDone();return}}
- if(!FV)return;
+ if(!FV||tab!=='focus')return;
  if(r){const el=foEl(r),rem=Math.max(0,r.dur*6e4-el),p=el/(r.dur*6e4),st=foStage(p),x=$('#foTm');if(x)x.textContent=foMS(rem);
   const b=$('#foBar');if(b)b.style.width=(Math.min(1,p)*100).toFixed(1)+'%';
   if(FV.st!==st){FV.st=st;const tr=$('#foTr');if(tr)tr.innerHTML=foSvg(r.tr,st,230);document.querySelectorAll('.fostg span').forEach((s,i)=>s.classList.toggle('on',i===st-1||(st===0&&i===0)))}
@@ -3252,16 +3251,17 @@ const foMS=ms=>{const s=Math.ceil(ms/1e3);return pad(Math.floor(s/60))+':'+pad(s
 setInterval(foTick,1000);
 document.addEventListener('visibilitychange',()=>{const f=S&&S.fo,r=f&&f.r;if(!r)return;
  if(document.hidden){if(!r.pa){r.hid=Date.now();save()}}
- else{if(r.hid&&!r.pa&&f.strict&&Date.now()-r.hid>1e4){r.hid=0;foFail('left');if(!FV)foOpen()}else{r.hid=0;save();if(!r.pa&&f.strict)foWake(1);foTick()}}});
+ else{if(r.hid&&!r.pa&&f.strict&&Date.now()-r.hid>1e4){r.hid=0;foFail('left');if(tab!=='focus')foOpen()}else{r.hid=0;save();if(!r.pa&&f.strict)foWake(1);foTick()}}});
 function foBoot(){const f=S&&S.fo,r=f&&f.r;if(!r)return;if(!r.pa&&f.strict&&((r.hid&&Date.now()-r.hid>1e4)||Date.now()-(r.hb||r.t0)>15e3)){r.hid=0;foFail('left');setTimeout(()=>{if(S.onboarded)foOpen()},700)}else{r.hid=0;foTick()}}
 /* экраны */
-function foOpen(v){fo();FV={v:v||'f',seg:'w',st:-1};let w=$('#fo');if(!w){w=document.createElement('div');w.id='fo';document.body.appendChild(w)}w.hidden=false;document.documentElement.classList.add('foon');if(S.fo.r&&!S.fo.r.pa&&S.fo.strict)foWake(1);foDraw()}
-function foClose(){FV=null;const w=$('#fo');if(w){w.hidden=true;w.innerHTML=''}document.documentElement.classList.remove('foon');foWake(0);render()}
+function foOpen(v){fo();if(!FV)FV={v:'f',seg:'w',st:-1};if(v)FV.v=v;if(S.fo.r&&!S.fo.r.pa&&S.fo.strict)foWake(1);tab='focus';render();scrollTo(0,0)}
+function foClose(){tab='home';render()}
 function foTgN(g){return t('foT_'+g)}
 function foTrN(k){return t('foK_'+k)}
-function foDraw(){if(!FV)return;const w=$('#fo');if(!w)return;const f=fo();
- const hd=`<div class="fohd"><div class="foseg"><button class="${FV.v==='f'?'on':''}" data-a="fov" data-v="f">${t('foTab')}</button><button class="${FV.v==='g'?'on':''}" data-a="fov" data-v="g">${t('foGarden')}</button></div><button class="zx" data-a="fox" aria-label="✕">✕</button></div>`;
- w.innerHTML=`<div class="fow">${hd}${FV.v==='g'?foGardenH():foFocusH()}</div>`;FV.st=-1;foTick()}
+function vFocus(){fo();if(!FV)FV={v:'f',seg:'w',st:-1};FV.st=-1;
+ const hd=`<div class="fohd"><div class="foseg"><button class="${FV.v==='f'?'on':''}" data-a="fov" data-v="f">${t('foTab')}</button><button class="${FV.v==='g'?'on':''}" data-a="fov" data-v="g">${t('foGarden')}</button></div></div>`;
+ return `<div class="fow">${hd}${FV.v==='g'?foGardenH():foFocusH()}</div>`}
+function foDraw(){if(!FV||tab!=='focus')return;$('#view').innerHTML=vFocus();foTick()}
 function foFocusH(){const f=fo(),r=f.r;
  if(r){const el=foEl(r),p=el/(r.dur*6e4),st=foStage(p);FV.st=st;
   const stg=`<div class="fostg">${['foS1','foS2','foS3','foS4'].map((k,i)=>`<span class="${i===Math.max(0,st-1)?'on':''}">${t(k)}</span>`).join('')}</div>`;
@@ -3301,7 +3301,7 @@ function foGardenH(){const f=fo(),[a,b]=foRange(),G=f.g.filter(x=>x[0]>=a&&x[0]<
  ${G.length>sl.length?`<div class="mut sm" style="text-align:center;margin-top:6px">+${G.length-sl.length}</div>`:''}
  ${nx?`<div class="focd foun"><span style="font-size:28px">${{olive:'🫒',fig:'🌳',pom:'🍎',vine:'🍇'}[nx]}</span><span style="flex:1"><b>${foTrN(nx)}</b><small>${need>0?t('foNeed').replace('{n}',need):t('foCan')}</small></span>${need<=0?`<button class="chip sel" data-a="fobuy" data-v="${nx}">${FOP[nx]}${FODT}</button>`:''}</div>`:''}`}
 const foHM=m=>m>=60?Math.floor(m/60)+' '+t('foH')+(m%60?' '+m%60+' '+t('foMin'):''):m+' '+t('foMin');
-function foHome(){const f=S.fo,r=f&&f.r;
+function foHome(){const f=S.fo,r=f&&f.r;if(!r)return '';
  if(r){const rem=Math.max(0,r.dur*6e4-foEl(r));return `<section class="card zcard focard" data-a="foo" role="button"><span class="fohi">${foSvg(r.tr,3,44)}</span><div style="flex:1"><b>${t(r.pa?'foHomeP':'foHomeR')}</b><div class="mut sm" style="margin-top:2px">${foTgN(r.tg)} · ${foMS(rem)}</div></div><span class="zgo">▶</span></section>`}
  const c=dk(new Date()),n=f?f.g.filter(x=>x[0]===c&&x[3]):[],m=n.reduce((a,x)=>a+x[1],0);
  return `<section class="card zcard focard" data-a="foo" role="button"><span class="fohi">${foSvg('palm',n.length?4:3,44)}</span><div style="flex:1"><b>${t('foTab')}</b><div class="mut sm" style="margin-top:2px">${n.length?t('foToday').replace('{n}',n.length).replace('{m}',foHM(m)):t('foHomeS')}</div></div><span class="zgo">▶</span></section>`}

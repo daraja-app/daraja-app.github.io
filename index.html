@@ -3126,7 +3126,7 @@ function krDock(){let el=$('#krdock');if(!el){el=document.createElement('div');e
 const TRL=['ru','az','en'],TRN={ru:['Русский','Rusca','Russian'],az:['Азербайджанский','Azərbaycanca','Azerbaijani'],en:['Английский','İngiliscə','English']};
 const TRA={ru:'/tr-ru/',en:'/tr-en/',az:'/tr-az/'};
 /* surahs already voiced, for a translation still being voiced (absent = all) */
-const TRR={az:[1,78]};
+const TRR={az:[1,78,79,80,81,82]};
 let TR=null,TRV=null;const TRX={};
 const trL=()=>S.trl||TRL[li()];
 const trAu=(l,s)=>!!TRA[l]&&(s==null||!TRR[l]||TRR[l].includes(s));

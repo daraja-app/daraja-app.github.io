@@ -327,7 +327,7 @@ button{cursor:pointer;-webkit-user-select:none;user-select:none}
 .lr.mine,.pd.mine{border-color:rgba(52,199,89,.85);box-shadow:0 0 18px rgba(52,199,89,.40)}
 .lr.mine{background:linear-gradient(135deg,rgba(52,199,89,.30),rgba(30,150,90,.16))}
 .rk{display:inline-block;font-style:normal;font-size:10px;font-weight:800;border-radius:6px;padding:1px 5px;margin-left:3px;vertical-align:2px;background:var(--track);color:var(--ink)}
-.mebar{position:fixed;z-index:20;left:50%;transform:translateX(-50%);width:min(calc(100% - 36px),440px);bottom:calc(16px + 64px + 10px + env(safe-area-inset-bottom,0px));border-radius:20px;padding:10px 13px;color:var(--ink);background:linear-gradient(135deg,rgba(52,199,89,.42),rgba(25,150,95,.30)),var(--base);border:1px solid rgba(90,230,150,.85);box-shadow:0 0 24px rgba(52,199,89,.42),0 10px 30px rgba(0,0,0,.25)}
+.mebar{position:fixed;z-index:20;left:50%;transform:translateX(-50%);width:min(calc(100% - 36px),440px);bottom:calc(var(--tbB) + 64px + 10px);border-radius:20px;padding:10px 13px;color:var(--ink);background:linear-gradient(135deg,rgba(52,199,89,.42),rgba(25,150,95,.30)),var(--base);border:1px solid rgba(90,230,150,.85);box-shadow:0 0 24px rgba(52,199,89,.42),0 10px 30px rgba(0,0,0,.25)}
 .mebar .t{display:flex;align-items:center;gap:10px}
 .mebar .k{font-size:15px;min-width:38px}
 .mebar .nm{flex:1;font-weight:700}
@@ -2048,7 +2048,7 @@ document.addEventListener('click',e=>{
   if(a==='undel'){undelAcc();return}
   if(a==='reset'){sheet(`<h2 class="h2" style="font-size:22px;color:var(--red)">${t('reset')}</h2><p class="mut">${t('resetQ')}</p><button class="btn red" data-a="reset2">${t('reset')}</button><button class="btn ghost" data-a="close">${t('cancel')}</button>`);return}
   if(a==='reset2'){sheetIn(`<h2 class="h2" style="font-size:22px;color:var(--red)">⚠️ ${t('reset2T')}</h2><p class="mut">${t('reset2Q')}</p><button class="btn ghost" data-a="close">${t('reset2No')}</button><button class="btn red" style="margin-top:18px" data-a="resetok">${t('reset2Yes')}</button>`);return}
-  if(a==='resetok'){const lang=S.lang,th=S.theme,sy=S.style,acc=S.acc,code=S.code,n=S.n;S=fresh();S.lang=lang;S.theme=th;S.style=sy;if(acc){S.acc=acc;S.code=code;S.rst=1}if(n)S.n=n;lastSent='';NET.week=NET.all=NET.fr=null;NET.at={};CAT=null;closeSheet();obStep=0;tab='home';render();return}
+  if(a==='resetok'){const lang=S.lang,th=S.theme,sy=S.style,acc=S.acc,code=S.code,n=S.n;S=fresh();S.lang=lang;S.theme=th;S.style=sy;if(acc){S.acc=acc;S.code=code;S.rst=1}if(n)S.n=n;lastSent='';NET.week=NET.all=NET.fr=null;NET.at={};netKeep();CAT=null;closeSheet();obStep=0;tab='home';render();return}
   if(a==='exam'){const C=calc();if(!canPromote(C))return;const from=rlab();S.rank++;S.tier=0;const R=RANKS[S.rank];haptic('heavy');sfx('up');render();
     sheet(`<div style="display:flex;justify-content:center;margin-top:6px">${ring(S.rank,1,150,0)}</div><h2 class="big grad" style="text-align:center;font-size:36px;margin-top:12px">${t('rankUp')}</h2><p class="mut" style="text-align:center;font-size:17px">${from} → ${rlab()} · ${t('r'+S.rank)}</p><button class="btn" data-a="rkshare">${t('share')}</button><button class="btn ghost" data-a="close">${t('accept')}</button>`);return}
   if(a==='ytg'){b.classList.toggle('on');return}
@@ -2134,6 +2134,9 @@ pubT:['Показывать меня в мировом рейтинге','Məni 
 });
 let topSeg='week',frCode='',prT=null,syncT=null,lastSent='',accP=null;
 const NET={week:null,all:null,fr:null,err:{},at:{},req:0};
+/* last rating kept on the device, so the tab opens at once and refreshes quietly */
+try{const c=JSON.parse(localStorage.getItem('daraja_net')||'null');if(c)for(const k of ['week','all','fr'])if(c[k])NET[k]=c[k]}catch(e){}
+function netKeep(){try{localStorage.setItem('daraja_net',JSON.stringify({week:NET.week,all:NET.all,fr:NET.fr}))}catch(e){}}
 const rb64=n=>btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(n)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 function ensureAcc(){
   if(S.acc&&S.acc.ok)return Promise.resolve();
@@ -2204,7 +2207,7 @@ async function netLoad(seg,force){
   try{
     await syncNow().catch(()=>{});
     const j=seg==='fr'?await api('/friends'):await api('/top?w='+seg);
-    NET[seg]=j;NET.err[seg]=0;
+    NET[seg]=j;NET.err[seg]=0;netKeep();
     if(j.req!==undefined)NET.req=j.req;else if(seg==='fr')NET.req=j.reqs.length;
     if(j.code)S.code=j.code;
     if(j.inv)S.inv=j.inv;
@@ -2232,7 +2235,7 @@ function vTop(){
   let h=`<header><h1 class="h1 grad" style="font-size:30px">${t('tabT')}</h1><div class="mut" style="font-size:14px;margin-top:2px">${sub}</div></header>
   <div class="rseg">${[['week','rkWeek'],['all','rkAll'],['fr','rkFr']].map(([k,l])=>`<button class="${topSeg===k?'on':''}" data-a="rseg" data-v="${k}">${t(l)}${k==='fr'&&NET.req?`<span class="bdg">${NET.req}</span>`:''}</button>`).join('')}</div>`;
   const D=NET[topSeg];
-  if(!D)return h+(NET.err[topSeg]?`<section class="card" style="text-align:center"><p class="mut">${t('rkErr')}</p><button class="btn ghost" data-a="rretry">${t('retry')}</button></section>`:`<p class="mut" style="text-align:center;margin-top:48px">${t('rkLoad')}</p>`);
+  if(!D)return h+(NET.err[topSeg]?`<section class="card" style="text-align:center"><p class="mut">${t('rkErr')}</p><button class="btn ghost" data-a="rretry">${t('retry')}</button></section>`:`<p class="mut" style="text-align:center;margin:48px 0 0;min-height:70vh">${t('rkLoad')}</p>`);
   if(topSeg==='fr')return h+vFriends(D);
   const L=D.list,me=D.me,mine=x=>x.p===D.mypid;
   if(!L.length)h+=`<section class="card" style="text-align:center"><p class="mut" style="margin:6px 0">${t('rkEmpty')}</p></section>`;
@@ -4072,7 +4075,7 @@ async function delAcc(){
   try{await api('/delacc',{ok:1})}catch(e){if(err)err.textContent=errMsg(e);if(bt)bt.disabled=false;return}
   try{localStorage.setItem('daraja_del',JSON.stringify({id:S.acc.id,key:S.acc.key,code:S.code||'',at:Date.now()}))}catch(e){}
   const lang=S.lang,th=S.theme,sy=S.style;S=fresh();S.lang=lang;S.theme=th;S.style=sy;
-  lastSent='';bkLast='';NET.week=NET.all=NET.fr=null;NET.at={};CAT=null;OBH=null;obStep=0;tab='home';
+  lastSent='';bkLast='';NET.week=NET.all=NET.fr=null;NET.at={};netKeep();CAT=null;OBH=null;obStep=0;tab='home';
   save();closeSheet();render();toast(t('daDone'));
 }
 async function undelAcc(){
@@ -4090,7 +4093,7 @@ function applyAcc(j){
   if(data&&data.onboarded){const old=S;S=data;if(!S.lang)S.lang=keep.lang;if(old.onboarded&&!(old.acc&&old.acc.id===j.id))mergeLocal(old)}
   else if(!S.onboarded){S.acc={id:j.id,key:j.key,ok:1};S.code=j.code;if(j.email)S.gml=j.email;save();closeSheet();render();toast(t('rsEmpty'));return}
   S.acc={id:j.id,key:j.key,ok:1};S.code=j.code;S.synced=1;S.rcSeen=1;S.bkTs=j.ts||S.bkTs;if(j.email)S.gml=j.email;
-  lastSent='';bkLast='';CAT=null;OBH=null;obStep=0;tab='home';NET.week=NET.all=NET.fr=null;NET.at={};
+  lastSent='';bkLast='';CAT=null;OBH=null;obStep=0;tab='home';NET.week=NET.all=NET.fr=null;NET.at={};netKeep();
   save();closeSheet();applyTheme();catchUp();render();toast(data?t('rsOk'):t('rsEmpty'));haptic('heavy');sfx('done');
   if(pendingY)setTimeout(showYesterday,500);
 }
@@ -4279,6 +4282,7 @@ if(MQ&&MQ.addEventListener)MQ.addEventListener('change',()=>{if((S.theme||'auto'
 if(tg){try{tg.ready();tg.expand();tg.onEvent&&tg.onEvent('themeChanged',()=>{if((S.theme||'auto')==='auto')applyTheme()})}catch(e){}}
 applyTheme();
 catchUp();try{foBoot()}catch(e){}
+setTimeout(()=>{if(S.onboarded&&navigator.onLine&&tab!=='top')netLoad('week')},2500);
 {const q=new URLSearchParams(location.search);if(q.get('tab')==='top'&&S.onboarded){tab='top';if(q.get('seg')==='fr')topSeg='fr'}
  const ri=(q.get('i')||'').toUpperCase().replace(/[^A-Z0-9-]/g,'');
  if(/^DRJ-?[A-Z0-9]{4}$/.test(ri)&&S.refUsed!==ri){S.refUsed=ri;if(S.acc&&S.acc.ok){if(ri.replace('-','')!==(S.code||'').replace('-',''))api('/freq',{code:ri}).then(j=>toast((j.accepted?t('nowFr'):t('reqSent'))+(j.n?' · '+j.n:''))).catch(()=>{})}else S.ref=ri;save()}

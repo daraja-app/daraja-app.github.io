@@ -282,6 +282,7 @@ button{cursor:pointer;-webkit-user-select:none;user-select:none}
 .ivs>div{flex:1;text-align:center;position:relative}.ivs>div>span{width:32px;height:32px;border-radius:50%;margin:0 auto;display:grid;place-items:center;background:#10275E;border:2px solid rgba(255,255,255,.25);font-weight:800;font-size:13.5px}
 .ivs .ok>span{background:#3D7BFF;border-color:#3D7BFF}.ivs .cur>span{border-color:#A9CCFF;box-shadow:0 0 0 5px rgba(169,204,255,.15)}
 .ivs small{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:7px;font-size:12.5px;color:#A9CCFF}.ivs small b{color:#fff}
+.rqc .lr{flex-wrap:wrap;row-gap:10px}.rqc .lr .nm{flex:1 1 calc(100% - 60px);min-width:0}.rqc .lr .chip.ok{margin-left:52px}
 .ivqi{width:46px;height:46px;border-radius:14px;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,#F5B94A,#E08A1E);box-shadow:0 6px 16px rgba(224,138,30,.3)}.ivqi.big{width:84px;height:84px;border-radius:26px;margin:4px auto 14px;box-shadow:0 10px 30px rgba(224,138,30,.35)}
 .ivqc{display:flex;align-items:center;gap:12px}.ivqc b{display:block;font-size:15.5px}.ivqc small{display:block;color:var(--mut);font-size:13px;margin-top:2px;line-height:1.35}.ivqx{width:28px;height:28px;border-radius:50%;border:0;background:rgba(127,140,170,.16);color:var(--mut);font-size:13px;flex:none;align-self:flex-start;cursor:pointer}
 .ivqr{display:inline-block;margin-top:14px;padding:8px 14px;border-radius:999px;background:rgba(245,185,74,.14);color:#E7A73A;font-weight:700;font-size:14px}:root:not([data-theme=light]) .ivqr{color:#F5C86B}
@@ -2326,15 +2327,16 @@ function vTop(){
   return h;
 }
 function vFriends(F){
-  let h=vInvite(F)+`<section class="card"><div class="mut sm" style="text-transform:uppercase;letter-spacing:.06em;font-weight:600">${t('myCode')}</div><div class="fcode">${esc(F.code||S.code||'')}</div>
+  const L=F.list,hasF=L.length>=2,iv=vInvite(F),cd=`<section class="card"><div class="mut sm" style="text-transform:uppercase;letter-spacing:.06em;font-weight:600">${t('myCode')}</div><div class="fcode">${esc(F.code||S.code||'')}</div>
   <div class="pills"><button class="chip" data-a="fcopy">${t('copy')}</button>${navigator.share?`<button class="chip" data-a="fshare">${t('share')}</button>`:''}</div>
   <form id="ff" class="ffind"><input id="fcode" placeholder="${t('codePh')}" aria-label="${t('findF')}" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" value="${esc(frCode)}"><button class="btn" type="submit">${t('findF')}</button></form></section>`;
+  let h='';
   const fr=(x,extra)=>`<div class="lr"><span class="av">${avFor(x)}</span><span class="nm">${esc(x.n||'—')} <i class="rk">${rl(x.r,x.t)}</i><small>${extra}</small></span>`;
-  if(F.reqs.length)h+=card(`${t('reqs')} · ${F.reqs.length}`,'',F.reqs.map(x=>fr(x,t('wants'))+`<button class="chip ok" data-a="facc" data-v="${esc(x.p)}">${t('accept')}</button><button class="chip" data-a="fno" data-v="${esc(x.p)}" aria-label="${t('frNo')}">✕</button><button class="chip" data-a="fblk" data-v="${esc(x.p)}" data-n="${esc(x.n||'')}" aria-label="${t('blk')}">🚫</button></div>`).join(''));
+  if(F.reqs.length)h+=card(`${t('reqs')} · ${F.reqs.length}`,'',F.reqs.map(x=>fr(x,t('wants'))+`<button class="chip ok" data-a="facc" data-v="${esc(x.p)}">${t('accept')}</button><button class="chip" data-a="fno" data-v="${esc(x.p)}" aria-label="${t('frNo')}">✕</button><button class="chip" data-a="fblk" data-v="${esc(x.p)}" data-n="${esc(x.n||'')}" aria-label="${t('blk')}">🚫</button></div>`).join(''),'rqc');
   if(F.sent.length)h+=card(t('sentT'),'',F.sent.map(x=>fr(x,t('waiting'))+`<button class="chip" data-a="fcancel" data-v="${esc(x.p)}" aria-label="${t('cancel')}">✕</button></div>`).join(''));
-  const L=F.list;
-  h+=card(t('frWeek'),'',(L.length<2?`<p class="mut sm" style="margin:0 0 4px">${t('noFr')}</p>`:'')+`<div class="lb" style="margin:0">${L.map((x,i)=>`<button class="lr ${x.me?'mine':''}" ${x.me?'':`data-a="fsheet" data-v="${esc(x.p)}"`}><b class="k">${i+1}</b><span class="av${fmC(x,x.me)}">${x.me?avatar():avFor(x)}</span><span class="nm">${x.me?t('you'):esc(x.n||'—')} <i class="rk">${rl(x.r,x.t)}</i>${mcChip(x.mc)}<small>${t('streakN',x.st)}</small></span><b class="pt">${fmt(x.s)}</b></button>`).join('')}</div>`);
-  return h;
+  const rt=card(t('frWeek'),'',(L.length<2?`<p class="mut sm" style="margin:0 0 4px">${t('noFr')}</p>`:'')+`<div class="lb" style="margin:0">${L.map((x,i)=>`<button class="lr ${x.me?'mine':''}" ${x.me?'':`data-a="fsheet" data-v="${esc(x.p)}"`}><b class="k">${i+1}</b><span class="av${fmC(x,x.me)}">${x.me?avatar():avFor(x)}</span><span class="nm">${x.me?t('you'):esc(x.n||'—')} <i class="rk">${rl(x.r,x.t)}</i>${mcChip(x.mc)}<small>${t('streakN',x.st)}</small></span><b class="pt">${fmt(x.s)}</b></button>`).join('')}</div>`);
+  /* with friends the weekly race comes first (it changes daily); without them the invite is the only useful thing */
+  return hasF?h+rt+iv+cd:iv+cd+h+rt;
 }
 function errMsg(e){return t('e_'+(e&&e.code))!=='e_'+(e&&e.code)?t('e_'+e.code):t('e_net')}
 async function fAct(p,act){

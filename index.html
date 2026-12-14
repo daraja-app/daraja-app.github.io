@@ -276,7 +276,8 @@ button{cursor:pointer;-webkit-user-select:none;user-select:none}
 .invst{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
 .invst div{text-align:center;padding:10px 4px;border-radius:14px;background:var(--inBg);border:1px solid var(--bd)}
 .mday{margin-top:12px}.mday .pills{margin-top:6px}.mch.miss{background:var(--redBg);color:var(--red);border-color:var(--red)}.mch.miss::before{content:'✕ '}.btn[disabled]{opacity:.45}
-.invst.st4{grid-template-columns:repeat(4,1fr)}.stch{display:flex;align-items:flex-end;gap:3px;height:120px;padding:8px;border-radius:14px;background:var(--inBg);border:1px solid var(--bd)}.stch i{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}.stch span{width:100%;max-width:18px;border-radius:4px 4px 2px 2px;background:linear-gradient(180deg,#7FB2FF,#2F6BFF)}.stch em{font-style:normal;font-size:10px;line-height:12px;height:12px;color:var(--mut)}.stch small{font-size:9px;line-height:11px;height:11px;color:var(--mut);margin-top:3px;white-space:nowrap}
+.invst.st4{grid-template-columns:repeat(4,1fr)}.stev{display:flex;flex-direction:column;gap:2px;max-height:340px;overflow:auto;font-size:13px}.stev div{display:flex;gap:8px;padding:5px 8px;border-radius:9px;background:var(--inBg)}.stev span{flex:1;font-family:ui-monospace,monospace;font-size:12px;overflow:hidden;text-overflow:ellipsis}.stev small{width:52px;text-align:right;color:var(--mut)}.stev b{width:40px;text-align:right}
+.stch{display:flex;align-items:flex-end;gap:3px;height:120px;padding:8px;border-radius:14px;background:var(--inBg);border:1px solid var(--bd)}.stch i{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}.stch span{width:100%;max-width:18px;border-radius:4px 4px 2px 2px;background:linear-gradient(180deg,#7FB2FF,#2F6BFF)}.stch em{font-style:normal;font-size:10px;line-height:12px;height:12px;color:var(--mut)}.stch small{font-size:9px;line-height:11px;height:11px;color:var(--mut);margin-top:3px;white-space:nowrap}
 .invst b{display:block;font-size:20px}.invst .pend b{color:var(--acc)}.invst .pend{border-style:dashed}.invst small{font-size:12px;color:var(--mut)}
 /* rating & friends */
 .tb{position:relative}
@@ -702,7 +703,7 @@ rank:['Ранг','Rütbə','Rank'],pts:['очков','xal','pts'],
 streakP:['Серия','Seriya','Streak'],bonusP:['Бонус','Bonus','Bonus'],frzP:['Заморозка','Dondurma','Freeze'],
 daily:['Задание дня','Günün tapşırığı','Daily quest'],dailyDone:['Задание выполнено. Серия продолжается.','Tapşırıq yerinə yetirildi. Seriya davam edir.','Quest complete. Your streak continues.'],
 hydT:['Хайд / нифас','Heyz / nifas','Hayd / nifas'],hydS:['Намазы и посты на эти дни уберутся из заданий без штрафов','Bu günlərdə namaz və oruc tapşırıqlardan cəriməsiz çıxarılır','Prayers and fasts are removed from tasks with no penalty'],
-hydHome:['Сейчас дни хайда','İndi heyz günləridir','Hayd days now'],hydHomeS:['Намазы скрыты и не штрафуются, серия не сгорит. Зикр, дуа и благие дела — по-прежнему с наградой.','Namazlar gizlədilib və cərimə yoxdur, seriya yanmayacaq. Zikr, dua və xeyirli işlər yenə savabdır.','Prayers are hidden with no penalty, your streak is safe. Dhikr, dua and good deeds still count.'],
+hydHome:['Сейчас дни хайда','İndi heyz günləridir','Hayd days now'],hydHomeS:['Намазы скрыты и не штрафуются, серия не сгорит. Зикр, дуа и благие дела — по-прежнему с наградой. Отметьте сегодня хотя бы одно дело — и очки за фард-намазы засчитаются, как обычно.','Namazlar gizlədilib və cərimə yoxdur, seriya yanmayacaq. Zikr, dua və xeyirli işlər yenə savabdır. Bu gün ən azı bir iş qeyd edin — fərz namazların xalları həmişəki kimi yazılacaq.','Prayers are hidden with no penalty, your streak is safe. Dhikr, dua and good deeds still count. Mark at least one deed today and your fard prayer points are credited as usual.'],
 hydDay:['День {n}','{n}-ci gün','Day {n}'],hydLong:['Уже {n} дней — не забыла выключить?','Artıq {n} gündür — söndürməyi unutmamısan?','{n} days already — forgot to switch it off?'],
 hydEnd:['Я очистилась — вернуть намазы','Pakam — namazları qaytar','I\'m pure again — bring prayers back'],hydOnT:['Хайд включён: намазы скрыты','Heyz açıldı: namazlar gizlədildi','Hayd on: prayers hidden'],hydOffT:['Намазы вернулись. Сегодня без штрафов','Namazlar qayıtdı. Bu gün cərimə yoxdur','Prayers are back. No penalty today'],
 qtIntro:['Есть пропущенные намазы за прошлые годы? Укажите, сколько нужно восполнить, и отмечайте каждый восполненный — приложение посчитает остаток и примерную дату завершения.','Keçmiş illərdən qılınmamış namazların var? Nə qədər qəza etməli olduğunu yaz və hər qıldığını qeyd et — tətbiq qalığı və təxmini bitmə tarixini hesablayacaq.','Have missed prayers from past years? Enter how many you need to make up and tick each one you pray — the app tracks what is left and an estimated finish date.'],
@@ -796,7 +797,7 @@ titles:['Титулы','Titullar','Titles'],noTitles:['Первый титул: 
 t_hajj:['Хаджи','Hacı','Hajji'],t_umrah:['Совершивший умру','Ümrə edən','Umrah pilgrim'],t_khatm:['Читающий Коран','Quran oxuyan','Reader of the Quran'],t_tah:['Стоящий ночью','Gecə ibadətçisi','Night worshipper'],
 t_salah:['Хранитель намаза','Namazın keşikçisi','Guardian of prayer'],t_streak:['Несгибаемый','Sarsılmaz','Unbreakable'],t_weight:['Победивший себя','Özünə qalib gələn','Self-conqueror'],
 name:['Имя','Ad','Name'],thm:['Тема','Mövzu','Theme'],th_auto:['Авто','Avto','Auto'],th_light:['Светлая','İşıqlı','Light'],th_dark:['Тёмная','Qaranlıq','Dark'],sty:['Стиль','Üslub','Style'],sy_std:['Стандарт','Standart','Standard'],sy_glass:['Стекло','Şüşə','Glass'],obHt:['Выберите свои привычки','Vərdişlərini seç','Choose your habits'],obHs:['Фард-намазы уже в задании дня — они обязательны. Добавьте минимум 3 своих привычки.','Fərz namazlar artıq günün tapşırığındadır — onlar məcburidir. Ən azı 3 öz vərdişini əlavə et.','Fard prayers are already in your daily quest, they are required. Add at least 3 habits of your own.'],
-hLock:['Добавлять привычки можно в любой момент. Убрать выбранные — через 7 дней, чтобы успеть привыкнуть.','Vərdiş istənilən vaxt əlavə etmək olar. Seçilənləri 7 gündən sonra çıxarmaq olar — alışmağa vaxt olsun.','You can add habits any time. Chosen ones can be removed after 7 days — time to get used to them.'],
+hObTip:['Начните с 3–5 привычек: лучше мало, но постоянно. Первые 3 дня их можно свободно менять, потом убирать — через 7 дней.','3–5 vərdişlə başlayın: az olsun, amma daimi olsun. İlk 3 gün onları sərbəst dəyişmək olar, sonra çıxarmaq — 7 gündən bir.','Start with 3–5 habits: little but constant is best. For the first 3 days you can change them freely; after that, removing takes 7 days.'],hFreeN:['Первые дни — настройка под себя: убирать и добавлять можно свободно ещё {n} дн.','İlk günlər — özünüzə uyğunlaşdırma: çıxarmaq və əlavə etmək hələ {n} gün sərbəstdir.','First days are for tuning: you can add and remove freely for {n} more day(s).'],hLock:['Добавлять привычки можно в любой момент. Убрать выбранные — через 7 дней, чтобы успеть привыкнуть.','Vərdiş istənilən vaxt əlavə etmək olar. Seçilənləri 7 gündən sonra çıxarmaq olar — alışmağa vaxt olsun.','You can add habits any time. Chosen ones can be removed after 7 days — time to get used to them.'],
 hLockNow:['Убрать привычки можно с {d}. Добавлять новые можно сейчас.','Vərdişləri {d} tarixindən çıxarmaq olar. Yenilərini indi əlavə edə bilərsən.','You can remove habits from {d}. You can add new ones now.'],
 hFixed:['до конца недели','həftənin sonuna qədər','until the week ends'],hSel:['Выбрано: {n}','Seçilib: {n}','Selected: {n}'],hMin:['минимум {n}','minimum {n}','at least {n}'],hNeed:['Выберите минимум {n}','Ən azı {n} seç','Choose at least {n}'],
 myH:['Мои привычки','Vərdişlərim','My habits'],hEdit:['изменить','dəyiş','edit'],hMore:['Новый ранг: добавьте ещё привычек — {n}','Yeni rütbə: daha {n} vərdiş əlavə et','New rank: add {n} more habit(s)'],avMore:['Ещё 20 аватаров','Daha 20 avatar','20 more avatars'],avLess:['Свернуть','Yığ','Show less'],save:['Сохранить','Yadda saxla','Save'],cropT:['Выберите область','Sahəni seç','Choose the area'],cropS:['Двигай фото пальцем, увеличивай двумя пальцами или ползунком.','Şəkli barmaqla sürüşdür, iki barmaqla və ya sürgü ilə böyüt.','Drag the photo, zoom with two fingers or the slider.'],avatar:['Фото профиля','Profil şəkli','Profile photo'],upPhoto:['Загрузить фото','Şəkil yüklə','Upload photo'],delPhoto:['Удалить фото','Şəkli sil','Remove photo'],avaF:['Аватар профиля','Profil avatarı','Profile avatar'],avaNote:['без лиц — в рамках шариата','üzsüz — şəriət çərçivəsində','faceless, within Shariah'],noAva:['Без аватара','Avatarsız','No avatar'],lang:['Язык','Dil','Language'],gender:['Пол','Cins','Gender'],male:['Мужчина','Kişi','Male'],female:['Женщина','Qadın','Female'],madhab:['Мазхаб','Məzhəb','Madhab'],prayMode:['Намаз','Namaz','Prayer'],
@@ -852,7 +853,7 @@ q_hifz:['Выучить новые аяты наизусть','Yeni ayələr əz
 tsb33:['Тасбих после намаза (33·33·34)','Namazdan sonra təsbeh (33·33·34)','Tasbih after prayer (33·33·34)'],dua:['Личное дуа','Şəxsi dua','Personal dua'],
 l_aqida:['Урок по акыде','Əqidə dərsi','Aqidah lesson'],l_fiqh:['Урок по фикху','Fiqh dərsi','Fiqh lesson'],l_hadith:['Урок по хадисам','Hədis dərsi','Hadith lesson'],l_tafsir:['Урок тафсира','Təfsir dərsi','Tafsir lesson'],l_sira:['Урок по сире (жизнь Пророка ﷺ)','Siyər dərsi (Peyğəmbərin ﷺ həyatı)','Seerah lesson (life of the Prophet ﷺ)'],l_arabic:['Урок арабского','Ərəb dili dərsi','Arabic lesson'],
 silat:['Связь с родственниками (звонок, визит)','Qohumlarla əlaqə (zəng, ziyarət)','Ties with relatives (call, visit)'],helpn:['Помочь кому-то','Kiməsə kömək etmək','Help someone'],feed:['Накормить кого-то','Kimisə yedirtmək','Feed someone'],tongue:['День без гыйбы и сплетен','Qeybətsiz və dedi-qodusuz gün','A day without backbiting or gossip'],sadaqa:['Садака (любая сумма)','Sədəqə (istənilən məbləğ)','Sadaqa (any amount)'],parents:['Добро родителям','Valideynlərə yaxşılıq','Kindness to parents'],
-water:['Вода 2 литра','2 litr su','2 litres of water'],sleep:['Сон 7–9 часов','7–9 saat yuxu','Sleep 7–9 hours'],early:['Лёг спать до 23:00','23:00-dan əvvəl yatdım','In bed before 23:00'],
+water:['Вода 2 литра','2 litr su','2 litres of water'],miswak:['Мисвак','Misvak','Miswak'],janaza:['Джаназа-намаз','Cənazə namazı','Funeral prayer (janazah)'],sleep:['Сон 7–9 часов','7–9 saat yuxu','Sleep 7–9 hours'],early:['Лёг спать до 23:00','23:00-dan əvvəl yatdım','In bed before 23:00'],
 steps:['Шаги','Addım','Steps'],workout:['Тренировка, минут','Məşq, dəqiqə','Workout, minutes'],cold:['Холодный душ','Soyuq duş','Cold shower'],nosugar:['День без сахара','Şəkərsiz gün','No-sugar day'],
 read:['Чтение книг','Kitab oxumaq','Reading books'],noshorts:['День без коротких видео','Qısa videosuz gün','No short-video day'],
 deep:['Глубокая работа или учёба, 2 ч','Dərin iş və ya dərs, 2 saat','Deep work or study, 2 h'],skill:['Новый навык, 1 ч','Yeni bacarıq, 1 saat','New skill, 1 h'],budget:['Записал расходы','Xərcləri yazdım','Logged expenses'],
@@ -895,8 +896,8 @@ const COMMON=[
 {id:'adh_m',g:'dhikr',s:'iman',p:4},{id:'adh_e',g:'dhikr',s:'iman',p:4},{id:'istighfar',g:'dhikr',s:'iman',t:'tier',tiers:[[100,5],[1000,30]]},{id:'hamd',g:'dhikr',s:'iman',t:'tier',tiers:[[100,5],[1000,30]]},
 {id:'salawat',g:'dhikr',s:'iman',p:5,gone:1},{id:'jumua',g:'fri',s:'iman',p:15,men:1,note:'jumN'},{id:'ghuslF',g:'fri',s:'iman',p:3},{id:'kahf',g:'fri',s:'iman',p:5,note:'kahfN'},{id:'salF',g:'fri',s:'iman',t:'tier',tiers:[[10,1],[100,3],[1000,5]],note:'salN'},{id:'duaF',g:'fri',s:'iman',p:3},{id:'tsb33',g:'dhikr',s:'iman',p:4},{id:'dua',g:'dhikr',s:'iman',p:3},
 {id:'ilm',g:'ilm',s:'mind',p:10},{id:'l_aqida',g:'ilm',s:'mind',p:8,note:'les'},{id:'l_fiqh',g:'ilm',s:'mind',p:8,note:'les'},{id:'l_hadith',g:'ilm',s:'mind',p:8,note:'les'},{id:'l_tafsir',g:'ilm',s:'mind',p:8,note:'les'},{id:'l_sira',g:'ilm',s:'mind',p:8,note:'les'},{id:'l_arabic',g:'ilm',s:'mind',p:8,note:'les'},
-{id:'sadaqa',g:'good',s:'iman',p:10},{id:'parents',g:'good',s:'iman',p:10},{id:'silat',g:'good',s:'iman',p:10},{id:'helpn',g:'good',s:'iman',p:8},{id:'feed',g:'good',s:'iman',p:10},{id:'tongue',g:'good',s:'iman',p:8,note:'tongue'},
-{id:'water',g:'body',s:'body',p:2},{id:'sleep',g:'body',s:'body',p:5},{id:'early',g:'body',s:'body',p:3},{id:'steps',g:'body',s:'body',t:'tier',tiers:[[8000,3],[12000,6]]},
+{id:'sadaqa',g:'good',s:'iman',p:10},{id:'parents',g:'good',s:'iman',p:10},{id:'silat',g:'good',s:'iman',p:10},{id:'helpn',g:'good',s:'iman',p:8},{id:'feed',g:'good',s:'iman',p:10},{id:'janaza',g:'good',s:'iman',p:20,rare:1},{id:'tongue',g:'good',s:'iman',p:8,note:'tongue'},
+{id:'water',g:'body',s:'body',p:2},{id:'miswak',g:'body',s:'iman',p:2},{id:'sleep',g:'body',s:'body',p:5},{id:'early',g:'body',s:'body',p:3},{id:'steps',g:'body',s:'body',t:'tier',tiers:[[8000,3],[12000,6]]},
 {id:'workout',g:'body',s:'body',t:'tier',tiers:[[30,10],[60,15]]},{id:'cold',g:'body',s:'body',p:5,note:'cold'},{id:'nosugar',g:'body',s:'body',p:5},
 {id:'read',g:'mind',s:'mind',p:8},{id:'noshorts',g:'mind',s:'mind',p:10},
 {id:'deep',g:'dunya',s:'dunya',p:15},
@@ -933,8 +934,9 @@ function dailyIds(rank,d){
   d=d||today();
   const hd=isHayd(d);return activeFard(d).concat(witrReq(d)?['witr']:[],(S.habits||[]).filter(id=>{const it=byId(id);return it&&!it.gone&&!(id==='witr'&&witrReq(d))&&!(hd&&PRG.includes(it.g))}));
 }
-function hPool(){return catalogue().filter(it=>!(S.pray==='off'&&(it.g==='sunnah'||it.g==='nafl'))&&['sunnah','nafl','quran','dhikr','ilm','good','body','mind','dunya','hobby','custom'].includes(it.g)&&visible(it))}
-const hLocked=()=>!!S.hSet&&diffD(S.hSet,today())<7;
+function hPool(){return catalogue().filter(it=>!it.rare&&!(S.pray==='off'&&(it.g==='sunnah'||it.g==='nafl'))&&['sunnah','nafl','quran','dhikr','ilm','good','body','mind','dunya','hobby','custom'].includes(it.g)&&visible(it))}
+const hFree=()=>diffD(S.created||today(),today())<3;
+const hLocked=()=>!hFree()&&!!S.hSet&&diffD(S.hSet,today())<7;
 const hUnlockDate=()=>{const x=pd(S.hSet);x.setDate(x.getDate()+7);return dF(x,'dm')};
 const ptsOf=it=>it.t==='tier'?it.tiers.map(x=>x[1]).join('/'):it.t==='count'?it.p+'×':it.p;
 function hPicker(sel,orig,lock){
@@ -947,7 +949,7 @@ let HP=null;
 function openHabits(){HP={sel:(S.habits||[]).slice(),orig:(S.habits||[]).slice(),lock:hLocked()};drawHabits()}
 function drawHabits(){
   const min=HMIN[S.rank],n=HP.sel.length;
-  sheet(`<h2 class="h2" style="font-size:22px">${t('myH')}</h2><p class="mut sm" style="margin:4px 0 0">${HP.lock?t('hLockNow').replace('{d}',hUnlockDate()):t('hLock')}</p>
+  sheet(`<h2 class="h2" style="font-size:22px">${t('myH')}</h2><p class="mut sm" style="margin:4px 0 0">${HP.lock?t('hLockNow').replace('{d}',hUnlockDate()):hFree()?t('hFreeN').replace('{n}',3-diffD(S.created||today(),today())):t('hLock')}</p>
   <div class="sm" style="margin-top:8px;font-weight:600;color:${n<min?'var(--red)':'var(--acc)'}">${t('hSel',n)} · ${t('hMin',min)}</div>
   ${hPicker(HP.sel,HP.orig,HP.lock)}
   <button class="btn" data-a="hpsave">${t('save')}</button><button class="btn ghost" data-a="close">${t('cancel')}</button>`);
@@ -955,8 +957,9 @@ function drawHabits(){
 const ORD={none:['maghrib','isha','dhuhr','asr','fajr'],some:['dhuhr','maghrib','isha','asr','fajr']};
 const PRG=['fard','wajib','sunnah','nafl'];
 function isHayd(d){d=d||today();if(S.gender!=='f')return false;const y=S.days[d];if(y&&'hayd' in y)return !!y.hayd;return !!S.hayd&&d>=S.hayd}
-function activeFard(d){
-  if(isHayd(d))return [];
+function activeFard(d){return isHayd(d)?[]:fardSet(d)}
+/* the prayers this person keeps on a day, whatever her state */
+function fardSet(d){
   if(S.pray==='all')return FARD.slice();
   if(S.pray==='off')return [];
   const w=Math.max(0,Math.floor(diffD(S.prayStart,d)/7));
@@ -1311,6 +1314,7 @@ const curMult=()=>multFor(S.streak);
 function getDay(d){if(!S.days[d]){S.days[d]={done:{},mult:curMult()};if(S.gender==='f'&&S.hayd&&d>=S.hayd)S.days[d].hayd=1}return S.days[d]}
 const CCUT='2026-12-11',CCAP=15;
 function customToday(d){const day=S.days[d];if(!day)return 0;const m=day.mult||1;let cu=0;for(const c of S.custom)if(day.done[c.id])cu+=Math.round(c.p*m);return Math.min(cu,CCAP)}
+function haydCredit(d){const y=S.days[d];return !!y&&isHayd(d)&&(Object.keys(y.done).some(k=>k!=='fastEx'&&y.done[k])||!!(y.zb&&Object.keys(y.zb).length))}
 function dayEarn(d){
   const day=S.days[d],m=day.mult||1,st={iman:0,body:0,mind:0,dunya:0};let pts=0;
   let cu=0;
@@ -1320,6 +1324,8 @@ function dayEarn(d){
   if(cu){if(d>=CCUT)cu=Math.min(cu,CCAP);pts+=cu;st.mind+=cu}
   if(day.done.fast){const fi=fastInfo(d);if(fi.p>0){const v=Math.round(fi.p*m);pts+=v;st.iman+=v}}
   if(day.zb){const v=Math.round(3*Object.keys(day.zb).length*m);pts+=v;st.iman+=v}
+  /* hayd: the usual points for her fard prayers, if she marked at least one good deed that day */
+  if(haydCredit(d)){const v=Math.round(fardSet(d).reduce((a,f)=>a+(byId(f).p||0),0)*m);pts+=v;st.iman+=v}
   pts+=day.pen||0;
   return {pts,st};
 }
@@ -1472,7 +1478,7 @@ function qtSetup(){
   <div class="h2" style="font-size:15px;margin-top:16px">${t('qtMan')}</div>
   <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">${QTP.concat('fast').map(k=>`<label class="fld">${k==='fast'?t('qtFastD'):nm(k)}<input id="qt_${k}" type="number" inputmode="numeric" min="0" max="99999" value="${q.set[k]?Math.max(0,q.set[k]-(q.done&&q.done[k]||0)):''}" placeholder="0"></label>`).join('')}</div>
   <p class="mut sm" style="margin:10px 2px 0">${t('qtHint')}</p>
-  <button class="btn" type="submit">${t('qtSave')}</button>${S.qt?`<button class="btn ghost" type="button" data-a="qtdel">${t('qtDel')}</button>`:''}</form>`);
+  <button class="btn" type="submit">${t('qtSave')}</button>${S.qt?`<button class="btn ghost" type="button" data-a="qtdel">${t('qtDel')}</button>`:''}<button class="btn ghost" type="button" data-a="close">${t('cancel')}</button></form>`);
 }
 function qtCalc(){
   const y=+($('#qty').value||0),m=+($('#qtm').value||0),h=$('#qth')?+($('#qth').value||0):0;
@@ -1524,7 +1530,7 @@ maghrib:['намаз сразу после заката','gün batandan sonra na
 duha:['добровольный намаз утром, после восхода','səhər, gün çıxandan sonra könüllü namaz','voluntary prayer in the forenoon'],
 tahajjud:['добровольный намаз ночью','gecə könüllü namaz','voluntary night prayer'],
 jamaat:['Джамаат — намаз вместе с другими','Camaat — başqaları ilə birlikdə namaz','Jama‘ah — praying together with others'],
-sadaqa:['Садака — добровольное пожертвование','Sədəqə — könüllü ianə','Sadaqa — voluntary charity'],
+sadaqa:['Садака — добровольное пожертвование','Sədəqə — könüllü ianə','Sadaqa — voluntary charity'],miswak:['сунна Пророка ﷺ, особенно перед намазом (аль-Бухари 887)','Peyğəmbərin ﷺ sünnəsi, xüsusən namazdan əvvəl (əl-Buxari 887)','a sunnah of the Prophet ﷺ, especially before prayer (al-Bukhari 887)'],janaza:['отметьте, если довелось; за него награда — кират, как гора Ухуд (Муслим 945)','qismət olubsa qeyd edin; savabı bir qiratdır, Uhud dağı kimi (Müslim 945)','mark it if it happened; its reward is a qirat, like Mount Uhud (Muslim 945)'],
 s_fajr:['Сунна — по примеру Пророка ﷺ, по желанию','Sünnə — Peyğəmbərin ﷺ nümunəsi, könüllü','Sunnah — following the Prophet ﷺ, optional']};
 ['s_dhuhr_b','s_dhuhr_a','s_asr','s_maghrib','s_isha'].forEach(k=>GLOS[k]=GLOS.s_fajr);
 const newb=()=>diffD(S.created||today(),today())<14;
@@ -1830,7 +1836,7 @@ function vProfile(C){
 function renderOb(){
   const ob=$('#ob');ob.hidden=false;
   rid=0;
-  const steps=obStep>0&&obStep<5?`<div class="steps">${[1,2,3,4].map(i=>`<i class="${i<=obStep?'on':''}"></i>`).join('')}</div>`:'';
+  const steps=obStep>0&&obStep<5?`<div class="steps">${[1,2,4].map(i=>`<i class="${i<=obStep?'on':''}"></i>`).join('')}</div>`:'';
   let body='',btn='',after='';
   if(obStep===0){
     body=`<div style="margin-top:auto"></div><h1 class="big grad" style="white-space:pre-line">${t('ob0t')}</h1><p class="mut" style="font-size:16px;margin:12px 0 0">${t('ob0s')}</p>
@@ -1856,7 +1862,7 @@ function renderOb(){
     if(!OBH)OBH={sel:S.habits&&S.habits.length?S.habits:S.pray==='off'?['water','sleep','read','istighfar']:['quran','adh_m','water'],orig:[],lock:false};S.habits=OBH.sel;
     const n=OBH.sel.length;
     body=`<div style="margin-top:72px"></div><h1 class="h1 grad">${t('obHt')}</h1><p class="mut" style="margin:8px 0 4px">${t(S.pray==='off'?'obHsOff':'obHs')}</p>
-    <p class="sm" style="margin:6px 0 0;padding:10px 12px;border-radius:14px;background:var(--card);border:1px solid var(--bd)">💡 ${t('hLock')}</p>
+    <p class="sm" style="margin:6px 0 0;padding:10px 12px;border-radius:14px;background:var(--card);border:1px solid var(--bd)">💡 ${t('hObTip')}</p>
     <div class="sm" style="margin-top:10px;font-weight:600;color:${n<3?'var(--red)':'var(--acc)'}">${t('hSel',n)} · ${t('hMin',3)}</div>
     ${hPicker(OBH.sel,[],false)}`;
     btn=t('next');
@@ -2006,6 +2012,7 @@ function showYesterday(){
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;
   const a=b.dataset.a,id=b.dataset.id,v=b.dataset.v,d=today();
+  evTap(a,id||v);
   if(a==='undo'){doUndo();return}
   if(netClick(a,v,b)||titleClick(a,v)||missClick(a,v,b)||zkClick(a,v,b)||helpClick(a)||bkClick(a)||gClick(a,v)||fbClick(a,v)||qtClick(a,v)||krClick(a,v,b)||trClick(a,v,b)||foClick(a,v,b))return;
   if(a==='tab'){tab=v;render();scrollTo(0,0);return}
@@ -2062,12 +2069,12 @@ document.addEventListener('click',e=>{
   if(a==='obg'){S.name=($('#obn')||{}).value||S.name;S.gender=v;renderOb();return}
   if(a==='obp'){S.pray=v;renderOb();return}
   if(a==='obm'){S.madhab=v;CAT=null;renderOb();return}
-  if(a==='obback'){if(obStep===1)S.name=($('#obn')||{}).value||S.name;obStep=Math.max(0,obStep-1);if(obStep===3&&S.pray==='off')obStep=2;renderOb();return}
+  if(a==='obback'){if(obStep===1)S.name=($('#obn')||{}).value||S.name;obStep=Math.max(0,obStep-1);if(obStep===3)obStep=2;renderOb();return}
   if(a==='obnext'){
     if(obStep===1){const n=($('#obn').value||'').replace(/\s+/g,' ').trim(),er=nameErr(n);if(er){toast(t(er));$('#obn').focus();return}S.name=n}
     if(obStep===4&&(S.habits||[]).length<3){toast(t('hNeed',3));return}
-    if(obStep<5){obStep++;if(obStep===3&&S.pray==='off')obStep++;haptic();renderOb();$('#ob').scrollTo(0,0);return}
-    S.onboarded=true;S.created=today();S.prayStart=today();S.lastFinal=null;S.hSet=today();OBH=null;haptic('heavy');render();if(canAsk())pushOn();return}
+    if(obStep<5){obStep++;if(obStep===3)obStep++;haptic();renderOb();$('#ob').scrollTo(0,0);return}
+    S.onboarded=true;S.created=today();S.prayStart=today();S.lastFinal=null;S.hSet=today();OBH=null;haptic('heavy');render();if(canAsk())setTimeout(ntfSheet,500);return}
 });
 document.addEventListener('change',e=>{
   if(e.target.id==='ph'&&e.target.files&&e.target.files[0]){photoIn(e.target.files[0])}
@@ -2129,7 +2136,7 @@ ntfRem:['Вечером','Axşam xatırlatması','Evening reminder'],ntfRemN:['�
 ntfPt:['Время намаза','Namaz vaxtı','Prayer times'],ntfPtr:['Если намаз не отмечен','Namaz qeyd olunmayıbsa','If a prayer is not marked'],ntfPtrN:['за 30 мин до конца времени','vaxtın bitməsinə 30 dəq qalmış','30 min before its time ends'],ntfPtNo:['Укажите город, чтобы получать уведомления','Bildiriş üçün şəhəri seçin','Choose your city to get them'],ptTick:['✓ Отмечено: {p}','✓ Qeyd olundu: {p}','✓ Marked: {p}'],ntfMorn:['Утром','Səhər xatırlatması','Morning reminder'],ntfWk:['Итоги недели','Həftənin yekunu','Weekly results'],ntfWkN:['воскресенье, 20:00','bazar, 20:00','Sunday, 20:00'],ntfFrN:['новые заявки и ответы','yeni sorğular və cavablar','new requests and replies'],ntfMornN:['план на день','günün planı','plan for the day'],
 ntfTest:['Проверить','Yoxla','Send a test'],ntfOk:['Уведомления включены','Bildirişlər açıldı','Notifications are on'],
 ntfFail:['Не удалось включить уведомления','Bildirişləri açmaq alınmadı','Could not turn on notifications'],
-ntfDenied:['Уведомления запрещены. Разрешите: Настройки iPhone → Уведомления → DARAJA.','Bildirişlər qadağandır. İcazə verin: iPhone Ayarları → Bildirişlər → DARAJA.','Notifications are blocked. Allow them in iPhone Settings → Notifications → DARAJA.'],
+nShT:['Разрешите уведомления','Bildirişlərə icazə verin','Allow notifications'],nShS:['Напомним о времени намаза, о незакрытом дне и о заявках друзей. Без лишнего — настроить можно в профиле.','Namaz vaxtını, bağlanmamış günü və dost sorğularını xatırladacağıq. Artıq heç nə — profildə tənzimləmək olar.','We’ll remind you of prayer times, an unfinished day and friend requests. Nothing extra — adjust it in your profile.'],nShOk:['Разрешить','İcazə ver','Allow'],nShNo:['Не сейчас','İndi yox','Not now'],nHlpT:['Уведомления выключены','Bildirişlər bağlıdır','Notifications are off'],nHlpS:['Телефон больше не спрашивает сам, поэтому включите их один раз вручную — это 10 секунд:','Telefon artıq özü soruşmur, ona görə bir dəfə əl ilə açın — 10 saniyə:','Your phone won’t ask again, so switch them on once by hand — it takes 10 seconds:'],nHlpAa:['Долго нажмите на иконку DARAJA на главном экране телефона|Нажмите «О приложении» (значок ⓘ)|Откройте «Уведомления» и включите их|Вернитесь в DARAJA и нажмите «Включить» в профиле','Telefonun ana ekranında DARAJA ikonuna uzun basın|«Tətbiq haqqında» (ⓘ) seçin|«Bildirişlər» bölməsini açıb yandırın|DARAJA-ya qayıdın və profildə «Aç» basın','Long-press the DARAJA icon on your home screen|Tap “App info” (ⓘ)|Open “Notifications” and turn them on|Come back to DARAJA and tap “Turn on” in your profile'],nHlpAb:['Нажмите на значок 🔒 или ⓘ слева от адреса сайта|Откройте «Разрешения» → «Уведомления»|Выберите «Разрешить» и обновите страницу','Sayt ünvanının solundakı 🔒 və ya ⓘ işarəsinə basın|«İcazələr» → «Bildirişlər» açın|«İcazə ver» seçin və səhifəni yeniləyin','Tap the 🔒 or ⓘ icon left of the site address|Open “Permissions” → “Notifications”|Choose “Allow” and reload the page'],nHlpI:['Откройте «Настройки» iPhone|«Уведомления» → DARAJA|Включите «Допуск уведомлений»','iPhone «Ayarlar» açın|«Bildirişlər» → DARAJA|«Bildirişlərə icazə» yandırın','Open iPhone Settings|Notifications → DARAJA|Turn on “Allow Notifications”'],nHlpW:['Нажмите на значок 🔒 слева от адреса сайта|Разрешите уведомления для этого сайта|Обновите страницу','Sayt ünvanının solundakı 🔒 işarəsinə basın|Bu sayt üçün bildirişlərə icazə verin|Səhifəni yeniləyin','Click the 🔒 icon left of the site address|Allow notifications for this site|Reload the page'],nHlpOk:['Понятно','Aydındır','Got it'],ntfDenied:['Уведомления запрещены. Разрешите: Настройки iPhone → Уведомления → DARAJA.','Bildirişlər qadağandır. İcazə verin: iPhone Ayarları → Bildirişlər → DARAJA.','Notifications are blocked. Allow them in iPhone Settings → Notifications → DARAJA.'],
 ntfIos:['На iPhone уведомления работают, когда DARAJA открыта с экрана «Домой» (iOS 16.4+): Safari → «Поделиться» → «На экран Домой». Затем включите их здесь.','iPhone-da bildirişlər DARAJA «Əsas ekran»dan açıldıqda işləyir (iOS 16.4+): Safari → «Paylaş» → «Əsas ekrana». Sonra burada açın.','On iPhone, notifications work when DARAJA is opened from the Home Screen (iOS 16.4+): Safari → Share → Add to Home Screen. Then turn them on here.'],
 ntfTg:['В Telegram уведомления не приходят. Добавьте DARAJA на экран «Домой» из Safari и включите их там.','Telegram-da bildirişlər gəlmir. DARAJA-nı Safari-dən «Əsas ekran»a əlavə edin və orada açın.','Notifications do not work inside Telegram. Add DARAJA to the Home Screen from Safari and turn them on there.'],
 ntfNo:['Этот браузер не поддерживает уведомления','Bu brauzer bildirişləri dəstəkləmir','This browser does not support notifications'],
@@ -2329,10 +2336,17 @@ const isSA=()=>(window.matchMedia&&matchMedia('(display-mode: standalone)').matc
 const nP=()=>{const n=S.n||(S.n={on:0,fr:1,rem:'21:00',morn:'',wk:1});if(n.pt==null){n.pt=1;n.ptr=1}if(n.cal==null)n.cal=1;if(n.eve==null)n.eve=1;return n};
 const canAsk=()=>{try{return pushOK()&&(!isIOS||isSA())&&Notification.permission==='default'}catch(e){return false}};
 const u8=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
+/* right after registration: a clear screen with one button, so the system prompt comes from a tap */
+function ntfSheet(){sheet(`<div style="text-align:center;font-size:44px;margin-top:6px">🔔</div><h2 class="h2" style="font-size:22px;text-align:center">${t('nShT')}</h2><p class="mut" style="text-align:center;margin:6px 0 12px">${t('nShS')}</p>
+  <button class="btn" data-a="ntfgo">${t('nShOk')}</button><button class="btn ghost" data-a="close">${t('nShNo')}</button>`)}
+/* permission already refused: the system will not ask again, so show where to turn it on */
+function ntfHelp(){const k=isIOS?'nHlpI':isAnd?(isSA()?'nHlpAa':'nHlpAb'):'nHlpW';
+  sheet(`<h2 class="h2" style="font-size:22px">${t('nHlpT')}</h2><p class="mut sm" style="margin:4px 0 10px">${t('nHlpS')}</p>${t(k).split('|').map((x,i)=>`<div class="ist"><b>${i+1}</b><span style="flex:1">${x}</span></div>`).join('')}<button class="btn" data-a="close" style="margin-top:14px">${t('nHlpOk')}</button>`)}
 async function pushOn(){
   let perm;
   try{perm=await Notification.requestPermission()}catch(e){perm='default'}
-  if(perm!=='granted'){toast(t(perm==='denied'?'ntfDenied':'ntfFail'));render();return}
+  if(perm==='denied'){ntfHelp();render();return}
+  if(perm!=='granted'){toast(t('ntfFail'));render();return}
   try{
     const reg=await navigator.serviceWorker.ready;
     let sub=await reg.pushManager.getSubscription();
@@ -2406,8 +2420,19 @@ async function openStats(){
   <p class="mut sm" style="margin:16px 0 6px">${t('stDau')}</p><div class="stch">${last.map((x,i)=>`<i title="${x[0]}: ${x[1]}"><em>${i===last.length-1||x[1]===mx&&last.findIndex(y=>y[1]===mx)===i?x[1]:''}</em><span style="height:calc((100% - 26px) * ${Math.max(.02,x[1]/mx).toFixed(3)})"></span><small>${(last.length-1-i)%5===0?+x[0].slice(8):''}</small></i>`).join('')}</div>
   <p class="mut sm" style="margin:16px 0 0">${t('stMore')}</p><div class="invst">${box(j.push,t('stPush'))}${box(j.fr,t('stFr'))}${box(j.invAct+'/'+j.inv,t('stInv'))}</div>
   <p class="mut sm" style="margin:10px 0 0">${Object.entries(j.src).map(([k,v])=>`${SRC[k]||k}: <b>${v}</b>`).join(' · ')}</p>
+  ${j.ev&&j.ev.length?`<p class="mut sm" style="margin:16px 0 6px">${t('stEv')}</p><div class="stev">${j.ev.map(x=>`<div><span>${esc(x.k)}</span><b>${fmt(x.u)}</b><small>${fmt(x.n)}</small></div>`).join('')}</div>`:''}
   <p class="mut" style="font-size:12px;margin:12px 0 0">${t('stNote')}</p>`;
 }
+/* anonymous usage counters: which buttons and sections are used, per day. No account id is stored on the server:
+   it keeps only totals (taps, and how many people tapped). Sent in batches. */
+let EVQ={};
+function evTap(a,v){if(!/^[a-z0-9_]{1,24}$/i.test(a))return;let k=a;if(v&&/^[a-z0-9_]{1,16}$/i.test(v))k+=':'+v;evAdd(k)}
+function evAdd(k){k=k.slice(0,40);let m;try{m=JSON.parse(localStorage.getItem('daraja_ev')||'{}')}catch(e){m={}}const d=today();if(m.d!==d)m={d,k:[]};
+  const q=EVQ[k]||(EVQ[k]=[0,0]);q[0]++;if(!m.k.includes(k)){m.k.push(k);q[1]=1;try{localStorage.setItem('daraja_ev',JSON.stringify(m))}catch(e){}}}
+function evFlush(){if(!S.acc||!S.acc.ok||!navigator.onLine)return;const e=EVQ,n=Object.keys(e).length;if(!n)return;EVQ={};
+  const ks=Object.keys(e).slice(0,120),o={};for(const k of ks)o[k]=e[k];
+  try{fetch(API+'/ev',{method:'POST',keepalive:true,headers:{'content-type':'application/json',authorization:'Bearer '+S.acc.id+'.'+S.acc.key},body:JSON.stringify({e:o})}).catch(()=>{})}catch(x){}}
+setInterval(evFlush,60000);document.addEventListener('visibilitychange',()=>{if(document.hidden)evFlush()});
 function netClick(a,v,b){
   if(a==='stats'){openStats();return true}
   if(a==='susp'){openSusp();return true}
@@ -2430,6 +2455,7 @@ function netClick(a,v,b){
   if(a==='fradd'){b.disabled=true;api('/freq',{p:v}).then(j=>{haptic('medium');toast(t(j&&j.accepted?'frAcc2':'frSent'));b.textContent=t(j&&j.accepted?'frAcc2':'frSent');netLoad('fr',true)}).catch(e=>{if(e.code==='sent'||e.code==='already'){b.textContent=t(e.code==='sent'?'frSent':'frAcc2');return}if(e.code==='pairlim'){toast(t('e_pairlim'));return}if(e.code==='blocked'){toast(t('e_blocked'));return}b.disabled=false;toast(t('rkErr'))});return true}
   if(a==='nudge'){b.disabled=true;api('/nudge',{p:v}).then(j=>{toast(t(j&&j.dup?'ndDone':'ndOk'));haptic('medium');const x=NET.fr&&NET.fr.list.find(y=>y.p===v);if(x)x.nd=1;b.textContent=t('ndDone')}).catch(()=>{b.disabled=false;toast(t('rkErr'))});return true}
   if(a==='ntfask'){pushOn();return true}
+  if(a==='ntfgo'){closeSheet();pushOn();return true}
   if(a==='ntfskip'){S.nSkip=1;save();render();return true}
   if(a==='ntf'){if(nP().on&&Notification.permission==='granted')pushOff();else pushOn();return true}
   if(a==='nsw'){const n=nP();n[v]=n[v]?0:1;save();render();prefsSoon();return true}
@@ -2461,7 +2487,7 @@ shInvS:['Намаз, Коран, тело и рост — каждый день'
 shSt:['дней подряд','gün ardıcıl','day streak'],shPts:['очков','xal','points'],
 shJoin:['Присоединяйся по моему коду {c}','Kodumla qoşul: {c}','Join with my code {c}'],
 shTx:['Я прокачиваю дисциплину в DARAJA: намаз, Коран, тело и рост каждый день. Присоединяйся по моей ссылке — будем вместе стремиться к благому!','DARAJA-da nizamımı inkişaf etdirirəm: namaz, Quran, bədən və inkişaf hər gün. Linkimlə qoşul — birlikdə xeyirə can ataq!','I am building discipline in DARAJA: prayer, Quran, body and growth every day. Join with my link and let’s strive for good together!'],
-stepUp:['Новая ступень','Yeni pillə','New step'],nqT:['Новое для вас','Sizin üçün yeni','New for you'],nqMore:['Ещё {n} — смотреть в «Рангах»','Daha {n} — «Rütbələr»də bax','{n} more — see in Ranks'],nextStep:['Следующая ступень','Növbəti pillə','Next step'],step:['Ступень','Pillə','Step'],nowAt:['Сейчас','İndi','Now'],autoStep:['Ступень откроется сама, когда все требования выполнены.','Bütün tələblər yerinə yetiriləndə pillə özü açılacaq.','The step unlocks by itself once every requirement is met.'],copyLink:['Скопировать ссылку','Linki kopyala','Copy link'],sndT:['Звуки','Səslər','Sounds'],vibT:['Вибрация','Vibrasiya','Vibration'],zTap:['Нажимайте на экран — каждое нажатие засчитывается','Ekrana toxunun — hər toxunuş sayılır','Tap the screen — every tap counts'],zPrev:['Назад','Geri','Back'],zNext:['Дальше','İrəli','Next'],zMan:['Я прочитал(а) все азкары','Bütün zikrləri oxudum','I read all the adhkar'],zDoneT:['Азкары прочитаны ✓','Zikrlər oxundu ✓','Adhkar completed ✓'],zPenS:['Сделайте 100 — и отработка закроется','100 edin — cərimə bağlanacaq','Do 100 and the penalty is cleared'],zHomeS:['{n} азкаров · нажмите, чтобы читать','{n} zikr · oxumaq üçün toxunun','{n} adhkar · tap to read'],zCnt:['Счётчик','Sayğac','Counter'],zOpen:['Читать','Oxu','Read'],offT:['Попробуете один намаз?','Bir namazı sınayaq?','Try one prayer?'],offS:['Начните с одного намаза в день, а каждую неделю добавляйте ещё один. Мы поможем не сбиться.','Gündə bir namazla başlayın, hər həftə bir namaz əlavə edin. Sistem kömək edəcək.','Start with one prayer a day and add another each week. We\'ll help you keep going.'],offBtn:['Начать с одного намаза','Bir namazla başla','Start with one prayer'],offStarted:['Отлично! Начинаем с одного намаза','Əla! Bir namazla başlayırıq','Great! Starting with one prayer'],stT:['Статистика приложения','Tətbiq statistikası','App statistics'],stAll:['Участники','İştirakçılar','Members'],stTot:['всего','cəmi','total'],stNew1:['новых за 24 ч','24 saatda yeni','new in 24h'],stNew7:['новых за 7 дн.','7 gündə yeni','new in 7 days'],stActH:['Активные (отметили хотя бы одно дело)','Aktiv (ən azı bir iş qeyd edən)','Active (marked at least one task)'],stA1:['сегодня','bu gün','today'],stA3:['за 3 дня','3 gündə','3 days'],stA7:['за 7 дней','7 gündə','7 days'],stA30:['за 30 дней','30 gündə','30 days'],stAvg7:['в среднем в день (7 дн.)','gündə orta (7 gün)','avg per day (7d)'],stAvg30:['в среднем в день (30 дн.)','gündə orta (30 gün)','avg per day (30d)'],stOpen:['открыли за сутки','gün ərzində açıb','opened today'],stDau:['Активных по дням','Günlər üzrə aktivlər','Active per day'],stMore:['Ещё','Daha','More'],stPush:['с уведомлениями','bildirişli','with push'],stFr:['пар друзей','dost cütü','friend pairs'],stInv:['приглашений засчитано','dəvət sayılıb','invites counted'],stApp:['На экране «Домой»','Ana ekranda','Home Screen'],stWeb:['Браузер','Brauzer','Browser'],stOld:['ещё не обновились','hələ yenilənməyib','not updated yet'],stNote:['Видно только вам. Дни считаются по времени Баку.','Yalnız sizə görünür. Günlər Bakı vaxtı ilə sayılır.','Only you can see this. Days use Baku time.'],shPost:['Пост','Post','Post'],shStory:['Сторис','Stories','Story'],shStL:['Ссылка — в стикере','Link stikerdədir','Link in the sticker'],shStT:['Ссылка скопирована — добавьте стикер «Ссылка» в сторис','Link kopyalandı — hekayəyə «Link» stikeri əlavə edin','Link copied — add a “Link” sticker to your story'],shMore:['Поделиться прогрессом','İrəliləyişi paylaş','Share progress'],
+stepUp:['Новая ступень','Yeni pillə','New step'],nqT:['Новое для вас','Sizin üçün yeni','New for you'],nqMore:['Ещё {n} — смотреть в «Рангах»','Daha {n} — «Rütbələr»də bax','{n} more — see in Ranks'],nextStep:['Следующая ступень','Növbəti pillə','Next step'],step:['Ступень','Pillə','Step'],nowAt:['Сейчас','İndi','Now'],autoStep:['Ступень откроется сама, когда все требования выполнены.','Bütün tələblər yerinə yetiriləndə pillə özü açılacaq.','The step unlocks by itself once every requirement is met.'],copyLink:['Скопировать ссылку','Linki kopyala','Copy link'],sndT:['Звуки','Səslər','Sounds'],vibT:['Вибрация','Vibrasiya','Vibration'],zTap:['Нажимайте на экран — каждое нажатие засчитывается','Ekrana toxunun — hər toxunuş sayılır','Tap the screen — every tap counts'],zPrev:['Назад','Geri','Back'],zNext:['Дальше','İrəli','Next'],zMan:['Я прочитал(а) все азкары','Bütün zikrləri oxudum','I read all the adhkar'],zDoneT:['Азкары прочитаны ✓','Zikrlər oxundu ✓','Adhkar completed ✓'],zPenS:['Сделайте 100 — и отработка закроется','100 edin — cərimə bağlanacaq','Do 100 and the penalty is cleared'],zHomeS:['{n} азкаров · нажмите, чтобы читать','{n} zikr · oxumaq üçün toxunun','{n} adhkar · tap to read'],zCnt:['Счётчик','Sayğac','Counter'],zOpen:['Читать','Oxu','Read'],offT:['Попробуете один намаз?','Bir namazı sınayaq?','Try one prayer?'],offS:['Начните с одного намаза в день, а каждую неделю добавляйте ещё один. Мы поможем не сбиться.','Gündə bir namazla başlayın, hər həftə bir namaz əlavə edin. Sistem kömək edəcək.','Start with one prayer a day and add another each week. We\'ll help you keep going.'],offBtn:['Начать с одного намаза','Bir namazla başla','Start with one prayer'],offStarted:['Отлично! Начинаем с одного намаза','Əla! Bir namazla başlayırıq','Great! Starting with one prayer'],stT:['Статистика приложения','Tətbiq statistikası','App statistics'],stAll:['Участники','İştirakçılar','Members'],stTot:['всего','cəmi','total'],stNew1:['новых за 24 ч','24 saatda yeni','new in 24h'],stNew7:['новых за 7 дн.','7 gündə yeni','new in 7 days'],stActH:['Активные (отметили хотя бы одно дело)','Aktiv (ən azı bir iş qeyd edən)','Active (marked at least one task)'],stA1:['сегодня','bu gün','today'],stA3:['за 3 дня','3 gündə','3 days'],stA7:['за 7 дней','7 gündə','7 days'],stA30:['за 30 дней','30 gündə','30 days'],stAvg7:['в среднем в день (7 дн.)','gündə orta (7 gün)','avg per day (7d)'],stAvg30:['в среднем в день (30 дн.)','gündə orta (30 gün)','avg per day (30d)'],stOpen:['открыли за сутки','gün ərzində açıb','opened today'],stDau:['Активных по дням','Günlər üzrə aktivlər','Active per day'],stMore:['Ещё','Daha','More'],stPush:['с уведомлениями','bildirişli','with push'],stFr:['пар друзей','dost cütü','friend pairs'],stInv:['приглашений засчитано','dəvət sayılıb','invites counted'],stApp:['На экране «Домой»','Ana ekranda','Home Screen'],stWeb:['Браузер','Brauzer','Browser'],stOld:['ещё не обновились','hələ yenilənməyib','not updated yet'],stEv:['Что нажимают за 7 дней · людей · нажатий','7 gündə nəyə basırlar · insan · basma','What people tap, 7 days · people · taps'],stNote:['Видно только вам. Дни считаются по времени Баку.','Yalnız sizə görünür. Günlər Bakı vaxtı ilə sayılır.','Only you can see this. Days use Baku time.'],shPost:['Пост','Post','Post'],shStory:['Сторис','Stories','Story'],shStL:['Ссылка — в стикере','Link stikerdədir','Link in the sticker'],shStT:['Ссылка скопирована — добавьте стикер «Ссылка» в сторис','Link kopyalandı — hekayəyə «Link» stikeri əlavə edin','Link copied — add a “Link” sticker to your story'],shMore:['Поделиться прогрессом','İrəliləyişi paylaş','Share progress'],
 invT:['Пригласите друзей','Dostları dəvət edin','Invite friends'],
 invS:['+{p} очков за каждого друга, когда он продержится 3 дня. Друг получит +{w}. Вы сразу станете друзьями.','Hər dost 3 gün davam etdikdə +{p} xal. Dost +{w} alacaq. Dərhal dost olacaqsınız.','+{p} points for each friend once they keep going for 3 days. Your friend gets +{w}. You become friends right away.'],
 mTitle:['Вас не было {n} дн.','{n} gün yox idiniz','You were away {n} days'],mSub:['как было с намазами?','namazlar necə idi?','how were your prayers?'],mNone:['Ни одного не пропустил(а)','Heç birini buraxmamışam','I missed none'],mOne:['Пропущен один намаз','Bir namaz buraxmışam','I missed one prayer'],mSome:['Пропускал(а) несколько','Bir neçəsini buraxmışam','I missed several'],mOneT:['Какой намаз пропущен?','Hansı namaz buraxılıb?','Which prayer did you miss?'],mSomeT:['Отметьте пропущенные','Buraxılanları qeyd edin','Tap the missed ones'],mTap:['Остальные засчитаются как прочитанные. Пропущенные уйдут в каза.','Qalanları qılınmış sayılacaq. Buraxılanlar qəzaya düşəcək.','The rest count as prayed. Missed ones go to qada.'],mBack:['Назад','Geri','Back'],yDay:['Отчёт за день','Günün hesabatı','Day report'],yLeft:['осталось','qalıb','left'],invN:['приглашено','dəvət edilib','invited'],invGot:['получено','alınıb','earned'],invPend:['ожидают','gözləyir','pending'],invPendN:['Ещё не продержались 3 дня: {k}. Поддержите их — и очки ваши.','Hələ 3 gün davam etməyənlər: {k}. Onlara dəstək olun — xallar sizindir.','Not at 3 days yet: {k}. Support them and the points are yours.'],invA:['держатся','davam edir','active'],invBtn:['Пригласить друга','Dostu dəvət et','Invite a friend'],
@@ -4290,6 +4316,7 @@ if(MQ&&MQ.addEventListener)MQ.addEventListener('change',()=>{if((S.theme||'auto'
 if(tg){try{tg.ready();tg.expand();tg.onEvent&&tg.onEvent('themeChanged',()=>{if((S.theme||'auto')==='auto')applyTheme()})}catch(e){}}
 applyTheme();
 catchUp();try{foBoot()}catch(e){}
+try{evAdd('open')}catch(e){}
 setTimeout(()=>{if(S.onboarded&&navigator.onLine&&tab!=='top')netLoad('week')},2500);
 {const q=new URLSearchParams(location.search);if(q.get('tab')==='top'&&S.onboarded){tab='top';if(q.get('seg')==='fr')topSeg='fr'}
  const ri=(q.get('i')||'').toUpperCase().replace(/[^A-Z0-9-]/g,'');

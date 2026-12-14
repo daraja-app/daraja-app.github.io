@@ -692,7 +692,7 @@ foZtl:['Субхана-Ллахи-ль-‘Азыми ва би-хамдихи','
 foZmn:['Пречист Аллах Великий, и хвала Ему','Uca Allah pakdır və Ona həmd olsun','Glory be to Allah the Magnificent, and praise be to Him'],
 foStart:['Посадить','Ək','Plant'],
 foStat:['Статистика','Statistika','Stats'],foS7:['Последние 7 дней · в фокусе','Son 7 gün · fokusda','Last 7 days · focused'],foSd:['Сегодня · в фокусе','Bu gün · fokusda','Today · focused'],foAvg:['в среднем {m} в день','gündə orta hesabla {m}','avg {m} a day'],foBest:['лучший день — {d}','ən yaxşı gün — {d}','best day — {d}'],foByG:['По целям','Məqsədlər üzrə','By goal'],foMonOf:['{n} из {m} дн. в фокусе','{m} gündən {n}-i fokusda','{n} of {m} days focused'],foLess:['меньше','az','less'],foMore:['больше','çox','more'],foMTot:['за месяц','bu ay','this month'],foBStr:['лучшая серия','ən uzun seriya','best streak'],foLong:['самая долгая','ən uzun seans','longest'],foDn:['дн.','gün','d'],foSes:['Сессии сегодня','Bu günkü seanslar','Today’s sessions'],foWith:['засохло','qurudu','withered'],foNoD:['Сегодня фокуса ещё не было','Bu gün hələ fokus olmayıb','No focus yet today'],foNoP:['За этот период фокуса не было','Bu dövrdə fokus olmayıb','No focus in this period'],foTdS:['сег','bu gün','today'],foSesN:[['сессия','сессии','сессий'],['seans','seans','seans'],['session','sessions','sessions']],
-foSnd:['Звуки','Səslər','Sounds'],foSn_off:['Тишина','Sakitlik','Silence'],foSn_desert:['Пустыня','Səhra','Desert'],foSn_spring:['Родник','Bulaq','Spring'],foSn_night:['Ночь','Gecə','Night'],
+foSnd:['Звуки','Səslər','Sounds'],foSn_off:['Тишина','Sakitlik','Silence'],foSnOff:['Звук выключен','Səs söndürülüb','Sound off'],foSn_desert:['Пустыня','Səhra','Desert'],foSn_spring:['Родник','Bulaq','Spring'],foSn_night:['Ночь','Gecə','Night'],
 foR_d:['День','Gün','Day'],foR_w:['Неделя','Həftə','Week'],foR_m:['Месяц','Ay','Month'],
 foTrees:['деревья','ağac','trees'],foInF:['в фокусе','fokusda','focused'],foDates:['фиников','xurma','dates'],
 foEmpty:['Здесь вырастет ваш оазис','Vahəniz burada böyüyəcək','Your oasis will grow here'],
@@ -3392,13 +3392,14 @@ function foMs(force){const r=S.fo&&S.fo.r;if(!r||!FAU||FAU.paused||mPlaying()||!
 const FOSN=['off','desert','spring','night'];
 const foSnOn=()=>!!(S.fo&&S.fo.snd&&S.fo.snd!=='off');
 /* the background loop doubles as the keep-alive track: the chosen oasis sound, or silence */
-function foAuOn(){const r=S.fo&&S.fo.r;if(!r||r.pa||mPlaying()||(S.fo.strict&&!foSnOn()))return;const a=foAu(),u=foSnOn()?'fo/amb_'+S.fo.snd+'.m4a':'fo/silence.mp3';a.dataset.k='run';if(!a.src.endsWith(u))a.src=u;a.loop=true;mSess(true);a.play().then(()=>foMs(1)).catch(()=>{})}
-let FPV=0;function foPv(k){const a=foAu();clearTimeout(FPV);a.dataset.k='pv';a.loop=false;a.src='fo/amb_'+k+'.m4a';mSess(true);a.play().catch(()=>{});FPV=setTimeout(()=>{if(FAU&&FAU.dataset.k==='pv')foAuOff()},4500)}
+function foAuKill(){if(!FAU)return;const a=FAU;FAU=null;try{a.pause();a.removeAttribute('src');a.load()}catch(_){}}
+function foAuOn(){const r=S.fo&&S.fo.r;if(!r||r.pa||mPlaying()||(S.fo.strict&&!foSnOn()))return;const u=foSnOn()?'fo/amb_'+S.fo.snd+'.m4a':'fo/silence.mp3';if(FAU&&!FAU.src.endsWith(u))foAuKill();const a=foAu();a.dataset.k='run';if(!a.src.endsWith(u))a.src=u;a.loop=true;mSess(true);a.play().then(()=>foMs(1)).catch(()=>{})}
+let FPV=0;function foPv(k){foAuKill();const a=foAu();clearTimeout(FPV);a.dataset.k='pv';a.loop=false;a.src='fo/amb_'+k+'.m4a';mSess(true);a.play().catch(()=>{});FPV=setTimeout(()=>{if(FAU&&FAU.dataset.k==='pv')foAuOff()},4500)}
 function foSnApply(){const f=fo(),r=f.r;if(!r||r.pa)return;if(!foSnOn()&&f.strict)foAuOff();else foAuOn()}
 function foDrop(){if(!foSnOn()||document.hidden||mPlaying())return;try{const x=krAX();if(x.state!=='running')x.resume().catch(()=>{});const t0=x.currentTime+.02,o=x.createOscillator(),g=x.createGain();o.type='sine';o.frequency.setValueAtTime(1400,t0);o.frequency.exponentialRampToValueAtTime(520,t0+.16);g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.22,t0+.006);g.gain.exponentialRampToValueAtTime(.001,t0+.4);o.connect(g);g.connect(x.destination);o.start(t0);o.stop(t0+.45);
  const o2=x.createOscillator(),g2=x.createGain(),t1=t0+.17;o2.type='sine';o2.frequency.setValueAtTime(1900,t1);o2.frequency.exponentialRampToValueAtTime(800,t1+.12);g2.gain.setValueAtTime(0,t1);g2.gain.linearRampToValueAtTime(.09,t1+.006);g2.gain.exponentialRampToValueAtTime(.001,t1+.3);o2.connect(g2);g2.connect(x.destination);o2.start(t1);o2.stop(t1+.35)}catch(_){}}
 function foAuOff(){if(!FAU)return;try{FAU.pause();FAU.removeAttribute('src');FAU.load()}catch(_){}FAU.dataset.k='';if(!mPlaying()&&'mediaSession' in navigator)try{navigator.mediaSession.metadata=null;navigator.mediaSession.playbackState='none'}catch(_){}mSess(false)}
-function foBell(title,body){const bg=document.hidden;if(FAU&&FAU.dataset.k==='run'&&!FAU.paused){FAU.loop=false;FAU.dataset.k='end';FAU.src='fo/done.mp3';FAU.play().catch(()=>foAuOff())}else{foAuOff();if(!bg)sfx('done')}
+function foBell(title,body){const bg=document.hidden;if(FAU&&FAU.dataset.k==='run'&&!FAU.paused){foAuKill();const a=foAu();a.loop=false;a.dataset.k='end';a.src='fo/done.mp3';a.play().catch(()=>foAuOff())}else{foAuOff();if(!bg)sfx('done')}
  if(bg)try{if(Notification.permission==='granted'&&navigator.serviceWorker)navigator.serviceWorker.getRegistration().then(g=>g&&g.showNotification(title,{body,tag:'fo',icon:'icon-192.png',badge:'icon-192.png'})).catch(()=>{})}catch(_){}}
 async function foWake(on){try{if(on&&!FWL&&navigator.wakeLock){FWL=await navigator.wakeLock.request('screen');FWL.addEventListener('release',()=>{FWL=null})}else if(!on&&FWL){await FWL.release();FWL=null}}catch(e){}}
 function foStart(){const f=fo();f.r={t0:Date.now(),dur:f.d,tg:f.tg,tr:f.un.includes(f.tr)?f.tr:'palm',pz:0,pa:0,lp:Date.now()};FBK=null;FCF=0;save();haptic('medium');if(f.strict)foWake(1);foAuOn();foDraw()}
@@ -3437,7 +3438,7 @@ function foFocusH(){const f=fo(),r=f.r;
   if(r.pa){return `<div class="focd">${foScene(r.tr,st,230,0,270)}<div class="fopr big">🕌 ${t('foPrNow').replace('{p}',nm(r.pr))}</div><div class="mut sm" style="text-align:center;margin-top:6px">${t('foPrS')}</div></div><button class="btn" data-a="fores">${t('foRes')}</button><button class="btn ghost" data-a="fogv" id="foCf">${FCF?t('foGive2'):t('foGive')}</button>`}
   const np=foNextPr(r);
   return `<div class="focd"><div class="fomt"><span>${foTgN(r.tg)} · ${r.dur} ${t('foMin')}</span><span>+${Math.round(r.dur/5)}${FODT}</span></div>${foScene(r.tr,st,230,0,270)}
-  <div class="fopb"><i id="foBar" style="width:${(Math.min(1,p)*100).toFixed(1)}%"></i></div>${stg}<div style="text-align:center;margin-top:10px"><button class="fosnb" data-a="fosnc">${foSnOn()?'🔈':'🔇'} ${t('foSn_'+(f.snd||'off'))}</button></div><div class="fotm" id="foTm">${foMS(r.dur*6e4-el)}</div><div class="mut sm" style="text-align:center">${f.strict?t('foStay'):t('foLock')}</div></div>
+  <div class="fopb"><i id="foBar" style="width:${(Math.min(1,p)*100).toFixed(1)}%"></i></div>${stg}<div style="text-align:center;margin-top:10px"><button class="fosnb" data-a="fosnc">${foSnOn()?'🔈 '+t('foSn_'+f.snd):'🔇 '+t('foSnOff')}</button></div><div class="fotm" id="foTm">${foMS(r.dur*6e4-el)}</div><div class="mut sm" style="text-align:center">${f.strict?t('foStay'):t('foLock')}</div></div>
   ${np?`<div class="fopr">🕌 ${t('foPrAt').replace('{t}',ptHM(Math.round((np.ts-new Date().setHours(0,0,0,0))/6e4))).replace('{p}',nm(np.k))}</div>`:''}
   <button class="btn ghost" data-a="fogv" id="foCf">${FCF?t('foGive2'):el<1e4?t('foCancel'):t('foGive')}</button>`}
  if(f.fail){const k=f.fail.k;return `<div class="focd">${foScene(k,3,230,1,270)}<div class="fobig">${t('foDead')}</div><div class="mut sm" style="text-align:center;margin-top:4px">${t(f.fail.why==='left'?'foDeadL':'foDeadG')}</div></div><button class="btn" data-a="foagain">${t('foAgain')}</button>`}
@@ -3512,8 +3513,8 @@ function foClick(a,v,b){if(!a.startsWith('fo'))return false;const f=fo();
  if(a==='fobi'){FV.bi=FV.bi==+v?null:+v;foDraw();return true}
  if(a==='fotg'){f.tg=v;save();haptic();foDraw();return true}
  if(a==='fodu'){f.d=+v;save();haptic();foDraw();return true}
- if(a==='fosn'){f.snd=v;save();haptic();if(v!=='off')foPv(v);else if(!f.r)foAuOff();foDraw();return true}
- if(a==='fosnc'){f.snd=FOSN[(FOSN.indexOf(f.snd||'off')+1)%FOSN.length];save();haptic();try{krAX().resume()}catch(_){}foSnApply();foDraw();return true}
+ if(a==='fosn'){f.snd=v;if(v!=='off')f.snl=v;save();haptic();if(v!=='off')foPv(v);else if(!f.r)foAuOff();foDraw();return true}
+ if(a==='fosnc'){if(foSnOn()){f.snl=f.snd;f.snd='off'}else f.snd=f.snl&&f.snl!=='off'?f.snl:'desert';save();haptic();try{krAX().resume()}catch(_){}foSnApply();foDraw();return true}
  if(a==='fotr'){f.tr=v;save();haptic();foDraw();return true}
  if(a==='fost'){f.strict=f.strict?0:1;save();haptic();foDraw();return true}
  if(a==='fogo'){f.fail=0;foAuOff();if(foSnOn())try{krAX().resume()}catch(_){}foStart();return true}

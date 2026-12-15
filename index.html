@@ -203,6 +203,7 @@ button{cursor:pointer;-webkit-user-select:none;user-select:none}
 .calul{margin:6px 0 0 20px;line-height:1.7}
 #sheetW .sh{width:100%;max-width:520px;max-height:88vh;overflow-x:hidden;overflow-y:auto;background:var(--sheetBg);-webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px);border:1px solid var(--bd);border-radius:28px 28px 0 0;padding:10px 18px calc(24px + env(safe-area-inset-bottom,0px));animation:up .3s ease-out}
 .grab{position:relative;width:40px;height:5px;border-radius:3px;background:var(--track);margin:0 auto 14px;touch-action:none}.grab::after{content:"";position:absolute;left:-70px;right:-70px;top:-14px;bottom:-16px}
+.qhc{padding:12px 14px;border:1px solid color-mix(in srgb,var(--qc) 45%,transparent)}.qhc1{display:flex;align-items:center;gap:10px}.qhc1 span{flex:1;font-size:12.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--qc);font-variant-numeric:tabular-nums}.qhcx{background:none;border:0;color:inherit;opacity:.5;font-size:16px;padding:4px 6px;cursor:pointer}.qhc2{display:flex;align-items:center;gap:12px;margin-top:6px}.qhc2 b{display:block;font-size:16px}.qhcr{width:46px;height:46px;border-radius:50%;border:3px solid var(--qc);display:grid;place-items:center;font-size:11.5px;font-weight:700;flex:none}.qhc2 .chip{flex:none}
 #qhO[hidden]{display:none}#qhO{position:fixed;inset:0;z-index:60;background:linear-gradient(180deg,#060b18,#0a1430 60%,#050a16);color:#F2F6FF;display:grid;place-items:center;padding:24px}.qhw{width:min(92vw,380px);display:grid;gap:14px;justify-items:center}.qhr{position:relative;width:240px;height:240px}.qhr svg{width:100%;height:100%}.qhr>div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.qhr b{font-size:56px;font-weight:200;letter-spacing:2px;font-variant-numeric:tabular-nums}.qhx{width:100%;margin:18px 0 0!important;box-sizing:border-box}#qhB{position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top,0px));z-index:55;border:0;border-radius:999px;padding:8px 16px;font:inherit;font-weight:600;background:#1f3b78;color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.35)}#qhB b{font-variant-numeric:tabular-nums}
 #mdI{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translate(-50%,12px);z-index:49;width:min(92vw,420px);background:var(--tabOn);color:var(--tabOnInk);border-radius:18px;padding:12px 16px;display:grid;gap:4px;font-size:14px;line-height:1.35;box-shadow:0 10px 30px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}#mdI.on{opacity:1;transform:translate(-50%,0)}#mdI b{font-size:15px}#mdI em{font-style:normal;font-weight:700;opacity:.85}
 #toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(14px + env(safe-area-inset-top,0px));z-index:50;display:grid;gap:8px;width:min(92vw,420px);pointer-events:none}
@@ -831,7 +832,7 @@ qhSleep:['Посплю — заблокирую телефон','Yatacağam — 
 qhGo:['Начать час тишины','Sakit saatı başla','Start the quiet hour'],qhSt1:['Включите режим «Сон» или «Не беспокоить»','«Yuxu» və ya «Narahat etməyin» rejimini açın','Turn on Sleep or Do Not Disturb'],qhSt1S:['iPhone: Пункт управления → Фокусирование → Сон. Android: Настройки → Режим сна','iPhone: İdarəetmə mərkəzi → Fokus → Yuxu. Android: Parametrlər → Yuxu rejimi','iPhone: Control Center → Focus → Sleep. Android: Settings → Bedtime mode'],
 qhSt2:['Заблокируйте телефон и отложите его','Telefonu kilidləyin və kənara qoyun','Lock the phone and put it away'],qhSt2S:['Час засчитается сам','Saat özü hesablanacaq','The hour counts by itself'],
 qhWinM:['Начать можно от азана Фаджра ({a}) до восхода ({b}).','Fəcr azanından ({a}) gün çıxana ({b}) qədər başlamaq olar.','You can start from the Fajr adhan ({a}) until sunrise ({b}).'],qhWinE:['Начать можно с 21:00 до 00:00.','21:00-dan 00:00-a qədər başlamaq olar.','You can start between 21:00 and 00:00.'],qhNoCity:['Укажите город — и мы покажем, когда можно начать.','Şəhəri seçin — nə vaxt başlamaq olacağını göstərək.','Choose your city and we will show when you can start.'],
-qhLeft:['осталось','qalıb','left'],qhGive:['Сдаться','Təslim ol','Give up'],qhStop:['Отменить','Ləğv et','Cancel'],qhQ:['📖 Коран','📖 Quran','📖 Quran'],qhZ:['📿 Азкары','📿 Zikrlər','📿 Adhkar'],qhBack:['Час тишины','Sakit saat','Quiet hour'],
+qhNowM:['Сейчас · до восхода','İndi · gün çıxana qədər','Now · until sunrise'],qhNowE:['Сейчас · осталось','İndi · qalıb','Now · left'],qhPts:['очков','xal','points'],qhC_m:['Первый час без телефона','İlk saat telefonsuz','First hour, no phone'],qhC_e:['Час без экрана','Ekransız bir saat','An hour without screens'],qhBtn:['Начать','Başla','Start'],qhNo:['Не сегодня','Bu gün yox','Not today'],qhOffT:['Больше не будем предлагать. Вернуть — в «Мои привычки».','Daha təklif etməyəcəyik. Qaytarmaq üçün — «Vərdişlərim».','We will not suggest it again. To bring it back, use My habits.'],qhLeft:['осталось','qalıb','left'],qhGive:['Сдаться','Təslim ol','Give up'],qhStop:['Отменить','Ləğv et','Cancel'],qhQ:['📖 Коран','📖 Quran','📖 Quran'],qhZ:['📿 Азкары','📿 Zikrlər','📿 Adhkar'],qhBack:['Час тишины','Sakit saat','Quiet hour'],
 qhOk:['Час тишины засчитан','Sakit saat hesablandı','Quiet hour counted'],qhFail:['Час прерван — вы вернулись к телефону. Можно начать снова.','Saat kəsildi — telefona qayıtdınız. Yenidən başlamaq olar.','The hour was interrupted. You can start again.'],qhDone:['Сегодня уже засчитано','Bu gün artıq hesablanıb','Already counted today'],qhHint:['Можно заблокировать телефон','Telefonu kilidləmək olar','You may lock the phone'],
 fardAll:['Все фард','Bütün fərzlər','All fard'],fardDone:['Отмечено намазов: {n}','Qeyd edilən namaz: {n}','Prayers marked: {n}'],mdGapY:['Хадж можно отметить раз в год','Həcci ildə bir dəfə qeyd etmək olar','Hajj can be marked once a year'],
 eidFT:['Ид аль-Фитр','Ramazan bayramı','Eid al-Fitr'],eidAT:['Ид аль-Адха','Qurban bayramı','Eid al-Adha'],eidS:['Отметьте праздничный намаз — медаль откроется сама.','Bayram namazını qeyd edin — medal özü açılacaq.','Mark the Eid prayer and the medal unlocks by itself.'],
@@ -1892,7 +1893,7 @@ function vHome(C){
   ${hyCard(d)}${mzCard()}`;
   const heroS=hStrip(C);
   const extra=vNews()+(fresh3?'':vCalHome()+vIvHome());
-  h+=heroS+(fresh3?extra:'');
+  h+=heroS+vQhHome()+(fresh3?extra:'');
   let qh='';
   if(penaltyActive()){
     let body='';
@@ -2240,6 +2241,7 @@ document.addEventListener('click',e=>{
   if(a==='fardall'){const L=fardDue(d);if(!L.length)return;const sn=JSON.stringify(S),day=getDay(d);L.forEach(k=>day.done[k]=true);haptic('medium');sfx('tick');render();undoToast(t('fardDone',L.length),sn);return}
   if(a==='tg'&&QHID.includes(id)){qhOpen(id);return}
   if(a==='qhgo'){qhStart(v);return}
+  if(a==='qhno'){S.qhX=S.qhX||{};const x=S.qhX[v]||{n:0};x.d=d;x.n=(x.n||0)+1;if(x.n>=3){x.off=1;toast(t('qhOffT'))}S.qhX[v]=x;save();render();return}
   if(a==='qhstop'){qhEnd(0);return}
   if(a==='qhshow'){qhShow();return}
   if(a==='qhq'){qhMini();tab='quests';seg='ibadah';sub='quran';segPick=1;render();scrollTo(0,0);return}
@@ -4650,7 +4652,7 @@ function qhOpen(id){const k=id==='qh_m'?'m':'e',q=S.qh;
   if(!w.ok){sheet(`<h2 class="h2" style="font-size:22px">${t('qhT_'+k)}</h2><p class="mut" style="margin:8px 0 4px">${t('qhS_'+k)}</p><p style="margin:12px 0 4px;font-weight:600">${w.txt}</p>${w.city?`<div class="pills" style="margin-top:10px"><button class="chip sel" data-a="ptgeo">📍 ${t('ptGeoBtn')}</button><button class="chip" data-a="ptcities">${t('ptCity')}</button></div>`:''}<button class="btn ghost" data-a="close">${t('cancel')}</button>`);return}
   if(k==='m')sheet(`<h2 class="h2" style="font-size:22px">${t('qhT_m')}</h2><p class="mut" style="margin:8px 0 6px">${t('qhS_m')}</p><button class="row" data-a="qhgo" data-v="m:s"><span class="lb"><span>☀️ ${t('qhAwake')}</span><em>${t('qhAwakeS')}</em></span></button><button class="row" data-a="qhgo" data-v="m:l"><span class="lb"><span>🌙 ${t('qhSleep')}</span><em>${t('qhSleepS')}</em></span></button><button class="btn ghost" data-a="close">${t('cancel')}</button>`);
   else sheet(`<h2 class="h2" style="font-size:22px">${t('qhT_e')}</h2><p class="mut" style="margin:8px 0 6px">${t('qhS_e')}</p><div class="row" style="cursor:default"><span class="lb"><span>1. ${t('qhSt1')}</span><em>${t('qhSt1S')}</em></span></div><div class="row" style="cursor:default"><span class="lb"><span>2. ${t('qhSt2')}</span><em>${t('qhSt2S')}</em></span></div><button class="btn" data-a="qhgo" data-v="e:l">${t('qhGo')}</button><button class="btn ghost" data-a="close">${t('cancel')}</button>`)}
-function qhStart(v){const [k,md]=v.split(':');S.qh={k,md,st:Date.now(),d:today()};save();closeSheet();qhHB();qhShow()}
+function qhStart(v){const [k,md]=v.split(':');if(S.qhX&&S.qhX[k])S.qhX[k]={n:0};S.qh={k,md,st:Date.now(),d:today()};save();closeSheet();qhHB();qhShow()}
 function qhHB(){try{localStorage.setItem('daraja_qhb',String(Date.now()))}catch(_){}}
 /* settle a running hour: counted when the full hour passed without coming back, interrupted otherwise */
 function qhCheck(back){const q=S.qh;if(!q||q.end)return;const now=Date.now(),id='qh_'+q.k;
@@ -4667,6 +4669,17 @@ function qhShow(){const q=S.qh;if(!q)return;let o=$('#qhO');if(!o){o=document.cr
 function qhHide(){const o=$('#qhO');if(o){o.hidden=true;o.innerHTML=''}const b=$('#qhB');if(b)b.remove();clearInterval(QHT);QHT=null}
 function qhTick(){const q=S.qh;if(!q){qhHide();return}if(q.md==='s')qhHB();const left=Math.max(0,QH_MS-(Date.now()-q.st)),m=Math.floor(left/6e4),sx=Math.floor(left/1e3)%60;
   const tx=pad(m)+':'+pad(sx),e=$('#qhTm');if(e)e.textContent=tx;const a=$('#qhArc');if(a)a.setAttribute('stroke-dashoffset',String(628.3*(1-left/QH_MS)));const bb=$('#qhB b');if(bb)bb.textContent=tx;if(!left)qhCheck()}
+/* home card (variant C): shown to everyone only while its window is open; ✕ hides it for today, three times in a row turns it off */
+function qhCardK(){if(S.qh)return null;const d=today(),now=new Date(),m=now.getHours()*60+now.getMinutes()+now.getSeconds()/60,X=S.qhX||{},H=S.habits||[];
+  for(const k of ['m','e']){const id='qh_'+k,x=X[k]||{};if(getDay(d).done[id]||x.d===d||(x.off&&!H.includes(id)))continue;
+    if(k==='m'){const P=S.pt&&ptCalc(dk(now));if(P&&m>=P.fajr&&m<P.sunrise)return {k,left:P.sunrise-m}}
+    else if(m>=1260)return {k,left:1440-m}}
+  return null}
+function qhLeftTx(l){l=Math.max(0,Math.ceil(l));return Math.floor(l/60)+':'+pad(l%60)}
+function vQhHome(){const c=qhCardK();if(!c)return '';const k=c.k,col=k==='m'?'#8EC5FF':'#A77BFF',id='qh_'+k;
+  return `<section class="card qhc" id="qhC" style="--qc:${col}"><div class="qhc1"><span id="qhCT">${t(k==='m'?'qhNowM':'qhNowE')} ${qhLeftTx(c.left)}</span><button class="qhcx" data-a="qhno" data-v="${k}" aria-label="${t('qhNo')}">✕</button></div>
+  <div class="qhc2"><div class="qhcr">60:00</div><div style="flex:1;min-width:0"><b>${t('qhC_'+k)}</b><span class="mut sm">+${byId(id).p} ${t('qhPts')}</span></div><button class="chip sel" data-a="tg" data-id="${id}">${t('qhBtn')}</button></div></section>`}
+setInterval(()=>{const e=$('#qhC');if(!e)return;const c=qhCardK();if(!c){e.remove();return}const x=$('#qhCT');if(x)x.textContent=t(c.k==='m'?'qhNowM':'qhNowE')+' '+qhLeftTx(c.left)},20000);
 /* strict mode: reading the Quran or adhkar inside the app is allowed, a small bar leads back */
 function qhMini(){const o=$('#qhO');if(o){o.hidden=true;o.innerHTML=''}if(!$('#qhB')){const b=document.createElement('button');b.id='qhB';b.dataset.a='qhshow';b.innerHTML=`🌅 ${t('qhBack')} · <b></b>`;document.body.appendChild(b)}qhTick()}
 document.addEventListener('visibilitychange',()=>{const q=S&&S.qh;if(!q)return;if(document.hidden){QHH=Date.now();if(q.md==='s')qhHB()}else{qhCheck(1);if(S.qh)qhShow()}});

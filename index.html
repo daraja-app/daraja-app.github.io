@@ -564,7 +564,14 @@ body.krdk #app{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))}
 .shl{font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin:16px 2px 8px}
 .shg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.shi{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;background:var(--card2);border:1px solid var(--bd);border-radius:20px;padding:16px 8px 12px;color:var(--ink);font:inherit}.shi .av{width:54px;height:54px;margin:4px 0}.shi b{font-size:15px;font-weight:600}.shi.own{border-color:#2FD3A0}.shi.lck .av,.shi.lck b{opacity:.45}.shi .tag.lk{background:var(--card);color:var(--ink);border:1px solid var(--bd)}.shi .tag{position:absolute;top:8px;right:8px;font-size:11px;background:#0E9F74;color:#fff;border-radius:8px;padding:2px 7px}
 .shr{display:flex;justify-content:space-between;align-items:center;background:var(--card2);border:1px solid var(--bd);border-radius:16px;padding:13px 14px;margin-top:8px}
-.shb{text-align:center}.shb>.av{width:84px;height:84px;margin:6px auto 4px;font-size:30px}.shb .lr{text-align:left}
+.shb{text-align:center}.nfl{transform-box:view-box;animation:nflk 1.7s ease-in-out infinite}.ngw{animation:ngw 2.4s ease-in-out infinite}.nsp{transform-box:fill-box;transform-origin:center;animation:fmtw 2.6s ease-in-out infinite;opacity:0}
+@keyframes nflk{0%,100%{transform:scale(1,1) skewX(0)}25%{transform:scale(.94,1.07) skewX(-3deg)}50%{transform:scale(1.04,.95) skewX(2deg)}75%{transform:scale(.97,1.04) skewX(-1deg)}}@keyframes ngw{0%,100%{opacity:.75}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.nfl,.ngw,.nsp{animation:none!important}.nsp{opacity:.8}}
+.flp{display:inline-block;vertical-align:-3px;margin-right:4px}.flp svg{display:block}
+.shst{display:flex;justify-content:space-around;align-items:flex-end;flex-wrap:wrap;background:var(--card2);border:1px solid var(--bd);border-radius:20px;padding:14px 8px 10px;margin-top:12px;text-align:center}.shst div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--mut)}.shst em{flex-basis:100%;font-style:normal;font-size:13px;color:#2FD3A0;margin-top:8px}
+.rpl{display:flex;justify-content:center;align-items:flex-end;gap:16px}.rpl span{font-size:24px;color:var(--mut);margin-bottom:26px}
+.gfc{text-align:center;position:relative;background:linear-gradient(160deg,rgba(127,196,255,.16),var(--card))}.gfx{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;border:0;background:var(--card2);color:var(--mut);font-size:15px}
+.shb>.av{width:84px;height:84px;margin:6px auto 4px;font-size:30px}.shb .lr{text-align:left}
 /* avatar frames: the dearer the material, the more life in it */
 .av.fm{position:relative;overflow:visible}.av.fm>img,.av.fm>svg{clip-path:circle(50%)}
 .av.fm::before,.av.fm::after{content:"";position:absolute;inset:-6px;border-radius:50%;pointer-events:none;-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4.6px),#000 calc(100% - 4px));mask:radial-gradient(farthest-side,transparent calc(100% - 4.6px),#000 calc(100% - 4px))}
@@ -1476,7 +1483,7 @@ function finalizeDay(d,extra,asked){
   day.ok=has&&dailyIds(S.rank,d).every(id=>{const it=byId(id);return !it||(it.men&&S.gender!=='m')||(day.hEnd&&(PRG.includes(it.g)))||satisfied(it,day.done[id])});
   if(day.ok||(d<=AMN&&(hd||Object.keys(day.done).some(k=>day.done[k])))){S.streak++;if(S.streak%7===0&&S.freezes<2)S.freezes++}
   else if(S.streak>0&&S.freezes>0){S.freezes--;day.frozen=true}
-  else S.streak=0;
+  else{if(S.streak>=3)S.sLost={n:S.streak,d};S.streak=0}
   S.bestStreak=Math.max(S.bestStreak,S.streak);
   if(has&&S.pray!=='off'&&!missed.some(k=>FARD.includes(k)))S.noMiss++;else S.noMiss=0;
   S.bestNoMiss=Math.max(S.bestNoMiss,S.noMiss);
@@ -1789,10 +1796,10 @@ function vStreakBar(d,dn,n){
 function vHome(C){
   const fresh3=diffD(S.created||today(),today())<3&&!S.introOk;
   const d=today(),day=getDay(d),R=RANKS[S.rank];
-  const cal=dk(new Date()),night=d!==cal,dt=night?pd(d):new Date();
+  const cal=dk(new Date()),night=d!==cal,dt=night?pd(d):new Date();rpAuto();
   let h=vInApp()+`<header style="display:flex;justify-content:space-between;align-items:center;gap:12px">
   <div class="wal"><button class="wpl" data-a="shop" aria-label="${t('shop')}: ${fmt(dhBal(C))} ${plT('dhN',dhBal(C))}">${dhCoin(32)}${fmt(dhBal(C))}</button><button class="wsh" data-a="shop">${t('shop')} ›</button></div><button class="av${myFm()}" data-a="tab" data-v="profile" aria-label="${t('tabP')}">${avatar()}</button></header>
-  <div class="mut sm" style="margin-top:8px">${t('salS')}, ${esc(S.name||'—')} · ${esc(dF(dt,'wdm'))}${night?` · 🌙 ${t('dayNight').replace('{t}',ptHM(dayEndMin(cal)))}`:''}${(()=>{const h=hij(d);return h&&h.m===9?`<span class="rmd">🌙 ${t('rmd').replace('{n}',h.d)}</span>`:''})()}</div>${canAsk()&&!S.nSkip?`<section class="card" style="display:flex;align-items:center;gap:12px"><div style="flex:1"><b>${t('nAskT')}</b><div class="mut sm" style="margin-top:2px">${t('nAskS')}</div><button class="btn" style="min-height:44px;font-size:15px;margin-top:10px" data-a="ntfask">${t('ntfOn')}</button></div><button class="chip" style="align-self:flex-start" data-a="ntfskip" aria-label="${t('cancel')}">✕</button></section>`:''}
+  <div class="mut sm" style="margin-top:8px">${t('salS')}, ${esc(S.name||'—')} · ${esc(dF(dt,'wdm'))}${night?` · 🌙 ${t('dayNight').replace('{t}',ptHM(dayEndMin(cal)))}`:''}${(()=>{const h=hij(d);return h&&h.m===9?`<span class="rmd">🌙 ${t('rmd').replace('{n}',h.d)}</span>`:''})()}</div>${vGiftHome()}${canAsk()&&!S.nSkip?`<section class="card" style="display:flex;align-items:center;gap:12px"><div style="flex:1"><b>${t('nAskT')}</b><div class="mut sm" style="margin-top:2px">${t('nAskS')}</div><button class="btn" style="min-height:44px;font-size:15px;margin-top:10px" data-a="ntfask">${t('ntfOn')}</button></div><button class="chip" style="align-self:flex-start" data-a="ntfskip" aria-label="${t('cancel')}">✕</button></section>`:''}
   <section class="hero hrk"><button class="hrkA" data-a="tab" data-v="ranks" aria-label="${t('allRk')}">›</button><div class="htop" data-a="tab" data-v="ranks" role="button" style="cursor:pointer">${ring(S.rank,stepPct(C),118,S.tier||0)}<div><div class="mut" style="font-size:14px">${t('rank')} ${rlab()}</div><div class="lv">${t('r'+S.rank)}</div><div class="hrkL">${t('allRk')} ›</div></div></div>
   <div class="trio">${[[fmt(C.xp),t('pts')],['×'+String(curMult()).replace('.',','),t('bonusP')],[S.freezes,t('frzP')]].map(x=>`<div class="tl"><b>${x[0]}</b><span>${x[1].toLowerCase()}</span></div>`).join('')}</div></section>`+vNews()+(fresh3?'':vCalHome()+vIvHome());
   let qh='';
@@ -2121,7 +2128,7 @@ document.addEventListener('click',e=>{
   evTap(a,id||v);
   if(a==='wdhq'){wdHq();return}
   if(a==='undo'){doUndo();return}
-  if(netClick(a,v,b)||titleClick(a,v)||missClick(a,v,b)||zkClick(a,v,b)||helpClick(a)||bkClick(a)||gClick(a,v)||fbClick(a,v)||qtClick(a,v)||krClick(a,v,b)||rqClick(a,v)||trClick(a,v,b)||foClick(a,v,b))return;
+  if(shop2Click(a,v,b)||netClick(a,v,b)||titleClick(a,v)||missClick(a,v,b)||zkClick(a,v,b)||helpClick(a)||bkClick(a)||gClick(a,v)||fbClick(a,v)||qtClick(a,v)||krClick(a,v,b)||rqClick(a,v)||trClick(a,v,b)||foClick(a,v,b))return;
   if(a==='tab'){tab=v;render();scrollTo(0,0);return}
   if(a==='seg'){seg=v;segPick=1;render();return}
   if(a==='sub'){sub=v;render();return}
@@ -2214,7 +2221,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!pendingY
 const API='https://api.daraja.workers.dev';
 const VAPID='BFYasNNM2OXz4N0vN689y939wtik7r7iLl4gDYgv2bkOzoA5RCO5CoJz-eMiQELVPRvpb_C2YOT3xzYE0-0P1eg';
 Object.assign(T,{
-tabT:['Рейтинг','Reytinq','Ranking'],dhN:[['дирхам','дирхама','дирхамов'],['dirhəm'],['dirham','dirhams']],shop:['Лавка','Dükan','Shop'],shFrz:['Заморозка серии','Seriya dondurması','Streak freeze'],shFrzS:['Есть {n} из 3 · спасёт один пропущенный день','Var: {n}/3 · bir buraxılmış günü xilas edir','You have {n} of 3 · saves one missed day'],shFrzD:['Сработает сама, если один день не получится','Bir gün alınmasa, özü işə düşəcək','Kicks in by itself if one day goes wrong'],shFr:['Рамки аватара','Avatar çərçivələri','Avatar frames'],shFrD:['Её увидят друзья и все в рейтинге','Onu dostlar və reytinqdə hamı görəcək','Friends and everyone in the ranking will see it'],fr_c:['Медь','Mis','Copper'],fr_z:['Бронза','Bürünc','Bronze'],fr_s:['Серебро','Gümüş','Silver'],fr_p:['Жемчуг','İnci','Pearl'],fr_r:['Рубин','Yaqut','Ruby'],fr_d:['Бриллиант','Brilyant','Diamond'],fr_n:['Звёздная ночь','Ulduzlu gecə','Starry night'],fr_b:['Сапфир','Sapfir','Sapphire'],fr_e:['Изумруд','Zümrüd','Emerald'],fr_g:['Золото','Qızıl','Gold'],shOn:['Надета','Taxılıb','On'],shYours:['ваша','sizin','yours'],shPut:['Надеть','Tax','Put on'],shOff:['Снять','Çıxar','Take off'],shHow:['10 очков = 1 дирхам. Купить дирхамы за деньги нельзя.','10 xal = 1 dirhəm. Dirhəmi pulla almaq olmaz.','10 points = 1 dirham. Dirhams can’t be bought with money.'],shPrice:['Цена','Qiymət','Price'],shLeft:['Останется','Qalacaq','Left after'],shBuy:['Купить за {n}','{n} dirhəmə al','Buy for {n}'],shNo:['Не хватает ещё {n}','Daha {n} lazımdır','{n} more needed'],shMax:['Уже 3 из 3','Artıq 3/3','Already 3 of 3'],shDone:['Куплено','Alındı','Bought'],shInv:['За 10 приглашённых друзей','10 dəvət olunmuş dost üçün','For 10 invited friends'],shSee:['Так вас увидят в рейтинге','Reytinqdə sizi belə görəcəklər','This is how the ranking will show you'],shYou:['Вы','Siz','You'],salS:['Салам','Salam','Salam'],shLock:['После «{f}»','«{f}»-dən sonra','After «{f}»'],shLockB:['Сначала купите «{f}»','Əvvəlcə «{f}» alın','Buy «{f}» first'],shCl:['Закрыть','Bağla','Close'],rkPtN:[["очко", "очка", "очков"], ["xal"], ["point", "points"]],rkWk:["Вы на {n}-м месте", "Yeriniz: {n}", "You are in {n} place"],rkWkS:["в рейтинге этой недели", "bu həftənin reytinqində", "in this week’s ranking"],rkTo:["До {p}-го места — {n}", "{p}-ci yerə — {n}", "To place {p}: {n}"],rkTo3:["До тройки — {n}", "İlk üçlüyə — {n}", "To the top 3: {n}"],rkLead:["Отрыв от 2-го места — {n}", "2-ci yerdən fərq — {n}", "Lead over 2nd place: {n}"],rkOne:["Одно задание — и вы там", "Bir tapşırıq — və oradasınız", "One task and you are there"],rkSug:["Ближе к цели", "Hədəfə yaxınlaşın", "Get closer"],rkTd:["Сегодня {a} · вчера {b}", "Bu gün {a} · dünən {b}", "Today {a} · yesterday {b}"],rkTdW:["уже больше, чем вчера", "artıq dünəndən çox", "already more than yesterday"],rkTdL:["ещё {n}, чтобы обойти вчера", "dünəni keçmək üçün daha {n}", "{n} more to beat yesterday"],rkWr:["Неделя {a} · ваш рекорд {b}", "Həftə {a} · rekordunuz {b}", "Week {a} · your record {b}"],rkWrN:["новый рекорд недели!", "həftənin yeni rekordu!", "a new weekly record!"],rkWrL:["ещё {n} до рекорда", "rekorda daha {n}", "{n} more to your record"],rkNear:["Рядом с вами", "Yanınızda", "Around you"],rkGo:["Рейтинг", "Reytinq", "Ranking"],rkSelf:["Вы против себя", "Özünüzlə yarış", "You against yourself"],
+tabT:['Рейтинг','Reytinq','Ranking'],dhN:[['дирхам','дирхама','дирхамов'],['dirhəm'],['dirham','dirhams']],shop:['Лавка','Dükan','Shop'],shFrz:['Заморозка серии','Seriya dondurması','Streak freeze'],shFrzS:['Есть {n} из 3 · спасёт один пропущенный день','Var: {n}/3 · bir buraxılmış günü xilas edir','You have {n} of 3 · saves one missed day'],shFrzD:['Сработает сама, если один день не получится','Bir gün alınmasa, özü işə düşəcək','Kicks in by itself if one day goes wrong'],shFr:['Рамки аватара','Avatar çərçivələri','Avatar frames'],shFrD:['Её увидят друзья и все в рейтинге','Onu dostlar və reytinqdə hamı görəcək','Friends and everyone in the ranking will see it'],fr_c:['Медь','Mis','Copper'],fr_z:['Бронза','Bürünc','Bronze'],fr_s:['Серебро','Gümüş','Silver'],fr_p:['Жемчуг','İnci','Pearl'],fr_r:['Рубин','Yaqut','Ruby'],fr_d:['Бриллиант','Brilyant','Diamond'],fr_n:['Звёздная ночь','Ulduzlu gecə','Starry night'],fr_b:['Сапфир','Sapfir','Sapphire'],fr_e:['Изумруд','Zümrüd','Emerald'],fr_g:['Золото','Qızıl','Gold'],shOn:['Надета','Taxılıb','On'],shYours:['ваша','sizin','yours'],shPut:['Надеть','Tax','Put on'],shOff:['Снять','Çıxar','Take off'],shHow:['10 очков = 1 дирхам. Купить дирхамы за деньги нельзя.','10 xal = 1 dirhəm. Dirhəmi pulla almaq olmaz.','10 points = 1 dirham. Dirhams can’t be bought with money.'],shPrice:['Цена','Qiymət','Price'],shLeft:['Останется','Qalacaq','Left after'],shBuy:['Купить за {n}','{n} dirhəmə al','Buy for {n}'],shNo:['Не хватает ещё {n}','Daha {n} lazımdır','{n} more needed'],shMax:['Уже 3 из 3','Artıq 3/3','Already 3 of 3'],shDone:['Куплено','Alındı','Bought'],shInv:['За 10 приглашённых друзей','10 dəvət olunmuş dost üçün','For 10 invited friends'],shSee:['Так вас увидят в рейтинге','Reytinqdə sizi belə görəcəklər','This is how the ranking will show you'],shYou:['Вы','Siz','You'],salS:['Салам','Salam','Salam'],nurF_f:['Фанус','Fanus','Fanus'],nurF_k:['Кандиль','Qəndil','Qandil'],nurF_d:['Купол','Günbəz','Dome'],nurF_l:['Лунный','Ay işığı','Moonlight'],shNur:['Светильник Нур','Nur çırağı','Nur lamp'],shFree:['Бесплатно','Pulsuz','Free'],shOnM:['Надет','Taxılıb','On'],shNurT:['Светильник «{f}»','«{f}» çırağı','«{f}» lamp'],shNurS:['Растёт вместе с вашей серией','Seriyanızla birlikdə böyüyür','Grows with your streak'],shNurN:['Ваша серия — {n}','Seriyanız — {n}','Your streak — {n}'],shD1:['1 день','1 gün','1 day'],shD30:['30 дней','30 gün','30 days'],shD66:['66 дней','66 gün','66 days'],rpT:['Вернуть Нур?','Nuru qaytaraq?','Bring Nur back?'],rpS:['Серия {n} погасла. Её можно вернуть до конца сегодняшнего дня.','{n} seriya söndü. Onu bu günün sonuna qədər qaytarmaq olar.','Your {n} streak went out. You can bring it back until the end of today.'],rpNext:['Следующая починка','Növbəti bərpa','Next repair'],rpNextV:['через 30 дней','30 gündən sonra','in 30 days'],rpBuy:['Вернуть серию за {n}','Seriyanı {n} dirhəmə qaytar','Restore streak for {n}'],rpNo:['Начать заново','Yenidən başla','Start over'],rpOk:['Нур снова горит — {n}','Nur yenə yanır — {n}','Nur is lit again — {n}'],rpLink:['Вернуть серию ›','Seriyanı qaytar ›','Bring the streak back ›'],gfBtn:['❄ Подарить заморозку','❄ Dondurma hədiyyə et','❄ Gift a streak freeze'],gfIn:['❄ Подарить снова через {n} дн.','❄ {n} gündən sonra yenə','❄ Gift again in {n} d'],gfFull:['❄ У друга уже 3 из 3','❄ Dostunda artıq 3/3 var','❄ Your friend already has 3 of 3'],gfT:['Заморозка для {n}','{n} üçün dondurma','A freeze for {n}'],gfS:['Сработает сама, если у друга не получится один день','Dostunuzun bir günü alınmasa, özü işə düşəcək','Kicks in by itself if your friend misses one day'],gfNext:['Следующий подарок этому другу','Bu dosta növbəti hədiyyə','Next gift to this friend'],gfNextV:['через 7 дней','7 gündən sonra','in 7 days'],gfBuy:['Подарить за {n}','{n} dirhəmə hədiyyə et','Gift for {n}'],gfOk:['Заморозка подарена ❄','Dondurma hədiyyə edildi ❄','Freeze gifted ❄'],gfGap:['Этому другу можно дарить раз в неделю','Bu dosta həftədə bir dəfə hədiyyə etmək olar','You can gift this friend once a week'],gfIn2:['{n} дарит вам заморозку ❄','{n} sizə dondurma hədiyyə edir ❄','{n} gifts you a streak freeze ❄'],gfInS:['Теперь у вас {k} из 3. Если один день не получится, серия сохранится.','İndi sizdə {k}/3 var. Bir gün alınmasa, seriya qorunacaq.','You now have {k} of 3. If one day goes wrong, your streak is safe.'],gfThx:['Поблагодарить','Təşəkkür et','Say thanks'],gfThxS:['Отправит: «Джазак Аллаху хайран!»','Göndəriləcək: «Cəzakəllahu xeyran!»','Will send: «Jazakallahu khayran!»'],gfThxOk:['Отправлено: «Джазак Аллаху хайран!»','Göndərildi: «Cəzakəllahu xeyran!»','Sent: «Jazakallahu khayran!»'],frzN:['❄ {n} из 3','❄ {n}/3','❄ {n} of 3'],shLock:['После «{f}»','«{f}»-dən sonra','After «{f}»'],shLockB:['Сначала купите «{f}»','Əvvəlcə «{f}» alın','Buy «{f}» first'],shCl:['Закрыть','Bağla','Close'],rkPtN:[["очко", "очка", "очков"], ["xal"], ["point", "points"]],rkWk:["Вы на {n}-м месте", "Yeriniz: {n}", "You are in {n} place"],rkWkS:["в рейтинге этой недели", "bu həftənin reytinqində", "in this week’s ranking"],rkTo:["До {p}-го места — {n}", "{p}-ci yerə — {n}", "To place {p}: {n}"],rkTo3:["До тройки — {n}", "İlk üçlüyə — {n}", "To the top 3: {n}"],rkLead:["Отрыв от 2-го места — {n}", "2-ci yerdən fərq — {n}", "Lead over 2nd place: {n}"],rkOne:["Одно задание — и вы там", "Bir tapşırıq — və oradasınız", "One task and you are there"],rkSug:["Ближе к цели", "Hədəfə yaxınlaşın", "Get closer"],rkTd:["Сегодня {a} · вчера {b}", "Bu gün {a} · dünən {b}", "Today {a} · yesterday {b}"],rkTdW:["уже больше, чем вчера", "artıq dünəndən çox", "already more than yesterday"],rkTdL:["ещё {n}, чтобы обойти вчера", "dünəni keçmək üçün daha {n}", "{n} more to beat yesterday"],rkWr:["Неделя {a} · ваш рекорд {b}", "Həftə {a} · rekordunuz {b}", "Week {a} · your record {b}"],rkWrN:["новый рекорд недели!", "həftənin yeni rekordu!", "a new weekly record!"],rkWrL:["ещё {n} до рекорда", "rekorda daha {n}", "{n} more to your record"],rkNear:["Рядом с вами", "Yanınızda", "Around you"],rkGo:["Рейтинг", "Reytinq", "Ranking"],rkSelf:["Вы против себя", "Özünüzlə yarış", "You against yourself"],
 rkWeek:['Эта неделя','Bu həftə','This week'],rkAll:['За всё время','Bütün vaxt','All time'],rkFr:['Друзья','Dostlar','Friends'],
 rkSubW:['Неделя {r} · новая через {n} дн.','Həftə {r} · {n} gün sonra yenilənir','Week {r} · resets in {n} d'],
 rkSubA:['Сумма очков за все дни','Bütün günlərin xalları','Points from every day'],
@@ -2301,7 +2308,7 @@ async function syncNow(){
   const full=!S.synced,d={},lo=addD(today(),-3);
   for(const k of Object.keys(S.days).sort())if(full||k>=lo)d[k]=rPts(k);
   const [dn,nd]=todayDone();
-  const p={fr:dhS().on||(S.dh.off?'0':''),n:S.name,r:S.rank,t:S.tier||0,g:S.gender,a:S.gender==='f'&&S.ava!=null?S.ava:null,l:S.lang,tz:-new Date().getTimezoneOffset(),s:S.streak,td:today(),dn,nd,pub:S.pub===0?0:1,src:tg?'tg':isSA()?'app':'web',mc:(S.ach||[]).length,ml:S.mdPub===0?'':medML(),xp:calc().xp,pt:ptPack(),pdn:today()+'|'+ptDone(),cev:calPush()};
+  const p={nf:nurOn()==='f'?'':nurOn(),fz:S.freezes||0,fr:dhS().on||(S.dh.off?'0':''),n:S.name,r:S.rank,t:S.tier||0,g:S.gender,a:S.gender==='f'&&S.ava!=null?S.ava:null,l:S.lang,tz:-new Date().getTimezoneOffset(),s:S.streak,td:today(),dn,nd,pub:S.pub===0?0:1,src:tg?'tg':isSA()?'app':'web',mc:(S.ach||[]).length,ml:S.mdPub===0?'':medML(),xp:calc().xp,pt:ptPack(),pdn:today()+'|'+ptDone(),cev:calPush()};
   const phK=S.gender==='m'&&S.photo?S.photo.length+':'+S.photo.slice(-40):'';
   const up=!!(phK&&S.phK===phK&&!S.phHD&&S.phs==='ok'&&Date.now()<Date.UTC(2027,0,1));
   const body={p,d},sig=JSON.stringify(body)+'|'+phK+(full?'|F':'')+(up?'|U':'');
@@ -2310,7 +2317,7 @@ async function syncNow(){
   if(full&&S.rst)body.reset=1;
   if(tg&&tg.initData)body.tg=tg.initData;
   const j=await api('/sync',body);
-  lastSent=sig;S.synced=1;if(p.phb)S.phHD=1;if(S.phK!==phK)S.phs=phK?'wait':'no';S.phK=phK;delete S.rst;if(j.code)S.code=j.code;
+  lastSent=sig;S.synced=1;if(j.gf)gfIn(j.gf);if(p.phb)S.phHD=1;if(S.phK!==phK)S.phs=phK?'wait':'no';S.phK=phK;delete S.rst;if(j.code)S.code=j.code;
   if(j.inv){S.inv=j.inv;if((S.bonus||0)!==j.inv.bonus){S.bonus=j.inv.bonus;save();if(S.onboarded&&$('#sheetW').hidden)render()}}
   if(j.req!==NET.req){NET.req=j.req||0;updBadge()}
   if(j.phs&&S.gender==='m'){if(j.phs==='no'&&S.photo&&S.phK&&phK===S.phK){delete S.photo;S.phK='';lastSent='';toast(t('phRej'))}if(S.phs!==j.phs){S.phs=j.phs;save();if(tab==='profile'&&$('#sheetW').hidden)render()}}
@@ -2427,7 +2434,7 @@ function shopOpen(){
     return `<button class="shi${own?' own':''}${lk?' lck':''}" data-a="shb" data-v="${k}">${own?`<span class="tag">${t('shYours')}</span>`:lk?'<span class="tag lk">🔒</span>':''}<span class="av${fmCls(k)}">${avatar()}</span><b>${t('fr_'+k)}</b>${own?`<span class="mut sm">${t(on?'shOn':'shPut')}</span>`:lk?`<span class="mut sm">${t('shLock').replace('{f}',t('fr_'+lk))}</span>`:dhPr(p)}</button>`}).join('');
   sheet(`<div class="shh"><h2 class="h2" style="font-size:24px;font-weight:700">${t('shop')}</h2><span class="wpl">${dhCoin(28)}${fmt(b)}</span></div>
   <button class="shf" data-a="shb" data-v="frz">${dhSnow(34)}<span class="t"><b>${t('shFrz')}</b><span>${t('shFrzS').replace('{n}',S.freezes||0)}</span></span>${dhPr(DH_FRZ)}</button>
-  <div class="shl">${t('shFr')}</div><div class="shg">${fr}</div>
+  ${nurShop()}<div class="shl">${t('shFr')}</div><div class="shg">${fr}</div>
   <p class="mut sm" style="margin:14px 2px 0;text-align:center">${t('shHow')}</p>
   <button class="btn ghost" data-a="close">${t('shCl')}</button>`)}
 function shTry(k){
@@ -2455,6 +2462,84 @@ function shopOk(k){
   D.s=(D.s||0)+p;save();toast(t('shDone')+' · '+(frz?t('shFrz'):t('fr_'+k)));render();shopOpen()}
 function shopWear(k){const D=dhS();if(!dhOwn(k))return;const on=myFm()===fmCls(k);
   if(on){D.on='';D.off=1}else{D.on=k;D.off=0}lastSent='';save();render();shopOpen()}
+/* Nur lamp forms. The form is bought once; the streak still drives the look: blue → gold at 30 days → pattern at 66.
+   The flame moves for everyone, free. The dearest form (Moonlight) has a pale moon flame and sparks. */
+const NUF=[['f',0],['k',200],['d',350],['l',500]];
+const NUB={
+ f:{b:'<path d="M35 2v8M24 10h22l6 12H18zM18 22h34l-5 50H23zM23 72h24l-3 10H26z" fill="none" stroke="C" stroke-width="2.5" stroke-linejoin="round"/>',y:54,p:'M30 40l5 6l5-6l5 6l5-6l5 6l5-6'},
+ k:{b:'<path d="M35 2v10M35 12L16 40M35 12l19 28" fill="none" stroke="C" stroke-width="2"/><path d="M12 40h46c-1 22-11 34-23 34S13 62 12 40z" fill="none" stroke="C" stroke-width="2.5"/><path d="M28 74h14l-3 8h-8z" fill="none" stroke="C" stroke-width="2.2"/>',y:50,p:'M18 62l5 4l5-4l5 4l5-4l5 4l5-4l5 4l5-4'},
+ d:{b:'<path d="M35 2v6M35 8c-10 6-15 14-15 22h30c0-8-5-16-15-22zM20 30h30v40H20zM26 70V44a9 9 0 0 1 18 0v26M16 70h38v6H16zM24 76h22l-2 8H26z" fill="none" stroke="C" stroke-width="2.4" stroke-linejoin="round"/>',y:62,p:'M21 35l3.5 3.5l3.5-3.5l3.5 3.5l3.5-3.5l3.5 3.5l3.5-3.5l3.5 3.5l3.5-3.5'},
+ l:{b:'<path d="M37 1.5a5.5 5.5 0 1 0 0 9a4.5 4.5 0 1 1 0-9z" fill="C"/><path d="M35 12v4M24 16h22l5 10H19zM19 26h32l-4 44H23zM23 70h24l-3 10H26z" fill="none" stroke="C" stroke-width="2.4" stroke-linejoin="round"/>',y:56,p:'M23 64l4 3.5l4-3.5l4 3.5l4-3.5l4 3.5l4-3.5l4 3.5'}};
+function nurS(){if(!S.nur||typeof S.nur!=='object')S.nur={f:[],on:'f'};if(!Array.isArray(S.nur.f))S.nur.f=[];return S.nur}
+const nurOwn=k=>k==='f'||nurS().f.includes(k);
+const nurOn=()=>{const o=nurS().on;return NUB[o]&&nurOwn(o)?o:'f'};
+function lampSvg(k,n,w,anim=1){
+  const F=NUB[k]||NUB.f,st=n>=66?3:n>=30?2:n>0?1:0,c=st>=2?'#E8C46A':'#9FB7E6',fl=st?(st===1?Math.min(1,.45+n/40):1):0,lu=k==='l';
+  const fc=lu?['#BFE6FF','#FFFFFF']:['#FFB547','#FFF1C2'],top=F.y-fl*20,A=anim?' class="nfl"':'';
+  const glow=st?`<g${anim?' class="ngw"':''}><circle cx="35" cy="${F.y-6}" r="${18+fl*10}" fill="${lu?'#9FD4FF':'#FFB547'}" opacity="${.12+fl*.16}"/></g>`:'';
+  const flame=st?`<g${A} style="transform-origin:35px ${top+22}px"><path d="M35 ${top}c7 8 8 14 4 20c-2 3-6 3-8 0c-4-6-3-12 4-20z" fill="${fc[0]}"/><path d="M35 ${F.y+8-fl*10}c3 4 3 7 1 9c-1 1-2 1-3 0c-2-2-1-5 2-9z" fill="${fc[1]}"/></g>`:'';
+  const pat=st===3?`<path d="${F.p}" fill="none" stroke="#E8C46A" stroke-width="1.6"/>`:'';
+  const spk=lu&&st?`<path${anim?' class="nsp"':''} d="M11 30l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z" fill="#fff"/><path${anim?' class="nsp" style="animation-delay:1.2s"':''} d="M59 48l1.2 3.2 3.2 1.2-3.2 1.2-1.2 3.2-1.2-3.2-3.2-1.2 3.2-1.2z" fill="#DDF1FF"/>`:'';
+  return `<svg width="${w}" height="${Math.round(w*90/70)}" viewBox="0 0 70 90" aria-hidden="true">${glow}${F.b.replace(/"C"/g,'"'+c+'"')}${pat}${flame}${spk}</svg>`}
+const miniLamp=x=>`<i class="flp">${lampSvg(x.nf||'f',x.st||0,14)}</i>`;
+function nurBuy(k){
+  const it=NUF.find(x=>x[0]===k);if(!it)return;
+  if(nurOwn(k)){nurS().on=k;lastSent='';save();render();toast(t('nurF_'+k));shopOpen();return}
+  const b=dhBal(),p=it[1],lack=p-b,n=S.streak||0,nm=t('nurF_'+k);
+  sheet(`<div class="shb"><div style="margin:2px 0 4px">${lampSvg(k,Math.max(n,30),78)}</div><h2 class="h2" style="font-size:22px;font-weight:700">${t('shNurT').replace('{f}',nm)}</h2><p class="mut sm" style="margin:6px 0 0">${t('shNurS')}</p></div>
+  <div class="shst"><div>${lampSvg(k,1,40)}<span>${t('shD1')}</span></div><div>${lampSvg(k,30,46)}<span>${t('shD30')}</span></div><div>${lampSvg(k,66,52)}<span>${t('shD66')}</span></div><em>${t('shNurN').replace('{n}',n+' '+plT('skDay',n))}</em></div>
+  <div class="shr"><span class="mut">${t('shPrice')}</span>${dhPr(p)}</div><div class="shr"><span class="mut">${t('shLeft')}</span>${dhPr(Math.max(0,b-p))}</div>
+  ${lack>0?`<button class="btn" disabled>${t('shNo').replace('{n}',fmt(lack))}</button>`:`<button class="btn" data-a="shnok" data-v="${k}">${t('shBuy').replace('{n}',fmt(p))}</button>`}<button class="btn ghost" data-a="shop">${t('back')}</button>`)}
+function nurOk(k){const it=NUF.find(x=>x[0]===k);if(!it||nurOwn(k))return;const p=it[1];if(dhBal()<p)return;
+  const N=nurS();N.f.push(k);N.on=k;dhS().s=(dhS().s||0)+p;lastSent='';save();sfx('up');haptic('heavy');toast(t('shDone')+' · '+t('nurF_'+k));render();shopOpen()}
+const nurShop=()=>`<div class="shl">${t('shNur')}</div><div class="shg">${NUF.map(([k,p])=>{const own=nurOwn(k),on=own&&nurOn()===k;
+  return `<button class="shi${own?' own':''}" data-a="shn" data-v="${k}">${on?`<span class="tag">${t('shOnM').toLowerCase()}</span>`:''}${lampSvg(k,40,48)}<b>${t('nurF_'+k)}</b>${own?`<span class="mut sm">${on?t('shOnM'):p?t('shPut'):t('shFree')}</span>`:dhPr(p)}</button>`}).join('')}</div>`;
+
+/* Streak repair: a streak of 3+ days that went out without a freeze can be brought back until the end of the next day,
+   10 dirhams a day (200–1500), at most once in 30 days. */
+const rpPrice=n=>Math.min(1500,Math.max(200,n*10));
+function rpOffer(){const L=S.sLost;if(!L||!L.n||S.streak>0)return null;if(today()>addD(L.d,1))return null;
+  if(S.rpLast&&diffD(S.rpLast,today())<30)return null;return L}
+function rpAuto(){if(rpOffer()&&S.rpSeen!==today()){S.rpSeen=today();save();setTimeout(()=>{if($('#sheetW').hidden&&tab==='home')rpSheet()},700)}}
+function rpSheet(){const L=rpOffer();if(!L)return;const p=rpPrice(L.n),b=dhBal(),lack=p-b,dn=L.n+' '+plT('skDay',L.n);
+  sheet(`<div class="shb"><div class="rpl">${lampSvg(nurOn(),0,58,0)}<span>→</span>${lampSvg(nurOn(),L.n,64)}</div><h2 class="h2" style="font-size:22px;font-weight:700;margin-top:6px">${t('rpT')}</h2><p class="mut sm" style="margin:6px 0 4px">${t('rpS').replace('{n}',dn)}</p></div>
+  <div class="shr"><span class="mut">${t('shPrice')}</span>${dhPr(p)}</div><div class="shr"><span class="mut">${t('shLeft')}</span>${dhPr(Math.max(0,b-p))}</div><div class="shr"><span class="mut">${t('rpNext')}</span><span class="shp">${t('rpNextV')}</span></div>
+  ${lack>0?`<button class="btn" disabled>${t('shNo').replace('{n}',fmt(lack))}</button>`:`<button class="btn" data-a="rpok">${t('rpBuy').replace('{n}',fmt(p))}</button>`}<button class="btn ghost" data-a="rpno">${t('rpNo')}</button>`)}
+function rpOk(){const L=rpOffer();if(!L)return;const p=rpPrice(L.n);if(dhBal()<p)return;
+  const dy=getDay(L.d);dy.frozen=true;dy.rep=1;S.streak=L.n;S.bestStreak=Math.max(S.bestStreak||0,S.streak);S.rpLast=today();S.sLost=null;
+  dhS().s=(dhS().s||0)+p;lastSent='';save();closeSheet();sfx('up');haptic('heavy');toast(t('rpOk').replace('{n}',L.n+' '+plT('skDay',L.n)));render()}
+
+/* Streak freeze as a gift to a friend: 200 dirhams, once a week per friend, the friend never goes past 3 */
+const GF_P=200;
+const gfFr=p=>NET.fr&&NET.fr.list.find(y=>y.p===p);
+function gfBtn(x){if(x.gd>0)return `<button class="btn ghost" disabled>${t('gfIn').replace('{n}',x.gd)}</button>`;
+  if((x.fz||0)>=3)return `<button class="btn ghost" disabled>${t('gfFull')}</button>`;
+  return `<button class="btn ghost" data-a="gfb" data-v="${esc(x.p)}">${t('gfBtn')}</button>`}
+function gfSheet(p){const x=gfFr(p);if(!x)return;const b=dhBal(),lack=GF_P-b;
+  sheet(`<div class="shb"><div style="margin:4px 0 6px">${dhSnow(60)}</div><h2 class="h2" style="font-size:22px;font-weight:700">${t('gfT').replace('{n}',esc(x.n||'—'))}</h2><p class="mut sm" style="margin:6px 0 4px">${t('gfS')}</p></div>
+  <div class="shr"><span class="mut">${t('shPrice')}</span>${dhPr(GF_P)}</div><div class="shr"><span class="mut">${t('shLeft')}</span>${dhPr(Math.max(0,b-GF_P))}</div><div class="shr"><span class="mut">${t('gfNext')}</span><span class="shp">${t('gfNextV')}</span></div>
+  ${lack>0?`<button class="btn" disabled>${t('shNo').replace('{n}',fmt(lack))}</button>`:`<button class="btn" data-a="gfok" data-v="${esc(p)}">${t('gfBuy').replace('{n}',fmt(GF_P))}</button>`}<button class="btn ghost" data-a="fsheet" data-v="${esc(p)}">${t('back')}</button>`)}
+async function gfOk(p,b){const x=gfFr(p);if(!x||dhBal()<GF_P)return;b.disabled=true;
+  try{await api('/gift',{p});dhS().s=(dhS().s||0)+GF_P;x.gd=7;x.fz=(x.fz||0)+1;save();closeSheet();sfx('up');haptic('heavy');toast(t('gfOk'));render()}
+  catch(e){b.disabled=false;toast(e&&e.code==='gap'?t('gfGap'):e&&e.code==='full'?t('gfFull'):errMsg(e))}}
+function gfIn(list){if(!list||!list.length)return;const G=S.gIn=(S.gIn||[]);
+  for(const g of list){if(G.some(y=>y.id===g.id))continue;S.freezes=Math.min(3,(S.freezes||0)+1);G.push({id:g.id,n:g.n||'',ts:g.ts})}
+  S.gIn=G.slice(-5);save();if($('#sheetW').hidden&&tab==='home')render()}
+function vGiftHome(){const g=(S.gIn||[]).filter(y=>!y.th&&!y.x).pop();if(!g)return '';
+  return `<section class="card gfc"><button class="gfx" data-a="gfx" data-v="${g.id}" aria-label="${t('shCl')}">✕</button>${dhSnow(48)}<h2 class="h2" style="font-size:19px;font-weight:700;margin:8px 0 4px">${t('gfIn2').replace('{n}',esc(g.n||'—'))}</h2><p class="mut sm" style="margin:0">${t('gfInS').replace('{k}',S.freezes||0)}</p><button class="btn" data-a="gfthx" data-v="${g.id}">${t('gfThx')}</button><p class="mut sm" style="margin:8px 0 0">${t('gfThxS')}</p></section>`}
+async function gfThx(id,b){const g=(S.gIn||[]).find(y=>y.id===id);if(!g)return;b.disabled=true;
+  try{await api('/gthx',{id});g.th=1;save();haptic('medium');toast(t('gfThxOk'));render()}catch(e){b.disabled=false;toast(errMsg(e))}}
+function shop2Click(a,v,b){
+  if(a==='shn'){nurBuy(v);return true}
+  if(a==='shnok'){nurOk(v);return true}
+  if(a==='rpgo'){rpSheet();return true}
+  if(a==='rpok'){rpOk();return true}
+  if(a==='rpno'){S.sLost=null;save();closeSheet();render();return true}
+  if(a==='gfb'){gfSheet(v);return true}
+  if(a==='gfok'){gfOk(v,b);return true}
+  if(a==='gfthx'){gfThx(+v,b);return true}
+  if(a==='gfx'){const g=(S.gIn||[]).find(y=>y.id===+v);if(g){g.x=1;save();render()}return true}
+  return false}
 let FRZ=false;
 function vFriends(F){
   const L=F.list,hasF=L.length>=2,iv=vInvite(F),cd=`<section class="card"><div class="mut sm" style="text-transform:uppercase;letter-spacing:.06em;font-weight:600">${t('myCode')}</div><div class="fcode">${esc(F.code||S.code||'')}</div>
@@ -2466,7 +2551,7 @@ function vFriends(F){
   if(F.sent.length)h+=card(t('sentT'),'',F.sent.map(x=>fr(x,t('waiting'))+`<button class="chip" data-a="fcancel" data-v="${esc(x.p)}" aria-label="${t('cancel')}">✕</button></div>`).join(''));
   const LA=L.filter(x=>x.me||x.s>0),LZ=L.filter(x=>!x.me&&!(x.s>0));
   const zr=LZ.length?`<button class="frz" data-a="frz" aria-expanded="${FRZ?'true':'false'}"><span class="frzs">${LZ.slice(0,4).map(x=>`<span class="av">${avFor(x)}</span>`).join('')}</span><span class="t">${t('frZero').replace('{n}',LZ.length).replace('{f}',plT('invFr',LZ.length))}</span><em>${FRZ?'⌄':'›'}</em></button>${FRZ?LZ.map(x=>`<div class="frzr"><button class="frzn" data-a="fsheet" data-v="${esc(x.p)}"><span class="av">${avFor(x)}</span><b>${esc(x.n||'—')}${x.st>0?`<small>${t('streakN',x.st)}</small>`:''}</b></button><button class="chip" data-a="nudge" data-s="1" data-v="${esc(x.p)}" ${x.nd?'disabled':''}>${x.nd?t('ndSd'):'🤝 '+t('ndS')}</button></div>`).join(''):''}`:'';
-  const rt=card(t('frWeek'),'',(L.length<2?`<p class="mut sm" style="margin:0 0 4px">${t('noFr')}</p>`:'')+`<div class="lb" style="margin:0">${LA.map((x,i)=>`<button class="lr ${x.me?'mine':''}" ${x.me?'':`data-a="fsheet" data-v="${esc(x.p)}"`}><b class="k">${i+1}</b><span class="av${fmC(x,x.me)}">${x.me?avatar():avFor(x)}</span><span class="nm">${x.me?t('you'):esc(x.n||'—')} <i class="rk">${rl(x.r,x.t)}</i>${mcChip(x.mc)}<small>${t('streakN',x.st)}</small></span><b class="pt">${fmt(x.s)}</b></button>`).join('')}</div>`+zr);
+  const rt=card(t('frWeek'),'',(L.length<2?`<p class="mut sm" style="margin:0 0 4px">${t('noFr')}</p>`:'')+`<div class="lb" style="margin:0">${LA.map((x,i)=>`<button class="lr ${x.me?'mine':''}" ${x.me?'':`data-a="fsheet" data-v="${esc(x.p)}"`}><b class="k">${i+1}</b><span class="av${fmC(x,x.me)}">${x.me?avatar():avFor(x)}</span><span class="nm">${x.me?t('you'):esc(x.n||'—')} <i class="rk">${rl(x.r,x.t)}</i>${mcChip(x.mc)}<small>${miniLamp(x.me?{nf:nurOn(),st:S.streak}:x)}${t('streakN',x.st)}</small></span><b class="pt">${fmt(x.s)}</b></button>`).join('')}</div>`+zr);
   /* with friends the weekly race comes first (it changes daily); without them the invite is the only useful thing */
   return hasF?h+rt+iv+cd:iv+cd+h+rt;
 }
@@ -2495,12 +2580,12 @@ function profHtml(x){
   if(!x.mc)md=`<p class="mut sm" style="margin:12px 2px 0">${t('mdNone')}</p>`;
   else if(!ML.length)md=`<div class="row" style="margin-top:12px">${miniMed('hajj')}<span class="lb"><span>${t('mdCnt').replace('{n}',x.mc)}</span><em>${t('mdHid')}</em></span></div>`;
   else md=`<div class="row" style="display:block;margin-top:12px"><div style="display:flex;justify-content:space-between"><b>${t('mdT')}</b><span class="mut sm">${x.mc}</span></div><div style="display:flex;gap:8px;margin-top:10px">${ML.slice(0,5).map(q=>miniMed(q[0],+q[1])).join('')}${ML.length>5?`<span style="width:44px;height:44px;border-radius:50%;background:var(--card2);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:13px">+${ML.length-5}</span>`:''}</div></div>`;
-  const acts=x.fr===1?`<button class="btn" data-a="nudge" data-v="${esc(x.p)}" ${x.nd?'disabled':''}>${t(x.nd?'ndDone':'ndBtn')}</button>`
+  const acts=x.fr===1?`<button class="btn" data-a="nudge" data-v="${esc(x.p)}" ${x.nd?'disabled':''}>${t(x.nd?'ndDone':'ndBtn')}</button>${x.fz!=null?gfBtn(x):''}`
     :x.bl?`<button class="btn ghost" data-a="funblk" data-v="${esc(x.p)}">${t('unblk')}</button>`
     :x.fr===0?`<button class="btn" data-a="fradd" data-v="${esc(x.p)}">${t('frAdd')}</button>`
     :x.fr===2?`<button class="btn" disabled>${t('frSent')}</button>`
     :x.fr===3?`<button class="btn" data-a="facc" data-v="${esc(x.p)}">${t('frAcc')}</button>`:'';
-  return `<div style="display:flex;align-items:center;gap:16px">${ring}<div style="min-width:0"><h2 class="h2" style="font-size:22px">${esc(x.n||'—')}</h2><div class="sm" style="font-weight:600;margin-top:2px">${t('r'+x.r)} · ${rl(x.r,x.t)}</div><div class="mut sm">${fmt(xp)} ${t('pts')} · ${t('streakN',x.st)}</div><div style="margin-top:6px">${x.mc?`<i class="mcc" style="margin:0">${medSvg('med','')}${t('mdCnt').replace('{n}',x.mc)}</i>`:''}</div></div></div>
+  return `<div style="display:flex;align-items:center;gap:16px">${ring}<div style="min-width:0"><h2 class="h2" style="font-size:22px">${esc(x.n||'—')}</h2><div class="sm" style="font-weight:600;margin-top:2px">${t('r'+x.r)} · ${rl(x.r,x.t)}</div><div class="mut sm">${fmt(xp)} ${t('pts')} · ${x.fr===1?miniLamp(x):''}${t('streakN',x.st)}${x.fr===1&&x.fz!=null?' · '+t('frzN').replace('{n}',x.fz):''}</div><div style="margin-top:6px">${x.mc?`<i class="mcc" style="margin:0">${medSvg('med','')}${t('mdCnt').replace('{n}',x.mc)}</i>`:''}</div></div></div>
   ${md}
   <div class="grid2" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px"><div class="row" style="display:block;margin:0"><div class="mut sm">${t('fWk')}</div><b style="font-size:22px">${fmt(x.s)}</b></div><div class="row" style="display:block;margin:0"><div class="mut sm">${t('fAll')}</div><b style="font-size:22px">${fmt(all)}</b></div></div>
   ${acts}
@@ -4406,7 +4491,7 @@ function vLantern(d){
   const n=S.streak||0,st=n>=66?3:n>=30?2:n>0?1:0;
   const gold=st>=2,c=gold?'#E8C46A':'#9FB7E6',fl=st?(st===1?Math.min(1,.45+n/40):1):0;
   const pat=st===3?'<path d="M30 40l5 6l5-6l5 6l5-6l5 6l5-6" fill="none" stroke="#E8C46A" stroke-width="1.6"/>':'';
-  const svg=`<svg width="58" height="76" viewBox="0 0 70 90" aria-hidden="true">${st?`<circle cx="35" cy="48" r="${18+fl*10}" fill="#FFB547" opacity="${.12+fl*.16}"/>`:''}<path d="M35 2v8M24 10h22l6 12H18zM18 22h34l-5 50H23zM23 72h24l-3 10H26z" fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round"/>${pat}${st?`<path d="M35 ${54-fl*20}c7 8 8 14 4 20c-2 3-6 3-8 0c-4-6-3-12 4-20z" fill="#FFB547" transform="translate(0 ${fl*0})"/><path d="M35 ${62-fl*10}c3 4 3 7 1 9c-1 1-2 1-3 0c-2-2-1-5 2-9z" fill="#FFF1C2"/>`:''}</svg>`;
+  const svg=lampSvg(nurOn(),n,58);
   const mo=addD(d,-((pd(d).getDay()+6)%7)),WD=S.lang==='az'?AZWS:null;
   const days=Array.from({length:7},(_,i)=>{const x=addD(mo,i),dy=S.days[x];let cls='',ic='';
     if(x<d){if(dy&&dy.ok){cls='ok';ic='✓'}else if(dy&&dy.frozen){cls='fz';ic='❄'}else if(x>=(S.created||x))ic='·'}
@@ -4415,7 +4500,7 @@ function vLantern(d){
     return `<span class="${cls}">${esc(lb)}<b>${ic}</b></span>`}).join('');
   const dy=S.days[d],ids=dailyIds(S.rank,d).map(byId).filter(x=>x&&visible(x)),left=ids.filter(it=>!(dy&&satisfied(it,dy.done[it.id]))).length,hr=new Date().getHours();
   const msg=ids.length&&!left?t('nurOk'):!n&&(S.bestStreak||0)>0?t('nurOut'):n&&left&&(hr>=19||hr<4)?t('nurEve').replace('{n}',left):t('lnS'+st);
-  return `<section class="card"><div class="lant${st?' lit':''}">${svg}<div style="flex:1"><div class="lnm">${t('nurN')}</div><div class="ln">${n} <span>${plT('skDay',n)} ${t('lnR')}</span></div><div class="mut sm" style="margin-top:6px">${msg}</div></div></div><div class="wk7">${days}</div></section>`;
+  return `<section class="card"><div class="lant${st?' lit':''}">${svg}<div style="flex:1"><div class="lnm">${t('nurN')}</div><div class="ln">${n} <span>${plT('skDay',n)} ${t('lnR')}</span></div><div class="mut sm" style="margin-top:6px">${msg}</div>${rpOffer()?`<button class="chip" data-a="rpgo" style="margin-top:8px">${t('rpLink')}</button>`:''}</div></div><div class="wk7">${days}</div></section>`;
 }
 function vFriHome(d){
   if(pd(d).getDay()!==5)return '';

@@ -3086,7 +3086,8 @@ function rqCv(k){if(RQC[k])return RQC[k];const x=rqTh(k),c=document.createElemen
   if(ok)RQC[k]=u;else if(!RQF){RQF=1;document.fonts.load('40px Sch','شفاء').then(()=>{RQC={};document.querySelectorAll('img[data-rqc]').forEach(i=>i.src=rqCv(i.dataset.rqc))}).catch(()=>{})}
   return u}
 const rqAv=(k,sz)=>`<img class="krav" data-rqc="${k}" src="${rqCv(k)}" alt="" width="${sz}" height="${sz}" style="width:${sz}px;height:${sz}px">`;
-const RQON=0; /* audio repo /ruqya/ not published yet: entry hidden */
+let RQON=localStorage.getItem('daraja_rq')==='1';
+if(!RQON)try{fetch(RQB+'sh1.m4a',{method:'HEAD',cache:'no-store'}).then(r=>{if(r.ok){RQON=true;try{localStorage.setItem('daraja_rq','1')}catch(_){}if(typeof render==='function')render()}}).catch(()=>{})}catch(_){}
 function rqEntry(){if(!RQON)return '';return `<button class="rqen" data-a="rqall"><span class="krsk">${['sh','ey','sx','jn'].map(k=>rqAv(k,44)).join('')}</span><span><b>${t('rqT')}</b><small>${t('rqSub')}</small></span><em>›</em></button>`}
 function rqAll(){
   RQV={v:'all'};const last=S.rqLast&&RQR[S.rqLast]?S.rqLast:null,pos=last&&S.rqPos&&S.rqPos[last],lt=last?rqOf(last):null;const fv=S.rqFav||[];

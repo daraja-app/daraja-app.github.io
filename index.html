@@ -554,6 +554,8 @@ body.krdk #app{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))}
 .krch i{flex:none;width:34px;height:34px;border-radius:50%;background:rgba(61,123,255,.14);color:var(--acc);display:grid;place-items:center}
 .krch span{min-width:0}.krch b{display:block;font-size:15px;font-weight:600}.krch small{display:block;color:var(--mut);font-size:12.5px}
 .rqgr span{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.2}.rqcn{margin:10px 2px 0}
+.rkn .rknm{font-size:17px;font-weight:600;margin:6px 0 2px}.rkgo{display:flex;width:100%;height:auto;justify-content:space-between;align-items:center;gap:10px;margin:10px 0 0;padding:10px 16px;border-radius:16px;text-align:left;white-space:normal;line-height:1.35}.rkgo>span{flex:1;min-width:0}.rkgo i{font-style:normal;font-weight:700;color:var(--acc);white-space:nowrap}.rkgo b{font-weight:600}.rkself{margin-top:12px;padding-top:10px;border-top:1px solid rgba(127,127,127,.18);font-size:13px;color:var(--mut);line-height:1.6}
+@keyframes rkfl{0%,100%{box-shadow:0 0 0 0 transparent}30%{box-shadow:0 0 0 3px var(--acc)}}.rkfl{animation:rkfl 1.6s ease 2}
 .rqtm{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 2px}.rqtm button{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;background:var(--card2,rgba(127,127,127,.12));color:inherit;font:inherit;font-size:13px;border:0}.rqtm button.on{background:var(--acc);color:#fff}
 .rqtx{position:relative;height:clamp(230px,32vh,290px);margin:12px 0 4px;border-radius:16px;background:var(--card2,rgba(127,127,127,.1));text-align:center;overflow:hidden}.rqin{height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:14px;display:flex;flex-direction:column}.rqin::-webkit-scrollbar{display:none}.rqin>:first-child{margin-top:auto}.rqin>:last-child{margin-bottom:auto}.rqtl{font-size:12px;opacity:.7;margin-bottom:6px}.rqta{font-family:Sch,serif;font-size:24px;line-height:1.85}.rqtt{font-size:14px;opacity:.85;margin-top:6px;line-height:1.45}
 .rqdl{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 2px 0}.rqdl .rqdlb{flex:1;height:6px;border-radius:3px;background:rgba(127,127,127,.2);overflow:hidden}.rqdlb i{display:block;height:100%;background:var(--acc)}
@@ -1781,6 +1783,7 @@ function vHome(C){
   if(!fresh3)h+=vPtAsk()+vFriHome(d);
   const sk=vStreakBar(d,dn,ids.length);
   h+=`<section class="card sheet">${sk.warn}<div class="hd"><h2 class="h2">${t('daily')}</h2><small>${dn} / ${ids.length}</small></div>${sk.bar}`+`${ids.map(it=>rowFor(it,d)).join('')}${foot.trim()?`<p class="mut sm" style="margin:10px 2px 0">${foot.trim()}</p>`:''}${nb?`<p class="hon">🤍 ${t('honFoot')}</p>`:''}<button class="chip" style="margin-top:10px" data-a="habits">${t('myH')} · ${t('hEdit')}</button>${S.pray!=='off'?`<button class="chip" style="margin:10px 0 0 6px" data-a="qibla">🧭 ${t('qbT')}</button>`:''}</section>`;
+  if(!fresh3)h+=vRkHome();
   if(fresh3)h+=vIntro()+vPtAsk()+vFriHome(d);
   h+=vOffCard()+qh+(fresh3?vCalHome()+vIvHome():'')+vLantern(d)+(fresh3?'':vIntro())+vRcNudge()+vZkHome()+foHome();
   h+=qtHome();
@@ -2181,7 +2184,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!pendingY
 const API='https://api.daraja.workers.dev';
 const VAPID='BFYasNNM2OXz4N0vN689y939wtik7r7iLl4gDYgv2bkOzoA5RCO5CoJz-eMiQELVPRvpb_C2YOT3xzYE0-0P1eg';
 Object.assign(T,{
-tabT:['Рейтинг','Reytinq','Ranking'],
+tabT:['Рейтинг','Reytinq','Ranking'],rkPtN:[["очко", "очка", "очков"], ["xal"], ["point", "points"]],rkWk:["Неделя · #{n}", "Həftə · #{n}", "Week · #{n}"],rkTo:["До {p}-го места — {n}", "{p}-ci yerə — {n}", "To place {p}: {n}"],rkTo3:["До тройки — {n}", "İlk üçlüyə — {n}", "To the top 3: {n}"],rkLead:["Вы на 1-м месте · отрыв {n}", "Siz 1-ci yerdəsiniz · fərq {n}", "You are #1 · lead of {n}"],rkOne:["Одно задание — и вы там", "Bir tapşırıq — və oradasınız", "One task and you are there"],rkSug:["Ближе к цели", "Hədəfə yaxınlaşın", "Get closer"],rkTd:["Сегодня {a} · вчера {b}", "Bu gün {a} · dünən {b}", "Today {a} · yesterday {b}"],rkTdW:["уже больше, чем вчера", "artıq dünəndən çox", "already more than yesterday"],rkTdL:["ещё {n}, чтобы обойти вчера", "dünəni keçmək üçün daha {n}", "{n} more to beat yesterday"],rkWr:["Неделя {a} · ваш рекорд {b}", "Həftə {a} · rekordunuz {b}", "Week {a} · your record {b}"],rkWrN:["новый рекорд недели!", "həftənin yeni rekordu!", "a new weekly record!"],rkWrL:["ещё {n} до рекорда", "rekorda daha {n}", "{n} more to your record"],rkNear:["Рядом с вами", "Yanınızda", "Around you"],rkGo:["Рейтинг", "Reytinq", "Ranking"],rkSelf:["Вы против себя", "Özünüzlə yarış", "You against yourself"],
 rkWeek:['Эта неделя','Bu həftə','This week'],rkAll:['За всё время','Bütün vaxt','All time'],rkFr:['Друзья','Dostlar','Friends'],
 rkSubW:['Неделя {r} · новая через {n} дн.','Həftə {r} · {n} gün sonra yenilənir','Week {r} · resets in {n} d'],
 rkSubA:['Сумма очков за все дни','Bütün günlərin xalları','Points from every day'],
@@ -2292,13 +2295,14 @@ async function netLoad(seg,force){
   try{
     await syncNow().catch(()=>{});
     const j=seg==='fr'?await api('/friends'):await api('/top?w='+seg);
-    NET[seg]=j;NET.err[seg]=0;netKeep();
+    NET[seg]=j;NET.err[seg]=0;netKeep();if(seg==='week'&&j.week)NET.wk0=wkPts(j.week[0],j.week[1]);
     if(j.req!==undefined)NET.req=j.req;else if(seg==='fr')NET.req=j.reqs.length;
     if(j.code)S.code=j.code;
     if(j.inv)S.inv=j.inv;
   }catch(e){NET.err[seg]=1}
   updBadge();
   if(tab==='top'&&topSeg===seg&&$('#sheetW').hidden)render();
+  else if(tab==='home'&&seg==='week'&&$('#sheetW').hidden&&!document.querySelector('#view .rkn'))render();
 }
 function updBadge(){
   const b=document.querySelector('.tb[data-v="top"]');
@@ -2327,6 +2331,7 @@ function vTop(){
   if(!L.length)h+=`<section class="card" style="text-align:center"><p class="mut" style="margin:6px 0">${t('rkEmpty')}</p></section>`;
   const tp=x=>!mine(x)?` data-a="tpub" data-v="${esc(x.p)}" role="button" style="cursor:pointer"`:'';
   const pod=(x,pl)=>x?`<div class="pd p${pl} ${mine(x)?'mine':''}"${tp(x)}>${pl===1?CROWN:''}<b class="n">${pl}</b><span class="av${fmC(x,mine(x))}">${mine(x)?avatar():avFor(x)}</span><b class="pn">${esc(x.n||'—')}</b><span class="ps">${rl(x.r,x.t)} · ${fmt(x.s)}</span></div>`:'<div class="pd"></div>';
+  if(topSeg==='week')h+=vRkTop();
   if(L.length)h+=`<div class="pod">${pod(L[1],2)}${pod(L[0],1)}${pod(L[2],3)}</div>`;
   h+=`<div class="lb">${L.slice(3).map((x,i)=>`<div class="lr ${i+4<=10?'sap':''} ${mine(x)?'mine':''}"${tp(x)}><b class="k">${i+4}</b><span class="av${fmC(x,mine(x))}">${mine(x)?avatar():avFor(x)}</span><span class="nm">${esc(x.n||'—')} <i class="rk">${rl(x.r,x.t)}</i>${mcChip(x.mc)}</span><b class="pt">${fmt(x.s)}</b></div>`).join('')}</div>`;
   let ln;
@@ -2336,6 +2341,38 @@ function vTop(){
   h+=`<div style="height:96px"></div><div class="mebar"><div class="t"><b class="k">#${me.pub===0||me.s<=0?'—':me.place}</b><span class="av${invS().act>=10?' fm':''}">${avatar()}</span><span class="nm">${t('you')} <i class="rk">${rlab()}</i>${mcChip((S.ach||[]).length)}</span><b class="pt">${fmt(me.s)}</b></div><div class="l">${ln}</div></div>`;
   return h;
 }
+
+/* rating nudge: my place this week, the nearest goal, one task to get there, and me against myself */
+const wkPts=(a,b)=>{let s=0;for(const d in S.days)if(d>=a&&d<=b)s+=rPts(d);return s};
+const rkP=n=>fmt(n)+' '+plT('rkPtN',n);
+function rkNow(){const W=NET.week;if(!W||!W.me||!W.week||W.me.pub===0)return null;const [a,b]=W.week,d=today();if(d<a||d>b)return null;
+  const loc=wkPts(a,b);if(NET.wk0==null)NET.wk0=loc;const mine=W.me.s+Math.max(0,loc-NET.wk0);if(mine<=0)return null;
+  const O=W.list.filter(x=>x.p!==W.mypid).sort((x,y)=>y.s-x.s),inList=W.me.place<=W.list.length||W.list.length<100;
+  let place,up=0,to3=0,lead=0,nxt=null;
+  if(inList){place=O.filter(x=>x.s>mine).length+1;nxt=place>1?O[place-2]:null;up=nxt?nxt.s-mine+1:0;if(place>3&&O[2])to3=O[2].s-mine+1;if(place===1)lead=mine-(O[0]?O[0].s:0)}
+  else{place=W.me.place;up=Math.max(1,W.me.up-(mine-W.me.s))}
+  return {mine,place,up,to3,lead,O,loc}}
+function rkSug(up){const d=today(),day=getDay(d),m=curMult();const L=dailyIds(S.rank,d).map(byId).filter(x=>x&&visible(x)&&!x.t&&x.p>0&&!satisfied(x,day.done[x.id])).map(x=>({id:x.id,p:Math.round(x.p*m)}));
+  if(!L.length)return null;const ok=L.filter(x=>x.p>=up).sort((a,b)=>a.p-b.p);return ok.length?{...ok[0],one:1}:L.sort((a,b)=>b.p-a.p)[0]}
+function rkSelf(){const d=today(),a=rPts(d),b=rPts(addD(d,-1)),W=NET.week,wk=W&&W.week?W.week[0]:addD(d,-((pd(d).getDay()+6)%7));
+  const ws={};for(const x in S.days){if(x>=wk)continue;const k=addD(x,-((pd(x).getDay()+6)%7));ws[k]=(ws[k]||0)+rPts(x)}
+  const best=Math.max(0,...Object.values(ws)),cur=wkPts(wk,addD(wk,6));
+  const l1=t('rkTd').replace('{a}',fmt(a)).replace('{b}',fmt(b))+(b>0?' · '+(a>b?t('rkTdW')+' ✓':t('rkTdL').replace('{n}',fmt(b-a+1))):'');
+  const l2=best>0?t('rkWr').replace('{a}',fmt(cur)).replace('{b}',fmt(best))+' · '+(cur>best?t('rkWrN'):t('rkWrL').replace('{n}',fmt(best-cur+1))):'';
+  if(!a&&!b&&!l2)return '';return `<div class="rkself">${a||b?`<div>${l1}</div>`:''}${l2?`<div>${l2}</div>`:''}</div>`}
+function rkBody(R){let h='';
+  if(R.place===1)h+=`<div class="rknm">${t('rkLead').replace('{n}',rkP(R.lead))}</div>`;
+  else{h+=`<div class="rknm">${t('rkTo').replace('{p}',R.place-1).replace('{n}',rkP(R.up))}</div>`;if(R.to3&&R.place>4)h+=`<div class="mut sm">${t('rkTo3').replace('{n}',rkP(R.to3))}</div>`;
+    const g=rkSug(R.up);if(g)h+=`<button class="chip rkgo" data-a="rkgo" data-v="${g.id}"><span>${t(g.one?'rkOne':'rkSug')}: <b>${esc(nm(g.id))}</b></span><i>+${g.p} ›</i></button>`}
+  return h+rkSelf()}
+function vRkHome(){if(!S.onboarded||!S.acc||!S.acc.ok)return '';if(!NET.at.week||Date.now()-NET.at.week>300000)setTimeout(()=>netLoad('week'),0);
+  const R=rkNow();if(!R)return '';
+  return `<section class="card rkn"><div class="hd"><h2 class="h2">${t('rkWk').replace('{n}',R.place)}</h2><button class="krlk" data-a="rktop">${t('rkGo')} ›</button></div>${rkBody(R)}</section>`}
+function vRkTop(){const R=rkNow();if(!R)return '';let nb='';
+  if(R.place>10&&R.O.length){const all=[...R.O.slice(0,R.place-1),{me:1,s:R.mine},...R.O.slice(R.place-1)],a=Math.max(0,R.place-3),L=all.slice(a,R.place+2);
+    nb=`<div class="h2" style="font-size:15px;margin:14px 0 6px">${t('rkNear')}</div><div class="lb">${L.map((x,i)=>`<div class="lr ${x.me?'mine':''}"><b class="k">${a+i+1}</b><span class="av">${x.me?avatar():avFor(x)}</span><span class="nm">${x.me?t('you'):esc(x.n||'—')}</span><b class="pt">${fmt(x.s)}</b></div>`).join('')}</div>`}
+  return `<section class="card rkn">${rkBody(R)}${nb}</section>`}
+function rkGo(id){if(tab!=='home'){tab='home';render()}requestAnimationFrame(()=>{const e=document.querySelector(`#view [data-a=tg][data-id="${id}"]`);if(!e)return;e.scrollIntoView({behavior:'smooth',block:'center'});e.classList.remove('rkfl');void e.offsetWidth;e.classList.add('rkfl')})}
 let FRZ=false;
 function vFriends(F){
   const L=F.list,hasF=L.length>=2,iv=vInvite(F),cd=`<section class="card"><div class="mut sm" style="text-transform:uppercase;letter-spacing:.06em;font-weight:600">${t('myCode')}</div><div class="fcode">${esc(F.code||S.code||'')}</div>
@@ -2517,6 +2554,8 @@ function netClick(a,v,b){
   if(a==='susp'){openSusp();return true}
   if(a==='susph'){suspHide(v,+b.dataset.h);return true}
   if(a==='rseg'){topSeg=v;render();netLoad(v);return true}
+  if(a==='rkgo'){rkGo(v);return true}
+  if(a==='rktop'){topSeg='week';tab='top';render();scrollTo(0,0);netLoad('week');return true}
   if(a==='rretry'){NET.err[topSeg]=0;render();netLoad(topSeg,true);return true}
   if(a==='fcopy'){copyTx(S.code||'');return true}
   if(a==='fshare'){navigator.share({text:t('shareTx').replace('{c}',S.code||''),url:'https://daraja-app.github.io/'}).catch(()=>{});return true}

@@ -201,6 +201,7 @@ button{cursor:pointer;-webkit-user-select:none;user-select:none}
 .calul{margin:6px 0 0 20px;line-height:1.7}
 #sheetW .sh{width:100%;max-width:520px;max-height:88vh;overflow-x:hidden;overflow-y:auto;background:var(--sheetBg);-webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px);border:1px solid var(--bd);border-radius:28px 28px 0 0;padding:10px 18px calc(24px + env(safe-area-inset-bottom,0px));animation:up .3s ease-out}
 .grab{position:relative;width:40px;height:5px;border-radius:3px;background:var(--track);margin:0 auto 14px;touch-action:none}.grab::after{content:"";position:absolute;left:-70px;right:-70px;top:-14px;bottom:-16px}
+#mdI{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translate(-50%,12px);z-index:49;width:min(92vw,420px);background:var(--tabOn);color:var(--tabOnInk);border-radius:18px;padding:12px 16px;display:grid;gap:4px;font-size:14px;line-height:1.35;box-shadow:0 10px 30px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}#mdI.on{opacity:1;transform:translate(-50%,0)}#mdI b{font-size:15px}#mdI em{font-style:normal;font-weight:700;opacity:.85}
 #toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(14px + env(safe-area-inset-top,0px));z-index:50;display:grid;gap:8px;width:min(92vw,420px);pointer-events:none}
 #toast .utst{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 18px;text-align:left;pointer-events:auto}#toast .utst button{flex:none;border:0;border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;background:rgba(255,255,255,.18);color:inherit;cursor:pointer}
 #toast div{background:var(--tabOn);color:var(--tabOnInk);border-radius:999px;padding:12px 18px;text-align:center;font-weight:600;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.25);animation:drop .3s ease-out}
@@ -818,7 +819,23 @@ msGo:['Продолжить путь','Yola davam edin','Keep going'],
 zcT:['Азкары на каждый день','Hər gün üçün zikrlər','Adhkar for every day'],zcS:['Только из достоверных хадисов: арабский текст, чтение, перевод и хадис с источником. «После намаза» отмечает задание «Тасбих», истигфар ×100 — задание «Истигфар»; за полностью прочитанный раздел «Сон», «Еда», «Трудности» или «Каждый день» — +3 раз в день.','Yalnız səhih hədislərdən: ərəb mətni, oxunuşu, tərcüməsi və mənbəli hədis. «Namazdan sonra» «Təsbeh» tapşırığını, 100 istiğfar «İstiğfar» tapşırığını qeyd edir; «Yuxu», «Yemək», «Çətinlik» və ya «Hər gün» bölməsi tam oxunanda gündə bir dəfə +3.','Only from authentic hadith: Arabic text, reading, translation and the hadith with its source. “After prayer” ticks the Tasbih task, istighfar ×100 ticks Istighfar; a fully read “Sleep”, “Eating”, “Hardship” or “Every day” section gives +3 once a day.'],
 zc_d_pain:['Болит','Ağrıyır','In pain'],zc_d_rel:['Болеет близкий','Yaxını xəstədir','A loved one is ill'],zc_d_anx:['Тревожно','Narahatam','Anxious'],zc_d_sad:['Грустно','Kədərliyəm','Sad'],zc_d_debt:['Долги','Borclar','Debts'],zc_d_hard:['Трудное дело','Çətin iş','A hard task'],zc_d_fear:['Страшно','Qorxuram','Afraid'],zc_d_ang:['Злюсь','Hirslənirəm','Angry'],zc_d_trav:['В дорогу','Yola çıxıram','Travelling'],auBy:['Чтец: аль-Хусари','Qari: əl-Husari','Reciter: al-Husary'],auPlay:['Слушать','Dinləyin','Listen'],auPause:['Пауза','Fasilə','Pause'],auRep:['Повтор','Təkrar','Repeat'],auRate:['Скорость','Sürət','Speed'],auSeek:['Перемотка','İrəli-geri','Seek'],auOff:['Нет интернета — запись загрузится, когда он появится','İnternet yoxdur — qeyd internet olanda yüklənəcək','No internet — the recording will load once you are online'],auFail:['Не удалось включить запись','Qeydi açmaq alınmadı','Could not play the recording'],duT:['Что случилось?','Nə baş verib?','What’s happening?'],duS:['Дуа из достоверных хадисов','Səhih hədislərdən dualar','Duas from authentic hadith'],zc_sl:['После намаза','Namazdan sonra','After prayer'],zc_sp:['Сон и пробуждение','Yuxu və oyanış','Sleep and waking'],zc_hm:['Дом, мечеть, туалет','Ev, məscid, ayaqyolu','Home, mosque, toilet'],zc_ea:['Еда','Yemək','Eating'],zc_hd:['Трудности и тревога','Çətinlik və narahatlıq','Hardship and anxiety'],zc_dy:['Каждый день','Hər gün','Every day'],
 zcN:['азкаров: {n}','{n} zikr','{n} adhkar'],zHad:['Хадис:','Hədis:','Hadith:'],zTimes:['Сколько раз','Neçə dəfə','Times'],zcDone:['Все азкары раздела прочитаны — МашаАллах!','Bölmənin bütün zikrləri oxundu — MaşaAllah!','All adhkar in this section done — MashaAllah!'],zcBon:['Раздел азкаров','Zikr bölməsi','Adhkar section'],mdT:['Медали','Medallar','Medals'],mdPub:['Показывать мои медали','Medallarımı göstər','Show my medals'],mdPubS:['Выключите — другие увидят только количество медалей, но не какие именно. Закят, садака джария и курбан не видны другим никогда: лучшая милостыня — тайная.','Söndürsəniz, başqaları yalnız medalların sayını görəcək, hansılar olduğunu yox. Zəkat, sədəqeyi-cariyə və qurban heç vaxt başqalarına görünmür: ən yaxşı sədəqə gizli veriləndir.','Turn it off and others will only see how many medals you have, not which ones. Zakat, sadaqa jariya and qurbani are never shown to others: the best charity is given in secret.'],
-mdHint:['Нажмите на медаль 3 раза — замок откроется. Открыли по ошибке — удерживайте медаль 2 секунды.','Medala 3 dəfə toxunun — kilid açılacaq. Səhvən açdınızsa, medalı 2 saniyə basıb saxlayın.','Tap a medal 3 times to unlock it. Opened by mistake? Hold the medal for 2 seconds.'],
+mdHint:['Большинство медалей открываются сами. Остальные открываете вы: нажмите на медаль — появится, что она значит и когда её открывать. Затем нажмите ещё 2 раза. Открыли по ошибке — удерживайте медаль 2 секунды.','Medalların çoxu özü açılır. Qalanlarını siz açırsınız: medala toxunun — nə demək olduğu və nə vaxt açmaq lazım olduğu görünəcək. Sonra daha 2 dəfə toxunun. Səhvən açdınızsa, medalı 2 saniyə basıb saxlayın.','Most medals unlock by themselves. The rest you unlock: tap a medal to see what it means and when to unlock it, then tap 2 more times. Opened by mistake? Hold the medal for 2 seconds.'],
+mdLeft2:['Если это уже сделано — нажмите ещё 2 раза','Bu artıq edilibsə, daha 2 dəfə toxunun','If it is done, tap 2 more times'],mdLeft1:['Если это уже сделано — нажмите ещё 1 раз','Bu artıq edilibsə, daha 1 dəfə toxunun','If it is done, tap 1 more time'],mdGapY:['Хадж можно отметить раз в год','Həcci ildə bir dəfə qeyd etmək olar','Hajj can be marked once a year'],
+eidFT:['Ид аль-Фитр','Ramazan bayramı','Eid al-Fitr'],eidAT:['Ид аль-Адха','Qurban bayramı','Eid al-Adha'],eidS:['Отметьте праздничный намаз — медаль откроется сама.','Bayram namazını qeyd edin — medal özü açılacaq.','Mark the Eid prayer and the medal unlocks by itself.'],
+mdD_m_eidf:['Откроется сама: в день Ид аль-Фитр на Главной отметьте «Праздничный намаз».','Özü açılacaq: Ramazan bayramı günü Əsas səhifədə «Bayram namazı»nı qeyd edin.','Unlocks by itself: on Eid al-Fitr, mark “Eid prayer” on Home.'],
+mdD_m_eida:['Откроется сама: в день Ид аль-Адха на Главной отметьте «Праздничный намаз».','Özü açılacaq: Qurban bayramı günü Əsas səhifədə «Bayram namazı»nı qeyd edin.','Unlocks by itself: on Eid al-Adha, mark “Eid prayer” on Home.'],
+mdD_m_qurb:['Курбан в дни Ид аль-Адха. Откройте, когда жертвоприношение совершено. Раз в год, видно только вам.','Qurban bayramı günlərində qurban. Qurban kəsildikdən sonra açın. İldə bir dəfə, yalnız sizə görünür.','Qurbani in the days of Eid al-Adha. Unlock once the sacrifice is done. Once a year, only you see it.'],
+mdD_m_zakat:['Откройте, когда выплатили годовой закят с имущества. Раз в год, видно только вам.','İllik malın zəkatını verdikdən sonra açın. İldə bir dəfə, yalnız sizə görünür.','Unlock once you have paid the yearly zakat on your wealth. Once a year, only you see it.'],
+mdD_hajj:['Откройте, когда совершили хадж. Не чаще раза в год.','Həcci yerinə yetirdikdən sonra açın. İldə bir dəfədən çox olmaz.','Unlock once you have performed Hajj. At most once a year.'],
+mdD_umrah:['Откройте после совершённой умры. Снова — не раньше чем через 30 дней.','Ümrəni etdikdən sonra açın. Yenidən — 30 gündən tez olmaz.','Unlock after you perform Umrah. Again no sooner than 30 days later.'],
+mdD_khatm:['Вы прочитали весь Коран от начала до конца. Открывайте после каждого хатма.','Quranı əvvəldən axıra qədər oxudunuz. Hər xətmdən sonra açın.','You read the whole Quran from start to end. Unlock after each completion.'],
+mdD_m_surah:['Вы выучили суру наизусть. После 3 нажатий выберите размер суры.','Surəni əzbərlədiniz. 3 toxunuşdan sonra surənin ölçüsünü seçin.','You memorized a surah. After 3 taps, choose its length.'],
+mdD_m_juz:['Весь 30-й джуз (суры 78–114) выучен наизусть.','30-cu cüz (78–114-cü surələr) tam əzbərlənib.','The whole 30th juz (surahs 78–114) memorized.'],
+mdD_m_hafiz:['Весь Коран выучен наизусть.','Bütün Quran əzbərlənib.','The whole Quran memorized.'],
+mdD_m_salah:['Вы выучили намаз: слова и движения — и совершаете его сами.','Namazı öyrəndiniz: sözləri və hərəkətləri — və özünüz qılırsınız.','You learned the prayer, its words and movements, and pray on your own.'],
+mdD_m_tree:['Вы посадили дерево. Снова — через 30 дней.','Ağac əkdiniz. Yenidən — 30 gündən sonra.','You planted a tree. Again in 30 days.'],
+mdD_m_sadj:['Садака, польза от которой длится долго: колодец, мечеть, Коран, дерево. Раз в 30 дней, видно только вам.','Faydası uzun sürən sədəqə: quyu, məscid, Quran, ağac. 30 gündə bir dəfə, yalnız sizə görünür.','Charity whose benefit lasts: a well, a mosque, a Quran, a tree. Once every 30 days, only you see it.'],
+mdD_m_teach:['Вы научили кого-то намазу или Корану. Снова — через 30 дней.','Kiməsə namaz və ya Quran öyrətdiniz. Yenidən — 30 gündən sonra.','You taught someone the prayer or the Quran. Again in 30 days.'],
 mdMore:['ещё {n}','daha {n}','{n} more'],mdAuto:['Эта медаль откроется сама','Bu medal özü açılacaq','This medal unlocks by itself'],mdHave:['Уже открыто','Artıq açılıb','Already unlocked'],
 mdYear:['В этом году уже отмечено','Bu il artıq qeyd olunub','Already marked this year'],mdGap:['Можно отмечать раз в 30 дней','30 gündə bir dəfə qeyd etmək olar','Can be marked once every 30 days'],
 mdNew:['Новая медаль','Yeni medal','New medal'],mdBack:['Замок возвращён','Kilid geri qaytarıldı','Lock restored'],mdNoPts:['без очков','xalsız','no points'],
@@ -955,7 +972,7 @@ m_eidf:['Ид аль-Фитр','Ramazan bayramı','Eid al-Fitr'],m_eida:['Ид �
 m_surah:['Выучена сура','Surə əzbərlədim','Learned a surah'],m_juz:['Джуз Амма наизусть','Amma cüzü əzbər','Juz Amma by heart'],m_hafiz:['Хафиз — весь Коран','Hafiz — bütün Quran','Hafiz — the whole Quran'],m_salah:['Выучен намаз','Namazı öyrəndim','Learned the prayer'],
 m_ram:['Весь Рамадан постом','Bütün Ramazan oruc','Fasted all Ramadan'],m_shaw:['6 дней Шавваля','Şəvvalın 6 günü','6 days of Shawwal'],m_tree:['Посадил дерево','Ağac əkdim','Planted a tree'],m_sadj:['Садака джария','Sədəqeyi-cariyə','Sadaqa jariya'],m_teach:['Научил намазу или Корану','Namaz və ya Quran öyrətdim','Taught prayer or Quran'],
 m_s30:['Нур 30 дней','30 gün Nur','30-day Nur'],m_s66:['Нур 66 дней','66 gün Nur','66-day Nur'],m_s100:['Нур 100 дней','100 gün Nur','100-day Nur'],m_s365:['Нур 365 дней','365 gün Nur','365-day Nur'],m_qada:['Все каза восполнены','Bütün qəzaları ödədim','Made up all qada'],m_inv3:['Позвал трёх друзей','Üç dostu dəvət etdim','Invited three friends'],m_qlis:['Прослушал весь Коран','Bütün Quranı dinlədim','Listened to the whole Quran'],
-jumua:['Джума-намаз','Cümə namazı','Jumu’a prayer'],duaF:['Час принятия дуа','Duaların qəbul saatı','The hour of answered dua'],ghuslF:['Гусль в пятницу','Cümə qüslü','Friday ghusl'],salF:['Салават','Salavat','Salawat'],kahf:['Сура «Аль-Кахф»','«əl-Kəhf» surəsi','Surah al-Kahf'],
+jumua:['Джума-намаз','Cümə namazı','Jumu’a prayer'],eidP:['Праздничный намаз','Bayram namazı','Eid prayer'],duaF:['Час принятия дуа','Duaların qəbul saatı','The hour of answered dua'],ghuslF:['Гусль в пятницу','Cümə qüslü','Friday ghusl'],salF:['Салават','Salavat','Salawat'],kahf:['Сура «Аль-Кахф»','«əl-Kəhf» surəsi','Surah al-Kahf'],
 hajj:['Хадж','Həcc','Hajj'],umrah:['Умра','Ümrə','Umrah'],khatm:['Хатм Корана','Quranı xətm','Completed the Quran'],
 surah_s:['Выучена короткая сура (до 10 аятов)','Qısa surə əzbərlədim (10 ayəyədək)','Memorized a short surah (up to 10 ayahs)'],surah_m:['Выучена сура средней длины','Orta surə əzbərlədim','Memorized a medium surah'],surah_l:['Выучена длинная сура (100+ аятов)','Uzun surə əzbərlədim (100+ ayə)','Memorized a long surah (100+ ayahs)'],
 };
@@ -996,7 +1013,7 @@ const FARD=['fajr','dhuhr','asr','maghrib','isha'];
 const COMMON=[
 {id:'quran',g:'quran',s:'iman',p:8,note:'quran'},{id:'q_hifz',g:'quran',s:'iman',p:10,note:'q_hifz'},{id:'q_listen',g:'quran',s:'iman',p:4},
 {id:'adh_m',g:'dhikr',s:'iman',p:4},{id:'adh_e',g:'dhikr',s:'iman',p:4},{id:'istighfar',g:'dhikr',s:'iman',t:'tier',tiers:[[100,5],[1000,30]]},{id:'hamd',g:'dhikr',s:'iman',t:'tier',tiers:[[100,5],[1000,30]]},
-{id:'salawat',g:'dhikr',s:'iman',p:5,gone:1},{id:'jumua',g:'fri',s:'iman',p:15,men:1,note:'jumN'},{id:'ghuslF',g:'fri',s:'iman',p:3},{id:'kahf',g:'fri',s:'iman',p:5,note:'kahfN'},{id:'salF',g:'fri',s:'iman',t:'tier',tiers:[[10,1],[100,3],[1000,5]],note:'salN'},{id:'duaF',g:'fri',s:'iman',p:3},{id:'tsb33',g:'dhikr',s:'iman',p:4},{id:'dua',g:'dhikr',s:'iman',p:3},
+{id:'salawat',g:'dhikr',s:'iman',p:5,gone:1},{id:'jumua',g:'fri',s:'iman',p:15,men:1,note:'jumN'},{id:'ghuslF',g:'fri',s:'iman',p:3},{id:'kahf',g:'fri',s:'iman',p:5,note:'kahfN'},{id:'salF',g:'fri',s:'iman',t:'tier',tiers:[[10,1],[100,3],[1000,5]],note:'salN'},{id:'duaF',g:'fri',s:'iman',p:3},{id:'eidP',g:'eid',s:'iman',p:15,men:1},{id:'tsb33',g:'dhikr',s:'iman',p:4},{id:'dua',g:'dhikr',s:'iman',p:3},
 {id:'ilm',g:'ilm',s:'mind',p:10},{id:'l_aqida',g:'ilm',s:'mind',p:8,note:'les'},{id:'l_fiqh',g:'ilm',s:'mind',p:8,note:'les'},{id:'l_hadith',g:'ilm',s:'mind',p:8,note:'les'},{id:'l_tafsir',g:'ilm',s:'mind',p:8,note:'les'},{id:'l_sira',g:'ilm',s:'mind',p:8,note:'les'},{id:'l_arabic',g:'ilm',s:'mind',p:8,note:'les'},
 {id:'sadaqa',g:'good',s:'iman',p:10},{id:'parents',g:'good',s:'iman',p:10},{id:'silat',g:'good',s:'iman',p:10},{id:'helpn',g:'good',s:'iman',p:8},{id:'feed',g:'good',s:'iman',p:10},{id:'janaza',g:'good',s:'iman',p:20,rare:1},{id:'tongue',g:'good',s:'iman',p:8,note:'tongue'},
 {id:'water',g:'body',s:'body',p:2},{id:'miswak',g:'body',s:'iman',p:2},{id:'sleep',g:'body',s:'body',p:5},{id:'early',g:'body',s:'body',p:3},{id:'steps',g:'body',s:'body',t:'tier',tiers:[[8000,3],[12000,6]]},
@@ -1862,11 +1879,11 @@ function vHome(C){
   if(S.pray!=='all'&&S.pray!=='off'&&activeFard(d).length<5){const left=7-(diffD(S.prayStart,d)%7);foot+=' '+t('newPrayer',left)}
   const need=HMIN[S.rank]-(S.habits||[]).length;
   if(need>0)h+=card(t('hMore',need),'',`<button class="btn" data-a="habits">${t('myH')}</button>`,'pen');
-  if(!fresh3)h+=vPtAsk()+vFriHome(d);
+  if(!fresh3)h+=vPtAsk()+vEidHome(d)+vFriHome(d);
   const sk=vStreakBar(d,dn,ids.length);
   h+=`<section class="card sheet">${sk.warn}<div class="hd"><h2 class="h2">${t('daily')}</h2>${S.gender==='f'&&!isHayd(d)?`<button class="chip hych" data-a="hydask">🌙 ${t('hydChip')}</button>`:''}<small>${dn} / ${ids.length}</small></div>${sk.bar}`+`${ids.map(it=>rowFor(it,d)).join('')}${foot.trim()?`<p class="mut sm" style="margin:10px 2px 0">${foot.trim()}</p>`:''}${nb?`<p class="hon">🤍 ${t('honFoot')}</p>`:''}<button class="chip" style="margin-top:10px" data-a="habits">${t('myH')} · ${t('hEdit')}</button>${S.pray!=='off'?`<button class="chip" style="margin:10px 0 0 6px" data-a="qibla">🧭 ${t('qbT')}</button>`:''}</section>`;
   if(!fresh3)h+=vRkHome();
-  if(fresh3)h+=vIntro()+vPtAsk()+vFriHome(d);
+  if(fresh3)h+=vIntro()+vPtAsk()+vEidHome(d)+vFriHome(d);
   h+=vOffCard()+qh+(fresh3?vCalHome()+vIvHome():'')+vLantern(d)+(fresh3?'':vIntro())+vRcNudge()+vZkHome()+foHome();
   h+=qtHome();
   const ns=nextStep();
@@ -4439,8 +4456,8 @@ const MIC={
  snow:'<g stroke="currentColor" stroke-width="9" stroke-linecap="round" fill="none"><path d="M60 10v90M21 32l78 46M21 78l78-46"/><path d="M47 16l13 12l13-12M47 94l13-12l13 12"/></g>',
  med:'<circle cx="60" cy="56" r="38" fill="none" stroke="currentColor" stroke-width="10"/><path d="M60 32l7 15l16 2l-12 11l3 16l-14-8l-14 8l3-16l-12-11l16-2z" fill="currentColor"/>'};
 const MED=[
- {id:'m_eidf',ic:'moon',men:1,rep:'year',yr:'fitr'},{id:'m_eida',ic:'lamp',men:1,rep:'year',yr:'adha'},{id:'m_qurb',ic:'ram',rep:'year',yr:'adha',sec:1},{id:'m_zakat',ic:'coin',rep:'year',yr:'h',sec:1},
- {id:'m_jum1',ic:'mosque',men:1,auto:1},{id:'hajj',ic:'kaaba'},{id:'umrah',ic:'umrah',rep:'many'},{id:'khatm',ic:'quran',rep:'many'},
+ {id:'m_eidf',ic:'moon',men:1,auto:1,rep:'year',yr:'fitr'},{id:'m_eida',ic:'lamp',men:1,auto:1,rep:'year',yr:'adha'},{id:'m_qurb',ic:'ram',rep:'year',yr:'adha',sec:1},{id:'m_zakat',ic:'coin',rep:'year',yr:'h',sec:1},
+ {id:'m_jum1',ic:'mosque',men:1,auto:1},{id:'hajj',ic:'kaaba',rep:'gap',gap:365},{id:'umrah',ic:'umrah',rep:'gap',gap:30},{id:'khatm',ic:'quran',rep:'many'},
  {id:'m_surah',ic:'book',rep:'many',multi:['surah_s','surah_m','surah_l']},{id:'m_juz',ic:'b30'},{id:'m_hafiz',ic:'hafiz'},{id:'m_salah',ic:'mat'},
  {id:'m_ram',ic:'ramz',auto:1,rep:'year'},{id:'m_shaw',ic:'six',auto:1,rep:'year'},{id:'m_tree',ic:'tree',rep:'gap'},{id:'m_sadj',ic:'drop',rep:'gap',sec:1},{id:'m_teach',ic:'teach',rep:'gap'},
  {id:'m_s30',ic:'flame',auto:1,tr:'mtb',n:30},{id:'m_s66',ic:'flame',auto:1,tr:'mts',n:66},{id:'m_s100',ic:'flame',auto:1,tr:'mtg',n:100},{id:'m_s365',ic:'flame',auto:1,tr:'mtd',n:365},{id:'m_qada',ic:'check',auto:1},{id:'m_inv3',nm:'m_inv',ic:'med',auto:1,tm:1,multi:['m_inv3','m_inv10','m_inv30']},{id:'m_rqp',ic:'shield',auto:1,tm:1,multi:['m_rqp1','m_rqp2','m_rqp3']},{id:'m_rqs',ic:'cure',auto:1,tm:1,multi:['m_rqs1','m_rqs2','m_rqs3']},{id:'m_lis',ic:'phones',auto:1,tm:1,multi:['m_lis1','m_lis2','m_lis3','m_lis4']},{id:'m_me',ic:'sunmoon',auto:1,tm:1,multi:['m_me1','m_me2','m_me3']},{id:'m_white',ic:'moons3',auto:1},{id:'m_rec',ic:'up',auto:1,tm:1,multi:['m_rec1','m_rec2','m_rec3']},{id:'m_fz',ic:'snow',auto:1},{id:'m_qlis',ic:'quran',auto:1},
@@ -4476,7 +4493,7 @@ function medBlock(m){
   if(m.auto)return t('mdAuto');
   if(!m.rep&&E.length)return t('mdHave');
   if(m.rep==='year'&&E.some(e=>e.y===medYear(m)))return t('mdYear');
-  if(m.rep==='gap'&&E.some(e=>diffD(e.d,today())<30))return t('mdGap');
+  if(m.rep==='gap'&&E.some(e=>diffD(e.d,today())<(m.gap||30)))return t(m.gap===365?'mdGapY':'mdGap');
   return '';
 }
 function medML(){return medVis().filter(m=>!m.sec).map(m=>[m.id,medEnt(m).length]).filter(x=>x[1]>0).map(x=>x[0]+':'+x[1]).join(',').slice(0,400)}
@@ -4500,15 +4517,17 @@ function burst(el,n){
   b.innerHTML=Array.from({length:n||16},(_,i)=>`<i style="--a:${Math.round(i*360/(n||16))}deg;--d:${(i%3)*.06}s;--r:${50+(i%4)*14}px"></i>`).join('');
   document.body.appendChild(b);setTimeout(()=>b.remove(),1300);
 }
-let MT={id:null,n:0,t:0},medHeld=0;
+let MT={id:null,n:0,t:0},medHeld=0,MDIT=0;
+function mdInfo(m,foot){let el=$('#mdI');if(!el){el=document.createElement('div');el.id='mdI';el.setAttribute('role','status');document.body.appendChild(el)}clearTimeout(MDIT);if(!m){el.className='';return}
+  const d=T['mdD_'+m.id]?t('mdD_'+m.id):'';el.innerHTML=`<b>${L3(NM[m.nm||m.id])}</b>${d?`<span>${esc(d)}</span>`:''}${foot?`<em>${esc(foot)}</em>`:''}`;el.className='on';MDIT=setTimeout(()=>{el.className=''},8000)}
 function medTap(id){
   if(medHeld&&Date.now()-medHeld<600)return;
   const m=MED.find(x=>x.id===id);if(!m)return;
-  const blk=medBlock(m);if(blk){toast(blk);haptic();return}
+  const blk=medBlock(m);if(blk){mdInfo(m,blk);haptic();return}
   const now=Date.now();if(MT.id!==id||now-MT.t>4000)MT={id,n:0,t:now};MT.n++;MT.t=now;
   const el=document.querySelector(`.med[data-v="${id}"]`);
-  if(MT.n<3){haptic(MT.n===1?'light':'medium');if(el){el.classList.remove('t1','t2');void el.offsetWidth;el.classList.add('t'+MT.n);const sm=el.querySelector('small');if(sm)sm.textContent=t('mdMore').replace('{n}',3-MT.n)}return}
-  MT={id:null,n:0,t:0};
+  if(MT.n<3){mdInfo(m,t('mdLeft'+(3-MT.n)));haptic(MT.n===1?'light':'medium');if(el){el.classList.remove('t1','t2');void el.offsetWidth;el.classList.add('t'+MT.n);const sm=el.querySelector('small');if(sm)sm.textContent=t('mdMore').replace('{n}',3-MT.n)}return}
+  MT={id:null,n:0,t:0};mdInfo(null);
   if(m.multi){sheet(`<h2 class="h2" style="font-size:22px">${t('mdSz')}</h2>`+m.multi.map(x=>`<button class="row" data-a="medsz" data-id="${x}"><span class="lb"><span>${L3(NM[x])}</span></span><span class="pt">+${fmt(ACH[x])}</span></button>`).join('')+`<button class="btn ghost" data-a="close">${t('cancel')}</button>`);return}
   medAward(m,m.id);
 }
@@ -4542,6 +4561,8 @@ function checkMed(){
   const add=(id,d,y)=>{const e={id,d:d||today()};if(y!==undefined)e.y=y;S.ach.push(e);got.push(id)};
   for(const m of MED)if(m.tr&&!has(m.id)&&(S.bestStreak||0)>=m.n)add(m.id);
   {const d=Object.keys(S.days).sort().find(k=>S.days[k].done.jumua);if(!has('m_jum1')&&S.gender==='m'&&d)add('m_jum1',d);else if(has('m_jum1')&&!d){S.ach=S.ach.filter(x=>x.id!=='m_jum1');save()}}
+  {const sn=new Set();for(const k in S.days){if(!S.days[k].done.eidP)continue;const e=eidOf(k),h=hij(k);if(!e)continue;const id=e==='f'?'m_eidf':'m_eida';sn.add(id+h.y);if(S.gender==='m'&&!has(id,h.y)){add(id,k,h.y);S.ach[S.ach.length-1].a=1}}
+   const nA=S.ach.filter(x=>!(x.a&&(x.id==='m_eidf'||x.id==='m_eida')&&!sn.has(x.id+x.y)));if(nA.length!==S.ach.length){S.ach=nA;save()}}
   {const n=(S.kt&&S.kt.n)||0;for(let i=S.ach.filter(a=>a.id==='m_qlis').length;i<n;i++)add('m_qlis')}
   for(const k in FOM){const L=FOM[k],v=foMedVal(k),ids=L.length>1?L.map((_,i)=>k+(i+1)):[k];L.forEach((need,i)=>{if(v>=need&&!has(ids[i]))add(ids[i])})}
   for(const m of MED)if(m.tm){const [L,f]=TMV[m.id],v=f();L.forEach((need,i)=>{if(v>=need&&!has(m.multi[i]))add(m.multi[i])})}
@@ -4578,6 +4599,8 @@ function vLantern(d){
   const msg=why?why:ids.length&&!left?t('nurOk'):!n&&(S.bestStreak||0)>0?t('nurOut'):n&&skLeft(d)>0&&(hr>=19||hr<4)?t('nurEve',skLeft(d)):skLeft(d)===0&&left?t('nurSk',left):skLeft(d)<0&&!isHayd(d)&&ids.length&&left&&tDone(d)>=tNeed(d)?t('nurSkT',left):st&&nurOn()!=='f'?t('lnL'+st).replace('{l}',t('nurF_'+nurOn())):t('lnS'+st);
   return `<section class="card"><div class="lant${st?' lit':''}">${svg}<div style="flex:1"><div class="lnm">${t('nurN')}</div><div class="ln">${n} <span>${plT('skDay',n)} ${t('lnR')}</span></div><div class="mut sm" style="margin-top:6px">${msg}</div>${rpOffer()?`<button class="chip" data-a="rpgo" style="margin-top:8px">${t('rpLink')}</button>`:''}</div></div><div class="wk7">${days}</div></section>`;
 }
+function eidOf(d){const h=hij(d);return h&&(h.m===10&&h.d===1?'f':h.m===12&&h.d===10?'a':'')}
+function vEidHome(d){const e=eidOf(d);if(!e||S.gender!=='m')return '';return card((e==='f'?'🌙 ':'🕌 ')+t(e==='f'?'eidFT':'eidAT'),'',`<p class="mut sm" style="margin:6px 0 2px">${t('eidS')}</p>`+rowFor(byId('eidP'),d),'frc')}
 function vFriHome(d){
   if(pd(d).getDay()!==5)return '';
   const ids=(S.gender==='m'?['jumua']:[]).concat(isHayd(d)?[]:['ghuslF','kahf']).concat(['duaF','salF']);if(!ids.length)return '';

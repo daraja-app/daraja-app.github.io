@@ -979,13 +979,16 @@ if(S.custom)for(const c of S.custom)if(c.p>10&&c.p0==null){c.p0=c.p;c.p=10}
 if(S.onboarded&&!S.habits){const L=[['water','sleep','quran'],['s_fajr'],['adh_m','steps','read'],['adh_e','workout'],['istighfar','ilm'],['duha']];S.habits=L.slice(0,S.rank+1).flat().concat(S.custom.filter(c=>c.daily).map(c=>c.id));S.hSet=today()}
 let tab='home',seg='ibadah',segPick=0,obStep=0,OBH=null,avMore=false;
 const li=()=>({ru:0,az:1,en:2}[S.lang]||0);
-const t=(k,n)=>{const a=T[k];if(!a)return k;const v=a[li()]??a[0];return n===undefined?v:v.replace('{n}',fmt(n)).replace(/\{pl:(\w+)\}/g,(_,w)=>plT(w,n)).replace(/\{o\}/g,azOrd(n))};
+/* az prayer names: Şam/Xiftən for Shia, Məğrib/İşa for Ahl as-Sunnah */
+const AZS=[[/Şamdan/g,'Məğribdən'],[/Şam(?![a-zəğıöüçşA-Z])/g,'Məğrib'],[/Xiftəndən/g,'İşadan'],[/Xiftən/g,'İşa']],AZJ=[[/Məğribdən/g,'Şamdan'],[/Məğrib/g,'Şam'],[/İşadan/g,'Xiftəndən'],[/İşa(?![a-zəğıöüçş])/g,'Xiftən']];
+const azPN=v=>{if(typeof v!=='string'||li()!==1)return v;for(const [r,x] of (S&&S.madhab==='jafari'?AZJ:AZS))v=v.replace(r,x);return v};
+const t=(k,n)=>{const a=T[k];if(!a)return k;const v=azPN(a[li()]??a[0]);return n===undefined?v:v.replace('{n}',fmt(n)).replace(/\{pl:(\w+)\}/g,(_,w)=>plT(w,n)).replace(/\{o\}/g,azOrd(n))};
 /* az ordinal suffix by vowel harmony of the number's last word: 1-ci 3-cü 6-cı 9-cu 10-cu 40-cı 100-cü */
 function azOrd(n){n=Math.abs(Math.round(+n||0));const D=['ci','ci','ci','cü','cü','ci','cı','ci','ci','cu'],X=['','cu','ci','cu','cı','ci','cı','ci','ci','cı'];if(n%10)return D[n%10];if(n%100)return X[(n%100)/10];if(n%1000)return 'cü';if(n%1e6)return 'ci';return 'cu'}
 const pOrd=(s,p)=>s.replace('{p}',p).replace('{po}',azOrd(p));
 /* «47 дней» / «47 günlük» / «47-day» — a streak length used as an adjective */
 const skDn=n=>S.lang==='en'?n+'-day':S.lang==='az'?n+' günlük':n+' '+plT('skDay',n);
-const L3=a=>a[li()]??a[0];
+const L3=a=>azPN(a[li()]??a[0]);
 
 /* ---------------- catalogue by madhab ---------------- */
 const FARD=['fajr','dhuhr','asr','maghrib','isha'];
@@ -1644,7 +1647,7 @@ hamd:['Хамд — хвала Аллаху: «Альхамдулиллях»','
 salawat:['Салават — благословение Пророку ﷺ','Salavat — Peyğəmbərə ﷺ xeyir-dua','Salawat — blessings upon the Prophet ﷺ'],
 tsb33:['Субханаллах, Альхамдулиллях, Аллаху акбар — после намаза','Sübhanallah, Əlhəmdulillah, Allahu əkbər — namazdan sonra','SubhanAllah, Alhamdulillah, Allahu akbar — after prayer'],
 dua:['Дуа — своими словами попросить Аллаха','Dua — öz sözlərinlə Allahdan istəmək','Dua — asking Allah in your own words'],
-ghuslF:['Гусль — полное омовение всего тела','Qüsl — bütün bədəni yumaq (dəstəmaz)','Ghusl — washing the whole body'],
+ghuslF:['Гусль — полное омовение всего тела','Qüsl — bütün bədəni yumaq','Ghusl — washing the whole body'],
 kahf:['18-я сура Корана · сунна пятницы','Quranın 18-ci surəsi · cümənin sünnəsi','Surah 18 of the Quran · a Friday sunnah'],
 fajr:['утренний намаз, до восхода солнца','sübh namazı, gün çıxmazdan əvvəl','dawn prayer, before sunrise'],
 dhuhr:['полуденный намаз','günorta namazı','midday prayer'],asr:['послеполуденный намаз','ikindi namazı','afternoon prayer'],

@@ -4631,7 +4631,7 @@ function vLantern(d){
   const mo=addD(d,-((pd(d).getDay()+6)%7)),WD=S.lang==='az'?AZWS:null;
   const days=Array.from({length:7},(_,i)=>{const x=addD(mo,i),dy=S.days[x];let cls='',ic='';
     if(x<d){if(dy&&skOk(x,dy)&&!dy.frozen){cls='ok'+(dy.ok?' fl':'');ic=dy.ok?'★':'✓'}else if(dy&&dy.frozen){cls='fz';ic='❄'}else if(x>=(S.created||x))ic='·'}
-    else if(x===d){const k=dy&&skOk(x,dy);cls='td'+(k?' ok':'');ic=k?'✓':''}
+    else if(x===d){const k=dy&&skOk(x,dy),L=dailyIds(S.rank,d).map(byId).filter(y=>y&&visible(y)),all=k&&L.length&&L.every(it=>satisfied(it,dy.done[it.id]));cls='td'+(k?' ok':'')+(all?' fl':'');ic=all?'★':k?'✓':''}
     const lb=WD?WD[pd(x).getDay()]:pd(x).toLocaleDateString(S.lang,{weekday:'short'}).slice(0,2);
     return `<span class="${cls}">${esc(lb)}<b>${ic}</b></span>`}).join('');
   const dy=S.days[d],ids=dailyIds(S.rank,d).map(byId).filter(x=>x&&visible(x)),left=ids.filter(it=>!(dy&&satisfied(it,dy.done[it.id]))).length,hr=new Date().getHours();

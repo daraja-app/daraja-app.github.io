@@ -752,7 +752,7 @@ yMoreS:['Если забыли отметить — отметьте сейча�
 
 skAria:['Серия {s}','Seriya {s}','Streak {s}'],skOk:['Серия сохранена — {s} 🤍','Seriya qorundu — {s} 🤍','Streak kept — {s} 🤍'],
 skLeft:['Ещё {n} {w} — и серия станет {s} {d}','Daha {n} {w} — seriya {s} {d} olacaq','{n} more {w} and your streak becomes {s} {d}'],
-skStart:['Отметьте все фард-намазы дня — начнётся серия','Günün bütün fərz namazlarını qeyd et — seriya başlayacaq','Mark every fard prayer of the day to start a streak'],
+skStartT:['Выполните все задания дня — начнётся серия','Günün bütün tapşırıqlarını et — seriya başlayacaq','Finish every daily task to start a streak'],dailyNoteT:['Выполните все задания дня — и серия вырастет.','Günün bütün tapşırıqlarını et — seriya artacaq.','Finish every daily task and your streak grows.'],skPray:[['намаз','намаза','намазов'],['namaz'],['prayer','prayers']],skStart:['Отметьте все фард-намазы дня — начнётся серия','Günün bütün fərz namazlarını qeyd et — seriya başlayacaq','Mark every fard prayer of the day to start a streak'],
 skTask:[['задание','задания','заданий'],['tapşırıq'],['task','tasks']],skDay:[['день','дня','дней'],['gün'],['day','days']],
 skWT:['Осталось {n} {w}','{n} {w} qalıb','{n} {w} left'],skWS:['Серия {s} {d} прервётся в {t}, когда наступит Фаджр.','{s} {d}lük seriya sübh vaxtı, {t}-də qırılacaq.','Your streak of {s} {d} breaks at {t}, when Fajr comes in.'],
 skFrz:['Есть заморозка — она спасёт серию один раз.','Dondurma var — seriyanı bir dəfə xilas edəcək.','You have a freeze — it saves the streak once.'],
@@ -1798,14 +1798,17 @@ const plRu=(n,a)=>{const m=n%10,c=n%100;return a[m===1&&c!==11?0:m>=2&&m<=4&&(c<
 const plT=(k,n)=>{const v=T[k]&&T[k][li()];return Array.isArray(v)?(S.lang==='ru'?plRu(n,v):S.lang==='en'?v[n===1?0:1]:v[0]):t(k)};
 /* daily quest ↔ streak: fire chip on the bar; in the evening a soft warning if something is left */
 function vStreakBar(d,dn,n){
+  /* the bar follows the streak rule (skOk): fard prayers (+witr for hanafi); hayd → kept; no prayers → whole quest */
+  const F=activeFard(d),hd=isHayd(d)||!!(S.days[d]&&S.days[d].hEnd),pr=!hd&&F.length>0;let w='skTask';
+  if(hd){dn=n=1}else if(pr){n=F.length+(witrReq(d)?1:0);dn=n-skLeft(d);w='skPray'}
   const all=dn>=n,st=S.streak||0,left=n-dn,nx=st+1;
   const chip=`<span class="skc${all?' ok':''}" aria-label="${t('skAria').replace('{s}',st)}">🔥 ${all?nx+' ✓':st+' → '+nx}</span>`;
-  const cap=all?t('skOk').replace('{s}',nx):st?t('skLeft').replace('{n}',left).replace('{w}',plT('skTask',left)).replace('{s}',nx).replace('{d}',plT('skDay',nx)):t('skStart');
+  const cap=all?t('skOk').replace('{s}',nx):st?t('skLeft').replace('{n}',left).replace('{w}',plT(w,left)).replace('{s}',nx).replace('{d}',plT('skDay',nx)):t(pr||hd?'skStart':'skStartT');
   const bar=`<div class="skr"><div class="bar"><i style="width:${n?dn/n*100:0}%"></i></div>${chip}</div><p class="skp">${cap}</p>`;
   let warn='';
   if(!all&&st>0&&d===today()){const P=S.pt&&ptCalc(d),ev=P&&isFinite(P.maghrib)?P.maghrib:19*60;
     if(nowMin(d)>=ev){const end=ptHM(dayEndMin(addD(d,1)));
-      warn=`<div class="skw"><b>${t('skWT').replace('{n}',left).replace('{w}',plT('skTask',left))}</b><br>${t('skWS').replace('{s}',st).replace('{d}',plT('skDay',st)).replace('{t}',end)}${S.freezes>0?' '+t('skFrz'):''}</div>`}}
+      warn=`<div class="skw"><b>${t('skWT').replace('{n}',left).replace('{w}',plT(w,left))}</b><br>${t('skWS').replace('{s}',st).replace('{d}',plT('skDay',st)).replace('{t}',end)}${S.freezes>0?' '+t('skFrz'):''}</div>`}}
   return {bar,warn};
 }
 function vHome(C){
@@ -1826,7 +1829,7 @@ function vHome(C){
   const ids=dailyIds(S.rank,d).map(byId).filter(x=>x&&visible(x));
   const dn=ids.filter(it=>satisfied(it,day.done[it.id])).length,all=dn===ids.length;
   const nb=diffD(S.created||d,d)<14;
-  let foot=all?'':nb?t('dailyNote'):'';
+  let foot=all?'':nb?t(activeFard(d).length||isHayd(d)?'dailyNote':'dailyNoteT'):'';
   if(nb&&activeFard(d).length)foot+=' '+t('penFoot');
   if(S.pray!=='all'&&S.pray!=='off'&&activeFard(d).length<5){const left=7-(diffD(S.prayStart,d)%7);foot+=' '+t('newPrayer',left)}
   if(isHayd(d)){const n=diffD(S.hayd||d,d)+1;h+=`<section class="card hyd"><div style="display:flex;gap:12px;align-items:flex-start"><span style="font-size:28px">🌙</span><div style="flex:1"><b>${t('hydHome')}</b><div class="mut sm" style="margin-top:4px">${t('hydHomeS')}</div>${n>15?`<div class="sm" style="margin-top:6px;color:var(--red)">${t('hydLong',n)}</div>`:`<div class="mut sm" style="margin-top:6px">${t('hydDay',n)}</div>`}<button class="chip" style="margin-top:10px" data-a="hayd">${t('hydEnd')}</button></div></div></section>`}
@@ -4553,7 +4556,7 @@ nsDone:['выполнено {a} из {b}','{b} tələbdən {a} tamam','{a} of {b
 tAll:['Показать все ({n})','Hamısını göstər ({n})','Show all ({n})'],
 hiT:['Как это работает','Necə işləyir','How it works'],
 hi1:['Отмечайте дела в «Задании дня» — так растут очки и ранг.','«Günün tapşırığı»nda etdiklərini qeyd et — xal və rütbə belə artır.','Mark tasks in the Daily quest — that is how points and rank grow.'],
-hi2:['Отмечайте фард-намазы каждый день — серия растёт, очки умножаются.','Hər gün fərz namazlarını qeyd et — seriya artır, xallar çoxalır.','Mark the fard prayers every day — the streak grows and points multiply.'],
+hi2o:['Выполняйте задания каждый день — серия растёт, очки умножаются.','Hər gün tapşırıqları et — seriya artır, xallar çoxalır.','Do your tasks every day — the streak grows and points multiply.'],hi2:['Отмечайте фард-намазы каждый день — серия растёт, очки умножаются.','Hər gün fərz namazlarını qeyd et — seriya artır, xallar çoxalır.','Mark the fard prayers every day — the streak grows and points multiply.'],
 obHsOff:['Начните с того, что вам близко. Добавьте минимум 3 привычки. Намаз можно добавить позже, когда будете готовы.','Sənə yaxın olandan başla. Ən azı 3 vərdiş əlavə et. Namazı sonra, hazır olanda əlavə edə bilərsən.','Start with what feels close to you. Add at least 3 habits. You can add prayer later, when you are ready.'],hi3o:['Не успели отметить — завтра приложение само спросит о вчерашнем дне.','Qeyd etməyə çatmadın — sabah tətbiq dünənki günü özü soruşacaq.','Did not mark in time — tomorrow the app will ask about yesterday.'],hi3:['Не успели отметить — завтра приложение само спросит о вчерашних намазах.','Qeyd etməyə çatmadın — sabah tətbiq dünənki namazları özü soruşacaq.','Did not mark in time — tomorrow the app will ask about yesterday’s prayers.'],
 hiOk:['Понятно','Aydındır','Got it'],
 local:['Прогресс хранится на телефоне, а его копия — на сервере DARAJA. Чтобы вернуть его на новом телефоне, войдите через Google или сохраните код восстановления.','İrəliləyiş telefonda saxlanılır, surəti isə DARAJA serverində. Yeni telefonda qaytarmaq üçün Google ilə daxil olun və ya bərpa kodunu saxlayın.','Progress is stored on this phone, with a copy on the DARAJA server. To get it back on a new phone, sign in with Google or keep your recovery code.'],
@@ -4586,7 +4589,7 @@ const FAQ=[
 const faqList=()=>`<div class="faq">${FAQ.map(([q,a])=>`<details><summary>${L3(q)}</summary><p>${L3(a)}</p></details>`).join('')}</div>`;
 function vIntro(){
   if(S.introOk||diffD(S.created||today(),today())>14)return '';
-  return `<section class="card intro"><div class="hd"><h2 class="h2">${t('hiT')}</h2></div><ol>${['hi1','hi2',S.pray==='off'?'hi3o':'hi3'].map(k=>`<li>${t(k)}</li>`).join('')}</ol><div class="pills" style="margin-top:10px"><button class="chip sel" data-a="introok">${t('hiOk')}</button><button class="chip" data-a="faq">${t('faqT')}</button></div></section>`;
+  return `<section class="card intro"><div class="hd"><h2 class="h2">${t('hiT')}</h2></div><ol>${['hi1',S.pray==='off'?'hi2o':'hi2',S.pray==='off'?'hi3o':'hi3'].map(k=>`<li>${t(k)}</li>`).join('')}</ol><div class="pills" style="margin-top:10px"><button class="chip sel" data-a="introok">${t('hiOk')}</button><button class="chip" data-a="faq">${t('faqT')}</button></div></section>`;
 }
 function helpClick(a){
   if(a==='introok'){S.introOk=1;save();render();return true}

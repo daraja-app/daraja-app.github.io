@@ -555,7 +555,7 @@ body.krdk #app{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))}
 .krch span{min-width:0}.krch b{display:block;font-size:15px;font-weight:600}.krch small{display:block;color:var(--mut);font-size:12.5px}
 .rqgr span{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.2}.rqcn{margin:10px 2px 0}
 .rqtm{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 2px}.rqtm button{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;background:var(--card2,rgba(127,127,127,.12));color:inherit;font:inherit;font-size:13px;border:0}.rqtm button.on{background:var(--acc);color:#fff}
-.rqtx{display:none;margin:12px 0 4px;padding:14px;border-radius:16px;background:var(--card2,rgba(127,127,127,.1));text-align:center}.rqtx.on{display:block}.rqtl{font-size:12px;opacity:.7;margin-bottom:6px}.rqta{font-family:Sch,serif;font-size:24px;line-height:1.9}.rqtt{font-size:14px;opacity:.85;margin-top:6px;line-height:1.45}
+.rqtx{position:relative;height:clamp(230px,32vh,290px);margin:12px 0 4px;border-radius:16px;background:var(--card2,rgba(127,127,127,.1));text-align:center;overflow:hidden}.rqin{height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:14px;display:flex;flex-direction:column}.rqin::-webkit-scrollbar{display:none}.rqin>:first-child{margin-top:auto}.rqin>:last-child{margin-bottom:auto}.rqtl{font-size:12px;opacity:.7;margin-bottom:6px}.rqta{font-family:Sch,serif;font-size:24px;line-height:1.85}.rqtt{font-size:14px;opacity:.85;margin-top:6px;line-height:1.45}
 .rqdl{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 2px 0}.rqdl .rqdlb{flex:1;height:6px;border-radius:3px;background:rgba(127,127,127,.2);overflow:hidden}.rqdlb i{display:block;height:100%;background:var(--acc)}
 .rqadb{margin-top:12px}.rqad{margin:4px 0 0;padding-left:22px;line-height:1.5}.rqad li{margin:0 0 12px}.rqnote{text-align:center;margin:16px 8px 4px;line-height:1.45}[data-a=rqpl].krsr2 .krsn b{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.25}
 .krsr3{margin:0 0 10px}
@@ -1827,7 +1827,7 @@ function vQuests(C){
   if(seg==='body')h+=vWeight(C);
   for(const g of (seg==='ibadah'?SUBS[sub]:SEGS[seg])){
     if(g==='qada'){h+=qtCard('p');continue}
-    if(g==='zlib'){h+=zLibCard()+rqPlanCard();continue}
+    if(g==='zlib'){h+=rqPlanCard()+zLibCard();continue}
     if(g==='dua'){h+=duaCard();continue}
     if(g==='qadaF'){h+=qtCard('f');continue}
     if(hd&&PRG.includes(g))continue;
@@ -3037,7 +3037,7 @@ function auToggle(k){
   el.addEventListener('pause',()=>{if(me()){auSync();setTimeout(()=>mSess(0),0);if(rq){AU.lt=0;rqSv(1);rqRe();krDock();rqCardUpd()}}});
   el.addEventListener('waiting',()=>{if(me()){AU.ld=1;auSync()}});
   el.addEventListener('loadedmetadata',()=>{if(!me())return;if(rq){const p=S.rqPos&&S.rqPos[k];if(p&&p<el.duration-15)try{el.currentTime=p}catch(_){}}auSync()});
-  el.addEventListener('timeupdate',()=>{if(me()){auTick();if(rq&&!el.paused){rqSv();{const d=today();if(!S.rqDay||S.rqDay.d!==d)S.rqDay={d,s:0,t:0};const n2=Date.now(),dd=(n2-(S.rqDay.t||n2))/1000;if(dd>0&&dd<4)S.rqDay.s+=dd;S.rqDay.t=n2;if(k==='sh0'&&!S.rqDay.f&&el.duration&&el.currentTime>el.duration-3){S.rqDay.f=1;save()}}rqRepTick();rqTxU();if(RQS&&RQS.m==='e'&&el.duration&&el.currentTime>el.duration-.6){el.pause();RQS=null;rqRe()}const n=performance.now();if(AU.lt&&RQCNT){const dt=(n-AU.lt)/1000;if(dt>0&&dt<4&&rqIsQ(k,el.currentTime))krAdd(dt)}AU.lt=n}}});
+  el.addEventListener('timeupdate',()=>{if(me()){auTick();if(rq&&!el.paused){rqSv();{const d=today();if(!S.rqDay||S.rqDay.d!==d)S.rqDay={d,s:0,t:0};const n2=Date.now(),dd=(n2-(S.rqDay.t||n2))/1000;if(dd>0&&dd<4)S.rqDay.s+=dd;S.rqDay.t=n2;if(k==='sh0'&&!S.rqDay.f&&el.duration&&el.currentTime>el.duration-3){S.rqDay.f=1;save()}if(rqP3ok())rqP3give()}rqRepTick();rqTxU();if(RQS&&RQS.m==='e'&&el.duration&&el.currentTime>el.duration-.6){el.pause();RQS=null;rqRe()}const n=performance.now();if(AU.lt&&RQCNT){const dt=(n-AU.lt)/1000;if(dt>0&&dt<4&&rqIsQ(k,el.currentTime))krAdd(dt)}AU.lt=n}}});
   el.addEventListener('ended',()=>{if(!me())return;el.currentTime=0;auSync();if(rq){if(S.rqPos){delete S.rqPos[k];if(!Object.keys(S.rqPos).length)delete S.rqPos}save();rqRe();krDock();rqCardUpd()}});
   el.addEventListener('error',()=>{if(me())auErr()});
   if('mediaSession' in navigator)try{navigator.mediaSession.metadata=new MediaMetadata({title:AUT[k]?L3(AUT[k]):(AUN||'DARAJA'),artist:'DARAJA',album:'DARAJA',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]})}catch(_){}
@@ -3132,13 +3132,15 @@ function rqThS(k,more){
 const plTn=(k,n)=>n+' '+plT(k,n);
 const RQSH='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/></svg>';
 const rqZk=()=>new Date().getHours()<12?'m':'e';
-const rqZOk=k=>zDone(k)>=zkList(k).length;
+const rqZOk=k=>zDone(k)>=zkList(k).length||(k==='m'||k==='e')&&!!getDay(today()).done[k==='m'?'adh_m':'adh_e'];
 const rqDayS=()=>S.rqDay&&S.rqDay.d===today()?S.rqDay.s:0;
-const rqP3ok=()=>!!(S.rqDay&&S.rqDay.d===today()&&(S.rqDay.f||S.rqDay.s>=720));
+const rqP3ok=()=>!!(S.rqDay&&S.rqDay.d===today()&&(S.rqDay.f||S.rqDay.s>=720))||!!(getDay(today()).zb||{}).rq;
+const rqPts=()=>[byId(rqZk()==='m'?'adh_m':'adh_e').p,3,3];
+function rqP3give(){const day=getDay(today());day.zb=day.zb||{};if(day.zb.rq)return;day.zb.rq=1;save();toast('✓ '+t('rqP3')+' · +3');try{haptic('medium')}catch(_){}}
 const rqPlanN=()=>(rqZOk(rqZk())?1:0)+(rqZOk('d_ruqya')?1:0)+(rqP3ok()?1:0);
 function rqPlan(){const k=rqZk(),st=[[rqZOk(k),t(k==='m'?'rqP1m':'rqP1e'),'rqz',k],[rqZOk('d_ruqya'),t('rqP2'),'rqself',''],[rqP3ok(),t('rqP3'),'rqgo','sh0']];
   sheetIn(`<div class="krhd" data-rqpl><span></span><h2 class="h2">${t('rqPlanT')}</h2><button class="zx" data-a="close" aria-label="${t('cancel')}">✕</button></div><p class="mut sm" style="margin:0 2px 12px">${t('rqPlanS')}</p>
-  <div class="krls">${st.map((x,i)=>`<button class="krsr2${x[0]?' dl':''}" data-a="${x[2]}" data-v="${x[3]}"><span class="krno">${i+1}</span><span class="krsn"><b>${esc(x[1])}</b></span><span class="krdlm">${KI2.ok}</span><span class="krpl">${KI.play}</span></button>`).join('')}</div>
+  <div class="krls">${st.map((x,i)=>`<button class="krsr2${x[0]?' dl':''}" data-a="${x[2]}" data-v="${x[3]}"><span class="krno">${i+1}</span><span class="krsn"><b>${esc(x[1])}</b></span><span class="krdlm">${KI2.ok}</span><span class="pt">+${rqPts()[i]}</span></button>`).join('')}</div>
   <button class="chip" style="margin-top:14px" data-a="rqadab">${t('rqAdabT')} ›</button>`)}
 function rqAdab(){sheetIn(`<div class="krhd"><span></span><h2 class="h2">${t('rqAdabT')}</h2><button class="zx" data-a="close" aria-label="${t('cancel')}">✕</button></div><ol class="rqad">${RQAD.map(x=>`<li>${esc(L3(x))}</li>`).join('')}</ol>`)}
 /* sleep timer */
@@ -3177,10 +3179,10 @@ function rqSpan(id,tm){const T=RQTM[id];if(!T)return null;let lo=0,hi=T.length-1
 function rqTxU(force){if(!RQTX||!rqAct())return;const box=document.getElementById('rqtx');if(!box)return;const id=AU.k,tm=AU.el.currentTime||0;
   if(!RQTM[id]){if(!box.dataset.ld){box.dataset.ld=1;rqTim(id).then(()=>rqTxU(1)).catch(()=>{})}return}
   const sp=rqSpan(id,tm),key=sp?sp[2]+':'+sp[3]:(rqIsQ0(id,tm)?'q':'d');if(!force&&key===RQTK&&box.dataset.k===key)return;RQTK=key;box.dataset.k=key;
-  if(!sp){box.innerHTML=key==='d'?`<div class="rqtl">${t('rqDuaNow')}</div>`:'';box.classList.toggle('on',key==='d');return}
-  const [a0,b0,su,ay]=sp;box.classList.add('on');
-  box.innerHTML=`<div class="rqtl">${ay?esc(krSur(su))+' · '+t('krAyS')+' '+ay:t('krBism')}</div><div class="rqta" lang="ar" dir="rtl">…</div><div class="rqtt"></div>`;
-  krText().then(A=>{if(box.dataset.k!==key)return;box.querySelector('.rqta').textContent=ay?A[su-1][ay-1]:A[0][0]}).catch(()=>{});
+  if(!sp){box.innerHTML=`<div class="rqin">${key==='d'?`<div class="rqtl">${t('rqDuaNow')}</div>`:''}</div>`;return}
+  const [a0,b0,su,ay]=sp;
+  box.innerHTML=`<div class="rqin"><div class="rqtl">${ay?esc(krSur(su))+' · '+t('krAyS')+' '+ay:t('krBism')}</div><div class="rqta" lang="ar" dir="rtl"></div><div class="rqtt"></div></div>`;
+  krText().then(A=>{if(box.dataset.k!==key)return;const x=ay?A[su-1][ay-1]:A[0][0],e=box.querySelector('.rqta');e.textContent=x;e.style.fontSize=(x.length>250?18:x.length>120?22:27)+'px';box.querySelector('.rqtt').style.fontSize=(x.length>250?13:14)+'px';box.querySelector('.rqin').scrollTop=0}).catch(()=>{});
   if(ay)trTxt(S.lang||'ru',su).then(T=>{if(box.dataset.k!==key)return;box.querySelector('.rqtt').textContent=T[ay-1]||''}).catch(()=>{});}
 const rqIsQ0=(k,t2)=>{const a=RQQ[k]||[];for(let i=0;i<a.length;i+=2)if(t2>=a[i]&&t2<a[i+1])return true;return false};
 function rqRepTick(){if(!RQA||!rqAct()||AU.k!==RQA.id)return;const el=AU.el;if(el.currentTime>=RQA.b-.05){try{el.currentTime=RQA.a+.01}catch(_){}}}
@@ -4030,7 +4032,7 @@ function zComplete(k,quiet){
   save();
 }
 /* library → existing tasks (no double points) and +3 per fully read section once a day */
-const ZBON=['sp','ea','hd','dy'];
+const ZBON=['sp','ea','hd','dy','d_ruqya'];
 function zLink(k,z){
   const day=getDay(today());let m='';
   if(z.id==='dy_ist'){const st=zState().t,c=(st.istighfar||0)+z.n;st.istighfar=c;const it=byId('istighfar');let best=0;for(const x of it.tiers)if(c>=x[0])best=x[0];if(best&&(+day.done.istighfar||0)<best){day.done.istighfar=best;m=nm('istighfar')+' · '+fmt(best)+' ✓'}}
@@ -4280,7 +4282,7 @@ function duaCard(){
   return `<section class="card"><h2 class="h2">${t('duT')}</h2><p class="mut sm" style="margin:4px 0 0">${t('duS')}</p><div class="dug">${Object.keys(DICO).map(k=>`<button data-a="zk" data-v="d_${k}"><span class="ic"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${DICO[k]}</svg></span><span>${t('zc_d_'+k)}</span></button>`).join('')}</div></section>`;
 }
 function rqPlanCard(){if(!RQON||!RQTX)return '';const k=rqZk(),st=[[rqZOk(k),t(k==='m'?'rqP1m':'rqP1e'),'rqz',k,zDone(k)+' / '+zkList(k).length],[rqZOk('d_ruqya'),t('rqP2'),'rqself','',zDone('d_ruqya')+' / '+zkList('d_ruqya').length],[rqP3ok(),t('rqP3'),'rqgo','sh0','']];
-  return card(t('rqPlanZ'),rqPlanN()+' / 3',`<p class="mut sm" style="margin:6px 0 4px">${t('rqPlanS')}</p>`+st.map(x=>`<button class="row ${x[0]?'on':''}" data-a="${x[2]}" data-v="${x[3]}"><span class="ck">${CK}</span><span class="lb"><span>${esc(x[1])}</span>${x[4]?`<em>${x[4]}</em>`:''}</span><span class="pt">▶</span></button>`).join(''))}
+  return card(t('rqPlanZ'),rqPlanN()+' / 3',`<p class="mut sm" style="margin:6px 0 4px">${t('rqPlanS')}</p>`+st.map((x,i)=>`<button class="row ${x[0]?'on':''}" data-a="${x[2]}" data-v="${x[3]}"><span class="ck">${CK}</span><span class="lb"><span>${esc(x[1])}</span>${x[4]?`<em>${x[4]}</em>`:''}</span><span class="pt">+${rqPts()[i]}</span></button>`).join(''))}
 function zLibCard(){
   const row=(k,ttl)=>{const L=zkList(k),dn=zDone(k);return `<button class="row ${dn===L.length?'on':''}" data-a="zk" data-v="${k}"><span class="ck">${CK}</span><span class="lb"><span>${ttl}</span><em>${dn?dn+' / ':''}${t('zcN',L.length)}</em></span><span class="pt">▶</span></button>`};
   return card(t('zcT'),'',`<p class="mut sm" style="margin:6px 0 4px">${t('zcS')}</p>`+Object.keys(ZC).map(k=>row(k,t('zc_'+k))).join(''));

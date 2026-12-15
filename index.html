@@ -910,7 +910,7 @@ reset:['Сбросить все данные','Bütün məlumatları silin','Res
 yTitle:['Отчёт за вчера','Dünənin hesabatı','Yesterday\'s report'],yTxt:['Отметьте, что совершили вчера. Неотмеченный намаз станет долгом (каза).','Dünən etdiklərinizi qeyd edin. Qeyd olunmayan namaz borc (qəza) olacaq.','Mark what you did yesterday. An unmarked prayer becomes a debt (qada).'],confirm:['Подтвердить','Təsdiqlə','Confirm'],
 ob0t:['Поднимитесь\nот E до S','E-dən S-ə\nyüksəl','Rise\nfrom E to S'],ob0s:['Каждый день Система даёт задание: намаз, Коран, тело, разум, цели. Выполняйте — и растите в ранге.','Sistem hər gün tapşırıq verir: namaz, Quran, bədən, ağıl, məqsədlər. Yerinə yetirin və rütbədə yüksəlin.','Every day the System gives you a quest: prayer, Quran, body, mind, goals. Complete it and rise in rank.'],
 begin:['Начать','Başla','Begin'],next:['Продолжить','Davam edin','Continue'],back:['Назад','Geri','Back'],
-ob1t:['Как вас зовут?','Adınız nədir?','What is your name?'],ob2t:['Совершаете ли вы намаз?','Namaz qılırsınız?','Do you pray?'],obHyd:['Сейчас дни хайда / нифаса?','Hazırda heyz / nifas günləridir?','Are you on your period / postpartum now?'],obNeedG:['Выберите пол','Cinsinizi seçin','Choose your gender'],obNeedP:['Выберите ответ','Cavab seçin','Choose an answer'],obNeedM:['Выберите мазхаб','Məzhəbinizi seçin','Choose your madhab'],hydChip:['Хайд','Heyz','Period'],hydAskT:['Включить режим хайда?','Heyz rejimi açılsın?','Turn on period mode?'],hydOn:['Включить','Aç','Turn on'],ob3t:['Ваш мазхаб','Məzhəbiniz','Your madhab'],
+ob1t:['Как вас зовут?','Adınız nədir?','What is your name?'],ob2t:['Совершаете ли вы намаз?','Namaz qılırsınız?','Do you pray?'],obHyd:['Сейчас дни хайда / нифаса?','Hazırda heyz / nifas günləridir?','Are you on your period / postpartum now?'],obNeedG:['Выберите пол','Cinsinizi seçin','Choose your gender'],obNeedP:['Выберите ответ','Cavab seçin','Choose an answer'],obNeedM:['Выберите мазхаб','Məzhəbinizi seçin','Choose your madhab'],hydChip:['Хайд','Heyz','Period'],hydAskT:['Включить режим хайда?','Heyz rejimi açılsın?','Turn on period mode?'],hydOn:['Включить','Aç','Turn on'],mzAskT:['Ваш мазхаб?','Məzhəbiniz hansıdır?','Your madhab?'],mzAskS:['Раньше мы не спрашивали и всем ставили ханафитский. От мазхаба зависят витр, сунна-намазы и дни постов. Можно поменять в Профиле.','Əvvəllər soruşmurduq və hamıya hənəfi məzhəbi qoyulurdu. Vitr, sünnə namazları və oruc günləri məzhəbdən asılıdır. Profildə dəyişmək olar.','We did not ask before and set Hanafi for everyone. Witr, sunnah prayers and fast days depend on the madhab. You can change it in Profile.'],mzSaved:['Мазхаб: {m}','Məzhəb: {m}','Madhab: {m}'],ob3t:['Ваш мазхаб','Məzhəbiniz','Your madhab'],
 ob2s:['Система подстроит задания под вас.','Sistem tapşırıqları sizə uyğunlaşdıracaq.','The System adapts the quests to you.'],ob3s:['От него зависят сунна-намазы, витр и дни поста. Можно поменять в профиле.','Sünnə namazlar, vitr və oruc günləri ondan asılıdır. Profildə dəyişmək olar.','It sets the sunnah prayers, witr and fasting days. You can change it in your profile.'],
 p_all:['Да, все 5 каждый день','Bəli, hər gün 5 vaxt','Yes, all 5 every day'],p_some:['Иногда, не все','Bəzən, hamısını yox','Sometimes, not all'],p_none:['Пока нет, хочу начать','Hələ yox, başlamaq istəyirəm','Not yet, I want to start'],p_off:['Нет, не совершаю','Xeyr, qılmıram','No, I don\'t pray'],p_none2:['Начинаю: 1 намаз, +1 в неделю','Başlayıram: 1 namaz, həftədə +1','Starting: 1 prayer, +1 a week'],p_offN:['Хорошо. Намазы не будут отмечаться и штрафов за них не будет. Когда будете готовы — начните с одного намаза в Профиле или на Главной.','Yaxşı. Namazlar qeyd olunmayacaq və onlara görə cərimə olmayacaq. Hazır olanda Profildə və ya Ana səhifədə bir namazla başlayın.','OK. Prayers won\'t be tracked and there are no penalties for them. When you\'re ready, start with one prayer from Profile or Home.'],
 p_someN:['Начнём с 3 намазов, каждую неделю +1.','3 namazla başlayırıq, hər həftə +1.','We start with 3 prayers, +1 each week.'],p_noneN:['Начнём с одного намаза, каждую неделю +1. Все пять — фард, Система поможет дойти до них.','Bir namazla başlayırıq, hər həftə +1. Beşi də fərzdir, Sistem çatmağa kömək edəcək.','We start with one prayer, +1 each week. All five are fard; the System helps you get there.'],
@@ -1511,7 +1511,8 @@ const SKT=3;
 function tIds(d){return dailyIds(S.rank,d).filter(id=>{const it=byId(id);return it&&!(it.men&&S.gender!=='m')})}
 function tNeed(d){return Math.min(SKT,tIds(d).length)}
 function tDone(d,y){y=y||S.days[d];if(!y)return 0;const dn=y.done||{};return tIds(d).filter(id=>satisfied(byId(id),dn[id])).length}
-function skOk(d,y){if(!y)return false;if(isHayd(d)||y.hEnd)return true;const dn=y.done||{},F=activeFard(d);if(!F.length)return !!y.ok||(tNeed(d)>0&&tDone(d,y)>=tNeed(d));return F.every(id=>dn[id])&&(!witrReq(d)||!!dn.witr)}
+let SKNW=0;
+function skOk(d,y){if(!y)return false;if(isHayd(d)||y.hEnd)return true;const dn=y.done||{},F=activeFard(d);if(!F.length)return !!y.ok||(tNeed(d)>0&&tDone(d,y)>=tNeed(d));return F.every(id=>dn[id])&&(!witrReq(d)||!!dn.witr||(SKNW&&d<VIS0))}
 function skWhyTxt(w){if(w.nv)return t('whyNv');if(w.tn)return t('whyT').replace('{a}',w.tq||0).replace('{b}',w.tn);const L=(w.m||[]).map(nm).join(', ');return L?t('whyM').replace('{l}',L):t('whyE')}
 function skWhy(d){const w=S.sWhy;if(!w||w.d!==addD(d,-1)||skLeft(d)===0||(skLeft(d)<0&&!activeFard(d).length&&!isHayd(d)&&tDone(d)>=tNeed(d)))return '';
   return skWhyTxt(w)+' — '+(w.fz?t('whyFz'):t('whyBr').replace('{n}',skDn(w.n)))}
@@ -1546,6 +1547,8 @@ function catchUp(){
   if(!S.amn)amnFix();
   if(!S.sk2)skFix();
   if(!S.sk3){if(S.pray==='off')skFix('sk3');else S.sk3=1}
+  /* 15.12.2026: the madhab step was skipped, everyone got hanafi; past days of people who never chose a madhab count without witr */
+  if(!S.sk4){SKNW=S.mzOk?0:1;skFix('sk4');SKNW=0}
   const td=today(),y=addD(td,-1);
   let d=S.lastFinal?addD(S.lastFinal,1):S.created;
   const lim=addD(td,-7);pendQ=[];
@@ -1832,6 +1835,7 @@ function vStreakBar(d,dn,n){
   return {bar,warn};
 }
 /* hayd card: top of Home while the mode is on */
+function mzCard(){if(S.mzOk||S.pray==='off'||!S.onboarded)return '';return `<section class="card"><b>${t('mzAskT')}</b><div class="mut sm" style="margin:4px 0 8px">${t('mzAskS')}</div>${Object.keys(MZ).map(k=>`<button class="row" data-a="mzpick" data-v="${k}"><span class="lb"><span>${L3(MZ[k])}</span></span></button>`).join('')}</section>`}
 function hyCard(d){if(!isHayd(d))return '';const n=diffD(S.hayd||d,d)+1;return `<section class="card hyd"><div style="display:flex;gap:12px;align-items:flex-start"><span style="font-size:28px">🌙</span><div style="flex:1"><b>${t('hydHome')}</b><div class="mut sm" style="margin-top:4px">${t('hydHomeS')}</div>${n>15?`<div class="sm" style="margin-top:6px;color:var(--red)">${t('hydLong',n)}</div>`:`<div class="mut sm" style="margin-top:6px">${t('hydDay',n)}</div>`}<button class="chip" style="margin-top:10px" data-a="hayd">${t('hydEnd')}</button></div></div></section>`}
 function vHome(C){
   const fresh3=diffD(S.created||today(),today())<3&&!S.introOk;
@@ -1840,7 +1844,7 @@ function vHome(C){
   let h=vInApp()+`<header style="display:flex;justify-content:space-between;align-items:center;gap:12px">
   <div class="wal"><button class="wpl" data-a="shop" aria-label="${t('shop')}: ${fmt(dhBal(C))} ${plT('dhN',dhBal(C))}">${dhCoin(32)}${fmt(dhBal(C))}</button><button class="wsh" data-a="shop">${t('shop')} ›</button></div><button class="av${myFm()}" data-a="tab" data-v="profile" aria-label="${t('tabP')}">${avatar()}</button></header>
   <div class="mut sm" style="margin-top:8px">${t('salS')}, ${esc(S.name||'—')} · ${esc(dF(dt,'wdm'))}${night?` · 🌙 ${t('dayNight').replace('{t}',ptHM(dayEndMin(cal)))}`:''}${(()=>{const h=hij(d);return h&&h.m===9?`<span class="rmd">🌙 ${t('rmd',h.d)}</span>`:''})()}</div>${vGiftHome()}${canAsk()&&!S.nSkip?`<section class="card" style="display:flex;align-items:center;gap:12px"><div style="flex:1"><b>${t('nAskT')}</b><div class="mut sm" style="margin-top:2px">${t('nAskS')}</div><button class="btn" style="min-height:44px;font-size:15px;margin-top:10px" data-a="ntfask">${t('ntfOn')}</button></div><button class="chip" style="align-self:flex-start" data-a="ntfskip" aria-label="${t('cancel')}">✕</button></section>`:''}
-  ${hyCard(d)}<section class="hero hrk"><button class="hrkA" data-a="tab" data-v="ranks" aria-label="${t('allRk')}">›</button><div class="htop" data-a="tab" data-v="ranks" role="button" style="cursor:pointer">${ring(S.rank,stepPct(C),118,S.tier||0)}<div><div class="mut" style="font-size:14px">${t('rank')} ${rlab()}</div><div class="lv">${t('r'+S.rank)}</div><div class="hrkL">${t('allRk')} ›</div></div></div>
+  ${hyCard(d)}${mzCard()}<section class="hero hrk"><button class="hrkA" data-a="tab" data-v="ranks" aria-label="${t('allRk')}">›</button><div class="htop" data-a="tab" data-v="ranks" role="button" style="cursor:pointer">${ring(S.rank,stepPct(C),118,S.tier||0)}<div><div class="mut" style="font-size:14px">${t('rank')} ${rlab()}</div><div class="lv">${t('r'+S.rank)}</div><div class="hrkL">${t('allRk')} ›</div></div></div>
   <div class="trio">${[[fmt(C.xp),t('pts')],['×'+(S.lang==='en'?String(curMult()):String(curMult()).replace('.',',')),t('bonusP')],[S.freezes,t('frzP')]].map(x=>`<div class="tl"><b>${x[0]}</b><span>${x[1].toLowerCase()}</span></div>`).join('')}</div></section>`+vNews()+(fresh3?'':vCalHome()+vIvHome());
   let qh='';
   if(penaltyActive()){
@@ -2209,6 +2213,7 @@ document.addEventListener('click',e=>{
   if(a==='gender'){S.gender=v;if(v!=='f')S.hayd=null;render();return}
   if(a==='ava'){S.ava=+v<0?null:+v;haptic();render();return}
   if(a==='cropok'){if(CR)cropSave();return}
+  if(a==='mzpick'&&MZ[v]){S.madhab=v;S.mzOk=1;CAT=null;save();render();toast(t('mzSaved').replace('{m}',L3(MZ[v])));syncSoon();return}
   if(a==='hydask'){sheet(`<h2 class="h2" style="font-size:22px">🌙 ${t('hydAskT')}</h2><p class="mut" style="margin:6px 0 14px">${t('hydS')}</p><button class="btn" data-a="hydgo">${t('hydOn')}</button><button class="btn ghost" data-a="close">${t('cancel')}</button>`);return}
   if(a==='hydgo'){closeSheet();if(!S.hayd){const dy=getDay(today());S.hayd=today();dy.hayd=1;delete dy.hEnd;toast(t('hydOnT'));haptic();save();render()}return}
   if(a==='hayd'){const dy=getDay(today());if(S.hayd){S.hayd=null;dy.hayd=0;dy.hEnd=1;toast(t('hydOffT'))}else{S.hayd=today();dy.hayd=1;delete dy.hEnd;toast(t('hydOnT'))}haptic();save();render();return}
@@ -2237,7 +2242,7 @@ document.addEventListener('click',e=>{
   if(a==='obg'){S.name=($('#obn')||{}).value||S.name;S.gender=v;S.obG=1;if(v!=='f')S.obHy=0;renderOb();return}
   if(a==='obhy'){S.name=($('#obn')||{}).value||S.name;S.obHy=S.obHy?0:1;renderOb();return}
   if(a==='obp'){S.pray=v;S.obP=1;if(v==='off'){S.madhab='hanafi';CAT=null}renderOb();return}
-  if(a==='obm'){S.madhab=v;S.obM=1;CAT=null;renderOb();return}
+  if(a==='obm'){S.madhab=v;S.obM=1;S.mzOk=1;CAT=null;renderOb();return}
   if(a==='obback'){if(obStep===1)S.name=($('#obn')||{}).value||S.name;obStep=Math.max(0,obStep-1);if(obStep===3&&S.pray==='off')obStep=2;renderOb();return}
   if(a==='obnext'){
     if(obStep===1){const n=($('#obn').value||'').replace(/\s+/g,' ').trim(),er=nameErr(n);if(er){toast(t(er));$('#obn').focus();return}S.name=n}
@@ -2249,7 +2254,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('change',e=>{
   if(e.target.id==='ph'&&e.target.files&&e.target.files[0]){photoIn(e.target.files[0])}
   if(e.target.id==='pn'){const n=e.target.value.replace(/\s+/g,' ').trim(),er=nameErr(n);if(er){toast(t(er));e.target.value=S.name;return}S.name=n;render()}
-  if(e.target.id==='pm'){S.madhab=e.target.value;CAT=null;render()}
+  if(e.target.id==='pm'){S.madhab=e.target.value;S.mzOk=1;CAT=null;render()}
   if(e.target.id==='pp'){S.pray=e.target.value;S.prayStart=today();render()}
   if((e.target.id==='nrem'||e.target.id==='nmorn')&&/^\d\d:\d\d$/.test(e.target.value)){nP()[e.target.id==='nrem'?'rem':'morn']=e.target.value;save();prefsSoon();const l=e.target.parentNode.classList.contains('tmr')&&e.target.previousElementSibling;if(l)l.textContent=e.target.value}
 });

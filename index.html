@@ -748,7 +748,7 @@ ngDay:['День','Gün','Day'],ngPr:['Намаз','Namaz','Prayer'],ngOth:['Д�
 
 
 yMore:['Что ещё вы сделали вчера?','Dünən daha nə etdiniz?','What else did you do yesterday?'],yMoreD:['Что ещё вы сделали в этот день?','O gün daha nə etdiniz?','What else did you do that day?'],
-yMoreS:['Если забыли отметить — отметьте сейчас, и серия сохранится. Только то, что действительно сделали.','Qeyd etməyi unutmusunuzsa, indi qeyd edin — seriya qorunacaq. Yalnız həqiqətən etdiklərinizi.','Forgot to mark something? Mark it now and the streak stays. Only what you truly did.'],
+yMoreS:['Если забыли отметить — отметьте сейчас, очки начислятся. Только то, что действительно сделали.','Qeyd etməyi unutmusunuzsa, indi qeyd edin — xallar yazılacaq. Yalnız həqiqətən etdiklərinizi.','Forgot to mark something? Mark it now and get the points. Only what you truly did.'],yNoVis:['Вчера вы не заходили в приложение, поэтому серия за этот день не засчитается. Но отметьте намазы — очки начислятся и они не станут каза.','Dünən tətbiqə daxil olmamısınız, ona görə bu gün seriyaya düşməyəcək. Amma namazları qeyd edin — xallar yazılacaq və qəzaya düşməyəcək.','You didn’t open the app yesterday, so that day won’t count for the streak. But mark your prayers — you get the points and they won’t become qada.'],whyNv:['Вчера вы не заходили в приложение','Dünən tətbiqə daxil olmamısınız','You didn’t open the app yesterday'],
 
 skAria:['Серия {s}','Seriya {s}','Streak {s}'],skOk:['Серия сохранена — {s} 🤍','Seriya qorundu — {s} 🤍','Streak kept — {s} 🤍'],
 skLeft:['Ещё {n} {w} — и серия станет {s} {d}','Daha {n} {w} — seriya {s} {d} olacaq','{n} more {w} and your streak becomes {s} {d}'],
@@ -1483,18 +1483,21 @@ function finalizeDay(d,extra,asked){
   day.pen=pen;
   missed.forEach(k=>S.qada.push({d,k}));
   day.ok=has&&dailyIds(S.rank,d).every(id=>{const it=byId(id);return !it||(it.men&&S.gender!=='m')||(day.hEnd&&(PRG.includes(it.g)))||satisfied(it,day.done[id])});
-  day.sk=has&&skOk(d,day);const s0=S.streak||0,ms=has&&!hd?activeFard(d).concat(witrReq(d)?['witr']:[]).filter(id=>!day.done[id]):[];
+  const nv=!hd&&d>=VIS0&&!day.vis;
+  day.sk=has&&skOk(d,day)&&!nv;const s0=S.streak||0,ms=has&&!hd?activeFard(d).concat(witrReq(d)?['witr']:[]).filter(id=>!day.done[id]):[];
   if(day.sk||(d<=AMN&&(hd||Object.keys(day.done).some(k=>day.done[k])))){S.streak++;if(S.streak%7===0&&S.freezes<2)S.freezes++}
-  else if(S.streak>0&&S.freezes>0){S.freezes--;day.frozen=true;S.sWhy={d,m:ms,fz:1}}
-  else{if(S.streak>=3)S.sLost={n:S.streak,d};if(s0>0)S.sWhy={d,m:ms,n:s0};S.streak=0}
+  else if(S.streak>0&&S.freezes>0){S.freezes--;day.frozen=true;S.sWhy={d,m:ms,fz:1,nv:nv&&has&&skOk(d,day)?1:0}}
+  else{if(S.streak>=3)S.sLost={n:S.streak,d};if(s0>0)S.sWhy={d,m:ms,n:s0,nv:nv&&has&&skOk(d,day)?1:0};S.streak=0}
   S.bestStreak=Math.max(S.bestStreak,S.streak);
   if(has&&S.pray!=='off'&&!missed.some(k=>FARD.includes(k)))S.noMiss++;else S.noMiss=0;
   S.bestNoMiss=Math.max(S.bestNoMiss,S.noMiss);
   day.final=true;S.lastFinal=d;
 }
+/* from 16.12.2026 a streak day also needs the app opened that day (day.vis); marking it next morning still gives points and no qada */
+const VIS0='2026-12-16';
 /* streak day: every fard prayer (+ witr for hanafi) marked; hayd days count; prayers off -> full day */
 function skOk(d,y){if(!y)return false;if(isHayd(d)||y.hEnd)return true;const dn=y.done||{},F=activeFard(d);if(!F.length)return !!y.ok;return F.every(id=>dn[id])&&(!witrReq(d)||!!dn.witr)}
-function skWhyTxt(w){const L=(w.m||[]).map(nm).join(', ');return L?t('whyM').replace('{l}',L):t('whyE')}
+function skWhyTxt(w){if(w.nv)return t('whyNv');const L=(w.m||[]).map(nm).join(', ');return L?t('whyM').replace('{l}',L):t('whyE')}
 function skWhy(d){const w=S.sWhy;if(!w||w.d!==addD(d,-1)||skLeft(d)===0)return '';
   return skWhyTxt(w)+' — '+(w.fz?t('whyFz'):t('whyBr').replace('{n}',w.n+' '+plT('skDay',w.n)))}
 function skLeft(d){const y=S.days[d]||{done:{}},F=activeFard(d);if(isHayd(d)||!F.length)return -1;return F.concat(witrReq(d)?['witr']:[]).filter(id=>!y.done[id]).length}
@@ -1532,6 +1535,7 @@ function catchUp(){
   const lim=addD(td,-7);pendQ=[];
   while(d<td){if(d>=lim&&!isHayd(d))pendQ.push(d);else finalizeDay(d);d=addD(d,1)}
   pendingY=pendQ[0]||null;
+  const tv=getDay(td);if(!tv.vis)tv.vis=1;
   save();
 }
 
@@ -2135,7 +2139,7 @@ function showYesterday(){
   if(!ids.length&&!oth.length){finalizeDay(d,null,true);nextPend();return}
   const row=(id,lb,v)=>`<button class="row" data-a="ytg" data-id="${id}"${v?` data-v="${v}"`:''}><span class="ck">${CK}</span><span class="lb"><span>${lb}</span></span></button>`;
   const yd=d===addD(today(),-1);
-  sheet(`<div class="hd"><h2 class="h2" style="font-size:22px">${d===addD(today(),-1)?t('yTitle'):t('yDay')}${pendQ.length>1?` · ${t('yLeft')} ${pendQ.length}`:''}</h2><small>${esc(dF(pd(d),'num'))}</small></div>${ids.length?`<p class="mut sm" style="margin:6px 0 4px">${t('yTxt')}</p>${ids.map(id=>row(id,id==='fast'?t('f_ramadan'):nm(id))).join('')}`:''}
+  sheet(`<div class="hd"><h2 class="h2" style="font-size:22px">${d===addD(today(),-1)?t('yTitle'):t('yDay')}${pendQ.length>1?` · ${t('yLeft')} ${pendQ.length}`:''}</h2><small>${esc(dF(pd(d),'num'))}</small></div>${d>=VIS0&&!day.vis&&!isHayd(d)?`<p class="sm" style="margin:8px 0 4px;padding:10px 12px;border-radius:14px;background:rgba(232,196,106,.12);border:1px solid rgba(232,196,106,.35)">${t('yNoVis')}</p>`:''}${ids.length?`<p class="mut sm" style="margin:6px 0 4px">${t('yTxt')}</p>${ids.map(id=>row(id,id==='fast'?t('f_ramadan'):nm(id))).join('')}`:''}
   ${oth.length?`<p class="sm" style="margin:${ids.length?16:8}px 2px 4px;font-weight:600">${t(yd?'yMore':'yMoreD')}</p><p class="mut sm" style="margin:0 2px 4px">${t('yMoreS')}</p>${oth.map(it=>row(it.id,nm(it.id),it.t==='tier'?it.tiers[0][0]:0)).join('')}`:''}
   <button class="btn" data-a="yok">${t('confirm')}</button>`);
 }

@@ -878,6 +878,7 @@ rankUp:['Повышение ранга','Rütbə yüksəldi','Rank up'],
 };
 const MZ={hanafi:['Ханафитский','Hənəfi','Hanafi'],shafii:['Шафиитский','Şafii','Shafi\'i'],maliki:['Маликитский','Maliki','Maliki'],hanbali:['Ханбалитский','Hənbəli','Hanbali'],jafari:['Шиитский','Şiə','Shia']};
 const NM={
+m_rqp:["Под защитой", "Qoruma altında", "Under protection"],m_rqp1:["Под защитой · 7 дней", "Qoruma altında · 7 gün", "Under protection · 7 days"],m_rqp2:["Под защитой · 30 дней", "Qoruma altında · 30 gün", "Under protection · 30 days"],m_rqp3:["Под защитой · 100 дней", "Qoruma altında · 100 gün", "Under protection · 100 days"],m_rqs:["Исцеление Кораном", "Quranla şəfa", "Healing with the Quran"],m_rqs1:["Исцеление Кораном · 7 раз", "Quranla şəfa · 7 dəfə", "Healing with the Quran · 7 times"],m_rqs2:["Исцеление Кораном · 40 раз", "Quranla şəfa · 40 dəfə", "Healing with the Quran · 40 times"],m_rqs3:["Исцеление Кораном · 100 раз", "Quranla şəfa · 100 dəfə", "Healing with the Quran · 100 times"],m_lis:["Слушающий", "Dinləyən", "The listener"],m_lis1:["Слушающий · 7 дней", "Dinləyən · 7 gün", "The listener · 7 days"],m_lis2:["Слушающий · 30 дней", "Dinləyən · 30 gün", "The listener · 30 days"],m_lis3:["Слушающий · 100 дней", "Dinləyən · 100 gün", "The listener · 100 days"],m_lis4:["Слушающий · 365 дней", "Dinləyən · 365 gün", "The listener · 365 days"],m_me:["Утро и вечер", "Səhər və axşam", "Morning and evening"],m_me1:["Утро и вечер · 7 дней", "Səhər və axşam · 7 gün", "Morning and evening · 7 days"],m_me2:["Утро и вечер · 30 дней", "Səhər və axşam · 30 gün", "Morning and evening · 30 days"],m_me3:["Утро и вечер · 100 дней", "Səhər və axşam · 100 gün", "Morning and evening · 100 days"],m_white:["Белые дни", "Ağ günlər", "The white days"],m_inv:["Позвал друзей", "Dostları dəvət etdim", "Invited friends"],m_inv10:["Позвал 10 друзей", "10 dostu dəvət etdim", "Invited 10 friends"],m_inv30:["Позвал 30 друзей", "30 dostu dəvət etdim", "Invited 30 friends"],m_rec:["Новый рекорд", "Yeni rekord", "New record"],m_rec1:["Новый рекорд недели", "Həftənin yeni rekordu", "A new weekly record"],m_rec2:["Новый рекорд · 5 раз", "Yeni rekord · 5 dəfə", "New record · 5 times"],m_rec3:["Новый рекорд · 20 раз", "Yeni rekord · 20 dəfə", "New record · 20 times"],m_fz:["Спасённая серия", "Xilas olunmuş seriya", "A streak saved"],
 fo_first:['Первый росток','İlk cücərti','First sprout'],fo_oasis:['Оазис','Vahə','Oasis'],fo_hours:['Часы пользы','Faydalı saatlar','Hours of benefit'],fo_daily:['Фокус каждый день','Hər gün fokus','Focus every day'],fo_pray:['Намаз в приоритете','Namaz önəmlidir','Prayer comes first'],fo_zikr:['Пальмы в Раю','Cənnətdə xurmalar','Palms in Paradise'],
 fo_oasis1:['Оазис · 10 деревьев','Vahə · 10 ağac','Oasis · 10 trees'],fo_oasis2:['Оазис · 50 деревьев','Vahə · 50 ağac','Oasis · 50 trees'],fo_oasis3:['Оазис · 100 деревьев','Vahə · 100 ağac','Oasis · 100 trees'],fo_oasis4:['Оазис · 365 деревьев','Vahə · 365 ağac','Oasis · 365 trees'],
 fo_hours1:['Часы пользы · 10 ч','Faydalı saatlar · 10 saat','Hours of benefit · 10 h'],fo_hours2:['Часы пользы · 50 ч','Faydalı saatlar · 50 saat','Hours of benefit · 50 h'],fo_hours3:['Часы пользы · 100 ч','Faydalı saatlar · 100 saat','Hours of benefit · 100 h'],fo_hours4:['Часы пользы · 300 ч','Faydalı saatlar · 300 saat','Hours of benefit · 300 h'],
@@ -978,7 +979,7 @@ function catalogue(){
 }
 const byId=id=>catalogue().find(x=>x.id===id);
 const nm=id=>{const it=byId(id);if(it&&it.custom){const c=S.custom.find(x=>x.id===id);return c?esc(c.name):''}const k=(it&&it.nk)||id;return L3(NM[k]||[k])};
-const ACH={fo_first:50,fo_oasis1:100,fo_oasis2:200,fo_oasis3:300,fo_oasis4:500,fo_hours1:100,fo_hours2:200,fo_hours3:300,fo_hours4:500,fo_daily1:100,fo_daily2:300,fo_daily3:500,fo_pray:200,fo_zikr1:100,fo_zikr2:300,fo_zikr3:500,m_qlis:300,hajj:5000,umrah:1500,khatm:500,surah_s:20,surah_m:80,surah_l:300,m_eidf:100,m_eida:100,m_qurb:300,m_zakat:300,m_jum1:100,m_juz:500,m_hafiz:10000,m_salah:200,m_ram:500,m_shaw:150,m_tree:100,m_sadj:300,m_teach:300,m_s30:0,m_s66:0,m_s100:0,m_s365:0,m_qada:500};
+const ACH={fo_first:50,fo_oasis1:100,fo_oasis2:200,fo_oasis3:300,fo_oasis4:500,fo_hours1:100,fo_hours2:200,fo_hours3:300,fo_hours4:500,fo_daily1:100,fo_daily2:300,fo_daily3:500,fo_pray:200,fo_zikr1:100,fo_zikr2:300,fo_zikr3:500,m_qlis:300,hajj:5000,umrah:1500,khatm:500,surah_s:20,surah_m:80,surah_l:300,m_eidf:100,m_eida:100,m_qurb:300,m_zakat:300,m_jum1:100,m_juz:500,m_hafiz:10000,m_salah:200,m_ram:500,m_shaw:150,m_tree:100,m_sadj:300,m_teach:300,m_s30:0,m_s66:0,m_s100:0,m_s365:0,m_qada:500,m_rqp1:100,m_rqp2:300,m_rqp3:500,m_rqs1:100,m_rqs2:300,m_rqs3:500,m_lis1:100,m_lis2:200,m_lis3:300,m_lis4:500,m_me1:100,m_me2:300,m_me3:500,m_white:150,m_inv10:300,m_inv30:1000,m_rec1:50,m_rec2:150,m_rec3:300,m_fz:100};
 const HMIN=[3,4,5,6,7,8];
 const witrReq=d=>S.madhab==='hanafi'&&activeFard(d).length===5;
 function dailyIds(rank,d){
@@ -3077,7 +3078,7 @@ function auToggle(k){
   el.addEventListener('pause',()=>{if(me()){auSync();setTimeout(()=>mSess(0),0);if(rq){AU.lt=0;rqSv(1);rqRe();krDock();rqCardUpd()}}});
   el.addEventListener('waiting',()=>{if(me()){AU.ld=1;auSync()}});
   el.addEventListener('loadedmetadata',()=>{if(!me())return;if(rq){const p=S.rqPos&&S.rqPos[k];if(p&&p<el.duration-15)try{el.currentTime=p}catch(_){}}auSync()});
-  el.addEventListener('timeupdate',()=>{if(me()){auTick();if(rq&&!el.paused){rqSv();{const d=today();if(!S.rqDay||S.rqDay.d!==d)S.rqDay={d,s:0,t:0};const n2=Date.now(),dd=(n2-(S.rqDay.t||n2))/1000;if(dd>0&&dd<4)S.rqDay.s+=dd;S.rqDay.t=n2;if(k==='sh0'&&!S.rqDay.f&&el.duration&&el.currentTime>el.duration-3){S.rqDay.f=1;save()}if(rqP3ok())rqP3give()}rqRepTick();rqTxU();if(RQS&&RQS.m==='e'&&el.duration&&el.currentTime>el.duration-.6){el.pause();RQS=null;rqRe()}const n=performance.now();if(AU.lt&&RQCNT){const dt=(n-AU.lt)/1000;if(dt>0&&dt<4&&rqIsQ(k,el.currentTime))krAdd(dt)}AU.lt=n}}});
+  el.addEventListener('timeupdate',()=>{if(me()){auTick();if(rq&&!el.paused){rqSv();{const d=today();if(!S.rqDay||S.rqDay.d!==d)S.rqDay={d,s:0,t:0};const n2=Date.now(),dd=(n2-(S.rqDay.t||n2))/1000;if(dd>0&&dd<4)S.rqDay.s+=dd;S.rqDay.t=n2;if(k==='sh0'){if(dd>0&&dd<4)AU.rqh=(AU.rqh||0)+dd;if(el.currentTime<30&&AU.rqc){AU.rqc=0;AU.rqh=0}if(!AU.rqc&&el.duration&&el.currentTime>el.duration-3&&(AU.rqh||0)>=560){AU.rqc=1;S.rqFn=(S.rqFn||0)+1;save()}}if(k==='sh0'&&!S.rqDay.f&&el.duration&&el.currentTime>el.duration-3){S.rqDay.f=1;save()}if(rqP3ok())rqP3give()}rqRepTick();rqTxU();if(RQS&&RQS.m==='e'&&el.duration&&el.currentTime>el.duration-.6){el.pause();RQS=null;rqRe()}const n=performance.now();if(AU.lt&&RQCNT){const dt=(n-AU.lt)/1000;if(dt>0&&dt<4&&rqIsQ(k,el.currentTime))krAdd(dt)}AU.lt=n}}});
   el.addEventListener('ended',()=>{if(!me())return;el.currentTime=0;auSync();if(rq){if(S.rqPos){delete S.rqPos[k];if(!Object.keys(S.rqPos).length)delete S.rqPos}save();rqRe();krDock();rqCardUpd()}});
   el.addEventListener('error',()=>{if(me())auErr()});
   if('mediaSession' in navigator)try{navigator.mediaSession.metadata=new MediaMetadata({title:AUT[k]?L3(AUT[k]):(AUN||'DARAJA'),artist:'DARAJA',album:'DARAJA',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]})}catch(_){}
@@ -4185,19 +4186,36 @@ const MIC={
  teach:'<circle cx="40" cy="32" r="17" fill="currentColor"/><path d="M10 98c0-24 13-38 30-38s30 14 30 38z" fill="currentColor"/><circle cx="88" cy="44" r="13" fill="currentColor"/><path d="M68 100c2-20 10-30 20-30s20 10 20 30z" fill="currentColor"/>',
  flame:'<path d="M60 4c22 24 34 42 26 68c-4 14-16 26-26 26s-22-12-26-26c-6-20 6-34 14-44c2 12 8 18 12 18c-6-14-6-28 0-42z" fill="currentColor"/>',
  check:'<circle cx="60" cy="55" r="46" fill="currentColor"/><path d="M36 56l16 16l31-33" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>',
+ shield:'<path d="M60 8l40 14v28c0 26-17 44-40 54C37 94 20 76 20 50V22z" fill="currentColor"/><path d="M73 36a22 22 0 1 0 0 36a18 18 0 1 1 0-36z" fill="rgba(255,255,255,.85)"/>',
+ cure:'<path d="M12 30c17-8 33-7 46 4v62c-13-10-29-11-46-4z" fill="currentColor"/><path d="M108 30c-17-8-33-7-46 4v62c13-10 29-11 46-4z" fill="currentColor" opacity=".72"/><path d="M60 4l4 9l10 1l-7 7l2 10l-9-5l-9 5l2-10l-7-7l10-1z" fill="currentColor"/>',
+ phones:'<path d="M22 70v-12a38 38 0 0 1 76 0v12" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round"/><rect x="12" y="62" width="24" height="38" rx="10" fill="currentColor"/><rect x="84" y="62" width="24" height="38" rx="10" fill="currentColor"/>',
+ sunmoon:'<circle cx="40" cy="58" r="19" fill="currentColor"/><g stroke="currentColor" stroke-width="7" stroke-linecap="round"><path d="M40 20v10M40 86v10M6 58h10M15 33l7 7M15 83l7-7M65 33l-7 7"/></g><path d="M90 26a30 30 0 1 0 22 50a25 25 0 1 1-22-50z" fill="currentColor"/>',
+ moons3:'<circle cx="20" cy="62" r="15" fill="currentColor" opacity=".7"/><circle cx="60" cy="54" r="23" fill="currentColor"/><circle cx="100" cy="62" r="15" fill="currentColor" opacity=".7"/>',
+ up:'<path d="M14 92l28-30l18 16l36-44" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M72 24h32v32z" fill="currentColor"/>',
+ snow:'<g stroke="currentColor" stroke-width="9" stroke-linecap="round" fill="none"><path d="M60 10v90M21 32l78 46M21 78l78-46"/><path d="M47 16l13 12l13-12M47 94l13-12l13 12"/></g>',
  med:'<circle cx="60" cy="56" r="38" fill="none" stroke="currentColor" stroke-width="10"/><path d="M60 32l7 15l16 2l-12 11l3 16l-14-8l-14 8l3-16l-12-11l16-2z" fill="currentColor"/>'};
 const MED=[
  {id:'m_eidf',ic:'moon',men:1,rep:'year',yr:'fitr'},{id:'m_eida',ic:'lamp',men:1,rep:'year',yr:'adha'},{id:'m_qurb',ic:'ram',rep:'year',yr:'adha',sec:1},{id:'m_zakat',ic:'coin',rep:'year',yr:'h',sec:1},
  {id:'m_jum1',ic:'mosque',men:1,auto:1},{id:'hajj',ic:'kaaba'},{id:'umrah',ic:'umrah',rep:'many'},{id:'khatm',ic:'quran',rep:'many'},
  {id:'m_surah',ic:'book',rep:'many',multi:['surah_s','surah_m','surah_l']},{id:'m_juz',ic:'b30'},{id:'m_hafiz',ic:'hafiz'},{id:'m_salah',ic:'mat'},
  {id:'m_ram',ic:'ramz',auto:1,rep:'year'},{id:'m_shaw',ic:'six',auto:1,rep:'year'},{id:'m_tree',ic:'tree',rep:'gap'},{id:'m_sadj',ic:'drop',rep:'gap',sec:1},{id:'m_teach',ic:'teach',rep:'gap'},
- {id:'m_s30',ic:'flame',auto:1,tr:'mtb',n:30},{id:'m_s66',ic:'flame',auto:1,tr:'mts',n:66},{id:'m_s100',ic:'flame',auto:1,tr:'mtg',n:100},{id:'m_s365',ic:'flame',auto:1,tr:'mtd',n:365},{id:'m_qada',ic:'check',auto:1},{id:'m_inv3',ic:'med',auto:1},{id:'m_qlis',ic:'quran',auto:1},
+ {id:'m_s30',ic:'flame',auto:1,tr:'mtb',n:30},{id:'m_s66',ic:'flame',auto:1,tr:'mts',n:66},{id:'m_s100',ic:'flame',auto:1,tr:'mtg',n:100},{id:'m_s365',ic:'flame',auto:1,tr:'mtd',n:365},{id:'m_qada',ic:'check',auto:1},{id:'m_inv3',nm:'m_inv',ic:'med',auto:1,tm:1,multi:['m_inv3','m_inv10','m_inv30']},{id:'m_rqp',ic:'shield',auto:1,tm:1,multi:['m_rqp1','m_rqp2','m_rqp3']},{id:'m_rqs',ic:'cure',auto:1,tm:1,multi:['m_rqs1','m_rqs2','m_rqs3']},{id:'m_lis',ic:'phones',auto:1,tm:1,multi:['m_lis1','m_lis2','m_lis3','m_lis4']},{id:'m_me',ic:'sunmoon',auto:1,tm:1,multi:['m_me1','m_me2','m_me3']},{id:'m_white',ic:'moons3',auto:1},{id:'m_rec',ic:'up',auto:1,tm:1,multi:['m_rec1','m_rec2','m_rec3']},{id:'m_fz',ic:'snow',auto:1},{id:'m_qlis',ic:'quran',auto:1},
  {id:'fo_first',ic:'sprout',auto:1,fo:1},{id:'fo_oasis',ic:'palm',auto:1,fo:1,multi:['fo_oasis1','fo_oasis2','fo_oasis3','fo_oasis4']},{id:'fo_hours',ic:'hglass',auto:1,fo:1,multi:['fo_hours1','fo_hours2','fo_hours3','fo_hours4']},{id:'fo_daily',ic:'flame',auto:1,fo:1,multi:['fo_daily1','fo_daily2','fo_daily3']},{id:'fo_pray',ic:'mosque',auto:1,fo:1},{id:'fo_zikr',ic:'beads',auto:1,fo:1,multi:['fo_zikr1','fo_zikr2','fo_zikr3']}];
+const TMV={
+ m_inv3:[[3,10,30],()=>invS().act||0],
+ m_rqp:[[7,30,100],()=>(S.rqPD||[]).length],
+ m_rqs:[[7,40,100],()=>S.rqFn||0],
+ m_lis:[[7,30,100,365],()=>Object.values(S.days).filter(d=>d.done&&d.done.q_listen).length],
+ m_me:[[7,30,100],()=>Object.values(S.days).filter(d=>d.done&&d.done.adh_m&&d.done.adh_e).length],
+ m_rec:[[1,5,20],()=>medRec()]};
+function medRec(){const W={};for(const d in S.days){const k=addD(d,-((pd(d).getDay()+6)%7));W[k]=(W[k]||0)+rPts(d)}let best=0,n=0;for(const k of Object.keys(W).sort()){if(best>=100&&W[k]>best)n++;best=Math.max(best,W[k])}return n}
+function medWhite(){const M={};for(const d in S.days){const h=hij(d);if(h&&h.d>=13&&h.d<=15&&S.days[d].done&&S.days[d].done.fast)(M[h.y+'-'+h.m]=M[h.y+'-'+h.m]||[]).push(d)}return Object.keys(M).filter(k=>M[k].length===3).map(k=>[k,M[k].sort()[2]])}
+function medFz(){if((S.streak||0)<30)return false;let d=S.lastFinal,fz=0,c=0;for(let i=0;i<500&&d;i++){const y=S.days[d];if(!y)break;if(y.frozen)fz=1;else if(y.ok||isHayd(d)||y.hEnd||(d<=AMN&&Object.keys(y.done).some(k=>y.done[k])))c++;else break;d=addD(d,-1)}return fz&&c>=30}
 const FOM={fo_first:[1],fo_oasis:[10,50,100,365],fo_hours:[10,50,100,300],fo_daily:[7,30,100],fo_pray:[10],fo_zikr:[100,1000,10000]};
 function foMedVal(id){const f=S.fo;if(!f)return 0;const ok=(f.g||[]).filter(x=>x[3]);
  if(id==='fo_first'||id==='fo_oasis')return ok.length;if(id==='fo_hours')return Math.floor(ok.reduce((m,x)=>m+x[1],0)/60);if(id==='fo_pray')return f.prc||0;if(id==='fo_zikr')return f.zk||0;
  if(id==='fo_daily'){const D=[...new Set(ok.map(x=>x[0]))].sort();let b=0,c=0,p=null;for(const d of D){c=p&&addD(p,1)===d?c+1:1;b=Math.max(b,c);p=d}return b}return 0}
-function foMedSub(m,E){const L=FOM[m.id],n=foMedVal(m.id),nx=L[E.length];if(nx==null)return L.length>1?'✓ '+fmt(L[L.length-1]):'✓';return fmt(Math.min(n,nx))+' / '+fmt(nx)}
+function foMedSub(m,E){const L=m.tm?TMV[m.id][0]:FOM[m.id],n=m.tm?TMV[m.id][1]():foMedVal(m.id),nx=L[E.length];if(nx==null)return L.length>1?'✓ '+fmt(L[L.length-1]):'✓';return fmt(Math.min(n,nx))+' / '+fmt(nx)}
 const medIds=m=>m.multi||[m.id];
 const medEnt=m=>{const L=medIds(m);return (S.ach||[]).filter(a=>L.includes(a.id))};
 const medPts=m=>m.multi?(()=>{const v=m.multi.map(x=>ACH[x]||0);return '+'+fmt(Math.min(...v))+'…'+fmt(Math.max(...v))})():ACH[m.id]?'+'+fmt(ACH[m.id]):t('mdNoPts');
@@ -4219,7 +4237,7 @@ function medBlock(m){
 }
 function medML(){return medVis().filter(m=>!m.sec).map(m=>[m.id,medEnt(m).length]).filter(x=>x[1]>0).map(x=>x[0]+':'+x[1]).join(',').slice(0,400)}
 function medSub(m,E){
-  if(m.fo)return foMedSub(m,E);
+  if(m.fo||m.tm)return foMedSub(m,E);
   if(!E.length)return medPts(m);
   if(m.rep==='year'){const ys=E.map(e=>(e.d||'').slice(0,4)).filter(Boolean);return ys.length>2?'× '+ys.length:ys.join(', ')}
   if(m.tr)return medPts(m)==='+0'?'':(E[0].d?ddmm(E[0].d):'');
@@ -4228,7 +4246,7 @@ function medSub(m,E){
 const LOCK=`<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/><path class="crk" d="M12 13l-1.5 3l2 1.5l-1 2.5" fill="none" stroke="#8CC0FF" stroke-width="1.6"/></svg>`;
 function medGrid(){
   const items=medVis().map(m=>{const E=medEnt(m),on=E.length>0;
-    return `<button class="med${on?' on':''}${m.tr?' '+m.tr:''}" data-a="med" data-v="${m.id}" aria-label="${L3(NM[m.id])}${on?'':' 🔒'}"><span class="mc">${medSvg(m.ic)}${on?(E.length>1?`<span class="cnt">×${E.length}</span>`:''):`<span class="lk">${LOCK}</span>`}</span><b>${L3(NM[m.id])}</b><small>${medSub(m,E)}</small>${m.sec?`<i class="msec">🔒 ${t('mdSec')}</i>`:''}</button>`}).join('');
+    return `<button class="med${on?' on':''}${m.tr?' '+m.tr:''}" data-a="med" data-v="${m.id}" aria-label="${L3(NM[m.nm||m.id])}${on?'':' 🔒'}"><span class="mc">${medSvg(m.ic)}${on?(E.length>1?`<span class="cnt">×${E.length}</span>`:''):`<span class="lk">${LOCK}</span>`}</span><b>${L3(NM[m.nm||m.id])}</b><small>${medSub(m,E)}</small>${m.sec?`<i class="msec">🔒 ${t('mdSec')}</i>`:''}</button>`}).join('');
   const n=(S.ach||[]).length;
   return card(t('mdT'),t('mdCnt',n).replace('{n}',n),`<div class="set" style="padding:8px 0 2px"><span>${t('mdPub')}</span>${swB(S.mdPub!==0,'mdpub','',t('mdPub'))}</div><p class="mut sm" style="margin:2px 0 8px">${t('mdPubS')}</p><p class="mut sm" style="margin:0">${t('mdHint')}</p><div class="mgrid">${items}</div><p class="mut sm" style="margin:14px 2px 0">${t('achNote')}</p>`);
 }
@@ -4282,7 +4300,10 @@ function checkMed(){
   {const d=Object.keys(S.days).sort().find(k=>S.days[k].done.jumua);if(!has('m_jum1')&&S.gender==='m'&&d)add('m_jum1',d);else if(has('m_jum1')&&!d){S.ach=S.ach.filter(x=>x.id!=='m_jum1');save()}}
   {const n=(S.kt&&S.kt.n)||0;for(let i=S.ach.filter(a=>a.id==='m_qlis').length;i<n;i++)add('m_qlis')}
   for(const k in FOM){const L=FOM[k],v=foMedVal(k),ids=L.length>1?L.map((_,i)=>k+(i+1)):[k];L.forEach((need,i)=>{if(v>=need&&!has(ids[i]))add(ids[i])})}
-  if(!has('m_inv3')&&invS().act>=3)add('m_inv3');
+  for(const m of MED)if(m.tm){const [L,f]=TMV[m.id],v=f();L.forEach((need,i)=>{if(v>=need&&!has(m.multi[i]))add(m.multi[i])})}
+  if(typeof rqPlanN==='function'&&RQTX&&RQON&&rqPlanN()===3){S.rqPD=S.rqPD||[];if(!S.rqPD.includes(today())){S.rqPD.push(today());save()}}
+  for(const [k,d] of medWhite())if(!has('m_white',k))add('m_white',d,k);
+  if(!has('m_fz')&&medFz())add('m_fz');
   if(!has('m_qada')&&S.qt&&S.qt.set){const ks=Object.keys(S.qt.set).filter(k=>S.qt.set[k]>0);if(ks.length&&ks.every(k=>(S.qt.done&&S.qt.done[k]||0)>=S.qt.set[k]))add('m_qada')}
   const th=hij(today());
   if(th){const R={},W={};

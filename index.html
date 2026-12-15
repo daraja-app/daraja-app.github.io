@@ -842,6 +842,7 @@ qhSt2:['Заблокируйте телефон и отложите его','Tel
 qhWinM:['Начать можно от азана Фаджра ({a}) до восхода ({b}).','Fəcr azanından ({a}) gün çıxana ({b}) qədər başlamaq olar.','You can start from the Fajr adhan ({a}) until sunrise ({b}).'],qhWinE:['Начать можно с 21:00 до 00:00.','21:00-dan 00:00-a qədər başlamaq olar.','You can start between 21:00 and 00:00.'],qhNoCity:['Укажите город — и мы покажем, когда можно начать.','Şəhəri seçin — nə vaxt başlamaq olacağını göstərək.','Choose your city and we will show when you can start.'],
 qhNowM:['Сейчас · до восхода','İndi · gün çıxana qədər','Now · until sunrise'],qhNowE:['Сейчас · осталось','İndi · qalıb','Now · left'],qhPts:['очков','xal','points'],qhC_m:['Первый час без телефона','İlk saat telefonsuz','First hour, no phone'],qhC_e:['Час без экрана','Ekransız bir saat','An hour without screens'],qhBtn:['Начать','Başla','Start'],qhNo:['Не сегодня','Bu gün yox','Not today'],qhOffT:['Больше не будем предлагать. Вернуть — в «Мои привычки».','Daha təklif etməyəcəyik. Qaytarmaq üçün — «Vərdişlərim».','We will not suggest it again. To bring it back, use My habits.'],ncStars:['звёзд','ulduz','stars'],ncIn:['за {m}','{m} ayında','in {m}'],ncBest:['лучшая серия Нура {n} дн.','ən uzun Nur seriyası {n} gün','best Nur streak {n} d'],ncLgS:['все задания','bütün tapşırıqlar','all tasks'],ncLgN:['Нур','Nur','Nur'],ncLgF:['заморозка','sığorta','freeze'],ncLgM:['пропуск','buraxılıb','missed'],
 ncSt:['Все задания выполнены','Bütün tapşırıqlar edilib','Every task done'],ncOk:['Нур горел','Nur yandı','Nur was lit'],ncFz:['День спасла заморозка','Günü sığorta xilas etdi','Saved by a freeze'],ncMs:['Нур не зажёгся','Nur yanmadı','Nur was not lit'],ncTd:['День ещё идёт','Gün hələ davam edir','The day is still going'],ncPr:['Намазы','Namazlar','Prayers'],ncTk:['Задания','Tapşırıqlar','Tasks'],ncNo:['В этот день вас ещё не было в приложении','Bu gün hələ tətbiqdə deyildiniz','You had not joined yet'],
+nmH:['Нур горит','Nur yanır','Nur is lit'],nmMain:['{n} дней Нура','{n} gün Nur','{n} days of Nur'],nmS7:['Первая неделя позади','İlk həftə geridə qaldı','The first week is behind you'],nmS30:['Месяц — привычка уже ваша','Bir ay — vərdiş artıq sizindir','A month: the habit is yours now'],nmS40:['Серьёзный рубеж пройден','Ciddi mərhələ keçildi','A real milestone reached'],nmS100:['Сто дней постоянства','Yüz gün sabitlik','A hundred days of steadiness'],nmS365:['Целый год без пропусков','Bütöv bir il fasiləsiz','A whole year without a gap'],nmSh:['Поделиться','Paylaş','Share'],nmGo:['Продолжить','Davam et','Continue'],nmNews:['Поделитесь с друзьями','Dostlarla paylaşın','Share it with friends'],
 qhLeft:['осталось','qalıb','left'],qhGive:['Сдаться','Təslim ol','Give up'],qhStop:['Отменить','Ləğv et','Cancel'],qhQ:['📖 Коран','📖 Quran','📖 Quran'],qhZ:['📿 Азкары','📿 Zikrlər','📿 Adhkar'],qhBack:['Час тишины','Sakit saat','Quiet hour'],
 qhOk:['Час тишины засчитан','Sakit saat hesablandı','Quiet hour counted'],qhFail:['Час прерван — вы вернулись к телефону. Можно начать снова.','Saat kəsildi — telefona qayıtdınız. Yenidən başlamaq olar.','The hour was interrupted. You can start again.'],qhDone:['Сегодня уже засчитано','Bu gün artıq hesablanıb','Already counted today'],qhHint:['Можно заблокировать телефон','Telefonu kilidləmək olar','You may lock the phone'],
 fardAll:['Все фард','Bütün fərzlər','All fard'],fardDone:['Отмечено намазов: {n}','Qeyd edilən namaz: {n}','Prayers marked: {n}'],mdGapY:['Хадж можно отметить раз в год','Həcci ildə bir dəfə qeyd etmək olar','Hajj can be marked once a year'],
@@ -1590,7 +1591,7 @@ function newsAdd(k,v,x){S.nq=(S.nq||[]).filter(q=>!(q.k===k&&q.v===v));S.nq.push
 function vNews(){
   const all=S.nq||[],q=all.filter(x=>diffD(x.d,today())<=3);if(q.length!==all.length)S.nq=q;
   if(!q.length)return '';
-  return `<section class="card nq"><div class="mut sm" style="font-weight:600;margin-bottom:2px">${t('nqT')}</div>${q.map((x,i)=>[x,i]).reverse().slice(0,2).map(([x,i])=>`<button class="nqi" data-a="nq" data-v="${i}"><span class="nqe" aria-hidden="true">${x.k==='title'?'🏅':x.k==='ms'?'✨':'⭐'}</span><span style="flex:1;min-width:0"><b>${x.k==='title'?t('shNewT'):x.k==='ms'?fmt(x.v)+' '+t('pts'):t('stepUp')}</b><span class="mut sm" style="display:block">${x.k==='title'?esc(t(x.v)):x.k==='ms'?t('msT'):esc(x.x+' → '+x.v)}</span></span><span class="mut" aria-hidden="true">›</span></button>`).join('')}${q.length>2?`<button class="nqi" data-a="nqall"><span class="nqe" aria-hidden="true">🏆</span><span style="flex:1"><b>${t('nqMore').replace('{n}',q.length-2)}</b></span><span class="mut" aria-hidden="true">›</span></button>`:''}</section>`;
+  return `<section class="card nq"><div class="mut sm" style="font-weight:600;margin-bottom:2px">${t('nqT')}</div>${q.map((x,i)=>[x,i]).reverse().slice(0,2).map(([x,i])=>`<button class="nqi" data-a="nq" data-v="${i}"><span class="nqe" aria-hidden="true">${x.k==='title'?'🏅':x.k==='ms'?'✨':x.k==='nur'?'🏮':'⭐'}</span><span style="flex:1;min-width:0"><b>${x.k==='title'?t('shNewT'):x.k==='ms'?fmt(x.v)+' '+t('pts'):x.k==='nur'?t('nmMain').replace('{n}',x.v):t('stepUp')}</b><span class="mut sm" style="display:block">${x.k==='title'?esc(t(x.v)):x.k==='ms'?t('msT'):x.k==='nur'?t('nmNews'):esc(x.x+' → '+x.v)}</span></span><span class="mut" aria-hidden="true">›</span></button>`).join('')}${q.length>2?`<button class="nqi" data-a="nqall"><span class="nqe" aria-hidden="true">🏆</span><span style="flex:1"><b>${t('nqMore').replace('{n}',q.length-2)}</b></span><span class="mut" aria-hidden="true">›</span></button>`:''}</section>`;
 }
 function stepSheet(from,to){haptic('heavy');sfx('up');
   sheet(`<div style="display:flex;justify-content:center;margin-top:6px">${ring(S.rank,1,150,S.tier)}</div><h2 class="big grad" style="text-align:center;font-size:34px;margin-top:12px">${t('stepUp')}</h2><p class="mut" style="text-align:center;font-size:17px">${from} → ${to} · ${t('r'+S.rank)}</p><button class="btn" data-a="stshare">${t('share')}</button><button class="btn ghost" data-a="close">${t('accept')}</button>`)}
@@ -2112,7 +2113,7 @@ function render(){
   $('#tabs').innerHTML=['home','quests','focus','top','profile'].map(k=>`<button class="tb ${tab===k?'on':''}" data-a="tab" data-v="${k}" aria-label="${t(LAB[k])}"${tab===k?' aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg><span>${t(LAB[k])}</span></button>`).join('');
   updBadge();
   checkTitles(C);
-  checkMs(C);
+  checkMs(C);checkNurMs();
   if(typeof krDock==='function')krDock();
   save();
   syncSoon();
@@ -2965,6 +2966,17 @@ function checkMs(C){
   if(got<=S.ms)return;
   S.ms=got;newsAdd('ms',got);setTimeout(()=>toast('✨ '+fmt(got)+' '+t('pts')),600);
 }
+/* Nur milestones: 7, 30, 40, 100, 365 days in a row — a celebration and a card to share */
+const NMS=[7,30,40,100,365];
+function checkNurMs(){const n=S.streak||0,got=NMS.filter(m=>n>=m).pop()||0;
+  if(S.nms==null||got<S.nms){if(S.nms!==got){S.nms=got;save()}return}
+  if(got===S.nms)return;S.nms=got;newsAdd('nur',got);
+  setTimeout(()=>{if($('#sheetW').hidden&&!pendingY&&!(S.qh))nurMsShow(got);else toast('🏮 '+t('nmMain').replace('{n}',got))},700)}
+function nurMsShow(n){const sp=Array.from({length:18},(_,i)=>`<i style="--a:${i*20}deg;--d:${(i%3)*.12}s"></i>`).join('');
+  sheet(`<div class="msw"><div class="msb">${sp}</div><div style="position:relative">${lampSvg(nurOn(),Math.max(n,7),96)}</div></div>
+  <h2 class="h2" style="font-size:26px;text-align:center;margin-top:4px">${t('nmMain').replace('{n}',n)}</h2><p class="mut" style="text-align:center;margin:6px 0 0">${t('nmS'+n)}</p>
+  <button class="btn" data-a="nmshare" data-v="${n}">📤 ${t('nmSh')}</button><button class="btn ghost" data-a="close">${t('nmGo')}</button>`);
+  haptic('heavy');sfx('up')}
 function msShow(n){
   const sp=Array.from({length:18},(_,i)=>`<i style="--a:${i*20}deg;--d:${(i%3)*.12}s"></i>`).join('');
   sheet(`<div class="msw"><div class="msb">${sp}</div><div class="msn">${fmt(n)}</div><div class="mut" style="font-weight:600">${t('pts')}</div></div>
@@ -2990,6 +3002,7 @@ function shareInfo(kind,id){
   if(kind==='title'){const x=titlesState(C).find(y=>y.id===id);return {head:t('shNewT'),main:t(id),sub:tdesc(x),g:x.g}}
   if(kind==='rank')return {head:t('shNewR'),main:`${t('rank')} ${rlab()} · ${t('r'+S.rank)}`,sub:t('shRankS'),full:1};
   if(kind==='step')return {head:t('stepUp'),main:`${t('rank')} ${rlab()} · ${t('r'+S.rank)}`,sub:t('shRankS'),full:1};
+  if(kind==='nur')return {head:t('nmH'),main:t('nmMain').replace('{n}',id),sub:t('nmS'+id),nur:id};
   if(kind==='inv')return {head:t('shInv'),main:t('shInvM'),sub:t('shInvS'),me:1};
   return {head:t('shProg'),main:`${t('rank')} ${rlab()} · ${t('r'+S.rank)}`,sub:t('shRankS')};
 }
@@ -3012,7 +3025,7 @@ function drawAv(x,img,X,Y,d,F){
 }
 async function makeCard(I,story){
   const W=1080,H=story?1920:1350,OY=story?230:0,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
-  const R=RANKS[S.rank],C=calc(),col=I.g?TG_C[I.g]:R.c;
+  const R=RANKS[S.rank],C=calc(),col=I.nur?(I.nur>=30?'#E8C46A':'#8EC5FF'):I.g?TG_C[I.g]:R.c;
   const F='-apple-system,"SF Pro Display","Inter",system-ui,"Segoe UI",Roboto,sans-serif';
   const me=I.me,av=await myAvImg(),nm=S.name||'DARAJA';
   let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#173A70');g.addColorStop(.45,'#0D2347');g.addColorStop(1,'#081631');x.fillStyle=g;x.fillRect(0,0,W,H);
@@ -3023,7 +3036,7 @@ async function makeCard(I,story){
   try{const ic=await loadImg('icon-192.png');x.save();rrect(x,72,62,86,86,22);x.clip();x.drawImage(ic,72,62,86,86);x.restore()}catch(e){}
   x.fillStyle='#FFFFFF';x.font=`700 46px ${F}`;x.textAlign='left';x.fillText('D A R A J A',184,106);
   x.textAlign='center';x.fillStyle='#A9CCFF';x.font=`600 34px ${F}`;x.fillText(String(I.head).toUpperCase(),W/2,236);
-  const cx=W/2,cy=me?505:510,r=me?190:172,pct=me||I.g||I.full?1:Math.max(.05,stepPct(C));
+  const cx=W/2,cy=me?505:510,r=me?190:172,pct=me||I.g||I.full||I.nur?1:Math.max(.05,stepPct(C));
   x.lineWidth=18;x.strokeStyle='rgba(255,255,255,.14)';x.beginPath();x.arc(cx,cy,r,0,Math.PI*2);x.stroke();
   g=x.createLinearGradient(cx-r,cy-r,cx+r,cy+r);g.addColorStop(0,'#E3EEFF');g.addColorStop(1,col);
   x.strokeStyle=g;x.lineCap='round';x.shadowColor=col;x.shadowBlur=46;x.beginPath();x.arc(cx,cy,r,-Math.PI/2,-Math.PI/2+Math.PI*2*pct);x.stroke();x.shadowBlur=0;
@@ -3035,7 +3048,8 @@ async function makeCard(I,story){
     x.fillStyle='#FFFFFF';x.font=`600 48px ${F}`;x.fillText(nm,cx,cy+r+66,900);
     y=cy+r+66+40;
   }else{
-    if(I.g){try{const m=await loadImg(svgUrl(medal(I.g,true,220).replace('aria-hidden="true"','')));x.drawImage(m,cx-115,cy-115,230,230)}catch(e){}}
+    if(I.nur){try{const m=await loadImg(svgUrl(lampSvg(nurOn(),Math.max(I.nur,7),220,0)));const iw=m.naturalWidth||220,ih=m.naturalHeight||220,k=250/Math.max(iw,ih);x.drawImage(m,cx-iw*k/2,cy-ih*k/2,iw*k,ih*k)}catch(e){}}
+    else if(I.g){try{const m=await loadImg(svgUrl(medal(I.g,true,220).replace('aria-hidden="true"','')));x.drawImage(m,cx-115,cy-115,230,230)}catch(e){}}
     else{g=x.createLinearGradient(0,cy-115,0,cy+115);g.addColorStop(0,'#FFFFFF');g.addColorStop(1,S.rank===5?'#F5C86B':'#A9CCFF');x.fillStyle=g;x.font=`300 220px ${F}`;x.textAlign='center';x.fillText(R.l,cx,cy+10)}
     y=cy+r+40;
   }
@@ -3105,8 +3119,9 @@ function vInvite(F){
 }
 function titleClick(a,v){
   if(a==='tshare'){openShare('title',v);return true}
+  if(a==='nmshare'){openShare('nur',+v);return true}
   if(a==='nqall'){S.nq=[];save();tab='ranks';render();scrollTo(0,0);return true}
-  if(a==='nq'){const x=(S.nq||[])[+v];if(!x)return true;S.nq.splice(+v,1);save();render();if(x.k==='title')openShare('title',x.v);else if(x.k==='ms')msShow(x.v);else stepSheet(x.x,x.v);return true}
+  if(a==='nq'){const x=(S.nq||[])[+v];if(!x)return true;S.nq.splice(+v,1);save();render();if(x.k==='title')openShare('title',x.v);else if(x.k==='ms')msShow(x.v);else if(x.k==='nur')nurMsShow(x.v);else stepSheet(x.x,x.v);return true}
   if(a==='invite'){openShare('inv');return true}
   if(a==='iva'){closeSheet();setTimeout(()=>openShare('inv'),250);return true}
   if(a==='ivbx'){const b=S.ivB||{};S.ivB={n:(b.n||0)+1,u:addD(today(),7)};save();render();return true}

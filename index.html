@@ -419,7 +419,7 @@ button{cursor:pointer;-webkit-user-select:none;user-select:none}
 .wk7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:12px}
 .wk7 span{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 0;border-radius:12px;background:var(--card2);font-size:13px;color:var(--mut)}
 .wk7 b{font-size:15px;height:18px;line-height:18px;color:var(--mut)}
-.wk7 .ok b{color:#E8C46A}.wk7 .fz b{color:#7FD6F2}.wk7 .td{outline:2px solid var(--acc);outline-offset:-2px}
+.wk7 .ok b{color:#E8C46A}.wk7 .fl b{font-size:13px;text-shadow:0 0 8px rgba(232,196,106,.6)}.wk7 .fz b{color:#7FD6F2}.wk7 .td{outline:2px solid var(--acc);outline-offset:-2px}
 .mcc{display:inline-flex;align-items:center;gap:3px;margin-left:6px;padding:1px 7px 1px 3px;border-radius:999px;background:rgba(232,196,106,.16);color:#D9B24F;font-size:12px;font-weight:700;font-style:normal;vertical-align:middle}
 .mcc svg{width:14px;height:14px}
 .frc{border:1px solid rgba(232,196,106,.45)}
@@ -751,7 +751,7 @@ yMoreS:['Если забыли отметить — отметьте сейча�
 
 skAria:['Серия {s}','Seriya {s}','Streak {s}'],skOk:['Серия сохранена — {s} 🤍','Seriya qorundu — {s} 🤍','Streak kept — {s} 🤍'],
 skLeft:['Ещё {n} {w} — и серия станет {s} {d}','Daha {n} {w} — seriya {s} {d} olacaq','{n} more {w} and your streak becomes {s} {d}'],
-skStart:['Выполните все задания дня — начнётся серия','Günün bütün tapşırıqlarını et — seriya başlayacaq','Finish every daily task to start a streak'],
+skStart:['Отметьте все фард-намазы дня — начнётся серия','Günün bütün fərz namazlarını qeyd et — seriya başlayacaq','Mark every fard prayer of the day to start a streak'],
 skTask:[['задание','задания','заданий'],['tapşırıq'],['task','tasks']],skDay:[['день','дня','дней'],['gün'],['day','days']],
 skWT:['Осталось {n} {w}','{n} {w} qalıb','{n} {w} left'],skWS:['Серия {s} {d} прервётся в {t}, когда наступит Фаджр.','{s} {d}lük seriya sübh vaxtı, {t}-də qırılacaq.','Your streak of {s} {d} breaks at {t}, when Fajr comes in.'],
 skFrz:['Есть заморозка — она спасёт серию один раз.','Dondurma var — seriyanı bir dəfə xilas edəcək.','You have a freeze — it saves the streak once.'],
@@ -831,7 +831,7 @@ frAdd:['👋 Добавить в друзья','👋 Dostlara əlavə et','👋 
 ndBtn:['🤝 Напомнить о заданиях','🤝 Tapşırıqları xatırlat','🤝 Nudge about today’s tasks'],ndOk:['Напоминание отправлено','Xatırlatma göndərildi','Reminder sent'],ndDone:['Сегодня уже напомнили','Bu gün artıq xatırladılıb','Already reminded today'],
 friT:['Дела Джумы','Cümə əməlləri','Jumu’a deeds'],friS:['«Лучший день, в который восходило солнце, — пятница» — Муслим, 854','«Günəşin doğduğu ən xeyirli gün cümədir» — Müslim, 854','“The best day on which the sun has risen is Friday” — Muslim, 854'],
 rmd:['Рамадан · день {n}','Ramazan · {n}-ci gün','Ramadan · day {n}'],
-lnT:['дней подряд','gün ardıcıl','days in a row'],lnS0:['Закройте день — фонарь зажжётся','Günü bağla — fənər yanacaq','Close the day and the lantern lights up'],lnS1:['Фонарь горит ярче с каждым днём. 30 дней — золотой фонарь.','Fənər hər gün daha parlaq yanır. 30 gün — qızıl fənər.','The lantern glows brighter every day. 30 days — a golden lantern.'],lnS2:['Золотой фонарь! 66 дней — фонарь с узором.','Qızıl fənər! 66 gün — naxışlı fənər.','Golden lantern! 66 days — a patterned lantern.'],lnS3:['Фонарь с узором — МашаАллах!','Naxışlı fənər — MaşaAllah!','Patterned lantern — MashaAllah!'],lnL1:['«{l}» горит ярче с каждым днём. 30 дней — золотое пламя.','«{l}» hər gün daha parlaq yanır. 30 gün — qızıl alov.','«{l}» glows brighter every day. 30 days — a golden flame.'],lnL2:['«{l}» в золоте! 66 дней — с узором.','«{l}» qızılda! 66 gün — naxışlı.','«{l}» in gold! 66 days — with a pattern.'],lnL3:['«{l}» с узором — МашаАллах!','Naxışlı «{l}» — MaşaAllah!','«{l}» with a pattern — MashaAllah!'],nurN:['Нур','Nur','Nur'],lnR:['подряд','ardıcıl','in a row'],nurOk:['День закрыт — Нур горит спокойно ✓','Gün bağlandı — Nur sakitcə yanır ✓','Day closed — Nur glows calmly ✓'],nurEve:['Нур ждёт: осталось заданий — {n}','Nur gözləyir: qalan tapşırıq — {n}','Nur is waiting: {n} tasks left'],nurOut:['Нур погас, но это не страшно. Закройте сегодняшний день — и он зажжётся снова','Nur söndü, amma qorxulu deyil. Bu günü bağlayın — yenidən yanacaq','Nur went out, but that’s okay. Close today and it lights up again'],
+lnT:['дней подряд','gün ardıcıl','days in a row'],lnS0:['Закройте день — фонарь зажжётся','Günü bağla — fənər yanacaq','Close the day and the lantern lights up'],lnS1:['Фонарь горит ярче с каждым днём. 30 дней — золотой фонарь.','Fənər hər gün daha parlaq yanır. 30 gün — qızıl fənər.','The lantern glows brighter every day. 30 days — a golden lantern.'],lnS2:['Золотой фонарь! 66 дней — фонарь с узором.','Qızıl fənər! 66 gün — naxışlı fənər.','Golden lantern! 66 days — a patterned lantern.'],lnS3:['Фонарь с узором — МашаАллах!','Naxışlı fənər — MaşaAllah!','Patterned lantern — MashaAllah!'],lnL1:['«{l}» горит ярче с каждым днём. 30 дней — золотое пламя.','«{l}» hər gün daha parlaq yanır. 30 gün — qızıl alov.','«{l}» glows brighter every day. 30 days — a golden flame.'],lnL2:['«{l}» в золоте! 66 дней — с узором.','«{l}» qızılda! 66 gün — naxışlı.','«{l}» in gold! 66 days — with a pattern.'],lnL3:['«{l}» с узором — МашаАллах!','Naxışlı «{l}» — MaşaAllah!','«{l}» with a pattern — MashaAllah!'],nurN:['Нур','Nur','Nur'],lnR:['подряд','ardıcıl','in a row'],nurOk:['День закрыт — Нур горит спокойно ✓','Gün bağlandı — Nur sakitcə yanır ✓','Day closed — Nur glows calmly ✓'],nurEve:['Нур ждёт: осталось намазов — {n}','Nur gözləyir: qalan namaz — {n}','Nur is waiting: {n} prayers left'],nurSk:['Намазы отмечены — день идёт в серию ✓ Ещё заданий: {n}, за них ★','Namazlar qeyd olundu — gün seriyaya düşür ✓ Daha {n} tapşırıq, onlar üçün ★','Prayers marked — the day counts ✓ {n} tasks left for a ★'],nurOut:['Нур погас, но это не страшно. Закройте сегодняшний день — и он зажжётся снова','Nur söndü, amma qorxulu deyil. Bu günü bağlayın — yenidən yanacaq','Nur went out, but that’s okay. Close today and it lights up again'],
 phOk:['Фото проверено и видно другим','Foto yoxlanılıb və başqalarına görünür','Photo approved and visible to others'],phWait:['Фото на проверке — пока другие видят букву вместо фото','Foto yoxlanılır — hələlik başqaları foto əvəzinə hərf görür','Photo under review — others see a letter for now'],
 phRules:['Фото увидят другие только после проверки. Подходит фото, где видно вас. Нельзя: 18+, чужие люди, оскорбительное.','Fotonu başqaları yalnız yoxlamadan sonra görəcək. Səni göstərən foto uyğundur. Olmaz: 18+, başqa insanlar, təhqiramiz şeylər.','Others will see your photo only after review. Use a photo of yourself. Not allowed: 18+, other people, anything offensive.'],
 phOwnT:['Своё фото — только для вас','Öz fotoun — yalnız sənin üçün','Your own photo — just for you'],phOwnS:['Его видите только вы. В рейтинге и у друзей всегда показывается аватар выше.','Onu yalnız sən görürsən. Reytinqdə və dostlarda həmişə yuxarıdakı avatar görünür.','Only you can see it. In rankings and to friends your avatar above is always shown.'],
@@ -845,7 +845,7 @@ honQ:['МашаАллах! Всё отмечено честно? Обманут�
 honAy:['«Кто сделает добро весом с пылинку, увидит его» — 99:7','«Kim zərrə qədər yaxşılıq etsə, onu görəcək» — 99:7','“Whoever does an atom’s weight of good will see it” — 99:7'],
 honYes:['Да, всё честно','Bəli, hər şey dürüstdür','Yes, all honest'],
 honFix:['Исправлю отметки','Qeydləri düzəldəcəyəm','I\'ll fix my marks'],
-dailyNote:['Выполните всё задание дня — и серия вырастет. Не успели — серия начнётся заново, это не страшно.','Günün bütün tapşırığını et — seriya artacaq. Çatdırmasan, seriya yenidən başlayacaq, qorxulu deyil.','Finish the whole daily quest and your streak grows. Didn’t make it? It simply starts again — no worries.'],
+dailyNote:['Отметьте все фард-намазы — и серия вырастет. Выполните всё задание — день получит ★.','Bütün fərz namazlarını qeyd et — seriya artacaq. Bütün tapşırığı et — gün ★ alacaq.','Mark every fard prayer and your streak grows. Finish the whole quest and the day gets a ★.'],
 newPrayer:['Следующий намаз добавится в задание через {n} дн.','Növbəti namaz {n} gün sonra tapşırığa əlavə olunacaq.','The next prayer joins your quest in {n} days.'],
 pen:['Каза намазы','Qəza namazları','Qada prayers'],penNote:['Пропущенный фард остаётся долгом. Совершите его, когда сможете, и нажмите «Восполнено».','Buraxılmış fərz borc olaraq qalır. İmkan olanda qılın və «Qəza etdim» düyməsini basın.','A missed fard stays a debt. Make it up when you can and tap “Made up”.'],
 qadaBtn:['Восполнено','Qəza etdim','Made up'],penTipT:['Пропуск — не конец пути','Buraxılış yolun sonu deyil','A miss is not the end of the road'],penTipS:['Пропущенный фард записан в «Каза» (−15 очков) — потому что фард важнее всего. Совершите его, когда сможете, и нажмите «Восполнено»: восполнение тоже засчитывается.','Buraxılmış fərz «Qəza»ya yazıldı (−15 xal) — çünki fərz hər şeydən önəmlidir. İmkan olanda qılın və «Qəza etdim» düyməsini basın: qəza da hesaba alınır.','The missed fard was added to “Qada” (−15 points), because fard matters most. Make it up when you can and tap “Made up”: making up counts too.'],penTipA:['«Воистину, Аллах любит кающихся» — аль-Бакара, 2:222','«Həqiqətən, Allah tövbə edənləri sevir» — əl-Bəqərə, 2:222','“Indeed, Allah loves those who turn back to Him” — al-Baqarah 2:222'],penTipGo:['Открыть каза','Qəzaya keç','Open qada'],istPen:['100 истигфаров','100 istiğfar','100 × istighfar'],done:['Готово','Hazır','Done'],qadaW:['Каза','Qəza','Qada'],fastW:['пост','oruc','fast'],
@@ -1481,7 +1481,8 @@ function finalizeDay(d,extra,asked){
   day.pen=pen;
   missed.forEach(k=>S.qada.push({d,k}));
   day.ok=has&&dailyIds(S.rank,d).every(id=>{const it=byId(id);return !it||(it.men&&S.gender!=='m')||(day.hEnd&&(PRG.includes(it.g)))||satisfied(it,day.done[id])});
-  if(day.ok||(d<=AMN&&(hd||Object.keys(day.done).some(k=>day.done[k])))){S.streak++;if(S.streak%7===0&&S.freezes<2)S.freezes++}
+  day.sk=has&&skOk(d,day);
+  if(day.sk||(d<=AMN&&(hd||Object.keys(day.done).some(k=>day.done[k])))){S.streak++;if(S.streak%7===0&&S.freezes<2)S.freezes++}
   else if(S.streak>0&&S.freezes>0){S.freezes--;day.frozen=true}
   else{if(S.streak>=3)S.sLost={n:S.streak,d};S.streak=0}
   S.bestStreak=Math.max(S.bestStreak,S.streak);
@@ -1489,6 +1490,14 @@ function finalizeDay(d,extra,asked){
   S.bestNoMiss=Math.max(S.bestNoMiss,S.noMiss);
   day.final=true;S.lastFinal=d;
 }
+/* streak day: every fard prayer (+ witr for hanafi) marked; hayd days count; prayers off -> full day */
+function skOk(d,y){if(!y)return false;if(isHayd(d)||y.hEnd)return true;const dn=y.done||{},F=activeFard(d);if(!F.length)return !!y.ok;return F.every(id=>dn[id])&&(!witrReq(d)||!!dn.witr)}
+function skLeft(d){const y=S.days[d]||{done:{}},F=activeFard(d);if(isHayd(d)||!F.length)return -1;return F.concat(witrReq(d)?['witr']:[]).filter(id=>!y.done[id]).length}
+/* one-time recount (15.12.2026): streak now needs fard prayers only — give back streaks broken by other tasks */
+function skFix(){S.sk2=1;let c=0,rf=0,d=S.lastFinal;
+  for(let i=0;i<800&&d&&(!S.created||d>=S.created);i++,d=addD(d,-1)){const y=S.days&&S.days[d];if(!y)break;
+    if(skOk(d,y)||(d<=AMN&&Object.keys(y.done||{}).some(k=>y.done[k]))){c++;if(y.frozen){rf++;y.frozen=false}}else if(!y.frozen)break}
+  if(c>(S.streak||0)){S.streak=c;S.bestStreak=Math.max(S.bestStreak||0,c);delete S.sLost;S.freezes=Math.min(3,(S.freezes||0)+rf)}save()}
 /* one-time streak amnesty (until 12.12.2026 people did not know the streak needs every daily task): any marked day counts */
 const AMN='2026-12-12';
 function amnFix(){S.amn=1;const L=S.lastFinal;if(!L||L>AMN)return;
@@ -1512,6 +1521,7 @@ function stepSheet(from,to){haptic('heavy');sfx('up');
 function catchUp(){
   if(!S.onboarded)return;
   if(!S.amn)amnFix();
+  if(!S.sk2)skFix();
   const td=today(),y=addD(td,-1);
   let d=S.lastFinal?addD(S.lastFinal,1):S.created;
   const lim=addD(td,-7);pendQ=[];
@@ -2765,7 +2775,7 @@ t_t10:['Пробуждённый','Oyanmış','Awakened'],t_q30:['Друг Ко�
 t_i1:['Проводник','Bələdçi','Guide'],t_i3:['Зовущий к благу','Xeyrə çağıran','Caller to good'],t_i5:['Вдохновитель','İlham verən','Inspirer'],
 t_i10:['Лидер','Lider','Leader'],t_i25:['Наставник','Mürşid','Mentor'],t_i50:['Посол DARAJA','DARAJA səfiri','DARAJA Ambassador'],
 td_d1:['Закрыть первый день: выполнить все задания дня','İlk günü bağla: günün bütün tapşırıqları','Close your first day: every daily task done'],
-td_disc:['{n} дней подряд выполнять все задания дня','{n} gün ardıcıl günün bütün tapşırıqlarını et','Do every daily task {n} days in a row'],
+td_disc:['{n} дней подряд без пропуска фард-намазов','{n} gün ardıcıl fərz namazlarını buraxmadan','{n} days in a row without missing a fard prayer'],
 td_salah:['{n} дней подряд не пропускать ни одного фард-намаза','{n} gün ardıcıl heç bir fərz namazı buraxma','Miss no fard prayer {n} days in a row'],
 td_night:['Совершить ночной намаз (тахаджуд) {n} раз','Gecə namazını (təhəccüd) {n} dəfə qıl','Pray the night prayer (tahajjud) {n} times'],
 td_quran:['Читать Коран {n} дней (не обязательно подряд)','{n} gün Quran oxu (ardıcıl olmaya bilər)','Read the Quran on {n} days (not necessarily in a row)'],td_khatm:['Прочитать весь Коран от начала до конца','Quranı əvvəldən sona qədər oxu','Read the whole Quran from start to end'],
@@ -4380,7 +4390,7 @@ const TMV={
  m_rec:[[1,5,20],()=>medRec()]};
 function medRec(){const W={};for(const d in S.days){const k=addD(d,-((pd(d).getDay()+6)%7));W[k]=(W[k]||0)+rPts(d)}let best=0,n=0;for(const k of Object.keys(W).sort()){if(best>=100&&W[k]>best)n++;best=Math.max(best,W[k])}return n}
 function medWhite(){const M={};for(const d in S.days){const h=hij(d);if(h&&h.d>=13&&h.d<=15&&S.days[d].done&&S.days[d].done.fast)(M[h.y+'-'+h.m]=M[h.y+'-'+h.m]||[]).push(d)}return Object.keys(M).filter(k=>M[k].length===3).map(k=>[k,M[k].sort()[2]])}
-function medFz(){if((S.streak||0)<30)return false;let d=S.lastFinal,fz=0,c=0;for(let i=0;i<500&&d;i++){const y=S.days[d];if(!y)break;if(y.frozen)fz=1;else if(y.ok||isHayd(d)||y.hEnd||(d<=AMN&&Object.keys(y.done).some(k=>y.done[k])))c++;else break;d=addD(d,-1)}return fz&&c>=30}
+function medFz(){if((S.streak||0)<30)return false;let d=S.lastFinal,fz=0,c=0;for(let i=0;i<500&&d;i++){const y=S.days[d];if(!y)break;if(y.frozen)fz=1;else if(skOk(d,y)||(d<=AMN&&Object.keys(y.done).some(k=>y.done[k])))c++;else break;d=addD(d,-1)}return fz&&c>=30}
 const FOM={fo_first:[1],fo_oasis:[10,50,100,365],fo_hours:[10,50,100,300],fo_daily:[7,30,100],fo_pray:[10],fo_zikr:[100,1000,10000]};
 function foMedVal(id){const f=S.fo;if(!f)return 0;const ok=(f.g||[]).filter(x=>x[3]);
  if(id==='fo_first'||id==='fo_oasis')return ok.length;if(id==='fo_hours')return Math.floor(ok.reduce((m,x)=>m+x[1],0)/60);if(id==='fo_pray')return f.prc||0;if(id==='fo_zikr')return f.zk||0;
@@ -4495,12 +4505,12 @@ function vLantern(d){
   const svg=lampSvg(nurOn(),n,58);
   const mo=addD(d,-((pd(d).getDay()+6)%7)),WD=S.lang==='az'?AZWS:null;
   const days=Array.from({length:7},(_,i)=>{const x=addD(mo,i),dy=S.days[x];let cls='',ic='';
-    if(x<d){if(dy&&dy.ok){cls='ok';ic='✓'}else if(dy&&dy.frozen){cls='fz';ic='❄'}else if(x>=(S.created||x))ic='·'}
-    else if(x===d){cls='td'+(dy&&dy.ok?' ok':'');ic=dy&&dy.ok?'✓':''}
+    if(x<d){if(dy&&skOk(x,dy)&&!dy.frozen){cls='ok'+(dy.ok?' fl':'');ic=dy.ok?'★':'✓'}else if(dy&&dy.frozen){cls='fz';ic='❄'}else if(x>=(S.created||x))ic='·'}
+    else if(x===d){const k=dy&&skOk(x,dy);cls='td'+(k?' ok':'');ic=k?'✓':''}
     const lb=WD?WD[pd(x).getDay()]:pd(x).toLocaleDateString(S.lang,{weekday:'short'}).slice(0,2);
     return `<span class="${cls}">${esc(lb)}<b>${ic}</b></span>`}).join('');
   const dy=S.days[d],ids=dailyIds(S.rank,d).map(byId).filter(x=>x&&visible(x)),left=ids.filter(it=>!(dy&&satisfied(it,dy.done[it.id]))).length,hr=new Date().getHours();
-  const msg=ids.length&&!left?t('nurOk'):!n&&(S.bestStreak||0)>0?t('nurOut'):n&&left&&(hr>=19||hr<4)?t('nurEve').replace('{n}',left):st&&nurOn()!=='f'?t('lnL'+st).replace('{l}',t('nurF_'+nurOn())):t('lnS'+st);
+  const msg=ids.length&&!left?t('nurOk'):!n&&(S.bestStreak||0)>0?t('nurOut'):n&&skLeft(d)>0&&(hr>=19||hr<4)?t('nurEve').replace('{n}',skLeft(d)):skLeft(d)===0&&left?t('nurSk').replace('{n}',left):st&&nurOn()!=='f'?t('lnL'+st).replace('{l}',t('nurF_'+nurOn())):t('lnS'+st);
   return `<section class="card"><div class="lant${st?' lit':''}">${svg}<div style="flex:1"><div class="lnm">${t('nurN')}</div><div class="ln">${n} <span>${plT('skDay',n)} ${t('lnR')}</span></div><div class="mut sm" style="margin-top:6px">${msg}</div>${rpOffer()?`<button class="chip" data-a="rpgo" style="margin-top:8px">${t('rpLink')}</button>`:''}</div></div><div class="wk7">${days}</div></section>`;
 }
 function vFriHome(d){
@@ -4537,7 +4547,7 @@ nsDone:['выполнено {a} из {b}','{b} tələbdən {a} tamam','{a} of {b
 tAll:['Показать все ({n})','Hamısını göstər ({n})','Show all ({n})'],
 hiT:['Как это работает','Necə işləyir','How it works'],
 hi1:['Отмечайте дела в «Задании дня» — так растут очки и ранг.','«Günün tapşırığı»nda etdiklərini qeyd et — xal və rütbə belə artır.','Mark tasks in the Daily quest — that is how points and rank grow.'],
-hi2:['Выполните всё задание за день — серия растёт, очки умножаются.','Tapşırığı gün ərzində tam et — seriya artır, xallar çoxalır.','Complete the whole quest in a day — the streak grows and points multiply.'],
+hi2:['Отмечайте фард-намазы каждый день — серия растёт, очки умножаются.','Hər gün fərz namazlarını qeyd et — seriya artır, xallar çoxalır.','Mark the fard prayers every day — the streak grows and points multiply.'],
 obHsOff:['Начните с того, что вам близко. Добавьте минимум 3 привычки. Намаз можно добавить позже, когда будете готовы.','Sənə yaxın olandan başla. Ən azı 3 vərdiş əlavə et. Namazı sonra, hazır olanda əlavə edə bilərsən.','Start with what feels close to you. Add at least 3 habits. You can add prayer later, when you are ready.'],hi3o:['Не успели отметить — завтра приложение само спросит о вчерашнем дне.','Qeyd etməyə çatmadın — sabah tətbiq dünənki günü özü soruşacaq.','Did not mark in time — tomorrow the app will ask about yesterday.'],hi3:['Не успели отметить — завтра приложение само спросит о вчерашних намазах.','Qeyd etməyə çatmadın — sabah tətbiq dünənki namazları özü soruşacaq.','Did not mark in time — tomorrow the app will ask about yesterday’s prayers.'],
 hiOk:['Понятно','Aydındır','Got it'],
 local:['Прогресс хранится на телефоне, а его копия — на сервере DARAJA. Чтобы вернуть его на новом телефоне, войдите через Google или сохраните код восстановления.','İrəliləyiş telefonda saxlanılır, surəti isə DARAJA serverində. Yeni telefonda qaytarmaq üçün Google ilə daxil olun və ya bərpa kodunu saxlayın.','Progress is stored on this phone, with a copy on the DARAJA server. To get it back on a new phone, sign in with Google or keep your recovery code.'],
@@ -4549,7 +4559,7 @@ const FAQ=[
 [['Значит ли больше очков — лучше дело?','Çox xal — daha yaxşı əməl deməkdir?','Do more points mean a better deed?'],
  ['Нет. Очки — это только игра для мотивации и дружеского соревнования. Они не показывают, какое дело ценнее перед Аллахом: награду знает только Он. Главное — искреннее намерение и постоянство, а очки лишь помогают не останавливаться.','Xeyr. Xallar yalnız motivasiya və dostcasına yarış üçün oyundur. Onlar hansı əməlin Allah yanında daha dəyərli olduğunu göstərmir: mükafatı yalnız O bilir. Əsas olan səmimi niyyət və davamlılıqdır, xallar isə sadəcə dayanmamağa kömək edir.','No. Points are only a game for motivation and friendly competition. They do not show which deed is worthier before Allah — only He knows the reward. What matters is a sincere intention and consistency; points just help you keep going.']],
 [['Что такое серия и заморозка?','Seriya və dondurma nədir?','What are the streak and freezes?'],
- ['Серия — сколько дней подряд вы выполнили всё задание дня. Каждые 7 дней серии дают 1 заморозку (максимум 2): она спасает серию, если один день не получился. С серией от 7 дней очки ×1,1, от 30 — ×1,25, от 66 — ×1,5.','Seriya — günün tapşırığını ardıcıl neçə gün tam yerinə yetirdiyindir. Seriyanın hər 7 günü 1 dondurma verir (ən çox 2): bir gün alınmasa, seriyanı qoruyur. 7 gündən seriyada xallar ×1,1, 30 gündən ×1,25, 66 gündən ×1,5.','The streak is how many days in a row you completed the whole daily quest. Every 7 streak days give 1 freeze (max 2), which saves the streak if one day goes wrong. From 7 days points are ×1.1, from 30 ×1.25, from 66 ×1.5.']],
+ ['Серия — сколько дней подряд вы отметили все фард-намазы (у ханафитов и витр). Остальные задания дают очки, а если выполнено всё — день отмечается ★. Каждые 7 дней серии дают 1 заморозку (максимум 2): она спасает серию, если один день не получился. С серией от 7 дней очки ×1,1, от 30 — ×1,25, от 66 — ×1,5.','Seriya — ardıcıl neçə gün bütün fərz namazlarını qeyd etdiyindir (hənəfilərdə vitr də). Qalan tapşırıqlar xal verir, hamısı edilsə gün ★ ilə qeyd olunur. Seriyanın hər 7 günü 1 dondurma verir (ən çox 2): bir gün alınmasa, seriyanı qoruyur. 7 gündən seriyada xallar ×1,1, 30 gündən ×1,25, 66 gündən ×1,5.','The streak is how many days in a row you marked every fard prayer (plus witr for Hanafis). Other tasks give points, and a fully completed day gets a ★. Every 7 streak days give 1 freeze (max 2), which saves the streak if one day goes wrong. From 7 days points are ×1.1, from 30 ×1.25, from 66 ×1.5.']],
 [['Что будет, если пропустить намаз?','Namazı buraxsam nə olur?','What if I miss a prayer?'],
  ['−15 очков, и намаз попадает в список «Каза намазы» на главной. Совершили каза-намаз — нажмите «Восполнено» и получите очки.','−15 xal və namaz əsas ekrandakı «Qəza namazları» siyahısına düşür. Qəzasını qıldıqda «Qəza etdim» düyməsini bas və xal al.','−15 points, and the prayer goes to the Qada prayers list on the home screen. When you make it up, tap “Made up” to earn points.']],
 [['Забыл(а) отметить вчера — что делать?','Dünən qeyd etməyi unutdum — nə edim?','I forgot to mark yesterday — what now?'],

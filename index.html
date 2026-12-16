@@ -845,10 +845,21 @@ html.fotab #bg{background:linear-gradient(180deg,#040C20 0%,var(--deep) 55%,var(
 .u-ttuppercase{text-transform:uppercase!important}
 .u-wsnowrap{white-space:nowrap!important}
 .u-wspre-line{white-space:pre-line!important}
+/* contrast fixes (audit 16.12): text at least 4.5:1 */
+#spl{position:fixed;inset:0;display:grid;place-items:center;z-index:1;pointer-events:none}#spl b{font-size:22px;color:var(--ink);opacity:.85}
+.dqhint button{position:relative}.dqhint button::after{content:"";position:absolute;inset:-8px}
+.ctag.cy{color:#E3BE6A}.ctag.cf{color:#4FD08C}
+:root[data-theme=light] .ctag.cy{color:#76570A}:root[data-theme=light] .ctag.cf{color:#0B7440}
+:root[data-theme=light] .row em.ptnow{color:#A35A00}
+:root[data-theme=light] .ncs b,:root[data-theme=light] .ncp{color:#8A6510}
+.ncd.s-fu,.ncd.s-pre{opacity:.5}
+.shi.lck b{opacity:.75}.shi .tag:not(.lk){background:#0A7A58}[data-theme=light] .lant .lnm{color:#7A5A0A}
 </style>
 </head>
 <body>
+<script>/* theme before first paint, so the loading screen matches the app */try{const m=(/"theme":"(\w+)"/.exec(localStorage.getItem('daraja_v1')||'')||[])[1]||'auto';document.documentElement.dataset.theme=m!=='auto'?m:window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}catch(e){}</script>
 <div id="bg"></div>
+<div id="spl" aria-hidden="true"><b class="brand">DARAJA</b></div>
 <div id="app"><main id="view"></main></div>
 <nav class="tabbar" id="tabs" hidden></nav><div id="tbf" aria-hidden="true"></div>
 <div id="ob" hidden></div>
@@ -1111,7 +1122,7 @@ friT:['Дела Джумы','Cümə əməlləri','Jumu’a deeds'],friS:['«Лу
 rmd:['Рамадан · день {n}','Ramazan · {n}-{o} gün','Ramadan · day {n}'],
 lnT:['дней подряд','gün ardıcıl','days in a row'],lnS0:['Закройте день — фонарь зажжётся','Günü bağlayın — fənər yanacaq','Close the day and the lantern lights up'],lnS1:['Фонарь горит ярче с каждым днём. 30 дней — золотой фонарь.','Fənər hər gün daha parlaq yanır. 30 gün — qızıl fənər.','The lantern glows brighter every day. 30 days — a golden lantern.'],lnS2:['Золотой фонарь! 66 дней — фонарь с узором.','Qızıl fənər! 66 gün — naxışlı fənər.','Golden lantern! 66 days — a patterned lantern.'],lnS3:['Фонарь с узором — МашаАллах!','Naxışlı fənər — MaşaAllah!','Patterned lantern — MashaAllah!'],lnL1:['«{l}» горит ярче с каждым днём. 30 дней — золотое пламя.','«{l}» hər gün daha parlaq yanır. 30 gün — qızıl alov.','«{l}» glows brighter every day. 30 days — a golden flame.'],lnL2:['«{l}» в золоте! 66 дней — с узором.','«{l}» qızılda! 66 gün — naxışlı.','«{l}» in gold! 66 days — with a pattern.'],lnL3:['«{l}» с узором — МашаАллах!','Naxışlı «{l}» — MaşaAllah!','«{l}» with a pattern — MashaAllah!'],nurN:['Нур','Nur','Nur'],lnR:['подряд','ardıcıl','in a row'],nurOk:['День закрыт — Нур горит спокойно ✓','Gün bağlandı — Nur sakitcə yanır ✓','Day closed — Nur glows calmly ✓'],whyM:['Вчера не отмечено: {l}','Dünən qeyd olunmayıb: {l}','Yesterday not marked: {l}'],whyE:['Вчера день не был отмечен','Dünən gün qeyd olunmayıb','Yesterday was not marked'],whyFz:['Нур спасла заморозка ❄','Nuru sığorta xilas etdi ❄','a freeze saved your Nur ❄'],whyBr:['Нур горел {n} и погас. Отметьте сегодня намазы — и он зажжётся снова','Nur {n} yandı və söndü. Bu gün namazları qeyd edin — yenidən yanacaq','your Nur burned for {n} and went out. Mark today’s prayers and it lights up again'],hMany:['Выбрано привычек: {n}. Лучше меньше, но каждый день: оставьте то, что точно будете делать. Остальное добавите позже.','{n} vərdiş seçilib. Az olsun, amma hər gün: mütləq edəcəyinizi saxlayın. Qalanını sonra əlavə edərsiniz.','{n} habits selected. Fewer but every day is better: keep what you will surely do. Add the rest later.'],hMany2:['Больше 15 привычек — трудно делать всё каждый день','15-dən çox vərdiş — hamısını hər gün etmək çətindir','Over 15 habits — hard to do them all every day'],stFull:['Память устройства заполнена — данные не сохраняются. Освободите место','Cihazın yaddaşı doludur — məlumatlar saxlanmır. Yer boşaldın','Device storage is full — your data isn’t being saved. Free up space'],invAskT:['Добавить в друзья?','Dostlara əlavə edilsin?','Add as a friend?'],invAskS:['Вы открыли ссылку-приглашение ({c}). Отправить заявку в друзья?','Dəvət linkini açdınız ({c}). Dostluq sorğusu göndərilsin?','You opened an invite link ({c}). Send a friend request?'],invAskOk:['Отправить заявку','Sorğu göndərin','Send request'],nurEve:['Нур ждёт: осталось намазов — {n}','Nur gözləyir: qalan namaz — {n}','Nur is waiting: {n} {pl:skPray} left'],nurSk:['Намазы отмечены — Нур на сегодня зажжён ✓ Ещё заданий: {n}, за них ★','Namazlar qeyd olundu — bu günün Nuru yandı ✓ Daha {n} tapşırıq, onlar üçün ★','Prayers marked — the day counts ✓ {n} {pl:skTask} left for a ★'],nurOut:['Нур погас, но это не страшно. Закройте сегодняшний день — и он зажжётся снова','Nur söndü, amma qorxulu deyil. Bu günü bağlayın — yenidən yanacaq','Nur went out, but that’s okay. Close today and it lights up again'],
 phOk:['Фото проверено и видно другим','Foto yoxlanılıb və başqalarına görünür','Photo approved and visible to others'],phWait:['Фото на проверке — пока другие видят букву вместо фото','Foto yoxlanılır — hələlik başqaları foto əvəzinə hərf görür','Photo under review — others see a letter for now'],
-phRules:['Фото увидят другие только после проверки. Подходит фото, где видно вас. Нельзя: 18+, чужие люди, оскорбительное.','Fotonu başqaları yalnız yoxlamadan sonra görəcək. Səni göstərən foto uyğundur. Olmaz: 18+, başqa insanlar, təhqiramiz şeylər.','Others will see your photo only after review. Use a photo of yourself. Not allowed: 18+, other people, anything offensive.'],
+phRules:['Фото увидят другие только после проверки. Подходит фото, где видно вас. Нельзя: 18+, чужие люди, оскорбительное.','Fotonu başqaları yalnız yoxlamadan sonra görəcək. Sizi göstərən foto uyğundur. Olmaz: 18+, başqa insanlar, təhqiramiz şeylər.','Others will see your photo only after review. Use a photo of yourself. Not allowed: 18+, other people, anything offensive.'],
 phOwnT:['Своё фото — только для вас','Öz fotonuz — yalnız sizin üçün','Your own photo — just for you'],phOwnS:['Его видите только вы. В рейтинге и у друзей всегда показывается аватар выше.','Onu yalnız siz görürsünüz. Reytinqdə və dostlarda həmişə yuxarıdakı avatar görünür.','Only you can see it. In rankings and to friends your avatar above is always shown.'],
 phRej:['Фото не прошло проверку. Выберите другое.','Foto yoxlamadan keçmədi. Başqasını seçin.','Your photo was not approved. Please choose another.'],
 phRep:['Пожаловаться на фото','Fotoya şikayət edin','Report photo'],phRepQ:['Фото неприличное, 18+ или не соответствует нормам? После жалобы оно скроется, пока админ не проверит.','Foto ədəbsizdir, 18+ və ya qaydalara uyğun deyil? Şikayətdən sonra admin yoxlayana qədər gizlənəcək.','Is the photo indecent, 18+ or inappropriate? After a report it is hidden until an admin checks it.'],phRepGo:['Пожаловаться','Şikayət edin','Report'],phRepOk:['Спасибо. Фото скрыто до проверки.','Təşəkkürlər. Foto yoxlanılana qədər gizləndi.','Thank you. The photo is hidden until reviewed.'],
@@ -1244,7 +1255,9 @@ function fresh(){
   const dl=/^(az|tr)/.test(lc)?'az':/^(ru|uk|be|kk|ky|uz|tg|tk|hy|ka)/.test(lc)?'ru':/^en/.test(lc)?'en':lc?'en':'az';
   return {v:2,lang:dl,name:(u&&u.first_name)||'',gender:'m',madhab:'hanafi',pray:'all',prayStart:today(),created:today(),rank:0,days:{},streak:0,bestStreak:0,freezes:0,noMiss:0,bestNoMiss:0,qada:[],penIst:0,qadaPts:0,ach:[],custom:[],w:null,hOff:0,lastFinal:null,onboarded:false};
 }
-let S=load()||fresh();
+let S=load();
+/* damaged or half-written storage: start fresh, or fill the missing fields from the defaults so the app never opens blank */
+{const f=fresh();if(!S||typeof S!=='object'||Array.isArray(S))S=f;else for(const k in f){const v=f[k];if(S[k]==null?v!=null:v!=null&&(typeof S[k]!==typeof v||Array.isArray(S[k])!==Array.isArray(v)))S[k]=v}}
 if(!S.dqL)S.dqL=today();
 if(!S.madhab){S.madhab='hanafi';S.pray='all';S.prayStart=S.created||today();S.v=2}
 if(S.habits)S.habits=S.habits.filter(x=>x!=='salawat');
@@ -2346,6 +2359,7 @@ const LAB={home:'tabHome',quests:'tabQ',focus:'foTab',top:'tabT',ranks:'tabR',pr
 /* keep the active category chip visible (it can sit past the right edge) */
 function segShow(){document.querySelectorAll('#view .seg').forEach(g=>{const o=g.querySelector('.on');if(!o)return;const l=o.offsetLeft-g.offsetLeft,w=o.offsetWidth;if(l<g.scrollLeft||l+w>g.scrollLeft+g.clientWidth)g.scrollLeft=Math.max(0,l-(g.clientWidth-w)/2)})}
 function render(){
+  {const sp=document.getElementById('spl');if(sp)sp.remove()}
   document.documentElement.lang=S.lang;
   if(!S.onboarded){renderOb();$('#tabs').hidden=true;save();return}
   $('#ob').hidden=true;$('#ob').innerHTML='';$('#tabs').hidden=false;

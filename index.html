@@ -2225,7 +2225,7 @@ function vQuests(C){
     let title=t('g_'+g),small='';
     if(g==='sunnah'){title=S.madhab==='jafari'?t('g_sunnahJ'):t('g_sunnah');small=L3(MZ[S.madhab])}
     if(g==='fard'){const n=FARD.filter(f=>getDay(d).done[f]).length;small=`${n} / 5`}
-    if(g==='quran'){h+=krCard(d)+(RQON?rqCard():'')+(TRON?trCard():'')+`<section class="card">${its.filter(x=>x.id!=='q_listen').map(it=>rowFor(it,d)).join('')}</section>`;continue}
+    if(g==='quran'){h+=krCard(d)+(TRON?trCard():'')+(RQON?rqCard():'')+`<section class="card">${its.filter(x=>x.id!=='q_listen').map(it=>rowFor(it,d)).join('')}</section>`;continue}
     h+=card(title,small,(g==='dhikr'?`<p class="u-m0-2px-10px mut sm">${t('zGoalN')}</p>`:'')+its.map(it=>rowFor(it,d)).join(''));
   }
   return h;

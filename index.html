@@ -853,6 +853,7 @@ html.fotab #bg{background:linear-gradient(180deg,#040C20 0%,var(--deep) 55%,var(
 :root[data-theme=light] .row em.ptnow{color:#A35A00}
 :root[data-theme=light] .ncs b,:root[data-theme=light] .ncp{color:#8A6510}
 .ncd.s-fu,.ncd.s-pre{opacity:.5}
+.zdots .zd{flex:none}.zdots{padding:3px;margin-left:-3px;margin-right:-3px}
 .shi.lck b{opacity:.75}.shi .tag:not(.lk){background:#0A7A58}[data-theme=light] .lant .lnm{color:#7A5A0A}
 </style>
 </head>
@@ -4718,6 +4719,7 @@ function drawZk(){
   ${me&&!full&&i===L.length-1?`<button class="btn" data-a="zman">✓ ${t('zMan')}</button>`:''}
   <div class="zfoot"><div class="zcnt ${c>=z.n?'ok':''}" data-a="zt"><b id="zc">${c}</b><span>/ ${z.n}</span></div><div class="u-fs12px u-tacenter mut" data-a="zt">${c>=z.n?'✓ '+t(i<L.length-1?'zNext':'zFin'):t('zTap')}</div>
   <div class="znav"><button class="chip" data-a="zp" ${i?'':'disabled'}>‹ ${t('zPrev')}</button><span class="mut sm">${i+1} / ${L.length}</span>${i<L.length-1?`<button class="chip" data-a="zn">${t('zNext')} ›</button>`:`<button class="chip" data-a="close">${t('zFin')} ✓</button>`}</div></div>`);
+  {const d=$('#sheetW .zdots'),c=d&&d.querySelector('.zd.cur');if(c&&d.scrollWidth>d.clientWidth)d.scrollLeft=Math.max(0,c.offsetLeft-d.offsetLeft-(d.clientWidth-c.offsetWidth)/2)}
 }
 function zComplete(k,quiet){
   const id=k==='m'?'adh_m':'adh_e',day=getDay(today());

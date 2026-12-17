@@ -1776,10 +1776,14 @@ function nextStep(){const r=S.rank,tr=S.tier||0;
   return null}
 function checkSteps(C){
   let n=nextStep(),up=false;const from=rlab();
-  while(n&&!n.main&&reqRows(n.R).every(q=>reqVal(q[0],C)>=q[1])){S.tier=n.tier;up=true;n=nextStep()}
+  let rk=false;
+  while(n){
+    if(n.main){if(!canPromote(C))break;S.rank=n.rank;S.tier=0;rk=true}
+    else{if(!reqRows(n.R).every(q=>reqVal(q[0],C)>=q[1]))break;S.tier=n.tier}
+    up=true;n=nextStep()}
   if(!up)return;save();
   const to=rlab();
-  setTimeout(()=>{if(!autoOk()){newsAdd('step',to,from);render();return}AUTO=1;stepSheet(from,to)},300);
+  setTimeout(()=>{if(!autoOk()){newsAdd(rk?'rank':'step',to,from);render();return}AUTO=1;(rk?rankSheet:stepSheet)(from,to)},300);
 }
 
 /* ---------------- day closing ---------------- */
@@ -1842,8 +1846,10 @@ function newsAdd(k,v,x){S.nq=(S.nq||[]).filter(q=>!(q.k===k&&q.v===v));S.nq.push
 function vNews(){
   const all=S.nq||[],q=all.filter(x=>diffD(x.d,today())<=3);if(q.length!==all.length)S.nq=q;
   if(!q.length)return '';
-  return `<section class="card nq"><div class="u-fw600 u-mb2px mut sm">${t('nqT')}</div>${q.map((x,i)=>[x,i]).reverse().slice(0,2).map(([x,i])=>`<button class="nqi" data-a="nq" data-v="${i}"><span class="nqe" aria-hidden="true">${x.k==='title'?'🏅':x.k==='ms'?'✨':x.k==='nur'?'🏮':'⭐'}</span><span class="u-fx1 u-mnw0"><b>${x.k==='title'?t('shNewT'):x.k==='ms'?fmt(x.v)+' '+t('pts'):x.k==='nur'?t('nmMain').replace('{n}',x.v):t('stepUp')}</b><span class="u-dblock mut sm">${x.k==='title'?esc(t(x.v)):x.k==='ms'?t('msT'):x.k==='nur'?t('nmNews'):esc(x.x+' → '+x.v)}</span></span><span class="mut" aria-hidden="true">›</span></button>`).join('')}${q.length>2?`<button class="nqi" data-a="nqall"><span class="nqe" aria-hidden="true">🏆</span><span class="u-fx1"><b>${t('nqMore').replace('{n}',q.length-2)}</b></span><span class="mut" aria-hidden="true">›</span></button>`:''}</section>`;
+  return `<section class="card nq"><div class="u-fw600 u-mb2px mut sm">${t('nqT')}</div>${q.map((x,i)=>[x,i]).reverse().slice(0,2).map(([x,i])=>`<button class="nqi" data-a="nq" data-v="${i}"><span class="nqe" aria-hidden="true">${x.k==='title'?'🏅':x.k==='ms'?'✨':x.k==='nur'?'🏮':'⭐'}</span><span class="u-fx1 u-mnw0"><b>${x.k==='title'?t('shNewT'):x.k==='ms'?fmt(x.v)+' '+t('pts'):x.k==='nur'?t('nmMain').replace('{n}',x.v):x.k==='rank'?t('rankUp'):t('stepUp')}</b><span class="u-dblock mut sm">${x.k==='title'?esc(t(x.v)):x.k==='ms'?t('msT'):x.k==='nur'?t('nmNews'):esc(x.x+' → '+x.v)}</span></span><span class="mut" aria-hidden="true">›</span></button>`).join('')}${q.length>2?`<button class="nqi" data-a="nqall"><span class="nqe" aria-hidden="true">🏆</span><span class="u-fx1"><b>${t('nqMore').replace('{n}',q.length-2)}</b></span><span class="mut" aria-hidden="true">›</span></button>`:''}</section>`;
 }
+function rankSheet(from,to){haptic('heavy');sfx('up');
+  sheet(`<div class="u-dflex u-jccenter u-mt6px">${ring(S.rank,1,150,0)}</div><h2 class="u-tacenter u-fs34px u-mt12px big grad">${t('rankUp')}</h2><p class="u-tacenter u-fs17px mut">${from} → ${to} · ${t('r'+S.rank)}</p><button class="btn" data-a="rkshare">${t('share')}</button><button class="btn ghost" data-a="close">${t('accept')}</button>`)}
 function stepSheet(from,to){haptic('heavy');sfx('up');
   sheet(`<div class="u-dflex u-jccenter u-mt6px">${ring(S.rank,1,150,S.tier)}</div><h2 class="u-tacenter u-fs34px u-mt12px big grad">${t('stepUp')}</h2><p class="u-tacenter u-fs17px mut">${from} → ${to} · ${t('r'+S.rank)}</p><button class="btn" data-a="stshare">${t('share')}</button><button class="btn ghost" data-a="close">${t('accept')}</button>`)}
 function catchUp(){
@@ -2187,8 +2193,6 @@ function vHome(C){
   if(fresh3)h+=vIntro()+vPtAsk()+vEidHome(d)+vFriHome(d);
   h+=vOffCard()+qh+(fresh3?vCalHome()+vIvHome():'')+(fresh3?'':vIntro())+vRcNudge()+vZkHome()+foHome();
   h+=qtHome();
-  const ns=nextStep();
-  if(ns&&ns.main&&canPromote(C))h+=card(`${t('nextRank')}: ${rlab(ns.rank,ns.tier)}`,t('r'+ns.rank),reqList(ns.R,C)+`<button class="btn" data-a="exam">${t('exam')}</button>`);
   return h;
 }
 const SUBS={namaz:['fard','wajib','sunnah','nafl','jan','qada'],quran:['quran'],zikr:['dhikr','dua','zlib'],fast:['fast','qadaF'],good:['good'],ilm:['ilm']};let sub='namaz';
@@ -2260,7 +2264,7 @@ function vRanks(C){
   const nx=RANKS[S.rank+1],ns=nextStep();
   let h=`<h1 class="h1 grad">${t('tabR')}</h1>`;
   if(ns){const R=ns.R,left=Math.max(0,R.days-C.daysIn);
-    h+=`<section class="hero"><div class="htop">${ring(ns.rank,C.rx/R.x,96,ns.tier)}<div><div class="u-fs14px mut">${t(ns.main?'nextRank':'nextStep')}</div><div class="u-fs22px lv">${rlab(ns.rank,ns.tier)} · ${t('r'+ns.rank)}</div><div class="mut sm">${fmt(Math.max(0,R.x-C.xp))} ${t('pts')}${left?' · '+t('daysLeft',left):''}</div><div class="u-mt2px mut sm">${t('nowAt')}: ${rlab()}</div></div></div>${ns.main&&canPromote(C)?`<button class="btn" data-a="exam">${t('exam')}</button>`:''}</section>`}
+    h+=`<section class="hero"><div class="htop">${ring(ns.rank,C.rx/R.x,96,ns.tier)}<div><div class="u-fs14px mut">${t(ns.main?'nextRank':'nextStep')}</div><div class="u-fs22px lv">${rlab(ns.rank,ns.tier)} · ${t('r'+ns.rank)}</div><div class="mut sm">${fmt(Math.max(0,R.x-C.xp))} ${t('pts')}${left?' · '+t('daysLeft',left):''}</div><div class="u-mt2px mut sm">${t('nowAt')}: ${rlab()}</div></div></div></section>`}
   else h+=`<section class="hero"><div class="htop">${ring(5,1,96,2)}<div><div class="lv">S I · ${t('r5')}</div></div></div></section>`;
   h+=`<button class="u-mt12px chip" data-a="pshare">↗ ${t('shMore')}</button>`;
   let lad='';
@@ -2580,8 +2584,6 @@ document.addEventListener('click',e=>{
   if(a==='reset'){sheet(`<h2 class="u-fs22px u-cvar-red h2">${t('reset')}</h2><p class="mut">${t('resetQ')}</p><button class="btn red" data-a="reset2">${t('reset')}</button><button class="btn ghost" data-a="close">${t('cancel')}</button>`);return}
   if(a==='reset2'){sheetIn(`<h2 class="u-fs22px u-cvar-red h2">⚠️ ${t('reset2T')}</h2><p class="mut">${t('reset2Q')}</p><button class="btn ghost" data-a="close">${t('reset2No')}</button><button class="u-mt18px btn red" data-a="resetok">${t('reset2Yes')}</button>`);return}
   if(a==='resetok'){const lang=S.lang,th=S.theme,sy=S.style,acc=S.acc,code=S.code,n=S.n;S=fresh();S.lang=lang;S.theme=th;S.style=sy;if(acc){S.acc=acc;S.code=code;S.rst=1}if(n)S.n=n;lastSent='';NET.week=NET.all=NET.fr=null;NET.at={};netKeep();CAT=null;closeSheet();obStep=0;tab='home';render();return}
-  if(a==='exam'){const C=calc();if(!canPromote(C))return;const from=rlab();S.rank++;S.tier=0;const R=RANKS[S.rank];haptic('heavy');sfx('up');render();
-    sheet(`<div class="u-dflex u-jccenter u-mt6px">${ring(S.rank,1,150,0)}</div><h2 class="u-tacenter u-fs34px u-mt12px big grad">${t('rankUp')}</h2><p class="u-tacenter u-fs17px mut">${from} → ${rlab()} · ${t('r'+S.rank)}</p><button class="btn" data-a="rkshare">${t('share')}</button><button class="btn ghost" data-a="close">${t('accept')}</button>`);return}
   if(a==='ytg'){b.classList.toggle('on');return}
   if(a==='yall'){showYesterday('all');if(!document.querySelector('#sheetW .row:not(.on)'))document.querySelector('#sheetW [data-a=yok]').click();return}
   if(a==='ylist'){showYesterday('list');return}
@@ -3397,7 +3399,7 @@ function titleClick(a,v){
   if(a==='tshare'){openShare('title',v);return true}
   if(a==='nmshare'){openShare('nur',+v);return true}
   if(a==='nqall'){S.nq=[];save();tab='ranks';render();scrollTo(0,0);return true}
-  if(a==='nq'){const x=(S.nq||[])[+v];if(!x)return true;S.nq.splice(+v,1);save();render();if(x.k==='title')openShare('title',x.v);else if(x.k==='ms')msShow(x.v);else if(x.k==='nur')nurMsShow(x.v);else stepSheet(x.x,x.v);return true}
+  if(a==='nq'){const x=(S.nq||[])[+v];if(!x)return true;S.nq.splice(+v,1);save();render();if(x.k==='title')openShare('title',x.v);else if(x.k==='ms')msShow(x.v);else if(x.k==='nur')nurMsShow(x.v);else if(x.k==='rank')rankSheet(x.x,x.v);else stepSheet(x.x,x.v);return true}
   if(a==='invite'){openShare('inv');return true}
   if(a==='iva'){closeSheet();setTimeout(()=>openShare('inv'),250);return true}
   if(a==='ivbx'){const b=S.ivB||{};S.ivB={n:(b.n||0)+1,u:addD(today(),7)};save();render();return true}
@@ -5123,7 +5125,7 @@ const FAQ=[
 [['Забыл(а) отметить вчера — что делать?','Dünən qeyd etməyi unutdum — nə edim?','I forgot to mark yesterday — what now?'],
  ['Ничего страшного. При следующем открытии приложение спросит, какие намазы вы совершили. Ответьте честно — это пара секунд. Если пропущено несколько дней, будет один короткий вопрос.','Narahat olmayın. Növbəti dəfə açanda tətbiq hansı namazları qıldığınızı soruşacaq. Düzgün cavab verin — bir neçə saniyədir. Bir neçə gün buraxılıbsa, bir qısa sual olacaq.','No problem. Next time you open the app it asks which prayers you performed. Answer honestly — it takes seconds. If several days were missed, there is one short question.']],
 [['Как поднять ранг?','Rütbəni necə qaldırmaq olar?','How do I rank up?'],
- ['Ранги: E → D → C → B → A → S. Внутри каждого три ступени: III → II → I. Ступени открываются сами, когда выполнены требования (вкладка «Ранги»). Для нового ранга нужен экзамен — кнопка появится, когда всё готово.','Rütbələr: E → D → C → B → A → S. Hər birinin içində üç pillə var: III → II → I. Tələblər yerinə yetiriləndə pillələr özü açılır («Rütbələr» bölməsi). Yeni rütbə üçün imtahan lazımdır — hər şey hazır olanda düymə görünəcək.','Ranks: E → D → C → B → A → S. Each has three steps: III → II → I. Steps unlock automatically once requirements are met (Ranks tab). A new rank needs an exam — the button appears when you are ready.']],
+ ['Ранги: E → D → C → B → A → S. Внутри каждого три ступени: III → II → I. Ступени открываются сами, когда выполнены требования (вкладка «Ранги»). Новый ранг тоже открывается сам, как только всё выполнено.','Rütbələr: E → D → C → B → A → S. Hər birinin içində üç pillə var: III → II → I. Tələblər yerinə yetiriləndə pillələr özü açılır («Rütbələr» bölməsi). Yeni rütbə də hər şey yerinə yetiriləndə özü açılır.','Ranks: E → D → C → B → A → S. Each has three steps: III → II → I. Steps unlock automatically once requirements are met (Ranks tab). A new rank also unlocks automatically once everything is done.']],
 [['Почему привычку нельзя убрать 7 дней?','Niyə vərdişi 7 gün silmək olmur?','Why can’t I remove a habit for 7 days?'],
  ['Чтобы привычка закрепилась, её нужно держать хотя бы неделю. Добавлять новые можно в любой момент.','Vərdişin möhkəmlənməsi üçün onu ən azı bir həftə saxlamaq lazımdır. Yenilərini istənilən vaxt əlavə etmək olar.','A habit needs at least a week to settle. You can add new ones at any time.']],
 [['Как работает рейтинг?','Reytinq necə işləyir?','How does the ranking work?'],

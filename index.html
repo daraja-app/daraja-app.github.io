@@ -250,6 +250,7 @@ button{cursor:pointer;-webkit-user-select:none;user-select:none}
 .zdots{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.zmode{display:flex;gap:8px;margin-top:10px}.zmode .chip{flex:1;justify-content:center;min-height:38px}.zd{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--bd);background:var(--inBg);color:var(--mut);font:600 13px/1 inherit;display:grid;place-items:center;padding:0;cursor:pointer}.zd.ok{background:var(--green);border-color:var(--green);color:#fff;font-size:13px}.zd.cur{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
 .zcnt{display:flex;align-items:baseline;justify-content:center;gap:6px;margin:16px 0 4px}.zcnt b{font-size:44px;font-weight:700;color:var(--acc)}.zcnt span{font-size:17px;color:var(--mut)}.zcnt.ok b{color:var(--green)}
 .zcnt.pop b{animation:tick .25s ease-out}
+.hpf{display:flex;gap:10px;align-items:center}.hpf .btn{margin:0;flex:1;max-width:none}.hpf .btn.ghost{flex:0 0 auto;padding:0 20px;width:auto}
 .zfoot{position:sticky;bottom:calc(-24px - env(safe-area-inset-bottom,0px));margin:12px -18px calc(-24px - env(safe-area-inset-bottom,0px));padding:6px 18px calc(14px + env(safe-area-inset-bottom,0px));background:var(--sheetBg);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-top:1px solid var(--bd)}.zfoot .zcnt{margin:4px 0 0;cursor:pointer;touch-action:pan-x pan-y}.zfoot .zcnt b{font-size:34px}
 .znav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
 .tsb{padding-bottom:22px}.tring{position:relative;width:200px;height:200px;margin:14px auto 6px}.tring .zcnt{position:absolute;inset:0;margin:0;align-items:center;flex-direction:column;gap:0}.tring circle#tc{transition:stroke-dashoffset .2s}
@@ -1355,7 +1356,7 @@ function drawHabits(){
   sheet(`<h2 class="u-fs22px h2">${t('myH')}</h2><p class="u-m4px-0-0 mut sm">${HP.lock?t('hLockNow').replace('{d}',hUnlockDate()):hFree()?t('hFreeN').replace('{n}',3-diffD(S.created||today(),today())):t('hLock')}</p>
   <div class="sm" style="margin-top:8px;font-weight:600;color:${n<min?'var(--red)':'var(--acc)'}">${t('hSel',n)} · ${t('hMin',min)}</div>${hManyTip(n)}
   ${hPicker(HP.sel,HP.orig,HP.lock)}
-  <button class="btn" data-a="hpsave">${t('save')}</button><button class="btn ghost" data-a="close">${t('cancel')}</button>`);
+  <div class="zfoot hpf"><button class="btn ghost" data-a="close">${t('cancel')}</button><button class="btn" data-a="hpsave">${t('save')}</button></div>`);
 }
 const ORD={none:['maghrib','isha','dhuhr','asr','fajr'],some:['dhuhr','maghrib','isha','asr','fajr']};
 const PRG=['fard','wajib','sunnah','nafl','jan'];

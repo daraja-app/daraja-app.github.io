@@ -318,7 +318,7 @@ button{cursor:pointer;-webkit-user-select:none;user-select:none}
 .frz{display:flex;align-items:center;gap:12px;width:100%;margin-top:10px;padding:12px 4px 2px;border:0;border-top:1px solid var(--bd);background:none;color:var(--mut);font:inherit;font-size:14px;text-align:left;cursor:pointer}.frz .t{flex:1}.frz em{font-style:normal;font-size:20px;line-height:1}.frzs{display:flex;flex:none}.frzs .av{width:30px;height:30px;font-size:13px;margin-left:-8px;box-shadow:0 0 0 2px var(--card);opacity:.6}.frzs .av:first-child{margin-left:0}
 .frzr{display:flex;align-items:center;gap:10px;padding:8px 4px}.frzn{flex:1;min-width:0;display:flex;align-items:center;gap:12px;border:0;background:none;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer}.frzn .av{opacity:.55;flex:none}.frzn b{font-weight:600;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.frzn small{display:block;font-weight:500;font-size:13px}.frzr .chip{flex:none}
 .ivf.gone{opacity:.5}
-.rqc .lr{flex-wrap:wrap;row-gap:10px}.rqc .lr .nm{flex:1 1 calc(100% - 60px);min-width:0}.rqc .lr .chip.ok{margin-left:52px}
+.frq .lr{flex-wrap:wrap;row-gap:10px}.frq .lr .nm{flex:1 1 calc(100% - 60px);min-width:0}.frq .lr .chip.ok{margin-left:52px}
 .ivqi{width:44px;height:44px;border-radius:16px;flex:none;display:grid;place-items:center;background:rgba(61,123,255,.18);color:var(--acc)}.ivqi.big{width:84px;height:84px;border-radius:24px;margin:4px auto 14px;box-shadow:var(--e3)}
 .ivqc{display:flex;align-items:center;gap:12px}.ivqc b{display:block;font-size:15px}.ivqc small{display:block;color:var(--mut);font-size:13px;margin-top:2px;line-height:1.35}.ivqx{width:28px;height:28px;border-radius:50%;border:0;background:rgba(127,140,170,.16);color:var(--mut);font-size:13px;flex:none;align-self:flex-start;cursor:pointer}
 .ivqr{display:inline-block;margin-top:14px;padding:8px 14px;border-radius:999px;background:rgba(232,196,106,.16);color:#D9A441;font-weight:700;font-size:14px}:root:not([data-theme=light]) .ivqr{color:var(--gold)}
@@ -493,7 +493,8 @@ body.krdk #app{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))}
 .krgr button{border:0;background:none;color:inherit;font:inherit;padding:0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:9px;cursor:pointer}
 .krgr .krav{box-shadow:0 0 0 3px var(--card2),0 0 0 4.5px var(--bd)}
 .krgr span{width:100%;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;padding:0 2px;box-sizing:border-box}
-#sheetW .sh.krsx{padding-top:0}#sheetW .sh.krsx>.grab{display:none}
+#sheetW .sh.krsx{padding-top:0}
+#sheetW .sh.krsx{border-color:transparent!important;box-shadow:0 18px 40px rgba(0,0,0,.18)!important}#sheetW .sh.krsx>.grab{display:none}
 .krhero{position:relative;height:340px;margin:0 -18px;overflow:hidden}
 .krhero img{width:100%;height:100%;object-fit:cover;object-position:50% 10%;display:block}
 .krhero:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 48%,var(--sheetBg) 96%);pointer-events:none}
@@ -2969,7 +2970,7 @@ function vFriends(F){
   <form id="ff" class="ffind"><input id="fcode" placeholder="${t('codePh')}" aria-label="${t('findF')}" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" value="${esc(frCode)}"><button class="btn" type="submit">${t('findF')}</button></form></section>`;
   let h='';
   const fr=(x,extra)=>`<div class="lr"><span class="av">${avFor(x)}</span><span class="nm">${esc(x.n||'—')} <i class="rk">${rl(x.r,x.t)}</i><small>${extra}</small></span>`;
-  if(F.reqs.length)h+=card(`${t('reqs')} · ${F.reqs.length}`,'',F.reqs.map(x=>fr(x,t('wants'))+`<button class="chip ok" data-a="facc" data-v="${esc(x.p)}">${t('accept')}</button><button class="chip" data-a="fno" data-v="${esc(x.p)}" aria-label="${t('frNo')}">✕</button><button class="chip" data-a="fblk" data-v="${esc(x.p)}" data-n="${esc(x.n||'')}" aria-label="${t('blk')}">🚫</button></div>`).join(''),'rqc');
+  if(F.reqs.length)h+=card(`${t('reqs')} · ${F.reqs.length}`,'',F.reqs.map(x=>fr(x,t('wants'))+`<button class="chip ok" data-a="facc" data-v="${esc(x.p)}">${t('accept')}</button><button class="chip" data-a="fno" data-v="${esc(x.p)}" aria-label="${t('frNo')}">✕</button><button class="chip" data-a="fblk" data-v="${esc(x.p)}" data-n="${esc(x.n||'')}" aria-label="${t('blk')}">🚫</button></div>`).join(''),'frq');
   if(F.sent.length)h+=card(t('sentT'),'',F.sent.map(x=>fr(x,t('waiting'))+`<button class="chip" data-a="fcancel" data-v="${esc(x.p)}" aria-label="${t('cancel')}">✕</button></div>`).join(''));
   const LA=L.filter(x=>x.me||x.s>0),LZ=L.filter(x=>!x.me&&!(x.s>0));
   const zr=LZ.length?`<button class="frz" data-a="frz" aria-expanded="${FRZ?'true':'false'}"><span class="frzs">${LZ.slice(0,4).map(x=>`<span class="av">${avFor(x)}</span>`).join('')}</span><span class="t">${t('frZero').replace('{n}',LZ.length).replace('{f}',plT('invFr',LZ.length))}</span><em>${FRZ?'⌄':'›'}</em></button>${FRZ?LZ.map(x=>`<div class="frzr"><button class="frzn" data-a="fsheet" data-v="${esc(x.p)}"><span class="av">${avFor(x)}</span><b>${esc(x.n||'—')}${x.st>0?`<small>${t('streakN',x.st)}</small>`:''}</b></button><button class="chip" data-a="nudge" data-s="1" data-v="${esc(x.p)}" ${x.nd?'disabled':''}>${x.nd?t('ndSd'):'🤝 '+t('ndS')}</button></div>`).join(''):''}`:'';
@@ -3742,15 +3743,15 @@ const rqVol=id=>Math.min(1,Math.pow(10,(-16.5-RQR[id][3])/20));
 const rqMin=s=>Math.round(s/60);
 const rqMix=q=>t(q>=100?'rqMO':q>=60?'rqMQ':q>=35?'rqMB':'rqMD');
 let RQC={},RQF=0,RQV=null;
-function rqCv(k){if(RQC[k])return RQC[k];const x=rqTh(k),c=document.createElement('canvas'),Z=320;c.width=c.height=Z;const g=c.getContext('2d');
+function rqCv(k,Z){Z=Z||320;const ck=k+':'+Z;if(RQC[ck])return RQC[ck];const x=rqTh(k),c=document.createElement('canvas');c.width=c.height=Z;const g=c.getContext('2d');
   let gr=g.createLinearGradient(0,0,Z,Z);gr.addColorStop(0,x.c[0]);gr.addColorStop(1,x.c[1]);g.fillStyle=gr;g.fillRect(0,0,Z,Z);
   gr=g.createRadialGradient(Z*.3,Z*.25,0,Z*.3,Z*.25,Z*.8);gr.addColorStop(0,'rgba(255,255,255,.28)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,Z,Z);
   g.strokeStyle='rgba(255,255,255,.13)';g.lineWidth=Z/80;for(const o of [.46,.30])for(const a of [0,Math.PI/4]){g.beginPath();for(let j=0;j<4;j++){const t2=a+j*Math.PI/2;g[j?'lineTo':'moveTo'](Z/2+o*Z*Math.cos(t2),Z/2+o*Z*Math.sin(t2))}g.closePath();g.stroke()}
   let fs=Z*.3;g.font=`${fs}px Sch, serif`;const w=g.measureText(x.ar).width;if(w>Z*.62){fs*=Z*.62/w;g.font=`${fs}px Sch, serif`}
   g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.direction='rtl';g.shadowColor='rgba(0,0,0,.25)';g.shadowBlur=Z/40;g.fillText(x.ar,Z/2,Z*.52);
-  let u='';try{u=c.toDataURL('image/png')}catch(_){}
+  let u='';try{u=Z>400?c.toDataURL('image/jpeg',.92):c.toDataURL('image/png')}catch(_){}
   let ok=1;try{ok=!document.fonts||document.fonts.check('40px Sch','شفاء')}catch(_){}
-  if(ok)RQC[k]=u;else if(!RQF){RQF=1;document.fonts.load('40px Sch','شفاء').then(()=>{RQC={};document.querySelectorAll('img[data-rqc]').forEach(i=>i.src=rqCv(i.dataset.rqc))}).catch(()=>{})}
+  if(ok)RQC[ck]=u;else if(!RQF){RQF=1;document.fonts.load('40px Sch','شفاء').then(()=>{RQC={};document.querySelectorAll('img[data-rqc]').forEach(i=>i.src=rqCv(i.dataset.rqc,+i.dataset.rqz||0))}).catch(()=>{})}
   return u}
 const rqAv=(k,sz)=>`<img class="krav" data-rqc="${k}" src="${rqCv(k)}" alt="" width="${sz}" height="${sz}" style="width:${sz}px;height:${sz}px">`;
 let RQON=localStorage.getItem('daraja_rq')==='1';
@@ -3779,7 +3780,7 @@ function rqThS(k,more){
   const nm=id=>x.r.indexOf(id)+1;
   const list=x.r.map((id,i)=>{const R=RQR[id],p=S.rqPos&&S.rqPos[id];return `<button class="krsr2${cur===id?' cur':''}${rqIsDl(id)?' dl':''}" data-a="rqpl" data-v="${id}"><span class="krno">${i+1}</span><span class="krsn"><b>${esc(L3(R[0]))}</b><small>${rqMin(R[1])} ${t('krMin')} · ${rqMix(R[2])}${p?' · '+t('rqAt').replace('{a}',Math.max(1,rqMin(p))):''}</small></span><span class="krdlm">${KI2.ok}</span><span class="krpl">${cur===id&&!AU.el.paused?KI.pause:KI.play}</span></button>`}).join('');
   const memo=more?t('rqMemo')+' '+t('rqMemo2'):t('rqMemo');
-  sheetIn(`<div class="krhero" data-rqv><img data-rqc="${k}" src="${rqCv(k)}" alt=""><button class="krbk" data-a="rqall" aria-label="${t('back')}">${KI.back}</button><button class="krbk krx" data-a="close" aria-label="${t('cancel')}">✕</button><div class="krhn"><h2>${esc(L3(x.n))}</h2><div>${plTn('rqRec',x.r.length)} · ${rqMin(tot)} ${t('krMin')}</div></div></div>
+  sheetIn(`<div class="krhero" data-rqv><img data-rqc="${k}" data-rqz="1200" src="${rqCv(k,1200)}" alt=""><button class="krbk" data-a="rqall" aria-label="${t('back')}">${KI.back}</button><button class="krbk krx" data-a="close" aria-label="${t('cancel')}">✕</button><div class="krhn"><h2>${esc(L3(x.n))}</h2><div>${plTn('rqRec',x.r.length)} · ${rqMin(tot)} ${t('krMin')}</div></div></div>
   <div class="krbt"><button class="krcb" data-a="rqmore" data-v="${k}" aria-label="${t('rqInfo')}" aria-pressed="${!!more}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg></button><button class="krlb" data-a="rqpl" data-v="${cur||(x.r.includes(S.rqLast)?S.rqLast:x.r[0])}">${cur&&!AU.el.paused?KI.pause+' '+t('auPause'):KI.play+' '+t('krListen')}</button><button class="krcb${fav?' on':''}" data-a="rqfv" data-v="${k}" aria-label="${t('krFav')}" aria-pressed="${fav}">${KI.star}</button></div>
   <p class="krbio">${esc(memo)}${more?'':` <button data-a="rqmore" data-v="${k}">${t('krMore')}</button>`}</p>
   ${cur?auHTML(cur)+rqTmH()+(RQTX?`<div class="rqtx" id="rqtx"></div>`:''):''}<h3 class="krh3">${t('rqRecs')}</h3><div class="krls">${list}</div>${rqDlH(k)}${RQTX?`<button class="chip rqadb" data-a="rqadab">${t('rqAdabT')} ›</button>`:''}`);

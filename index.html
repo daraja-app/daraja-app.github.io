@@ -2571,7 +2571,7 @@ document.addEventListener('click',e=>{
   if(a==='mdpub'){S.mdPub=S.mdPub===0?1:0;save();render();return}
   if(a==='close'){closeSheet();return}
   if(a==='habits'){openHabits();return}
-  if(a==='hp'){const P=HP||OBH;if(!P)return;if(P.lock&&P.orig.includes(id))return;const i=P.sel.indexOf(id);if(i>=0)P.sel.splice(i,1);else{P.sel.push(id);if(P.sel.length===HMANY+1)toast(t('hMany2'))}haptic();if(HP)drawHabits();else renderOb();return}
+  if(a==='hp'){const P=HP||OBH;if(!P)return;if(P.lock&&P.orig.includes(id))return;const i=P.sel.indexOf(id);if(i>=0)P.sel.splice(i,1);else{P.sel.push(id);if(P.sel.length===HMANY+1)toast(t('hMany2'))}haptic();{const box=HP?$('#sheetW .sh'):$('#ob'),y0=b.getBoundingClientRect().top,st=box?box.scrollTop:0;if(HP)drawHabits();else renderOb();const box2=HP?$('#sheetW .sh'):$('#ob');if(box2){if(HP)box2.style.animation='none';box2.scrollTop=st;const nb=box2.querySelector(`[data-a="hp"][data-id="${id}"]`);if(nb)box2.scrollTop+=nb.getBoundingClientRect().top-y0}}return}
   if(a==='hpsave'){if(HP.sel.length<HMIN[S.rank]){toast(t('hNeed',HMIN[S.rank]));return}
     const removed=HP.orig.some(x=>!HP.sel.includes(x));S.habits=HP.sel.slice();if(removed||!S.hSet)S.hSet=today();HP=null;closeSheet();render();return}
   if(a==='cdaily'){const c=S.custom.find(x=>x.id===id);if(c)c.daily=!c.daily;render();return}

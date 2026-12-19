@@ -3071,7 +3071,12 @@ function ntfSheet(){sheet(`<div class="u-tacenter u-fs44px u-mt6px">🔔</div><h
 /* permission already refused: the system will not ask again, so show where to turn it on */
 function ntfHelp(){const k=isIOS?'nHlpI':isAnd?(isSA()?'nHlpAa':'nHlpAb'):'nHlpW';
   sheet(`<h2 class="u-fs22px h2">${t('nHlpT')}</h2><p class="u-m4px-0-10px mut sm">${t('nHlpS')}</p>${t(k).split('|').map((x,i)=>`<div class="ist"><b>${i+1}</b><span class="u-fx1">${x}</span></div>`).join('')}<button class="u-mt14px btn" data-a="close">${t('nHlpOk')}</button>`)}
+/* the switch flips at once and ignores taps until the phone has answered: a second tap used to turn it straight back off */
+let ntfBusy=0,ntfT=0;
+const ntfShow=on=>{const w=$('#view [data-a="ntf"]');if(w){w.classList.toggle('on',on);w.setAttribute('aria-checked',on?'true':'false')}};
 async function pushOn(){
+  if(ntfBusy)return;ntfBusy=1;ntfShow(1);try{await pushOn0()}finally{ntfBusy=0;ntfT=Date.now()}}
+async function pushOn0(){
   let perm;
   try{perm=await Notification.requestPermission()}catch(e){perm='default'}
   if(perm==='denied'){ntfHelp();render();return}
@@ -3087,6 +3092,7 @@ async function pushOn(){
   render();
 }
 async function pushOff(){
+  if(ntfBusy||Date.now()-ntfT<1500)return;
   const n=nP();n.on=0;save();render();
   try{const reg=await navigator.serviceWorker.ready,s=await reg.pushManager.getSubscription();await api('/prefs',{n,unsub:s?s.endpoint:undefined});if(s)await s.unsubscribe()}catch(e){}
 }

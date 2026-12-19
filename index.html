@@ -1223,7 +1223,7 @@ fajr:['Фаджр','Sübh','Fajr'],dhuhr:['Зухр','Zöhr','Dhuhr'],asr:['Ас
 jamaat:['Намазов в джамаате','Camaatla namaz','Prayers in congregation'],witr:['Витр','Vitr','Witr'],shafwitr:['Шафъ и витр','Şəf və vitr','Shaf\' and witr'],
 s_fajr:['2 ракаата перед Фаджром','Sübhdən əvvəl 2 rükət','2 before Fajr'],s_dhuhr_b4:['4 ракаата перед Зухром','Zöhrdən əvvəl 4 rükət','4 before Dhuhr'],s_dhuhr_b2:['2 ракаата перед Зухром','Zöhrdən əvvəl 2 rükət','2 before Dhuhr'],
 s_dhuhr_a:['2 ракаата после Зухра','Zöhrdən sonra 2 rükət','2 after Dhuhr'],s_maghrib:['2 ракаата после Магриба','Şamdan sonra 2 rükət','2 after Maghrib'],s_isha:['2 ракаата после Иши','Xiftəndən sonra 2 rükət','2 after Isha'],
-s_asr:['4 ракаата перед Асром','Əsrdən əvvəl 4 rükət','4 before Asr'],
+s_asr:['4 ракаата перед Асром','Əsrdən əvvəl 4 rükət','4 before Asr'],s_isha_b:['4 ракаата перед Ишой','Xiftəndən əvvəl 4 rükət','4 before Isha'],
 m_fajr:['Рагиба фаджра (2 ракаата)','Sübhün rağibəsi (2 rükət)','Raghiba of Fajr (2)'],m_dhuhr_b:['Нафиль до Зухра','Zöhrdən əvvəl nafilə','Nafl before Dhuhr'],m_dhuhr_a:['Нафиль после Зухра','Zöhrdən sonra nafilə','Nafl after Dhuhr'],
 m_maghrib:['Нафиль после Магриба','Şamdan sonra nafilə','Nafl after Maghrib'],m_isha:['Нафиль после Иши','Xiftəndən sonra nafilə','Nafl after Isha'],
 j_fajr:['Нафила Фаджра (2 ракаата)','Sübh nafiləsi (2 rükət)','Fajr nafila (2)'],j_dhuhr:['Нафила Зухра (8 ракаатов)','Zöhr nafiləsi (8 rükət)','Dhuhr nafila (8)'],j_asr:['Нафила Асра (8 ракаатов)','Əsr nafiləsi (8 rükət)','Asr nafila (8)'],
@@ -1317,6 +1317,7 @@ function catalogue(){
       {id:'s_dhuhr_a',g:'sunnah',s:'iman',p:2,nk:ML?'m_dhuhr_a':'s_dhuhr_a'},
       {id:'s_asr',g:'sunnah',s:'iman',p:2,note:'sasr'},
       {id:'s_maghrib',g:'sunnah',s:'iman',p:2,nk:ML?'m_maghrib':'s_maghrib'},
+      ...(H?[{id:'s_isha_b',g:'sunnah',s:'iman',p:2,note:'sasr'}]:[]),
       {id:'s_isha',g:'sunnah',s:'iman',p:2,nk:ML?'m_isha':'s_isha'},WSL,
       {id:'duha',g:'nafl',s:'iman',p:5},{id:'tahajjud',g:'nafl',s:'iman',p:15});
   } else {
@@ -1984,7 +1985,7 @@ tahajjud:['добровольный намаз ночью','gecə könüllü nam
 jamaat:['Джамаат — намаз вместе с другими','Camaat — başqaları ilə birlikdə namaz','Jama‘ah — praying together with others'],
 sadaqa:['Садака — добровольное пожертвование','Sədəqə — könüllü ianə','Sadaqa — voluntary charity'],miswak:['сунна Пророка ﷺ, особенно перед намазом (аль-Бухари 887)','Peyğəmbərin ﷺ sünnəsi, xüsusən namazdan əvvəl (əl-Buxari 887)','a sunnah of the Prophet ﷺ, especially before prayer (al-Bukhari 887)'],janaza:['отметьте, если довелось; за него награда — кират, как гора Ухуд (Муслим 945)','qismət olubsa qeyd edin; savabı bir qiratdır, Uhud dağı kimi (Müslim 945)','mark it if it happened; its reward is a qirat, like Mount Uhud (Muslim 945)'],
 s_fajr:['Сунна — по примеру Пророка ﷺ, по желанию','Sünnə — Peyğəmbərin ﷺ nümunəsi, könüllü','Sunnah — following the Prophet ﷺ, optional']};
-['s_dhuhr_b','s_dhuhr_a','s_asr','s_maghrib','s_isha'].forEach(k=>GLOS[k]=GLOS.s_fajr);
+['s_dhuhr_b','s_dhuhr_a','s_asr','s_isha_b','s_maghrib','s_isha'].forEach(k=>GLOS[k]=GLOS.s_fajr);
 /* first week with the app: a ticked task stays a moment before it moves to "Done", with a hint */
 const dqLearn=()=>diffD(S.dqL||today(),today())<7;
 let DQH={};

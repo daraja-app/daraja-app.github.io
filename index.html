@@ -2713,7 +2713,9 @@ async function api(p,body){
   if(S.accDel&&p!=='/undel')throw Object.assign(new Error('del'),{code:'del'});
   await ensureAcc();
   let r;
-  try{r=await fetch(API+p,{method:body?'POST':'GET',headers:{'content-type':'application/json',authorization:'Bearer '+S.acc.id+'.'+S.acc.key},body:body?JSON.stringify(body):undefined})}
+  /* the device's own day (Fajr to Fajr) tells the server which week it is */
+  const dq=(()=>{try{return (p.includes('?')?'&':'?')+'d='+today()}catch(e){return ''}})();
+  try{r=await fetch(API+p+dq,{method:body?'POST':'GET',headers:{'content-type':'application/json',authorization:'Bearer '+S.acc.id+'.'+S.acc.key},body:body?JSON.stringify(body):undefined})}
   catch(e){throw Object.assign(new Error('net'),{code:'net'})}
   const j0=await r.json().catch(()=>null),j=j0&&typeof j0==='object'?j0:{};
   if(r.ok&&j!==j0)throw Object.assign(new Error('net'),{code:'net'});

@@ -162,6 +162,18 @@ button{cursor:pointer;-webkit-user-select:none;user-select:none}
 .set>span:first-child{flex:1}
 .set select,.set input{border:0;background:none;font-size:16px;color:var(--mut);text-align:right;max-width:60%;min-height:44px}
 .fld{display:grid;gap:4px;margin-top:10px;font-size:14px;color:var(--mut)}
+.tdk .hd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}.tdk .hd .chip{margin:0}
+.tdg{display:flex;justify-content:space-between;align-items:baseline;margin:12px 2px 4px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}.tdg i{font-style:normal;font-weight:500;letter-spacing:0;text-transform:none;font-variant-numeric:tabular-nums}
+.tdh{margin:18px 2px 0;font-size:17px;font-weight:700}
+.tdr{position:relative;overflow:hidden;border-radius:14px;margin:4px 0}.tdin{position:relative;z-index:1;display:flex;align-items:center;gap:10px;padding:8px 6px;background:var(--card2);border-radius:14px;transition:transform .2s}
+.tdr.tdo .tdin{transform:translateX(-84px)}.tdr.tdo .tddl,.tdr.mv .tddl{opacity:1}.tdr.mv .tdin{transition:none}.tddl{opacity:0;transition:opacity .15s;position:absolute;right:0;top:0;bottom:0;width:84px;border:0;border-radius:14px;background:var(--red);color:#fff;font-weight:600;font-size:14px}
+.tdc{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--ckBd);background:none;color:#fff;font-size:15px;font-weight:700;display:grid;place-items:center}
+.tdr.dn .tdc{background:var(--accG);border-color:transparent}.tdr.dn .tdn span{text-decoration:line-through;opacity:.55}
+.tdn{flex:1;min-width:0;text-align:left;border:0;background:none;color:var(--ink);font-size:16px;padding:2px 0;display:flex;flex-direction:column;gap:2px}.tdn span{overflow-wrap:anywhere}.tdn b{font-variant-numeric:tabular-nums}.tdn small{color:var(--mut);font-size:12.5px}
+.tdmore{display:block;margin:10px 0 0 auto;border:0;background:none;color:var(--acc);font-weight:600;font-size:15px;padding:6px 2px}
+.tdpk{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center}.tdpk input{position:absolute;inset:0;opacity:0;width:100%;height:100%;min-height:0;padding:0;border:0}
+.pills.tdwd{flex-wrap:nowrap;gap:6px;margin-top:8px}.tdwd .chip{flex:1;min-width:0;padding-left:0;padding-right:0;justify-content:center}.tdw{margin:10px 0;padding:10px 12px;border-radius:14px;background:var(--redBg);font-size:14px;line-height:1.45}.tdw button{display:block;margin-top:8px;border:0;border-radius:12px;padding:8px 12px;background:var(--accG);color:#fff;font-weight:600;font-size:14px}
+.tdft{display:flex;flex-direction:column;gap:10px;margin-top:16px}.tdft .btn{margin:0}.tdx{color:var(--red)!important}
 .fld input,.fld select{width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--bd);border-radius:16px;background:var(--inBg);font-size:16px;color:var(--ink)}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .src{font-size:14px;color:var(--mut);padding-left:18px;margin:8px 0}
@@ -977,6 +989,18 @@ const tg=(()=>{const w=window.Telegram&&window.Telegram.WebApp;return w&&(w.init
 
 /* ---------------- texts [ru, az, en] ---------------- */
 const T={
+tdT:['Дела','İşlər','To-dos'],tdNew:['Дело','İş','To-do'],tdNewT:['Новое дело','Yeni iş','New to-do'],tdEdit:['Изменить дело','İşi dəyiş','Edit to-do'],
+tdEmpty:['Запишите дела на день — они встанут между намазами.','Günün işlərini yazın — namazların arasında yerləşəcək.','Add your tasks — they’ll sit between the prayers.'],
+tdAllDn:['Все дела на сегодня сделаны','Bu günün bütün işləri görülüb','All done for today'],tdAll:['Все дела ({n})','Bütün işlər ({n})','All to-dos ({n})'],
+tdW0:['Ночь · до Фаджра','Gecə · Sübhədək','Night · before Fajr'],tdW1:['Утро · до Зухра','Səhər · Zöhrədək','Morning · before Dhuhr'],tdW2:['Зухр — Аср','Zöhr — Əsr','Dhuhr — Asr'],tdW3:['Аср — Магриб','Əsr — Məğrib','Asr — Maghrib'],tdW4:['Магриб — Иша','Məğrib — İşa','Maghrib — Isha'],tdW5:['После Иши','İşadan sonra','After Isha'],tdW6:['Без времени','Vaxtsız','No time'],
+tdTo:['до {t}','{t}-dək','until {t}'],tdFrom:['с {t}','{t}-dən','from {t}'],tdToday:['Сегодня','Bu gün','Today'],tdTom:['Завтра','Sabah','Tomorrow'],tdLater:['Позже','Sonra','Later'],tdDate:['Дата','Tarix','Date'],
+tdWhat:['Что сделать','Nə etmək','What to do'],tdPh:['Например: позвонить маме','Məsələn: anama zəng etmək','e.g. call mom'],tdWhen:['Когда','Nə vaxt','When'],tdTime:['Время','Vaxt','Time'],tdSetT:['Указать','Seçin','Set'],tdNoT:['Без времени','Vaxtsız','No time'],
+tdClash:['{t} — это время {p} ({pt}).','{t} — {p} vaxtıdır ({pt}).','{t} is {p} time ({pt}).'],tdMove:['Перенести на {t}','{t}-a keçir','Move to {t}'],
+tdRep:['Повтор','Təkrar','Repeat'],tdRep0:['Нет','Yox','None'],tdRepD:['Каждый день','Hər gün','Every day'],tdRepW:['Дни недели','Həftə günləri','Weekdays'],tdRepWk:['По будням','İş günləri','Weekdays'],tdWd:['Пн,Вт,Ср,Чт,Пт,Сб,Вс','B.e,Ç.a,Ç,C.a,C,Ş,B','Mon,Tue,Wed,Thu,Fri,Sat,Sun'],
+tdRem:['Напомнить за','Xatırlat','Remind'],tdMinS:['мин','dəq','min'],tdOwn:['Своё','Özün','Custom'],tdOwnN:['За сколько минут','Neçə dəqiqə əvvəl','Minutes before'],
+tdRemSoon:['Уведомления о делах скоро появятся.','İş bildirişləri tezliklə olacaq.','To-do notifications are coming soon.'],
+tdSave:['Сохранить','Yadda saxla','Save'],tdDel:['Удалить','Sil','Delete'],tdDeld:['Дело удалено','İş silindi','To-do deleted'],tdSaved:['Сохранено','Yadda saxlanıldı','Saved'],tdAdded:['Дело добавлено','İş əlavə olundu','To-do added'],
+tdNeed:['Напишите, что сделать','Nə etmək lazım olduğunu yazın','Write what to do'],tdDoneA:['Отметить','İşarələ','Mark done'],tdClose:['Закрыть','Bağla','Close'],tdOver:['перенесено с {d}','{d} tarixindən keçib','carried over from {d}'],
 foTab:['Фокус','Fokus','Focus'],foGarden:['Сад','Bağ','Garden'],
 foT_st:['📚 Учёба','📚 Təhsil','📚 Study'],foT_wk:['💼 Работа','💼 İş','💼 Work'],foT_rd:['📖 Чтение','📖 Mütaliə','📖 Reading'],foT_qr:['🕌 Коран','🕌 Quran','🕌 Quran'],
 foK_palm:['Финиковая пальма','Xurma ağacı','Date palm'],foK_olive:['Олива','Zeytun','Olive'],foK_fig:['Инжир','Əncir','Fig'],foK_pom:['Гранат','Nar','Pomegranate'],foK_vine:['Виноград','Üzüm','Grapevine'],
@@ -2208,7 +2232,7 @@ function vHome(C){
   const sk=vStreakBar(d,dn,ids.length);
   h+=vTrv();
   h+=`<section class="card dq">${sk.warn}<div class="hd"><h2 class="h2">${t('daily')}</h2>${fardChip(d)}${S.gender==='f'&&!isHayd(d)?`<button class="chip hych" data-a="hydask">🌙 ${t('hydChip')}</button>`:''}<small>${dn} / ${ids.length}</small></div>${sk.bar}`+(S.pt&&S.pray!=='off'&&!S.otHx?`<div class="dqhint othint"><span>${t('otNew')}</span><button data-a="othx" aria-label="${t('cancel')}">✕</button></div>`:'')+`${(()=>{const hd=it=>DQH[it.id]>Date.now(),L=ids.filter(it=>!satisfied(it,day.done[it.id])||hd(it)),D=ids.filter(it=>satisfied(it,day.done[it.id])&&!hd(it));return L.map(it=>hd(it)?rowFor(it,d).replace('class="row','class="row dqh'):rowFor(it,d)).join('')+(D.length?`<button class="dqd${DQX?' on':''}" data-a="dqx" aria-expanded="${DQX}"><span>${t('dqDone').replace('{n}',D.length)}</span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>${dqLearn()&&!S.dqHx&&!DQX?`<div class="dqhint"><span>${t('dqHint')}</span><button data-a="dqhx" aria-label="${t('cancel')}">✕</button></div>`:''}${DQX?D.map(it=>rowFor(it,d)).join(''):''}`:'')})()}${(()=>{const n=otN(day);if(!n)return '';return `<p class="otl">${n>=5?t('otAll'):t('otSum').replace('{n}',n)}</p>`})()}${foot.trim()?`<p class="u-m10px-2px-0 mut sm">${foot.trim()}</p>`:''}${nb?`<p class="hon">🤍 ${t('honFoot')}</p>`:''}<button class="u-mt10px chip" data-a="habits">${t('myH')} · ${t('hEdit')}</button>${S.pray!=='off'?`<button class="u-m10px-0-0-6px chip" data-a="qibla">🧭 ${t('qbT')}</button>`:''}</section>`;
-  h+=vLantern(d);
+  h+=vLantern(d)+vTodo();
   if(!fresh3)h+=vEidHome(d)+vFriHome(d)+needC+extra+vPtAsk()+vRkHome();
   if(fresh3)h+=vIntro()+vPtAsk()+vEidHome(d)+vFriHome(d);
   h+=vOffCard()+qh+(fresh3?vCalHome()+vIvHome():'')+(fresh3?'':vIntro())+vRcNudge()+vZkHome()+foHome();
@@ -2537,7 +2561,7 @@ document.addEventListener('click',e=>{
   if(a==='wdhq'){wdHq();return}
   if(a==='undo'){doUndo();return}
   if(a==='invok'){closeSheet();api('/freq',{code:v}).then(j=>toast((j.accepted?t('nowFr'):t('reqSent'))+(j.n?' · '+j.n:''))).catch(()=>toast(t('rkErr')));return}
-  if(shop2Click(a,v,b)||netClick(a,v,b)||titleClick(a,v)||missClick(a,v,b)||zkClick(a,v,b)||helpClick(a)||bkClick(a)||gClick(a,v)||fbClick(a,v)||qtClick(a,v)||krClick(a,v,b)||rqClick(a,v)||trClick(a,v,b)||foClick(a,v,b))return;
+  if(tdClick(a,v,b)||shop2Click(a,v,b)||netClick(a,v,b)||titleClick(a,v)||missClick(a,v,b)||zkClick(a,v,b)||helpClick(a)||bkClick(a)||gClick(a,v)||fbClick(a,v)||qtClick(a,v)||krClick(a,v,b)||rqClick(a,v)||trClick(a,v,b)||foClick(a,v,b))return;
   if(a==='tab'){PFV='';if(v!=='focus'&&typeof FAU!=='undefined'&&FAU&&FAU.dataset.k==='pv')foAuOff();tab=v;render();scrollTo(0,0);return}
   if(a==='seg'){seg=v;segPick=1;render();return}
   if(a==='gomd'){PFV='md';tab='profile';haptic();render();scrollTo(0,0);return}
@@ -2625,6 +2649,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('change',e=>{
   if(e.target.id==='ph'&&e.target.files&&e.target.files[0]){photoIn(e.target.files[0])}
+  if((e.target.id==='tdd'||e.target.id==='tdtm')&&TDF){tdRead();if(e.target.id==='tdd'&&!e.target.value)TDF.d=tdDay();tdDraw();return}
   if(e.target.id==='pn'){const n=e.target.value.replace(/\s+/g,' ').trim(),er=nameErr(n);if(er){toast(t(er));e.target.value=S.name;return}S.name=n;render()}
   if(e.target.id==='pm'){S.madhab=e.target.value;S.mzOk=1;CAT=null;render()}
   if(e.target.id==='pp'){S.pray=e.target.value;S.prayStart=today();render()}
@@ -2980,6 +3005,90 @@ function vGiftHome(){const g=(S.gIn||[]).filter(y=>!y.th&&!y.x).pop();if(!g)retu
   return `<section class="card gfc"><button class="gfx" data-a="gfx" data-v="${g.id}" aria-label="${t('shCl')}">✕</button>${dhSnow(48)}<h2 class="u-fs20px u-fw700 u-m8px-0-4px h2">${t('gfIn2').replace('{n}',esc(g.n||'—'))}</h2><p class="u-m0 mut sm">${t('gfInS').replace('{k}',S.freezes||0)}</p><button class="btn" data-a="gfthx" data-v="${g.id}">${t('gfThx')}</button><p class="u-m8px-0-0 mut sm">${t('gfThxS')}</p></section>`}
 async function gfThx(id,b){const g=(S.gIn||[]).find(y=>y.id===id);if(!g)return;b.disabled=true;
   try{await api('/gthx',{id});g.th=1;save();haptic('medium');toast(t('gfThxOk'));render()}catch(e){b.disabled=false;toast(errMsg(e))}}
+/* ---------------- To-dos («Дела»): no points; the day is shown in prayer windows ---------------- */
+const tdDay=()=>dk(new Date()),tdNow=()=>{const n=new Date();return n.getHours()*60+n.getMinutes()};
+const tdWd=d=>(pd(d).getDay()+6)%7; /* Monday = 0 */
+function tdS(){if(!Array.isArray(S.todo))S.todo=[];return S.todo}
+const tdOn=(x,d)=>x.rep==='d'?d>=x.d:Array.isArray(x.rep)?d>=x.d&&x.rep.includes(tdWd(d)):x.d===d;
+const tdDn=(x,d)=>!!(x.dn&&x.dn[x.rep?d:x.d]);
+/* unfinished one-off to-dos from the last 14 days move to today */
+const tdOver=(x,d)=>!x.rep&&x.d<d&&d===tdDay()&&!tdDn(x,d)&&x.d>=addD(d,-14);
+const tdMin=x=>x&&/^\d\d:\d\d$/.test(x.tm||'')?(+x.tm.slice(0,2))*60+(+x.tm.slice(3)):null;
+const tdList=d=>tdS().filter(x=>tdOn(x,d)||tdOver(x,d)).sort((a,b)=>(tdMin(a)??9999)-(tdMin(b)??9999)||(a.c||0)-(b.c||0));
+function tdWins(d){const P=S.pt&&S.pray!=='off'?ptCalc(d):null;if(!P)return null;const r=k=>Math.round(P[k]);
+  return [[0,r('fajr'),'tdW0'],[r('fajr'),r('dhuhr'),'tdW1'],[r('dhuhr'),r('asr'),'tdW2'],[r('asr'),r('maghrib'),'tdW3'],[r('maghrib'),r('isha'),'tdW4'],[r('isha'),1440,'tdW5']]}
+const tdRepTx=x=>x.rep==='d'?t('tdRepD'):Array.isArray(x.rep)?(x.rep.length===5&&!x.rep.includes(5)&&!x.rep.includes(6)?t('tdRepWk'):x.rep.map(i=>t('tdWd').split(',')[i]).join(', ')):'';
+function tdRow(x,d){const dn=tdDn(x,d),m=tdMin(x),sub=[tdRepTx(x),tdOver(x,d)?t('tdOver').replace('{d}',dF(pd(x.d),'dm')):''].filter(Boolean).join(' · ');
+  return `<div class="tdr${dn?' dn':''}" data-id="${x.id}"><div class="tdin"><button class="tdc" data-a="tdck" data-id="${x.id}" aria-label="${t('tdDoneA')}">${dn?'✓':''}</button><button class="tdn" data-a="tded" data-id="${x.id}"><span>${esc(x.t)}${m!=null?` · <b>${x.tm}</b>`:''}</span>${sub?`<small>${sub}</small>`:''}</button></div><button class="tddl" data-a="tddel" data-id="${x.id}">${t('tdDel')}</button></div>`}
+function tdGroups(d,items){const W=tdWins(d),out=[];
+  if(!W){const a=items.filter(x=>tdMin(x)!=null),b=items.filter(x=>tdMin(x)==null);return a.map(x=>tdRow(x,d)).join('')+(b.length?`<div class="tdg">${t('tdW6')}</div>`+b.map(x=>tdRow(x,d)).join(''):'')}
+  for(const [s,e,k] of W){const L=items.filter(x=>{const m=tdMin(x);return m!=null&&m>=s&&m<e});if(L.length)out.push(`<div class="tdg"><span>${t(k)}</span><i>${k==='tdW0'?t('tdTo').replace('{t}',ptHM(e)):k==='tdW5'?t('tdFrom').replace('{t}',ptHM(s)):ptHM(s)+'–'+ptHM(e)}</i></div>`+L.map(x=>tdRow(x,d)).join(''))}
+  const n=items.filter(x=>tdMin(x)==null);if(n.length)out.push(`<div class="tdg"><span>${t('tdW6')}</span></div>`+n.map(x=>tdRow(x,d)).join(''));
+  return out.join('')}
+function vTodo(){if(!S.onboarded)return '';const d=tdDay(),L=tdList(d),open=L.filter(x=>!tdDn(x,d)),nw=tdNow();
+  let sh=open.filter(x=>{const m=tdMin(x);return m==null||m>=nw-30});if(sh.length<3)sh=sh.concat(open.filter(x=>!sh.includes(x)));sh=sh.slice(0,3).sort((a,b)=>(tdMin(a)??9999)-(tdMin(b)??9999));
+  const body=!L.length?`<p class="u-m0 mut sm">${t('tdEmpty')}</p>`:!open.length?`<p class="u-m0 mut sm">✓ ${t('tdAllDn')}</p>`:tdGroups(d,sh);
+  const more=L.length>sh.length||!open.length&&L.length||tdS().some(x=>!tdOn(x,d)&&!tdOver(x,d)&&(x.rep||x.d>d))?`<button class="tdmore" data-a="tdall">${t('tdAll').replace('{n}',L.length)} ›</button>`:'';
+  return `<section class="card tdk"><div class="hd"><h2 class="h2">${t('tdT')}</h2><button class="chip sel" data-a="tdadd">+ ${t('tdNew')}</button></div>${body}${more}</section>`}
+function tdAll(){const d=tdDay(),d1=addD(d,1),L=tdList(d),L1=tdList(d1),later=tdS().filter(x=>!x.rep&&x.d>d1).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:(tdMin(a)??9999)-(tdMin(b)??9999));
+  sheet(`<div class="tdk"><div class="hd"><h2 class="u-fs22px h2">${t('tdT')}</h2><button class="chip sel" data-a="tdadd">+ ${t('tdNew')}</button></div>
+  <div class="tdh">${t('tdToday')}</div>${L.length?tdGroups(d,L):`<p class="mut sm">${t('tdEmpty')}</p>`}
+  ${L1.length?`<div class="tdh">${t('tdTom')}</div>${tdGroups(d1,L1)}`:''}
+  ${later.length?`<div class="tdh">${t('tdLater')}</div>${later.map(x=>`<div class="tdg"><span>${esc(dF(pd(x.d),'wdm'))}</span></div>`+tdRow(x,x.d)).join('')}`:''}</div>
+  <button class="btn ghost u-mt14px" data-a="close">${t('tdClose')}</button>`)}
+/* the form keeps its state in TDF, so a tap on a chip redraws without losing what was typed */
+let TDF=null,TDB='';
+function tdOpen(id){const x=id&&tdS().find(y=>y.id===id);TDB=tab==='home'&&$('#sheetW').hidden?'':'all';
+  TDF=x?{id:x.id,t:x.t,d:x.d,tm:x.tm||'',rep:Array.isArray(x.rep)?x.rep.slice():x.rep||0,rem:x.rem}:{id:'',t:'',d:tdDay(),tm:'',rep:0,rem:15};tdDraw(1)}
+function tdRead(){if(!TDF)return;const v=id=>{const e=$('#'+id);return e?e.value:null};const a=v('tdt');if(a!=null)TDF.t=a;const b=v('tdd');if(b)TDF.d=b;const c=v('tdtm');if(c!=null)TDF.tm=c;const r=v('tdrc');if(r)TDF.rem=Math.max(0,Math.min(1440,+r||0))}
+function tdClash(d,tm){const m=tdMin({tm});if(m==null||!S.pt||S.pray==='off')return null;const P=ptCalc(d);if(!P)return null;
+  for(const k of PF){const p=Math.round(P[k]);if(m>=p-15&&m<p+15)return {k,p,to:p+15}}return null}
+function tdDraw(first){const F=TDF,d0=tdDay(),d1=addD(d0,1),ch=(on,a,v,tx)=>`<button class="chip${on?' sel':''}" data-a="${a}" data-v="${v}">${tx}</button>`;
+  const cl=tdClash(F.d,F.tm),wd=t('tdWd').split(','),rk=Array.isArray(F.rep)?'w':F.rep==='d'?'d':'0',RM=[5,15,30,60],cust=F.rem!=null&&!RM.includes(F.rem);
+  sheet(`<h2 class="u-fs22px h2">${t(F.id?'tdEdit':'tdNewT')}</h2>
+  <label class="fld">${t('tdWhat')}<input id="tdt" maxlength="80" value="${esc(F.t)}" placeholder="${t('tdPh')}" autocomplete="off"></label>
+  <div class="fld">${t('tdWhen')}<div class="pills">${ch(F.d===d0,'tdday',d0,t('tdToday'))}${ch(F.d===d1,'tdday',d1,t('tdTom'))}<label class="chip${F.d!==d0&&F.d!==d1?' sel':''} tdpk">${F.d!==d0&&F.d!==d1?esc(dF(pd(F.d),'swdm')):t('tdDate')}<input id="tdd" type="date" value="${F.d}"></label></div></div>
+  <div class="fld">${t('tdTime')}<div class="pills"><label class="chip${F.tm?' sel':''} tdpk">${F.tm||t('tdSetT')}<input id="tdtm" type="time" value="${F.tm}"></label>${ch(!F.tm,'tdnot','',t('tdNoT'))}</div></div>
+  ${cl?`<div class="tdw">${t('tdClash').replace('{t}',F.tm).replace('{p}',nm(cl.k)).replace('{pt}',ptHM(cl.p))} <button data-a="tdmv" data-v="${ptHM(cl.to)}">${t('tdMove').replace('{t}',ptHM(cl.to))}</button></div>`:''}
+  <div class="fld">${t('tdRep')}<div class="pills">${ch(rk==='0','tdrep','0',t('tdRep0'))}${ch(rk==='d','tdrep','d',t('tdRepD'))}${ch(rk==='w','tdrep','w',t('tdRepW'))}</div>
+  ${rk==='w'?`<div class="pills tdwd">${wd.map((n,i)=>ch(F.rep.includes(i),'tdwd',i,n)).join('')}</div>`:''}</div>
+  ${F.tm?`<div class="fld">${t('tdRem')}<div class="pills">${ch(F.rem==null,'tdrem','x',t('tdRep0'))}${RM.map(n=>ch(F.rem===n,'tdrem',n,n+' '+t('tdMinS'))).join('')}${ch(cust,'tdrem','c',t('tdOwn'))}</div>
+  ${cust?`<label class="fld">${t('tdOwnN')}<input id="tdrc" type="number" inputmode="numeric" min="0" max="1440" value="${F.rem}"></label>`:''}<p class="u-m6px-0-0 mut sm">${t('tdRemSoon')}</p></div>`:''}
+  <div class="tdft"><button class="btn" data-a="tdsave">${t('tdSave')}</button>${F.id?`<button class="btn ghost tdx" data-a="tdx">${t('tdDel')}</button>`:''}</div>`);
+  if(!first){const s=$('#sheetW .sh');if(s)s.style.animation='none'}}
+function tdSave(){tdRead();const F=TDF;if(!F)return;const tt=(F.t||'').replace(/\s+/g,' ').trim();if(!tt){toast(t('tdNeed'));const e=$('#tdt');if(e)e.focus();return}
+  let rep=F.rep;if(Array.isArray(rep)){rep=rep.slice().sort();if(!rep.length)rep=0;else if(rep.length===7)rep='d'}
+  const L=tdS(),o=F.id&&L.find(x=>x.id===F.id),x={id:F.id||Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:tt.slice(0,80),d:/^\d{4}-\d\d-\d\d$/.test(F.d)?F.d:tdDay(),tm:/^\d\d:\d\d$/.test(F.tm)?F.tm:'',rep,rem:F.tm?F.rem:null,dn:o?o.dn||{}:{},c:o?o.c:Date.now()};
+  if(o)L[L.indexOf(o)]=x;else L.push(x);TDF=null;save();haptic();toast(t(o?'tdSaved':'tdAdded'));if(TDB==='all')tdAll();else closeSheet();render()}
+function tdToggle(id){const x=tdS().find(y=>y.id===id);if(!x)return;const d=x.rep?tdDay():x.d;x.dn=x.dn||{};
+  if(x.dn[d])delete x.dn[d];else{x.dn[d]=1;haptic();sfx('tick')}
+  const lo=addD(tdDay(),-30);for(const k in x.dn)if(k<lo)delete x.dn[k];save();render();if(!$('#sheetW').hidden&&$('#sheetW .tdk'))tdAll()}
+function tdDel(id){const L=tdS(),i=L.findIndex(y=>y.id===id);if(i<0)return;const snap=JSON.stringify(S);L.splice(i,1);TDF=null;save();
+  const inAll=!$('#sheetW').hidden&&$('#sheetW .tdk');if(inAll)tdAll();else closeSheet();render();undoToast(t('tdDeld'),snap)}
+function tdClick(a,v,b){if(!a.startsWith('td'))return false;const id=b&&b.dataset.id;
+  if(a==='tdadd'){tdOpen('');return true}
+  if(a==='tded'){if(Date.now()-tdSwT<400)return true;if(b.closest('.tdr.tdo')){b.closest('.tdr').classList.remove('tdo');return true}tdOpen(id);return true}
+  if(a==='tdck'){if(Date.now()-tdSwT<400)return true;tdToggle(id);return true}
+  if(a==='tddel'){tdDel(id);return true}
+  if(a==='tdx'){if(TDF&&TDF.id)tdDel(TDF.id);return true}
+  if(a==='tdall'){tdAll();return true}
+  if(a==='tdsave'){tdSave();return true}
+  if(!TDF)return true;tdRead();
+  if(a==='tdday')TDF.d=v;
+  if(a==='tdnot')TDF.tm='';
+  if(a==='tdmv')TDF.tm=v;
+  if(a==='tdrep')TDF.rep=v==='w'?(Array.isArray(TDF.rep)?TDF.rep:[0,1,2,3,4]):v==='d'?'d':0;
+  if(a==='tdwd'){const i=+v,r=Array.isArray(TDF.rep)?TDF.rep:[];TDF.rep=r.includes(i)?r.filter(x=>x!==i):r.concat(i)}
+  if(a==='tdrem')TDF.rem=v==='x'?null:v==='c'?(TDF.rem!=null&&![5,15,30,60].includes(TDF.rem)?TDF.rem:10):+v;
+  haptic();tdDraw();return true}
+/* swipe a row left to show «Удалить» */
+let tdSwT=0;
+{let sx=0,sy=0,row=null,dx=0;
+ document.addEventListener('pointerdown',e=>{const r=e.target.closest&&e.target.closest('.tdr');document.querySelectorAll('.tdr.tdo').forEach(x=>{if(x!==r)x.classList.remove('tdo')});if(!r)return;row=r;sx=e.clientX;sy=e.clientY;dx=0},{passive:true});
+ document.addEventListener('pointermove',e=>{if(!row)return;dx=e.clientX-sx;if(Math.abs(dx)<6)return;if(Math.abs(e.clientY-sy)>Math.abs(dx)){row.classList.remove('mv');row.querySelector('.tdin').style.transform='';row=null;return}const s=row.classList.contains('tdo')?-84:0;row.classList.add('mv');row.querySelector('.tdin').style.transform=`translateX(${Math.max(-110,Math.min(0,s+dx))}px)`},{passive:true});
+ const up=()=>{if(!row)return;const r=row;row=null;if(Math.abs(dx)>=6)tdSwT=Date.now();r.classList.remove('mv');r.querySelector('.tdin').style.transform='';if(dx<-45)r.classList.add('tdo');else if(dx>30)r.classList.remove('tdo')};
+ document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up)}
+
 function shop2Click(a,v,b){
   if(a==='shn'){nurBuy(v);return true}
   if(a==='shnok'){nurOk(v);return true}

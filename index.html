@@ -175,6 +175,11 @@ button{cursor:pointer;-webkit-user-select:none;user-select:none}
 .pills.tdwd{flex-wrap:nowrap;gap:6px;margin-top:8px}.tdwd .chip{flex:1;min-width:0;padding-left:0;padding-right:0;justify-content:center}.tdw{margin:10px 0;padding:10px 12px;border-radius:14px;background:var(--redBg);font-size:14px;line-height:1.45}.tdw button{display:block;margin-top:8px;border:0;border-radius:12px;padding:8px 12px;background:var(--accG);color:#fff;font-weight:600;font-size:14px}
 .tdtw{position:relative;display:block}.tdtw input{padding-right:54px}.tdmic{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:40px;border:0;border-radius:12px;background:none;color:var(--acc);display:grid;place-items:center}
 .tdmic.on{color:#fff;background:var(--red);animation:tdpl 1.2s ease-in-out infinite}@keyframes tdpl{50%{box-shadow:0 0 0 6px var(--redBg)}}#tdHint.ok{color:var(--green);font-weight:600}
+.tdrec{position:sticky;bottom:0;margin:14px -6px 0;padding:14px 16px 16px;border-radius:22px;background:var(--sheetBg);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border:1px solid var(--bd);box-shadow:0 -10px 30px rgba(0,0,0,.25);z-index:3;animation:up .25s ease-out}
+.tdrec::before{content:'';position:absolute;inset:0;border-radius:inherit;background:var(--sheetBg);z-index:-1}.tdrh{display:flex;align-items:center;gap:8px;font-size:15px}.tdrh i{width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px var(--redBg);animation:tdbl 1s ease-in-out infinite}@keyframes tdbl{50%{opacity:.35}}.tdrh span{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--mut)}
+.tdwv{display:flex;align-items:center;justify-content:center;gap:3px;height:56px;margin:10px 0 6px}.tdwv s{display:block;width:4px;height:100%;border-radius:3px;background:var(--accG);transform:scaleY(.1);transition:transform .08s linear}
+.tdrx{margin:0;min-height:44px;font-size:16px;line-height:1.4;text-align:center;color:var(--mut)}.tdrx.on{color:var(--ink)}.tdrb{display:flex;gap:10px;margin-top:10px}.tdrb .btn{flex:1;margin:0}
+.tdgot{margin:8px 0 0;padding:10px 12px;border-radius:14px;background:rgba(52,199,89,.12);font-size:14px;line-height:1.45;display:flex;flex-direction:column;gap:2px}.tdgot b{color:var(--green)}.tdgot span{display:flex;gap:8px}.tdgot i{font-style:normal;color:var(--mut);min-width:96px}.tdgot em{margin-top:4px;color:var(--mut);font-size:12.5px}
 .tdft{display:flex;flex-direction:column;gap:10px;margin-top:16px}.tdft .btn{margin:0}.tdx{color:var(--red)!important}
 .fld input,.fld select{width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--bd);border-radius:16px;background:var(--inBg);font-size:16px;color:var(--ink)}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -1003,10 +1008,11 @@ tdRem:['Напомнить за','Xatırlat','Remind'],tdMinS:['мин','dəq','
 tdRemOn:['Чтобы напоминание пришло, включите уведомления в Профиле.','Xatırlatma gəlsin deyə Profildə bildirişləri açın.','Turn on notifications in Profile to get the reminder.'],
 tdSave:['Сохранить','Yadda saxla','Save'],tdDel:['Удалить','Sil','Delete'],tdDeld:['Дело удалено','İş silindi','To-do deleted'],tdSaved:['Сохранено','Yadda saxlanıldı','Saved'],tdAdded:['Дело добавлено','İş əlavə olundu','To-do added'],
 tdNeed:['Напишите, что сделать','Nə etmək lazım olduğunu yazın','Write what to do'],tdDoneA:['Отметить','İşarələ','Mark done'],tdClose:['Закрыть','Bağla','Close'],tdMicA:['Сказать голосом','Səslə deyin','Say it'],
-tdVoiceH:['Можно сказать голосом: «Встреча с Али завтра в 11, напомни за час»','Səslə deyə bilərsiniz: «Sabah saat 11-də Əli ilə görüş, 1 saat əvvəl xatırlat»','You can say it: “Meet Ali tomorrow at 11, remind me an hour before”'],
+tdVoiceH:['Нажмите микрофон и скажите, например: «Спорт по понедельникам, средам и пятницам в 9 утра, напомни за час»','Səslə deyə bilərsiniz: «Sabah saat 11-də Əli ilə görüş, 1 saat əvvəl xatırlat»','You can say it: “Meet Ali tomorrow at 11, remind me an hour before”'],
 tdDay1:['1 день','1 gün','1 day'],tdH1:['1 час','1 saat','1 hour'],tdHS:['ч','saat','h'],tdRemB:['напомнить за {n}','{n} əvvəl xatırlat','remind {n} before'],
 tdMicNo:['Голос здесь недоступен — нажмите микрофон на клавиатуре и скажите дело с датой и временем','Səs burada işləmir — klaviaturadakı mikrofonu basın və işi tarix və vaxtla deyin','Voice isn’t available here — tap the keyboard mic and say the to-do with date and time'],
-tdListen:['Слушаю…','Dinləyirəm…','Listening…'],tdOver:['перенесено с {d}','{d} tarixindən keçib','carried over from {d}'],
+tdGot:['Понял так:','Belə başa düşdüm:','Got it:'],tdRecOn:['Идёт запись','Səs yazılır','Recording'],tdRecSay:['Говорите: что сделать, когда и за сколько напомнить','Deyin: nə etmək, nə vaxt və nə qədər əvvəl xatırlatmaq','Say what to do, when, and how early to remind you'],
+tdRecDone:['Готово','Hazırdır','Done'],tdRecNone:['Не расслышал — попробуйте ещё раз','Eşitmədim — yenidən cəhd edin','Didn’t catch that — try again'],tdOver:['перенесено с {d}','{d} tarixindən keçib','carried over from {d}'],
 foTab:['Фокус','Fokus','Focus'],foGarden:['Сад','Bağ','Garden'],
 foT_st:['📚 Учёба','📚 Təhsil','📚 Study'],foT_wk:['💼 Работа','💼 İş','💼 Work'],foT_rd:['📖 Чтение','📖 Mütaliə','📖 Reading'],foT_qr:['🕌 Коран','🕌 Quran','🕌 Quran'],
 foK_palm:['Финиковая пальма','Xurma ağacı','Date palm'],foK_olive:['Олива','Zeytun','Olive'],foK_fig:['Инжир','Əncir','Fig'],foK_pom:['Гранат','Nar','Pomegranate'],foK_vine:['Виноград','Üzüm','Grapevine'],
@@ -3080,65 +3086,94 @@ function tdUpd(){const F=TDF;if(!F||!$('#tdDyn'))return;const d0=tdDay(),d1=addD
   ${F.tm?`<div class="fld">${t('tdRem')}<div class="pills">${ch(F.rem==null,'tdrem','x',t('tdRep0'))}${TDRM.map(n=>ch(F.rem===n,'tdrem',n,tdRmTx(n))).join('')}${ch(cust,'tdrem','c',cust?t('tdOwn')+' · '+tdRmTx(F.rem):t('tdOwn'))}</div>
   ${cust?`<label class="fld">${t('tdOwnN')}<input id="tdrc" type="number" inputmode="numeric" min="0" max="1440" value="${F.rem}"></label>`:''}${S.n&&S.n.on?'':`<p class="u-m6px-0-0 mut sm">${t('tdRemOn')}</p>`}</div>`:''}`}
 /* ---- reading date, time, repeat and reminder out of a phrase (voice or typed), ru / az / en ---- */
-const TDNUM={один:1,одну:1,одна:1,два:2,две:2,три:3,четыре:4,пять:5,шесть:6,семь:7,восемь:8,девять:9,десять:10,одиннадцать:11,двенадцать:12,пятнадцать:15,двадцать:20,тридцать:30,сорок:40,полчаса:30,
- bir:1,iki:2,üç:3,dörd:4,beş:5,altı:6,yeddi:7,səkkiz:8,doqquz:9,on:10,'on beş':15,iyirmi:20,otuz:30,qırx:40,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,fifteen:15,twenty:20,thirty:30,forty:40,an:1,a:1};
+/* ---- reading date, time, repeat and reminder out of free speech (ru / az / en); later mentions win ---- */
+const TDNUM={один:1,одну:1,одна:1,два:2,две:2,три:3,четыре:4,пять:5,шесть:6,семь:7,восемь:8,девять:9,десять:10,одиннадцать:11,двенадцать:12,пятнадцать:15,двадцать:20,тридцать:30,сорок:40,
+ bir:1,iki:2,üç:3,dörd:4,beş:5,altı:6,yeddi:7,səkkiz:8,doqquz:9,on:10,'on bir':11,'on iki':12,'on beş':15,iyirmi:20,otuz:30,qırx:40,
+ one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,fifteen:15,twenty:20,thirty:30,forty:40,an:1,a:1};
+const TDN='(\\d{1,2}|'+Object.keys(TDNUM).sort((a,b)=>b.length-a.length).join('|')+')';
 const TDMON=[['январ','yanvar','jan'],['феврал','fevral','feb'],['март','mart','mar'],['апрел','aprel','apr'],['ма[яй]','may','may'],['июн','iyun','jun'],['июл','iyul','jul'],['август','avqust','aug'],['сентябр','sentyabr','sep'],['октябр','oktyabr','oct'],['ноябр','noyabr','nov'],['декабр','dekabr','dec']];
-const TDWDR=[['понедельник','bazar ertəsi','monday'],['вторник','çərşənbə axşamı','tuesday'],['сред[ау]','çərşənbə','wednesday'],['четверг','cümə axşamı','thursday'],['пятниц[ау]','cümə','friday'],['суббот[ау]','şənbə','saturday'],['воскресень[ея]','bazar','sunday']];
-const TDPR={fajr:'фаджр[аеу]?|утренн[a-zа-яёəöüğışç]* намаз[a-zа-яёəöüğışç]*|sübh|fajr|fəcr',dhuhr:'зухр[аеу]?|обеденн[a-zа-яёəöüğışç]* намаз[a-zа-яёəöüğışç]*|zöhr|dhuhr|zuhr',asr:'аср[аеу]?|əsr|asr',maghrib:'магриб[аеу]?|məğrib|maghrib',isha:'иш[аиеуы]|işa|isha'};
-function tdParse(raw){let s=' '+String(raw||'').replace(/\s+/g,' ').trim()+' ';const o={},lo=()=>s.toLowerCase(),num=w=>{w=(w||'').toLowerCase();return /^\d+$/.test(w)?+w:TDNUM[w]};
-  const cut=re=>{const m=lo().match(re);if(!m)return null;const i=m.index;s=s.slice(0,i)+' '+s.slice(i+m[0].length);return m};
-  const W='(\\d+|[a-zа-яёəöüğışç]+)',now=new Date(),d0=tdDay();let m;
-  /* reminder: «напомни за час», «за 1 день», «за 30 минут», «1 saat əvvəl», «1 hour before», «remind me a day before» */
-  if(m=cut(new RegExp('\\s(?:напомн[a-zа-яёəöüğışç]*\\s*(?:мне\\s*)?)?(?:за\\s+)'+'(?:'+W+'\\s+)?(минут[a-zа-яёəöüğışç]*|мин|час[a-zа-яёəöüğışç]*|полчаса|дн[яеь][a-zа-яёəöüğışç]*|день|сутк[a-zа-яёəöüğışç]*)(?:\\s+до\\s+\\S+)?','i'))){const n=m[2]==='полчаса'||/полчаса/i.test(m[0])?30:num(m[1])||1;o.rem=/мин/i.test(m[2])?n:/полчаса/i.test(m[0])?30:/час/i.test(m[2])?n*60:n*1440}
-  else if(m=cut(new RegExp('\\s(?:'+W+'\\s+)?(dəqiqə|dəq|saat|gün|minutes?|mins?|hours?|days?)\\s+(?:əvvəl|qabaq|before|earlier)(?:\\s+(?:xatırlat[a-zа-яёəöüğışç]*|remind[a-zа-яёəöüğışç]*))?','i'))){const n=num(m[1])||1;o.rem=/^(dəq|min)/i.test(m[2])?n:/^(saat|hour)/i.test(m[2])?n*60:n*1440}
-  if(o.rem!=null)o.rem=Math.max(0,Math.min(1440,o.rem));
+/* weekday forms, Monday = 0; longer Azerbaijani names first so «çərşənbə axşamı» is not read as «çərşənbə» */
+const TDWDF=[[0,'понедельник(?:а|ам|и|ом)?|bazar\\s+ertəsi|mondays?'],[1,'вторник(?:а|ам|и|ом)?|çərşənbə\\s+axşamı|tuesdays?'],[3,'четверг(?:а|ам|и|ом)?|cümə\\s+axşamı|thursdays?'],
+ [2,'сред(?:а|у|ы|ам|ой)|çərşənbə|wednesdays?'],[4,'пятниц(?:а|у|ы|ам|ей)|cümə|fridays?'],[5,'суббот(?:а|у|ы|ам|ой)|şənbə|saturdays?'],[6,'воскресень(?:е|я|ям|ю)|bazar|sundays?']];
+const TDPR={fajr:'фаджр(?:а|е|у|ом)?|утренн\\p{L}* намаз\\p{L}*|sübh|fajr|fəcr',dhuhr:'зухр(?:а|е|у|ом)?|обеденн\\p{L}* намаз\\p{L}*|zöhr|dhuhr|zuhr',asr:'аср(?:а|е|у|ом)?|əsr|asr',maghrib:'магриб(?:а|е|у|ом)?|məğrib|maghrib',isha:'иш(?:а|и|е|у|ы|ой)|işa|isha'};
+const TDQ='утра|утром|дня|днём|днем|вечера|вечером|ночи|ночью|am|pm|a\\.m\\.|p\\.m\\.|səhər|axşam|gecə|in\\s+the\\s+morning|in\\s+the\\s+evening|at\\s+night|morning|evening';
+function tdHour(h,mi,q){q=(q||'').toLowerCase();if(/дня|днём|днем|вечер|pm|p\.m|axşam|evening/.test(q)&&h<12)h+=12;else if(/ноч|gecə|night/.test(q)&&h===12)h=0;else if(!q&&h>=1&&h<=5)h+=12;
+  return h<24&&mi<60?String(h).padStart(2,'0')+':'+String(mi).padStart(2,'0'):null}
+function tdParse(raw){
+  let s=' '+String(raw||'').replace(/[«»"“”()]/g,' ').replace(/([,!?;])/g,' $1 ').replace(/\.(?=\s|$)/g,' . ').replace(/\s+/g,' ').trim()+' ';
+  const o={},num=w=>{w=(w||'').toLowerCase().trim();return /^\d+$/.test(w)?+w:TDNUM[w]},E='(?=\\s)',take=(src,fn)=>{let hit=0;s=s.replace(new RegExp(src,'giu'),(...a)=>{if(fn(a)===false)return a[0];hit=1;return ' '});return hit};
+  const now=new Date(),d0=tdDay(),HM=(h,m)=>String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');
+  /* reminder before: «напомни за час», «за 2 часа до этого», «1 saat əvvəl», «an hour before» */
+  const remU=(n,u)=>/мин|dəq|min/i.test(u)?n:/полчас/i.test(u)?30:/полтор/i.test(u)?90:/час|saat|hour/i.test(u)?n*60:/недел|həftə|week/i.test(u)?n*10080:n*1440;
+  take('\\s(?:(?:напомин\\p{L}*|напомн\\p{L}*)\\s+(?:(?:мне|нам|об?\\s+этом|это|его|её)\\s+)*)?за\\s+(?:'+TDN+'\\s+)?(минут\\p{L}*|мин|час\\p{L}*|полчаса|полтора\\s+часа|дн\\p{L}*|день|сут\\p{L}*|недел\\p{L}*)(?:\\s+до\\s+(?:этого|начала|него|неё|нее|встречи|выхода))?'+E,a=>{o.rem=remU(num(a[1])||1,a[2])});
+  take('\\s(?:'+TDN+'\\s+)?(dəqiqə|dəq|saat|gün|həftə|minutes?|mins?|hours?|days?|weeks?)\\s+(?:əvvəl|qabaq|öncə|before|earlier|in\\s+advance)(?:\\s+(?:xatırlat\\p{L}*|remind\\p{L}*))?'+E,a=>{o.rem=remU(num(a[1])||1,a[2])});
+  /* «напомни в 8» together with a later «в 9» means: remind an hour before */
+  take('\\s(?:напомин\\p{L}*|напомн\\p{L}*|remind(?:\\s+me)?|xatırlat\\p{L}*)\\s+(?:(?:мне|нам|это)\\s+)*(?:в|во|at|saat)\\s+'+TDN+'(?:[:.](\\d{2}))?(?:\\s+час\\p{L}*)?(?:\\s+('+TDQ+'))?'+E,a=>{const h=num(a[1]);if(h==null)return false;o.remAt=tdHour(h,+(a[2]||0),a[3])});
   /* repeat */
-  if(cut(/\s(каждый день|ежедневно|hər gün|every day|daily)(?=[\s,.!?])/i))o.rep='d';
-  else if(cut(/\s(по будням|в будни|iş günləri|on weekdays|every weekday)(?=[\s,.!?])/i))o.rep=[0,1,2,3,4];
-  else{const L=[];TDWDR.forEach((r,i)=>{if(cut(new RegExp('\\s(?:(?:по\\s+)?'+r[0].replace(/\[[^\]]+\]$/,'')+'[ая]м|кажд[a-zа-яёəöüğışç]+\\s+'+r[0]+'|hər\\s+'+r[1]+'|every\\s+'+r[2]+'|on\\s+'+r[2]+'s)(?=[\\s,.!?])','i')))L.push(i)});if(L.length)o.rep=L.sort()}
+  let daily=0,wkd=0,rs=0;const W=new Set();
+  if(take('\\s(каждый\\s+день|ежедневно|hər\\s+gün|every\\s+day|daily)'+E,()=>{}))daily=1;
+  if(take('\\s(по\\s+будням|в\\s+будни|кажд\\p{L}*\\s+будн\\p{L}*\\s+день|iş\\s+günləri|on\\s+weekdays|every\\s+weekday|weekdays)'+E,()=>{}))wkd=1;
+  for(const [i,f] of TDWDF)take('\\s(?:(кажд\\p{L}*|по|в|во|every|on|hər)\\s+)?(?:'+f+')(?:\\s+gün\\p{L}*)?'+E,a=>{W.add(i);if(a[1]&&/кажд|по|every|hər/i.test(a[1])||/(ам|ям|s)$/i.test(a[0].trim())||/günlər/i.test(a[0]))rs=1});
+  if(W.size&&(rs||W.size>1))o.rep=[...W].sort();else if(wkd)o.rep=[0,1,2,3,4];else if(daily)o.rep='d';
+  /* time: with a preposition first (so «в 9.30» is a time, not a date) */
+  const tms=[];
+  for(const k of PF)take('\\s(после|перед|до|after|before)\\s+(?:намаз\\p{L}*\\s+)?(?:'+TDPR[k]+')'+E+'|\\s(?:'+TDPR[k]+')(?:\\s+namaz\\p{L}*)?(?:dan|dən|tan|tən)?\\s+(sonra|əvvəl|qabaq)'+E,a=>{const P=S.pt&&S.pray!=='off'?ptCalc(o.d||d0):null;if(!P)return;const af=/после|after|sonra/i.test(a[1]||a[2]);tms.push([a.index,ptHM(Math.max(0,Math.min(1439,Math.round(P[k])+(af?20:-30))))])});
+  take('\\s(?:через|in)\\s+(?:'+TDN+'\\s+)?(час\\p{L}*|полчаса|минут\\p{L}*|hours?|minutes?|mins?)'+E,a=>{const n=num(a[1])||1,f=new Date(now.getTime()+(/полчас/i.test(a[2])?30:/час|hour/i.test(a[2])?n*60:n)*6e4);tms.push([a.index,HM(f.getHours(),f.getMinutes())]);o.d=o.d||dk(f)});
+  take('\\s(?:в|во|к|на|около|at|by|around)?\\s*(полдень|полночь|noon|midnight|günorta)'+E,a=>{tms.push([a.index,/ночь|midnight/i.test(a[1])?'00:00':'12:00'])});
+  take('\\s(?:('+TDQ+')\\s+)?(?:в|во|к|около|at|by|around|saat)\\s+'+TDN+'(?:[:.](\\d{2}))?(?:-?(?:da|də|ə|a|ya|yə|ta|tə|dа))?(?:\\s+(?:час\\p{L}*|o\'?clock|h))?(?:\\s+'+TDN+'\\s+минут\\p{L}*)?(?:\\s+('+TDQ+'))?'+E,a=>{const h=num(a[2]);if(h==null||h>24)return false;const v=tdHour(h,+(a[3]||num(a[4])||0),a[5]||a[1]);if(!v)return false;tms.push([a.index,v])});
+  take('\\s(?:('+TDQ+')\\s+)?saat\\s+'+TDN+'(?:[:.](\\d{2}))?\\S*'+E,a=>{const h=num(a[2]);if(h==null)return false;const v=tdHour(h,+(a[3]||0),a[1]);if(!v)return false;tms.push([a.index,v])});
+  take('\\s'+TDN+'(?:[:.](\\d{2}))?\\s+(?:час\\p{L}*\\s+)?('+TDQ+')'+E,a=>{const h=num(a[1]);if(h==null)return false;const v=tdHour(h,+(a[2]||0),a[3]);if(!v)return false;tms.push([a.index,v])});
   /* date */
-  const set=d=>{o.d=d};
-  if(cut(/\s(послезавтра|birigün|day after tomorrow)(?=[\s,.!?])/i))set(addD(d0,2));
-  else if(cut(/\s(завтра|sabah|tomorrow)(?=[\s,.!?])/i))set(addD(d0,1));
-  else if(cut(/\s(сегодня|bu gün|bugün|today|tonight)(?=[\s,.!?])/i))set(d0);
-  if(!o.d&&(m=cut(/\s(?:через|in)\s+(\d+|[a-zа-яё]+)\s+(дн[яей][a-zа-яёəöüğışç]*|день|недел[a-zа-яёəöüğışç]*|days?|weeks?)(?=[\s,.!?])/i))){const n=num(m[1])||1;set(addD(d0,/нед|week/i.test(m[2])?n*7:n))}
-  if(!o.d){const mr=TDMON.map(x=>x[0]+'[a-zа-яёəöüğışç]*|'+x[1]+'[a-zа-яёəöüğışç]*|'+x[2]+'[a-zа-яёəöüğışç]*').join('|');
-    m=cut(new RegExp('\\s(\\d{1,2})(?:-?(?:го|е|ого|i|ı|u|ü|th|st|nd|rd))?\\s+('+mr+')(?=[\\s,.!?])','i'))||cut(new RegExp('\\s('+mr+')(?:ın|in|un|ün)?\\s+(\\d{1,2})(?:-?(?:i|ı|u|ü|si|sı|th|st|nd|rd))?(?=[\\s,.!?])','i'));
-    if(m){let dd=+m[1],mw=m[2];if(isNaN(dd)){dd=+m[2];mw=m[1]}const mi=TDMON.findIndex(x=>new RegExp('^('+x[0]+'|'+x[1]+'|'+x[2]+')','i').test(mw));if(mi>=0&&dd>=1&&dd<=31){let y=now.getFullYear(),k=dk(new Date(y,mi,dd));if(k<d0)k=dk(new Date(y+1,mi,dd));set(k)}}
-    else if(m=cut(/\s(\d{1,2})[./](\d{1,2})(?:[./](\d{2,4}))?(?=[\s,.!?])/)){const dd=+m[1],mm=+m[2];if(dd<=31&&mm>=1&&mm<=12){let y=m[3]?(+m[3]<100?2000+ +m[3]:+m[3]):now.getFullYear(),k=dk(new Date(y,mm-1,dd));if(!m[3]&&k<d0)k=dk(new Date(y+1,mm-1,dd));set(k)}}}
-  if(!o.d&&!o.rep){TDWDR.forEach((r,i)=>{if(o.d)return;if(cut(new RegExp('\\s(?:во?\\s+|on\\s+)?(?:'+r[0]+'|'+r[1]+'(?:\\s+günü)?|'+r[2]+')(?=[\\s,.!?])','i'))){let k=addD(d0,1);while(tdWd(k)!==i)k=addD(k,1);set(k)}})}
-  /* time: relative to a prayer, «через 2 часа», «в 11:00», «в 3 часа дня», «saat 11-də», «at 5 pm» */
-  const P=S.pt&&S.pray!=='off'?ptCalc(o.d||d0):null;
-  for(const k of PF){if(o.tm)break;if(m=cut(new RegExp('\\s(после|перед|до|after|before)\\s+(?:намаз[a-zа-яёəöüğışç]*\\s+)?(?:'+TDPR[k]+')(?=[\\s,.!?])|\\s(?:'+TDPR[k]+')(?:\\s+namaz[a-zа-яёəöüğışç]*)?(?:dan|dən|tan|tən)?\\s+(sonra|əvvəl|qabaq)(?=[\\s,.!?])','i'))){
-    if(P){const after=/после|after|sonra/i.test(m[1]||m[2]);o.tm=ptHM(Math.max(0,Math.min(1439,Math.round(P[k])+(after?20:-30))))}}}
-  if(!o.tm&&(m=cut(/\s(?:через|in)\s+(\d+|[a-zа-яё]+)\s+(час[a-zа-яёəöüğışç]*|минут[a-zа-яёəöüğışç]*|hours?|minutes?|mins?)(?=[\s,.!?])/i))){const n=num(m[1])||1,f=new Date(now.getTime()+(/час|hour/i.test(m[2])?n*60:n)*6e4),p=x=>String(x).padStart(2,'0');o.tm=p(f.getHours())+':'+p(f.getMinutes());if(!o.d)o.d=dk(f)}
-  if(!o.tm&&(m=cut(/\s(?:в|во|к|at|saat)?\s*(\d{1,2})[:.](\d{2})(?:-?(?:də|da|dа))?\s*(утра|дня|вечера|ночи|am|pm|a\.m\.|p\.m\.|səhər|axşam|gecə)?(?=[\s,.!?])/i)||cut(/\s(?:в|во|к|at|saat)\s+(\d{1,2})()(?:-?(?:də|da|ə|a|ya|yə))?\s*(?:час[a-zа-яёəöüğışç]*|o'?clock)?\s*(утра|дня|вечера|ночи|am|pm|səhər|axşam|gecə)?(?=[\s,.!?])/i)||cut(/\s(\d{1,2})()\s*(am|pm)(?=[\s,.!?])/i)||cut(/\s()()(полдень|в полдень|noon|günorta)(?=[\s,.!?])/i))){
-    let h=m[3]&&/полдень|noon|günorta/i.test(m[3])?12:+m[1],mi=+(m[2]||0);const q=(m[3]||'').toLowerCase();
-    if(/дня|вечера|pm|p\.m|axşam/.test(q)&&h<12)h+=12;else if(/ночи|gecə/.test(q)&&h===12)h=0;else if(!q&&h>=1&&h<=6)h+=12;
-    if(h<24&&mi<60)o.tm=String(h).padStart(2,'0')+':'+String(mi).padStart(2,'0')}
-  s=s.replace(/\s(напомн[a-zа-яёəöüğışç]*|напомин[a-zа-яёəöüğışç]*)(\s+мне)?(?=[\s,.!?])/gi,' ').replace(/\s(xatırlat[a-zа-яёəöüğışç]*|remind me( to)?)(?=[\s,.!?])/gi,' ').replace(/\s([,.;:!?])/g,'$1').replace(/\s+/g,' ').replace(/^[\s,.;:–-]+|[\s,.;:–-]+$/g,'');
-  /* dangling words left at the end: «в», «на», «и» */
-  s=s.replace(/(\s(в|во|на|и|к|at|on|and|in|до))+$/i,'').trim();
-  o.t=s?s[0].toUpperCase()+s.slice(1):'';o.any=o.d!=null||o.tm!=null||o.rem!=null||o.rep!=null;return o}
-function tdApply(txt,voice){if(!TDF)return;const o=tdParse(txt);if(!o.any){if(voice)TDF.t=o.t||txt;return}
-  if(o.t)TDF.t=o.t;if(o.d)TDF.d=o.d;if(o.tm)TDF.tm=o.tm;if(o.rep!=null)TDF.rep=o.rep;if(o.rem!=null)TDF.rem=o.rem;else if(o.tm&&TDF.rem==null)TDF.rem=15;
-  if(o.rep&&!o.d)TDF.d=tdDay();
+  const ds=[],mr=TDMON.map(x=>x[0]+'\\p{L}*|'+x[1]+'\\p{L}*|'+x[2]+'\\p{L}*').join('|'),ymd=(y,m,d)=>{let k=dk(new Date(y,m,d));return k};
+  take('\\s(послезавтра|birigün|day\\s+after\\s+tomorrow)'+E,a=>{ds.push([a.index,addD(d0,2)])});
+  take('\\s(завтра|sabah|tomorrow)'+E,a=>{ds.push([a.index,addD(d0,1)])});
+  take('\\s(сегодня|bu\\s+gün|bugün|today|tonight)'+E,a=>{ds.push([a.index,d0])});
+  take('\\s(?:через|in)\\s+(?:'+TDN+'\\s+)?(дн\\p{L}*|день|недел\\p{L}*|days?|weeks?)'+E,a=>{const n=num(a[1])||1;ds.push([a.index,addD(d0,/нед|week/i.test(a[2])?n*7:n)])});
+  take('\\s(\\d{1,2})(?:-?(?:го|е|ое|ого|i|ı|u|ü|th|st|nd|rd))?\\s+('+mr+')'+E+'|\\s('+mr+')\\s+(\\d{1,2})(?:-?(?:i|ı|u|ü|si|sı|th|st|nd|rd))?'+E,a=>{const dd=+(a[1]||a[4]),mw=a[2]||a[3],mi=TDMON.findIndex(x=>new RegExp('^('+x[0]+'|'+x[1]+'|'+x[2]+')','iu').test(mw));if(mi<0||!(dd>=1&&dd<=31))return false;let k=ymd(now.getFullYear(),mi,dd);if(k<d0)k=ymd(now.getFullYear()+1,mi,dd);ds.push([a.index,k])});
+  take('\\s(\\d{1,2})(?:-?(?:го|е))?\\s+числа'+E,a=>{const dd=+a[1];let k=ymd(now.getFullYear(),now.getMonth(),dd);if(k<d0)k=ymd(now.getFullYear(),now.getMonth()+1,dd);ds.push([a.index,k])});
+  take('\\s(\\d{1,2})[./](\\d{1,2})(?:[./](\\d{2,4}))?'+E,a=>{const dd=+a[1],mm=+a[2];if(!(dd>=1&&dd<=31&&mm>=1&&mm<=12))return false;let y=a[3]?(+a[3]<100?2000+ +a[3]:+a[3]):now.getFullYear(),k=ymd(y,mm-1,dd);if(!a[3]&&k<d0)k=ymd(y+1,mm-1,dd);ds.push([a.index,k])});
+  take('\\s(\\d{1,2}):(\\d{2})'+E,a=>{const v=tdHour(+a[1],+a[2],'');if(!v)return false;tms.push([a.index,v])});
+  if(ds.length)o.d=ds.sort((x,y)=>x[0]-y[0]).pop()[1];
+  if(!o.d&&W.size===1&&!o.rep){let k=addD(d0,1);const i=[...W][0];while(tdWd(k)!==i)k=addD(k,1);o.d=k}
+  if(tms.length)o.tm=tms.sort((x,y)=>x[0]-y[0]).pop()[1];
+  if(o.remAt){if(!o.tm)o.tm=o.remAt;else if(o.rem==null&&o.remAt<o.tm)o.rem=tdMin({tm:o.tm})-tdMin({tm:o.remAt})}
+  if(o.rem!=null)o.rem=Math.max(0,Math.min(1440,o.rem));
+  /* the title: what is left, without fillers; clauses that only repeat earlier words are dropped */
+  s=s.replace(new RegExp('\\s(?:(?:напомин\\p{L}*|напомн\\p{L}*)(?:\\s+(?:мне|нам|ему|ей))?|напоминание|у\\s+меня|у\\s+нас|remind(?:\\s+me)?(?:\\s+(?:to|about))?|reminder|xatırlat\\p{L}*|мне\\s+нужно|мне\\s+надо|нужно|надо|i\\s+need\\s+to|i\\s+have\\s+to|need\\s+to|lazımdır|lazım|это|этом|об\\s+этом|пожалуйста|будет|будут|please|will\\s+be|it|this|bunu|olacaq|lütfən|ещё|еще|тоже|также|потом|затем|also|then|давай|часов|часа|o\'?clock)'+E,'giu'),' ');
+  const parts=s.split(/\s([,.!?;:]|и|а|но|and|but|və|amma)(?=\s)/iu),kept=[],seen=new Set(),stem=w=>w.toLowerCase().slice(0,4);
+  for(let i=0;i<parts.length;i+=2){let c=(parts[i]||'').replace(/\s+/g,' ').trim().replace(/^((в|во|на|к|с|по|до|at|on|in|by|to|for|and|и|а|мне|нам|что|чтобы|that|me|ki)\s+)+/iu,'').replace(/(\s+(в|во|на|к|с|по|до|at|on|in|by|to|for|saat))+$/iu,'').trim();
+    const ws=(c.match(/[\p{L}\d]+/gu)||[]).filter(w=>w.length>=3);if(!c||!/[\p{L}]{2}/u.test(c))continue;
+    if(kept.length&&ws.length&&ws.every(w=>seen.has(stem(w))))continue;
+    const sep=i?parts[i-1]:'';kept.push((kept.length?(/[,.!?;:]/.test(sep)?', ':' '+sep.toLowerCase()+' '):'')+c);ws.forEach(w=>seen.add(stem(w)))}
+  let tt=kept.join('').replace(/\s+/g,' ').trim();o.t=tt?tt[0].toUpperCase()+tt.slice(1):'';
+  o.any=o.d!=null||o.tm!=null||o.rem!=null||o.rep!=null;return o}
+function tdApply(txt,voice){if(!TDF)return;const o=tdParse(txt);if(!o.any){if(voice){TDF.t=o.t||txt;const e=$('#tdt');if(e)e.value=TDF.t}return}
+  if(o.t)TDF.t=o.t.slice(0,80);if(o.d)TDF.d=o.d;if(o.tm)TDF.tm=o.tm;if(o.rep!=null){TDF.rep=o.rep;if(!o.d)TDF.d=tdDay()}if(o.rem!=null)TDF.rem=o.rem;else if(o.tm&&TDF.rem==null)TDF.rem=15;
   const e=$('#tdt');if(e)e.value=TDF.t;tdUpd();
-  const parts=[o.d?(o.d===tdDay()?t('tdToday'):o.d===addD(tdDay(),1)?t('tdTom'):dF(pd(o.d),'swdm')):'',o.tm||'',o.rep?tdRepTx({rep:o.rep}):'',o.rem!=null?t('tdRemB').replace('{n}',tdRmTx(o.rem)):''].filter(Boolean);
-  const h=$('#tdHint');if(h){h.textContent='✓ '+parts.join(' · ');h.classList.add('ok')}haptic()}
-/* voice: the browser's own speech recognition where it exists; otherwise the keyboard microphone works too */
+  const L=[[t('tdWhat'),TDF.t],[t('tdWhen'),o.d?(o.d===tdDay()?t('tdToday'):o.d===addD(tdDay(),1)?t('tdTom'):dF(pd(o.d),'swdm')):''],[t('tdTime'),o.tm||''],[t('tdRep'),o.rep?tdRepTx({rep:o.rep}):''],[t('tdRem'),o.rem!=null?tdRmTx(o.rem):'']].filter(x=>x[1]);
+  const h=$('#tdHint');if(h){h.innerHTML=`<b>✓ ${t('tdGot')}</b>${L.map(x=>`<span><i>${x[0]}</i>${esc(x[1])}</span>`).join('')}${voice?`<em>«${esc(txt)}»</em>`:''}`;h.className='tdgot'}haptic('medium')}
+/* voice: a clear recording panel (live waves, timer, words as they come); browser speech recognition, keyboard dictation as fallback */
 let TDREC=null;
-function tdMic(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition,b=$('#sheetW .tdmic'),h=$('#tdHint');
-  if(TDREC){try{TDREC.stop()}catch(e){}return}
+function tdMic(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(TDREC){TDREC.done=1;try{TDREC.r.stop()}catch(e){}return}
   if(!SR){toast(t('tdMicNo'));const e=$('#tdt');if(e)e.focus();return}
   let r;try{r=new SR()}catch(e){toast(t('tdMicNo'));return}
-  r.lang={ru:'ru-RU',az:'az-AZ',en:'en-US'}[S.lang]||'ru-RU';r.interimResults=true;r.maxAlternatives=1;TDREC=r;let fin='';
-  if(b)b.classList.add('on');if(h){h.classList.remove('ok');h.textContent=t('tdListen')}
-  r.onresult=e=>{let tx='';fin='';for(const x of e.results){tx+=x[0].transcript;if(x.isFinal)fin+=x[0].transcript}const el=$('#tdt');if(el)el.value=tx};
-  r.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed')toast(t('tdMicNo'))};
-  r.onend=()=>{TDREC=null;const bb=$('#sheetW .tdmic');if(bb)bb.classList.remove('on');const el=$('#tdt'),tx=(fin||(el&&el.value)||'').trim();
-    if(tx&&TDF){TDF.t=tx;tdApply(tx,1)}else{const hh=$('#tdHint');if(hh)hh.textContent=t('tdVoiceH')}};
-  try{r.start();haptic()}catch(e){TDREC=null;if(b)b.classList.remove('on');toast(t('tdMicNo'))}}
+  r.lang={ru:'ru-RU',az:'az-AZ',en:'en-US'}[S.lang]||'ru-RU';r.interimResults=true;r.continuous=true;r.maxAlternatives=1;
+  const R=TDREC={r,fin:'',tx:'',lvl:.15,t0:Date.now(),raf:0,done:0,cancel:0};
+  const box=document.createElement('div');box.className='tdrec';box.innerHTML=`<div class="tdrh"><i></i><b>${t('tdRecOn')}</b><span id="tdrt">0:00</span></div><div class="tdwv">${'<s></s>'.repeat(28)}</div><p id="tdrx" class="tdrx">${t('tdRecSay')}</p><div class="tdrb"><button class="btn ghost" data-a="tdmicx">${t('cancel')}</button><button class="btn" data-a="tdmic">${t('tdRecDone')}</button></div>`;
+  const sh=$('#sheetW .sh');if(!sh)return;sh.appendChild(box);
+  const bars=[...box.querySelectorAll('.tdwv s')];
+  const tick=()=>{if(TDREC!==R)return;R.lvl=Math.max(.12,R.lvl*.94);const tm=Math.floor((Date.now()-R.t0)/1000),te=$('#tdrt');if(te)te.textContent=Math.floor(tm/60)+':'+String(tm%60).padStart(2,'0');
+    const ph=Date.now()/160;bars.forEach((b,i)=>{const v=Math.max(.08,Math.min(1,R.lvl*(.55+.45*Math.sin(ph+i*.7))*(.6+.4*Math.sin(ph*1.7+i*1.3))+Math.random()*.08));b.style.transform=`scaleY(${v})`});
+    if(Date.now()-R.t0>45000){R.done=1;try{r.stop()}catch(e){}}R.raf=requestAnimationFrame(tick)};
+  r.onsoundstart=r.onspeechstart=()=>{R.lvl=Math.max(R.lvl,.7)};
+  r.onresult=e=>{let tx='',fin='';for(const x of e.results){tx+=x[0].transcript+' ';if(x.isFinal)fin+=x[0].transcript+' '}R.tx=((R.base||'')+' '+tx).trim();R.fin=((R.base||'')+' '+fin).trim();R.lvl=1;const p=$('#tdrx');if(p){p.textContent=R.tx;p.classList.add('on')}};
+  r.onerror=e=>{R.err=e.error;if(e.error==='not-allowed'||e.error==='service-not-allowed'){R.cancel=1;toast(t('tdMicNo'))}};
+  r.onend=()=>{cancelAnimationFrame(R.raf);if(TDREC!==R)return;
+    if(!R.done&&!R.cancel&&!R.err&&Date.now()-R.t0<45000){R.base=R.tx;try{r.start();R.raf=requestAnimationFrame(tick);return}catch(e){}}/* iOS stops after a pause: keep listening until «Готово» */
+    TDREC=null;box.remove();const tx=(R.tx||R.fin).trim();
+    if(R.cancel)return;if(!tx){toast(t('tdRecNone'));return}if(TDF){TDF.t=tx;tdApply(tx,1)}};
+  try{r.start();haptic('medium');R.raf=requestAnimationFrame(tick)}catch(e){TDREC=null;box.remove();toast(t('tdMicNo'))}}
 function tdSave(){tdRead();const F=TDF;if(!F)return;const tt=(F.t||'').replace(/\s+/g,' ').trim();if(!tt){toast(t('tdNeed'));const e=$('#tdt');if(e)e.focus();return}
   let rep=F.rep;if(Array.isArray(rep)){rep=rep.slice().sort();if(!rep.length)rep=0;else if(rep.length===7)rep='d'}
   const L=tdS(),o=F.id&&L.find(x=>x.id===F.id),x={id:F.id||Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:tt.slice(0,80),d:/^\d{4}-\d\d-\d\d$/.test(F.d)?F.d:tdDay(),tm:/^\d\d:\d\d$/.test(F.tm)?F.tm:'',rep,rem:F.tm?F.rem:null,dn:o?o.dn||{}:{},c:o?o.c:Date.now()};
@@ -3157,6 +3192,7 @@ function tdClick(a,v,b){if(!a.startsWith('td'))return false;const id=b&&b.datase
   if(a==='tdall'){tdAll();return true}
   if(a==='tdsave'){tdSave();return true}
   if(a==='tdmic'){tdRead();tdMic();return true}
+  if(a==='tdmicx'){if(TDREC){TDREC.cancel=1;try{TDREC.r.stop()}catch(e){}}return true}
   if(!TDF)return true;tdRead();
   if(a==='tdday')TDF.d=v;
   if(a==='tdnot')TDF.tm='';

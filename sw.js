@@ -1,4 +1,4 @@
-const C='daraja-v240';
+const C='daraja-v241';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./fonts/sch-ar.woff2','./fonts/inter-lat.woff2','./fonts/inter-latx.woff2','./fonts/inter-cyr.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)));self.skipWaiting()});
 const AC='daraja-audio-1',DL='daraja-quran-dl',RD='daraja-rq-dl';

@@ -3067,7 +3067,7 @@ function tdRead(){if(!TDF)return;const v=id=>{const e=$('#'+id);return e?e.value
 function tdClash(d,tm){const m=tdMin({tm});if(m==null||!S.pt||S.pray==='off')return null;const P=ptCalc(d);if(!P)return null;
   for(const k of PF){const p=Math.round(P[k]);if(m>=p-15&&m<p+15)return {k,p,to:p+15}}return null}
 function tdDraw(first){const F=TDF,d0=tdDay(),d1=addD(d0,1),ch=(on,a,v,tx,id)=>`<button class="chip${on?' sel':''}" data-a="${a}" data-v="${v}"${id?` id="${id}"`:''}>${tx}</button>`;
-  sheet(`<h2 class="u-fs22px h2">${t(F.id?'tdEdit':'tdNewT')}</h2>
+  sheet(`<div class="u-dflex u-jcspace-between u-aicenter"><h2 class="u-fs22px u-m0 h2">${t(F.id?'tdEdit':'tdNewT')}</h2><button class="zx" data-a="close" aria-label="✕">✕</button></div>
   <label class="fld">${t('tdWhat')}<span class="tdtw"><textarea id="tdt" rows="1" maxlength="120" placeholder="${t('tdPh')}" autocomplete="off" enterkeyhint="done">${esc(F.t)}</textarea><button type="button" class="tdmic" data-a="tdmic" aria-label="${t('tdMicA')}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button></span></label>
   <p id="tdHint" class="u-m6px-0-0 mut sm">${t('tdVoiceH')}</p>
   <div class="fld">${t('tdWhen')}<div class="pills">${ch(0,'tdday',d0,t('tdToday'),'tdD0')}${ch(0,'tdday',d1,t('tdTom'),'tdD1')}<label class="chip tdpk" id="tdDL"><span id="tddL"></span><input id="tdd" type="date" value="${F.d}"></label></div></div>
@@ -3182,14 +3182,14 @@ function tdMic(){const SR=window.SpeechRecognition||window.webkitSpeechRecogniti
   const box=document.createElement('div');box.className='tdrec';box.innerHTML=`<div class="tdrh"><i></i><b>${t('tdRecOn')}</b><span id="tdrt">0:00</span></div><div class="tdwv">${'<s></s>'.repeat(28)}</div><p id="tdrx" class="tdrx">${t('tdRecSay')}</p><div class="tdrb"><button class="btn ghost" data-a="tdmicx">${t('cancel')}</button><button class="btn" data-a="tdmic">${t('tdRecDone')}</button></div>`;
   const sh=$('#sheetW .sh');if(!sh)return;sh.appendChild(box);
   const bars=[...box.querySelectorAll('.tdwv s')];
-  const tick=()=>{if(TDREC!==R)return;R.lvl=Math.max(.12,R.lvl*.94);const tm=Math.floor((Date.now()-R.t0)/1000),te=$('#tdrt');if(te)te.textContent=Math.floor(tm/60)+':'+String(tm%60).padStart(2,'0');
+  const tick=()=>{if(TDREC!==R)return;if(!box.isConnected){R.cancel=1;try{r.stop()}catch(e){}return}R.lvl=Math.max(.12,R.lvl*.94);const tm=Math.floor((Date.now()-R.t0)/1000),te=$('#tdrt');if(te)te.textContent=Math.floor(tm/60)+':'+String(tm%60).padStart(2,'0');
     const ph=Date.now()/160;bars.forEach((b,i)=>{const v=Math.max(.08,Math.min(1,R.lvl*(.55+.45*Math.sin(ph+i*.7))*(.6+.4*Math.sin(ph*1.7+i*1.3))+Math.random()*.08));b.style.transform=`scaleY(${v})`});
     if(Date.now()-R.t0>45000){R.done=1;try{r.stop()}catch(e){}}R.raf=requestAnimationFrame(tick)};
   r.onsoundstart=r.onspeechstart=()=>{R.lvl=Math.max(R.lvl,.7)};
   r.onresult=e=>{let tx='',fin='';for(const x of e.results){tx+=x[0].transcript+' ';if(x.isFinal)fin+=x[0].transcript+' '}R.tx=((R.base||'')+' '+tx).trim();R.fin=((R.base||'')+' '+fin).trim();R.lvl=1;const p=$('#tdrx');if(p){p.textContent=R.tx;p.classList.add('on')}};
   r.onerror=e=>{R.err=e.error;if(e.error==='not-allowed'||e.error==='service-not-allowed'){R.cancel=1;toast(t('tdMicNo'))}};
   r.onend=()=>{cancelAnimationFrame(R.raf);if(TDREC!==R)return;
-    if(!R.done&&!R.cancel&&!R.err&&Date.now()-R.t0<45000){R.base=R.tx;try{r.start();R.raf=requestAnimationFrame(tick);return}catch(e){}}/* iOS stops after a pause: keep listening until «Готово» */
+    if(!R.done&&!R.cancel&&!R.err&&Date.now()-R.t0<45000&&box.isConnected&&!$('#sheetW').hidden){R.base=R.tx;try{r.start();R.raf=requestAnimationFrame(tick);return}catch(e){}}/* iOS stops after a pause: keep listening until «Готово» */
     TDREC=null;box.remove();const tx=(R.tx||R.fin).trim();
     if(R.cancel)return;if(!tx){toast(t('tdRecNone'));return}if(TDF){Object.assign(TDF,{t:tx,d:tdDay(),tm:'',rep:0,rem:15});TDV++;tdUpd();tdApply(tx,1)}};
   try{r.start();haptic('medium');R.raf=requestAnimationFrame(tick)}catch(e){TDREC=null;box.remove();toast(t('tdMicNo'))}}

@@ -3098,12 +3098,13 @@ const TDN='(\\d{1,2}|'+Object.keys(TDNUM).sort((a,b)=>b.length-a.length).join('|
 const TDMON=[['январ','yanvar','jan'],['феврал','fevral','feb'],['март','mart','mar'],['апрел','aprel','apr'],['ма[яй]','may','may'],['июн','iyun','jun'],['июл','iyul','jul'],['август','avqust','aug'],['сентябр','sentyabr','sep'],['октябр','oktyabr','oct'],['ноябр','noyabr','nov'],['декабр','dekabr','dec']];
 /* weekday forms, Monday = 0; longer Azerbaijani names first so «çərşənbə axşamı» is not read as «çərşənbə» */
 const TDWDF=[[0,'понедельник(?:а|ам|и|ом)?|bazar\\s+ertəsi|mondays?'],[1,'вторник(?:а|ам|и|ом)?|çərşənbə\\s+axşamı|tuesdays?'],[3,'четверг(?:а|ам|и|ом)?|cümə\\s+axşamı|thursdays?'],
- [2,'сред(?:а|у|ы|ам|ой)|çərşənbə|wednesdays?'],[4,'пятниц(?:а|у|ы|ам|ей)|cümə|fridays?'],[5,'суббот(?:а|у|ы|ам|ой)|şənbə|saturdays?'],[6,'воскресень(?:е|я|ям|ю)|bazar|sundays?']];
+ [2,'сред(?:а|у|ы|ам|ой)|çərşənbə|wednesdays?'],[4,'пятниц(?:а|у|ы|ам|ей)|cümə|fridays?'],[5,'суббот(?:а|у|ы|ам|ой)|şənbə|saturdays?'],[6,'воскресень(?:е|я|ям|ю)|bazar\\s+gün\\p{L}*|hər\\s+bazar|sundays?']];
 const TDPR={fajr:'фаджр(?:а|е|у|ом)?|утренн\\p{L}* намаз\\p{L}*|sübh|fajr|fəcr',dhuhr:'зухр(?:а|е|у|ом)?|обеденн\\p{L}* намаз\\p{L}*|zöhr|dhuhr|zuhr',asr:'аср(?:а|е|у|ом)?|əsr|asr',maghrib:'магриб(?:а|е|у|ом)?|məğrib|maghrib',isha:'иш(?:а|и|е|у|ы|ой)|işa|isha'};
-const TDQ='утра|утром|дня|днём|днем|вечера|вечером|ночи|ночью|am|pm|a\\.m\\.|p\\.m\\.|səhər|axşam|gecə|in\\s+the\\s+morning|in\\s+the\\s+evening|at\\s+night|morning|evening';
-function tdHour(h,mi,q){q=(q||'').toLowerCase();if(/дня|днём|днем|вечер|pm|p\.m|axşam|evening/.test(q)&&h<12)h+=12;else if(/ноч|gecə|night/.test(q)&&h===12)h=0;else if(!q&&h>=1&&h<=5)h+=12;
+const TDQ='утра|утром|дня|днём|днем|вечера|вечером|ночи|ночью|после\\s+обеда|gündüz|günortadan\\s+sonra|nahardan\\s+sonra|am|pm|a\\.m\\.|p\\.m\\.|səhər|axşam|gecə|in\\s+the\\s+morning|in\\s+the\\s+evening|at\\s+night|morning|evening';
+let TDAMB=0;
+function tdHour(h,mi,q){q=(q||'').toLowerCase();if(/дня|днём|днем|вечер|обеда|pm|p\.m|axşam|gündüz|sonra|evening|afternoon/.test(q)&&h<12)h+=12;else if(/ноч|gecə|night/.test(q)&&h===12)h=0;else if(!q&&h>=1&&h<=11)TDAMB=1;
   return h<24&&mi<60?String(h).padStart(2,'0')+':'+String(mi).padStart(2,'0'):null}
-function tdParse(raw){
+function tdParse(raw){TDAMB=0;
   let s=' '+String(raw||'').replace(/[«»"“”()]/g,' ').replace(/([,!?;])/g,' $1 ').replace(/\.(?=\s|$)/g,' . ').replace(/\s+/g,' ').trim()+' ';
   const o={},num=w=>{w=(w||'').toLowerCase().trim();return /^\d+$/.test(w)?+w:TDNUM[w]},E='(?=\\s)',take=(src,fn)=>{let hit=0;s=s.replace(new RegExp(src,'giu'),(...a)=>{if(fn(a)===false)return a[0];hit=1;return ' '});return hit};
   const now=new Date(),d0=tdDay(),HM=(h,m)=>String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');
@@ -3117,11 +3118,26 @@ function tdParse(raw){
   let daily=0,wkd=0,rs=0;const W=new Set();
   if(take('\\s(каждый\\s+день|ежедневно|hər\\s+gün|every\\s+day|daily)'+E,()=>{}))daily=1;
   if(take('\\s(по\\s+будням|в\\s+будни|кажд\\p{L}*\\s+будн\\p{L}*\\s+день|iş\\s+günləri|on\\s+weekdays|every\\s+weekday|weekdays)'+E,()=>{}))wkd=1;
-  for(const [i,f] of TDWDF)take('\\s(?:(кажд\\p{L}*|по|в|во|every|on|hər)\\s+)?(?:'+f+')(?:\\s+gün\\p{L}*)?'+E,a=>{W.add(i);if(a[1]&&/кажд|по|every|hər/i.test(a[1])||/(ам|ям|s)$/i.test(a[0].trim())||/günlər/i.test(a[0]))rs=1});
+  for(const [i,f] of TDWDF)take('\\s(?:(кажд\\p{L}*|по|в|во|every|on|hər)\\s+)?(?:'+f+')(?:\\s+gün\\p{L}*)?'+E,a=>{W.add(i);if(a[1]&&/кажд|по|every|hər/i.test(a[1])||/hər/i.test(a[0])||/(ам|ям|s)$/i.test(a[0].trim())||/günlər/i.test(a[0]))rs=1});
   if(W.size&&(rs||W.size>1))o.rep=[...W].sort();else if(wkd)o.rep=[0,1,2,3,4];else if(daily)o.rep='d';
   /* time: with a preposition first (so «в 9.30» is a time, not a date) */
   const tms=[];
   for(const k of PF)take('\\s(после|перед|до|after|before)\\s+(?:намаз\\p{L}*\\s+)?(?:'+TDPR[k]+')'+E+'|\\s(?:'+TDPR[k]+')(?:\\s+namaz\\p{L}*)?(?:dan|dən|tan|tən)?\\s+(sonra|əvvəl|qabaq)'+E,a=>{const P=S.pt&&S.pray!=='off'?ptCalc(o.d||d0):null;if(!P)return;const af=/после|after|sonra/i.test(a[1]||a[2]);tms.push([a.index,ptHM(Math.max(0,Math.min(1439,Math.round(P[k])+(af?20:-30))))])});
+  /* half / quarter hours: «полпятого», «в половине пятого», «без четверти пять», «четверть пятого», «beşin yarısı», «dörd yarım», «beşə on beş dəqiqə qalmış», «beşi on beş dəqiqə keçmiş» */
+  const ORD={первого:1,второго:2,третьего:3,четвертого:4,четвёртого:4,пятого:5,шестого:6,седьмого:7,восьмого:8,девятого:9,десятого:10,одиннадцатого:11,двенадцатого:12};
+  const AZS='(on\\s+iki|on\\s+bir|bir|iki|üç|dörd|beş|altı|yeddi|səkkiz|doqquz|on|\\d{1,2})(?:[a-zəöüğışç]{0,4})',azn=w=>num(String(w).replace(/\s+/g,' '))||+w;
+  const ORDR='('+Object.keys(ORD).join('|')+')';
+  const qx='(?:\\s+('+TDQ+'))?';
+  take('\\s(?:('+TDQ+')\\s+)?(?:в\\s+)?(?:пол|половин\\p{L}*\\s+)'+ORDR+qx+E,a=>{const h=ORD[a[2].toLowerCase()];const v=tdHour(h-1||12,30,a[3]||a[1]);if(!v)return false;tms.push([a.index,v])});
+  take('\\s(?:('+TDQ+')\\s+)?(?:в\\s+)?четверть\\s+'+ORDR+qx+E,a=>{const h=ORD[a[2].toLowerCase()];const v=tdHour(h-1||12,15,a[3]||a[1]);if(!v)return false;tms.push([a.index,v])});
+  take('\\s(?:('+TDQ+')\\s+)?(?:в\\s+)?без\\s+(четверти|'+TDN+'(?:\\s+минут\\p{L}*)?)\\s+'+TDN+qx+E,a=>{const m=/четверт/i.test(a[2])?15:num(a[3]);const h=num(a[4]);if(!m||!h||m>=60)return false;const v=tdHour(h-1||12,60-m,a[5]||a[1]);if(!v)return false;tms.push([a.index,v])});
+  take('\\s(?:('+TDQ+')\\s+)?(?:saat\\s+)?'+AZS+'\\s+yarıs[a-zəöüğışç]*'+qx+E,a=>{const h=azn(a[2]);if(!h)return false;const v=tdHour(h-1||12,30,a[3]||a[1]);if(!v)return false;tms.push([a.index,v])});
+  take('\\s(?:('+TDQ+')\\s+)?(?:saat\\s+)?'+AZS+'\\s+yarım[a-zəöüğışç]*'+qx+E,a=>{const h=azn(a[2]);if(!h)return false;const v=tdHour(h,30,a[3]||a[1]);if(!v)return false;tms.push([a.index,v])});
+  take('\\s(?:('+TDQ+')\\s+)?(?:saat\\s+)?'+AZS+'\\s+(on\\s+beş|iyirmi\\s+beş|iyirmi|on|beş|\\d{1,2})\\s+(?:dəqiqə\\s+)?(qalmış|qalır|qalmışda|keçmiş|keçir|keçmişdə)'+qx+E,a=>{const h=azn(a[2]),m=azn(a[3]);if(!h||!m||m>=60)return false;const left=/qal/i.test(a[4]);const v=tdHour(left?(h-1||12):h,left?60-m:m,a[5]||a[1]);if(!v)return false;tms.push([a.index,v])});
+  /* «saat dörd otuzda», «saat on bir on beşdə», «dörd otuzda» */
+  take('\\s(?:('+TDQ+')\\s+)?saat\\s+'+AZS+'(?:\\s+(otuz|qırx\\s+beş|qırx|əlli|iyirmi\\s+beş|iyirmi|on\\s+beş|on|beş|\\d{2})(?:[a-zəöüğışç]{0,4}))?'+qx+E,a=>{const h=azn(a[2]);if(h==null||isNaN(h)||h>24)return false;const v=tdHour(h,a[3]?azn(a[3]):0,a[4]||a[1]);if(!v)return false;tms.push([a.index,v])});
+  /* «в четыре тридцать», «в 4 30» */
+  take('\\s(?:в|во|к|at)\\s+'+TDN+'\\s+(тридцать|сорок\\s+пять|сорок|пятнадцать|двадцать|десять|пятьдесят|thirty|fifteen|forty\\s+five|forty|twenty|\\d{2})'+qx+E,a=>{const h=num(a[1]),m=num(a[2])||{'сорок пять':45,'forty five':45,пятьдесят:50}[a[2].toLowerCase().replace(/\s+/g,' ')];if(h==null||!m||m>=60)return false;const v=tdHour(h,m,a[3]);if(!v)return false;tms.push([a.index,v])});
   take('\\s(?:через|in)\\s+(?:'+TDN+'\\s+)?(час\\p{L}*|полчаса|минут\\p{L}*|hours?|minutes?|mins?)'+E,a=>{const n=num(a[1])||1,f=new Date(now.getTime()+(/полчас/i.test(a[2])?30:/час|hour/i.test(a[2])?n*60:n)*6e4);tms.push([a.index,HM(f.getHours(),f.getMinutes())]);o.d=o.d||dk(f)});
   take('\\s(?:в|во|к|на|около|at|by|around)?\\s*(полдень|полночь|noon|midnight|günorta)'+E,a=>{tms.push([a.index,/ночь|midnight/i.test(a[1])?'00:00':'12:00'])});
   take('\\s(?:('+TDQ+')\\s+)?(?:в|во|к|около|at|by|around|saat)\\s+'+TDN+'(?:[:.](\\d{2}))?(?:-?(?:da|də|ə|a|ya|yə|ta|tə|dа))?(?:\\s+(?:час\\p{L}*|o\'?clock|h))?(?:\\s+'+TDN+'\\s+минут\\p{L}*)?(?:\\s+('+TDQ+'))?'+E,a=>{const h=num(a[2]);if(h==null||h>24)return false;const v=tdHour(h,+(a[3]||num(a[4])||0),a[5]||a[1]);if(!v)return false;tms.push([a.index,v])});
@@ -3129,7 +3145,7 @@ function tdParse(raw){
   take('\\s'+TDN+'(?:[:.](\\d{2}))?\\s+(?:час\\p{L}*\\s+)?('+TDQ+')'+E,a=>{const h=num(a[1]);if(h==null)return false;const v=tdHour(h,+(a[2]||0),a[3]);if(!v)return false;tms.push([a.index,v])});
   /* date */
   const ds=[],mr=TDMON.map(x=>x[0]+'\\p{L}*|'+x[1]+'\\p{L}*|'+x[2]+'\\p{L}*').join('|'),ymd=(y,m,d)=>{let k=dk(new Date(y,m,d));return k};
-  take('\\s(послезавтра|birigün|day\\s+after\\s+tomorrow)'+E,a=>{ds.push([a.index,addD(d0,2)])});
+  take('\\s(послезавтра|birigün|birisi\\s*gün|o\\s+biri\\s+gün|day\\s+after\\s+tomorrow)'+E,a=>{ds.push([a.index,addD(d0,2)])});
   take('\\s(завтра|sabah|tomorrow)'+E,a=>{ds.push([a.index,addD(d0,1)])});
   take('\\s(сегодня|bu\\s+gün|bugün|today|tonight)'+E,a=>{ds.push([a.index,d0])});
   take('\\s(?:через|in)\\s+(?:'+TDN+'\\s+)?(дн\\p{L}*|день|недел\\p{L}*|days?|weeks?)'+E,a=>{const n=num(a[1])||1;ds.push([a.index,addD(d0,/нед|week/i.test(a[2])?n*7:n)])});
@@ -3141,6 +3157,10 @@ function tdParse(raw){
   if(!o.d&&W.size===1&&!o.rep){let k=addD(d0,1);const i=[...W][0];while(tdWd(k)!==i)k=addD(k,1);o.d=k}
   if(tms.length)o.tm=tms.sort((x,y)=>x[0]-y[0]).pop()[1];
   if(o.remAt){if(!o.tm)o.tm=o.remAt;else if(o.rem==null&&o.remAt<o.tm)o.rem=tdMin({tm:o.tm})-tdMin({tm:o.remAt})}
+  /* «в 4:30» with no morning/evening word: today → the next time it comes (04:30 or 16:30); another day → as said, except 1–3 → afternoon */
+  if(o.tm&&TDAMB){const h=+o.tm.slice(0,2),mi=+o.tm.slice(3),day=o.d||(o.rep?null:d0);
+    if(h>=1&&h<=11){if(day===d0){const n=tdNow();if(h*60+mi<=n&&(h+12)*60+mi>n)o.tm=String(h+12).padStart(2,'0')+o.tm.slice(2)}else if(h<=3)o.tm=String(h+12).padStart(2,'0')+o.tm.slice(2)}}
+
   if(o.rem!=null)o.rem=Math.max(0,Math.min(1440,o.rem));
   /* the title: what is left, without fillers; clauses that only repeat earlier words are dropped */
   s=s.replace(new RegExp('\\s(?:(?:сделать|сделай\\p{L}*|постав\\p{L}*|созда\\p{L}*|добав\\p{L}*|запиш\\p{L}*|запис\\p{L}*|set|add|create|make)\\s+(?:мне\\s+|me\\s+|a\\s+)?(?:напоминани\\p{L}*|дело|задач\\p{L}*|reminder|task|to-?do)|(?:запиши|добавь|создай|xatırlatma\\s+qoy|xatırlatma\\s+yarat)|(?:напомин\\p{L}*|напомн\\p{L}*)(?:\\s+(?:мне|нам|ему|ей))?|напоминание|у\\s+меня|у\\s+нас|remind(?:\\s+me)?(?:\\s+(?:to|about))?|reminder|xatırlat\\p{L}*|мне\\s+нужно|мне\\s+надо|нужно|надо|i\\s+need\\s+to|i\\s+have\\s+to|need\\s+to|lazımdır|lazım|это|этом|об\\s+этом|пожалуйста|будет|будут|please|will\\s+be|it|this|bunu|olacaq|lütfən|ещё|еще|тоже|также|потом|затем|also|then|давай|часов|часа|o\'?clock)'+E,'giu'),' ');
@@ -3149,7 +3169,7 @@ function tdParse(raw){
     const ws=(c.match(/[\p{L}\d]+/gu)||[]).filter(w=>w.length>=3);if(!c||!/[\p{L}]{2}/u.test(c))continue;
     if(kept.length&&ws.length&&ws.every(w=>seen.has(stem(w))))continue;
     const sep=i?parts[i-1]:'';kept.push((kept.length?(/[,.!?;:]/.test(sep)?', ':' '+sep.toLowerCase()+' '):'')+c);ws.forEach(w=>seen.add(stem(w)))}
-  let tt=kept.join('').replace(/\s+/g,' ').trim();o.t=tt?tt[0].toUpperCase()+tt.slice(1):'';
+  let tt=kept.join('').replace(/\s+/g,' ').trim();o.t=tt?(tt[0]==='i'&&/[əğışöüç]/i.test(raw)?'İ':tt[0].toUpperCase())+tt.slice(1):'';
   o.any=o.d!=null||o.tm!=null||o.rem!=null||o.rep!=null;return o}
 function tdFill(o,txt,voice,ai){if(!TDF)return;
   if(o.t)TDF.t=o.t.slice(0,80);if(o.d)TDF.d=o.d;if(o.tm)TDF.tm=o.tm;if(o.rep!=null){TDF.rep=o.rep;if(!o.d)TDF.d=tdDay()}if(o.rem!=null)TDF.rem=o.rem;else if(o.tm&&TDF.rem==null)TDF.rem=15;

@@ -998,7 +998,7 @@ tdWhat:['Что сделать','Nə etmək','What to do'],tdPh:['Наприме
 tdClash:['{t} — это время {p} ({pt}).','{t} — {p} vaxtıdır ({pt}).','{t} is {p} time ({pt}).'],tdMove:['Перенести на {t}','{t}-a keçir','Move to {t}'],
 tdRep:['Повтор','Təkrar','Repeat'],tdRep0:['Нет','Yox','None'],tdRepD:['Каждый день','Hər gün','Every day'],tdRepW:['Дни недели','Həftə günləri','Weekdays'],tdRepWk:['По будням','İş günləri','Weekdays'],tdWd:['Пн,Вт,Ср,Чт,Пт,Сб,Вс','B.e,Ç.a,Ç,C.a,C,Ş,B','Mon,Tue,Wed,Thu,Fri,Sat,Sun'],
 tdRem:['Напомнить за','Xatırlat','Remind'],tdMinS:['мин','dəq','min'],tdOwn:['Своё','Özün','Custom'],tdOwnN:['За сколько минут','Neçə dəqiqə əvvəl','Minutes before'],
-tdRemSoon:['Уведомления о делах скоро появятся.','İş bildirişləri tezliklə olacaq.','To-do notifications are coming soon.'],
+tdRemOn:['Чтобы напоминание пришло, включите уведомления в Профиле.','Xatırlatma gəlsin deyə Profildə bildirişləri açın.','Turn on notifications in Profile to get the reminder.'],
 tdSave:['Сохранить','Yadda saxla','Save'],tdDel:['Удалить','Sil','Delete'],tdDeld:['Дело удалено','İş silindi','To-do deleted'],tdSaved:['Сохранено','Yadda saxlanıldı','Saved'],tdAdded:['Дело добавлено','İş əlavə olundu','To-do added'],
 tdNeed:['Напишите, что сделать','Nə etmək lazım olduğunu yazın','Write what to do'],tdDoneA:['Отметить','İşarələ','Mark done'],tdClose:['Закрыть','Bağla','Close'],tdOver:['перенесено с {d}','{d} tarixindən keçib','carried over from {d}'],
 foTab:['Фокус','Fokus','Focus'],foGarden:['Сад','Bağ','Garden'],
@@ -2773,7 +2773,7 @@ async function syncNow(){
   for(const k of Object.keys(S.days).sort())if(full||k>=lo)d[k]=rPts(k);
   /* reminders follow the streak rule: count fard prayers (+witr) when prayers are on; hayd → nothing due */
   let [dn,nd]=todayDone(),nk=0;{const d0=today(),F=activeFard(d0);if(isHayd(d0)){dn=0;nd=0}else if(F.length){nd=F.length+(witrReq(d0)?1:0);dn=nd-skLeft(d0);nk=1}else{nd=tNeed(d0);dn=Math.min(nd,tDone(d0))}}
-  const p={nf:nurOn()==='f'?'':nurOn(),fz:S.freezes||0,fr:dhS().on||(S.dh.off?'0':''),n:S.name,r:S.rank,t:S.tier||0,g:S.gender,a:S.gender==='f'&&S.ava!=null?S.ava:null,l:S.lang,tz:-new Date().getTimezoneOffset(),s:S.streak,td:today(),dn,nd,nk,mz:S.madhab,pub:S.pub===0?0:1,src:tg?'tg':isSA()?'app':'web',mc:(S.ach||[]).length,ml:S.mdPub===0?'':medML(),xp:calc().xp,pt:!S.pt&&S.pray!=='off'?undefined:ptPack(),pdn:today()+'|'+ptDone(),cev:calPush()};
+  const p={nf:nurOn()==='f'?'':nurOn(),fz:S.freezes||0,fr:dhS().on||(S.dh.off?'0':''),n:S.name,r:S.rank,t:S.tier||0,g:S.gender,a:S.gender==='f'&&S.ava!=null?S.ava:null,l:S.lang,tz:-new Date().getTimezoneOffset(),s:S.streak,td:today(),dn,nd,nk,mz:S.madhab,pub:S.pub===0?0:1,src:tg?'tg':isSA()?'app':'web',mc:(S.ach||[]).length,ml:S.mdPub===0?'':medML(),xp:calc().xp,pt:!S.pt&&S.pray!=='off'?undefined:ptPack(),pdn:today()+'|'+ptDone(),cev:calPush(),tdr:tdPush()};
   const phK=S.gender==='m'&&S.photo?S.photo.length+':'+S.photo.slice(-40):'';
   const up=!!(phK&&S.phK===phK&&!S.phHD&&S.phs==='ok'&&Date.now()<Date.UTC(2027,0,1));
   const body={p,d},sig=JSON.stringify(body)+'|'+phK+(full?'|F':'')+(up?'|U':'');
@@ -3012,12 +3012,19 @@ function tdS(){if(!Array.isArray(S.todo))S.todo=[];return S.todo}
 const tdOn=(x,d)=>x.rep==='d'?d>=x.d:Array.isArray(x.rep)?d>=x.d&&x.rep.includes(tdWd(d)):x.d===d;
 const tdDn=(x,d)=>!!(x.dn&&x.dn[x.rep?d:x.d]);
 /* unfinished one-off to-dos from the last 14 days move to today */
+const tdSync=()=>{try{syncSoon()}catch(e){}};
 const tdOver=(x,d)=>!x.rep&&x.d<d&&d===tdDay()&&!tdDn(x,d)&&x.d>=addD(d,-14);
 const tdMin=x=>x&&/^\d\d:\d\d$/.test(x.tm||'')?(+x.tm.slice(0,2))*60+(+x.tm.slice(3)):null;
 const tdList=d=>tdS().filter(x=>tdOn(x,d)||tdOver(x,d)).sort((a,b)=>(tdMin(a)??9999)-(tdMin(b)??9999)||(a.c||0)-(b.c||0));
 function tdWins(d){const P=S.pt&&S.pray!=='off'?ptCalc(d):null;if(!P)return null;const r=k=>Math.round(P[k]);
   return [[0,r('fajr'),'tdW0'],[r('fajr'),r('dhuhr'),'tdW1'],[r('dhuhr'),r('asr'),'tdW2'],[r('asr'),r('maghrib'),'tdW3'],[r('maghrib'),r('isha'),'tdW4'],[r('isha'),1440,'tdW5']]}
 const tdRepTx=x=>x.rep==='d'?t('tdRepD'):Array.isArray(x.rep)?(x.rep.length===5&&!x.rep.includes(5)&&!x.rep.includes(6)?t('tdRepWk'):x.rep.map(i=>t('tdWd').split(',')[i]).join(', ')):'';
+/* reminder times for the server: 'fire|due' in device time for the next 14 days; the to-do text never leaves the phone */
+function tdPush(){try{const now=new Date(),d0=tdDay(),out=new Set(),p=n=>String(n).padStart(2,'0');
+  for(const x of tdS()){const m=tdMin(x);if(m==null||x.rem==null)continue;
+    for(let i=0;i<14;i++){const d=addD(d0,i);if(!tdOn(x,d)||tdDn(x,d))continue;const f=pd(d);f.setHours(0,m-x.rem,0,0);if(f<now-36e5)continue;
+      out.add(dk(f)+'T'+p(f.getHours())+':'+p(f.getMinutes())+'|'+x.tm)}}
+  return [...out].sort().slice(0,120).join(',')}catch(e){return ''}}
 function tdRow(x,d){const dn=tdDn(x,d),m=tdMin(x),sub=[tdRepTx(x),tdOver(x,d)?t('tdOver').replace('{d}',dF(pd(x.d),'dm')):''].filter(Boolean).join(' · ');
   return `<div class="tdr${dn?' dn':''}" data-id="${x.id}"><div class="tdin"><button class="tdc" data-a="tdck" data-id="${x.id}" aria-label="${t('tdDoneA')}">${dn?'✓':''}</button><button class="tdn" data-a="tded" data-id="${x.id}"><span>${esc(x.t)}${m!=null?` · <b>${x.tm}</b>`:''}</span>${sub?`<small>${sub}</small>`:''}</button></div><button class="tddl" data-a="tddel" data-id="${x.id}">${t('tdDel')}</button></div>`}
 function tdGroups(d,items){const W=tdWins(d),out=[];
@@ -3053,17 +3060,17 @@ function tdDraw(first){const F=TDF,d0=tdDay(),d1=addD(d0,1),ch=(on,a,v,tx)=>`<bu
   <div class="fld">${t('tdRep')}<div class="pills">${ch(rk==='0','tdrep','0',t('tdRep0'))}${ch(rk==='d','tdrep','d',t('tdRepD'))}${ch(rk==='w','tdrep','w',t('tdRepW'))}</div>
   ${rk==='w'?`<div class="pills tdwd">${wd.map((n,i)=>ch(F.rep.includes(i),'tdwd',i,n)).join('')}</div>`:''}</div>
   ${F.tm?`<div class="fld">${t('tdRem')}<div class="pills">${ch(F.rem==null,'tdrem','x',t('tdRep0'))}${RM.map(n=>ch(F.rem===n,'tdrem',n,n+' '+t('tdMinS'))).join('')}${ch(cust,'tdrem','c',t('tdOwn'))}</div>
-  ${cust?`<label class="fld">${t('tdOwnN')}<input id="tdrc" type="number" inputmode="numeric" min="0" max="1440" value="${F.rem}"></label>`:''}<p class="u-m6px-0-0 mut sm">${t('tdRemSoon')}</p></div>`:''}
+  ${cust?`<label class="fld">${t('tdOwnN')}<input id="tdrc" type="number" inputmode="numeric" min="0" max="1440" value="${F.rem}"></label>`:''}${S.n&&S.n.on?'':`<p class="u-m6px-0-0 mut sm">${t('tdRemOn')}</p>`}</div>`:''}
   <div class="tdft"><button class="btn" data-a="tdsave">${t('tdSave')}</button>${F.id?`<button class="btn ghost tdx" data-a="tdx">${t('tdDel')}</button>`:''}</div>`);
   if(!first){const s=$('#sheetW .sh');if(s)s.style.animation='none'}}
 function tdSave(){tdRead();const F=TDF;if(!F)return;const tt=(F.t||'').replace(/\s+/g,' ').trim();if(!tt){toast(t('tdNeed'));const e=$('#tdt');if(e)e.focus();return}
   let rep=F.rep;if(Array.isArray(rep)){rep=rep.slice().sort();if(!rep.length)rep=0;else if(rep.length===7)rep='d'}
   const L=tdS(),o=F.id&&L.find(x=>x.id===F.id),x={id:F.id||Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:tt.slice(0,80),d:/^\d{4}-\d\d-\d\d$/.test(F.d)?F.d:tdDay(),tm:/^\d\d:\d\d$/.test(F.tm)?F.tm:'',rep,rem:F.tm?F.rem:null,dn:o?o.dn||{}:{},c:o?o.c:Date.now()};
-  if(o)L[L.indexOf(o)]=x;else L.push(x);TDF=null;save();haptic();toast(t(o?'tdSaved':'tdAdded'));if(TDB==='all')tdAll();else closeSheet();render()}
+  if(o)L[L.indexOf(o)]=x;else L.push(x);TDF=null;save();haptic();toast(t(o?'tdSaved':'tdAdded'));tdSync();if(TDB==='all')tdAll();else closeSheet();render()}
 function tdToggle(id){const x=tdS().find(y=>y.id===id);if(!x)return;const d=x.rep?tdDay():x.d;x.dn=x.dn||{};
   if(x.dn[d])delete x.dn[d];else{x.dn[d]=1;haptic();sfx('tick')}
-  const lo=addD(tdDay(),-30);for(const k in x.dn)if(k<lo)delete x.dn[k];save();render();if(!$('#sheetW').hidden&&$('#sheetW .tdk'))tdAll()}
-function tdDel(id){const L=tdS(),i=L.findIndex(y=>y.id===id);if(i<0)return;const snap=JSON.stringify(S);L.splice(i,1);TDF=null;save();
+  const lo=addD(tdDay(),-30);for(const k in x.dn)if(k<lo)delete x.dn[k];save();tdSync();render();if(!$('#sheetW').hidden&&$('#sheetW .tdk'))tdAll()}
+function tdDel(id){const L=tdS(),i=L.findIndex(y=>y.id===id);if(i<0)return;const snap=JSON.stringify(S);L.splice(i,1);TDF=null;save();tdSync();
   const inAll=!$('#sheetW').hidden&&$('#sheetW .tdk');if(inAll)tdAll();else closeSheet();render();undoToast(t('tdDeld'),snap)}
 function tdClick(a,v,b){if(!a.startsWith('td'))return false;const id=b&&b.dataset.id;
   if(a==='tdadd'){tdOpen('');return true}
@@ -5639,6 +5646,7 @@ setTimeout(()=>{if(S.onboarded&&navigator.onLine&&tab!=='top')netLoad('week')},2
   try{history.replaceState(null,'',location.pathname)}catch(e){}}}
 render();
 if(new URLSearchParams(location.search).get('zk')==='e'&&S.onboarded){try{history.replaceState(null,'',location.pathname)}catch(e){}tab='home';setTimeout(()=>openZk('e'),300)}
+if(new URLSearchParams(location.search).get('td')&&S.onboarded){try{history.replaceState(null,'',location.pathname)}catch(e){}setTimeout(tdAll,300)}
 if(new URLSearchParams(location.search).get('cal')&&S.onboarded){try{history.replaceState(null,'',location.pathname)}catch(e){}setTimeout(openCal,300)}
 gBoot();
 {const f=new URLSearchParams(location.search).get('ph');if(f==='adm'&&S.onboarded&&S.adm){try{history.replaceState(null,'',location.pathname)}catch(e){}tab='profile';render();openPhAdm()}}

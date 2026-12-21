@@ -2025,8 +2025,10 @@ duha:['добровольный намаз утром, после восхода
 tahajjud:['добровольный намаз ночью','gecə könüllü namaz','voluntary night prayer'],
 jamaat:['Джамаат — намаз вместе с другими','Camaat — başqaları ilə birlikdə namaz','Jama‘ah — praying together with others'],
 sadaqa:['Садака — добровольное пожертвование','Sədəqə — könüllü ianə','Sadaqa — voluntary charity'],miswak:['сунна Пророка ﷺ, особенно перед намазом (аль-Бухари 887)','Peyğəmbərin ﷺ sünnəsi, xüsusən namazdan əvvəl (əl-Buxari 887)','a sunnah of the Prophet ﷺ, especially before prayer (al-Bukhari 887)'],janaza:['отметьте, если довелось; за него награда — кират, как гора Ухуд (Муслим 945)','qismət olubsa qeyd edin; savabı bir qiratdır, Uhud dağı kimi (Müslim 945)','mark it if it happened; its reward is a qirat, like Mount Uhud (Muslim 945)'],
-s_fajr:['Сунна — по примеру Пророка ﷺ, по желанию','Sünnə — Peyğəmbərin ﷺ nümunəsi, könüllü','Sunnah — following the Prophet ﷺ, optional']};
-['s_dhuhr_b','s_dhuhr_a','s_asr','s_isha_b','s_maghrib','s_isha'].forEach(k=>GLOS[k]=GLOS.s_fajr);
+sM:['Сунна муаккада — Пророк ﷺ совершал её постоянно. Не оставляйте без причины','Müəkkəd sünnə — Peyğəmbər ﷺ onu daim qılırdı. Səbəbsiz tərk etməyin','Sunnah mu’akkadah — the Prophet ﷺ prayed it regularly. Don’t leave it without a reason'],
+sD:['Сунна — по примеру Пророка ﷺ, желательно','Sünnə — Peyğəmbərin ﷺ nümunəsi, müstəhəbdir','Sunnah — following the Prophet ﷺ, recommended']};
+/* the regular sunnahs around the fard are mu'akkadah (Maliki: recommended nafl); before Asr and before Isha: recommended */
+['s_fajr','s_dhuhr_b','s_dhuhr_a','s_maghrib','s_isha'].forEach(k=>GLOS[k]=0);['s_asr','s_isha_b'].forEach(k=>GLOS[k]=GLOS.sD);
 /* first week with the app: a ticked task stays a moment before it moves to "Done", with a hint */
 const dqLearn=()=>diffD(S.dqL||today(),today())<7;
 let DQH={};
@@ -2035,7 +2037,7 @@ function dqOut(id,d){if(!DQH[id]||DQH[id]>Date.now()+50)return;const go=()=>{del
   if(!satisfied(byId(id),getDay(d).done[id])){delete DQH[id];return}
   const e=document.querySelector(`.dq [data-id="${id}"]`),r=e&&(e.closest('.row')||e);if(!r)return go();r.classList.add('dqout');setTimeout(go,320)}
 const newb=()=>diffD(S.created||today(),today())<14;
-const gloss=id=>newb()&&GLOS[id]?L3(GLOS[id]):'';
+const gloss=id=>!newb()?'':GLOS[id]===0?L3(S.madhab==='maliki'?GLOS.sD:GLOS.sM):GLOS[id]?L3(GLOS[id]):'';
 function rowFor(it,d){
   const day=getDay(d),v=day.done[it.id];
   const act=!FARD.includes(it.id)||activeFard(d).includes(it.id);

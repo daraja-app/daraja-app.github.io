@@ -1,4 +1,4 @@
-const C='daraja-v246';
+const C='daraja-v247';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./fonts/sch-ar.woff2','./fonts/inter-lat.woff2','./fonts/inter-latx.woff2','./fonts/inter-cyr.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)));self.skipWaiting()});
 const AC='daraja-audio-1',DL='daraja-quran-dl',RD='daraja-rq-dl';
@@ -50,12 +50,15 @@ self.addEventListener('fetch',e=>{
 });
 self.addEventListener('push',e=>{
   let d={};try{d=e.data?e.data.json():{}}catch(_){d={body:e.data?e.data.text():''}}
-  e.waitUntil(self.registration.showNotification(d.title||'DARAJA',{body:d.body||'',tag:d.tag||undefined,renotify:!!d.tick,icon:'icon-192.png',badge:'icon-192.png',actions:d.tick&&d.act?[{action:'tick',title:d.act}]:[],data:{url:d.url||'./',tick:d.tick||'',d:d.d||''}}));
+  /* an alarm to-do (d.al): stays on screen, vibrates long, rings again on each repeat, with «Сделано» and «Через 10 мин» */
+  const acts=d.al&&d.ok?[{action:'tdok',title:d.ok},{action:'tdsn',title:d.sn}]:d.tick&&d.act?[{action:'tick',title:d.act}]:[];
+  e.waitUntil(self.registration.showNotification(d.title||'DARAJA',{body:d.body||'',tag:d.tag||undefined,renotify:!!(d.tick||d.al),requireInteraction:!!d.al,vibrate:d.al?[600,200,600,200,600,700,600,200,600,200,600]:undefined,icon:'icon-192.png',badge:'icon-192.png',actions:acts,data:{url:d.url||'./',tick:d.tick||'',d:d.d||'',td:d.td||''}}));
 });
 self.addEventListener('notificationclick',e=>{
   e.notification.close();
   const nd=e.notification.data||{},x=new URL(nd.url||'./',self.registration.scope);
   if(e.action==='tick'&&nd.tick){x.searchParams.set('tick',nd.tick);x.searchParams.set('d',nd.d)}
+  if((e.action==='tdok'||e.action==='tdsn')&&nd.td){x.search='';x.searchParams.set(e.action,nd.td);x.searchParams.set('d',nd.d)}
   const u=x.href;
   e.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(cs=>{
     for(const c of cs){if('focus' in c)return c.focus().then(w=>(w||c).navigate?(w||c).navigate(u):null).catch(()=>null)}

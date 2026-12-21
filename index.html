@@ -1006,6 +1006,7 @@ tdWhat:['Что сделать','Nə etmək','What to do'],tdPh:['Наприме
 tdClash:['{t} — это время {p} ({pt}).','{t} — {p} vaxtıdır ({pt}).','{t} is {p} time ({pt}).'],tdMove:['Перенести на {t}','{t}-a keçir','Move to {t}'],
 tdRep:['Повтор','Təkrar','Repeat'],tdRep0:['Нет','Yox','None'],tdRepD:['Каждый день','Hər gün','Every day'],tdRepW:['Дни недели','Həftə günləri','Weekdays'],tdRepWk:['По будням','İş günləri','Weekdays'],tdWd:['Пн,Вт,Ср,Чт,Пт,Сб,Вс','B.e,Ç.a,Ç,C.a,C,Ş,B','Mon,Tue,Wed,Thu,Fri,Sat,Sun'],
 tdRem:['Напомнить за','Xatırlat','Remind'],tdMinS:['мин','dəq','min'],tdOwn:['Своё','Özün','Custom'],tdOwnN:['За сколько минут','Neçə dəqiqə əvvəl','Minutes before'],
+tdAl:['Как будильник','Zəngli saat kimi','Like an alarm'],tdAlH:['Придёт 3 раза: в это время, через 2 и через 4 минуты — пока не откроете уведомление.','3 dəfə gələcək: bu vaxtda, 2 və 4 dəqiqə sonra — bildirişi açana qədər.','Comes 3 times: at the time, then 2 and 4 minutes later — until you open it.'],tdSnz:['Напомню через 10 минут','10 dəqiqə sonra xatırladacağam','I’ll remind you in 10 minutes'],
 tdRemOn:['Чтобы напоминание пришло, включите уведомления в Профиле.','Xatırlatma gəlsin deyə Profildə bildirişləri açın.','Turn on notifications in Profile to get the reminder.'],
 tdSave:['Сохранить','Yadda saxla','Save'],tdDel:['Удалить','Sil','Delete'],tdDeld:['Дело удалено','İş silindi','To-do deleted'],tdSaved:['Сохранено','Yadda saxlanıldı','Saved'],tdAdded:['Дело добавлено','İş əlavə olundu','To-do added'],
 tdNeed:['Напишите, что сделать','Nə etmək lazım olduğunu yazın','Write what to do'],tdDoneA:['Отметить','İşarələ','Mark done'],tdClose:['Закрыть','Bağla','Close'],tdMicA:['Сказать голосом','Səslə deyin','Say it'],
@@ -3038,14 +3039,17 @@ function tdWins(d){const P=S.pt&&S.pray!=='off'?ptCalc(d):null;if(!P)return null
 const tdRepTx=x=>x.rep==='d'?t('tdRepD'):Array.isArray(x.rep)?(x.rep.length===5&&!x.rep.includes(5)&&!x.rep.includes(6)?t('tdRepWk'):x.rep.map(i=>t('tdWd').split(',')[i]).join(', ')):'';
 /* reminder times for the server: 'fire|due' in device time for the next 14 days; the to-do text never leaves the phone */
 function tdPush(){try{const now=new Date(),d0=tdDay(),out=new Set(),p=n=>String(n).padStart(2,'0');
-  for(const x of tdS()){const m=tdMin(x);if(m==null||x.rem==null)continue;
+  const at=f=>dk(f)+'T'+p(f.getHours())+':'+p(f.getMinutes());
+  for(const x of tdS()){const m=tdMin(x);if(m==null||x.rem==null&&!x.al)continue;
     for(let i=0;i<14;i++){const d=addD(d0,i);if(!tdOn(x,d)||tdDn(x,d))continue;
-      /* two pushes: the chosen time before the to-do (|) and the to-do's own time (=) */
-      for(const r of x.rem>0?[x.rem,0]:[0]){const f=pd(d);f.setHours(0,m-r,0,0);if(f<now-36e5)continue;
-        out.add(dk(f)+'T'+p(f.getHours())+':'+p(f.getMinutes())+(r?'|':'=')+x.tm)}}}
+      /* the chosen time before the to-do (|), then the to-do's own time (=); an alarm to-do rings at its time and 2 and 4 minutes later (!) until it is opened */
+      if(x.rem>0){const f=pd(d);f.setHours(0,m-x.rem,0,0);if(f>=now-36e5)out.add(at(f)+'|'+x.tm)}
+      const ring=(f0,tag)=>{for(const k of [0,2,4]){const f=new Date(f0.getTime()+k*6e4);if(f>=now-36e5)out.add(at(f)+'!'+x.tm+'~'+x.id+'~'+d.replace(/-/g,''))}};
+      if(x.al){if(!(x.ak&&x.ak[d])){const f=pd(d);f.setHours(0,m,0,0);ring(f)}if(x.sn&&x.sn[d])ring(new Date(x.sn[d]))}
+      else{const f=pd(d);f.setHours(0,m,0,0);if(f>=now-36e5)out.add(at(f)+'='+x.tm)}}}
   return [...out].sort().slice(0,180).join(',')}catch(e){return ''}}
 function tdRow(x,d){const dn=tdDn(x,d),m=tdMin(x),sub=[tdRepTx(x),tdOver(x,d)?t('tdOver').replace('{d}',dF(pd(x.d),'dm')):''].filter(Boolean).join(' · ');
-  return `<div class="tdr${dn?' dn':''}" data-id="${x.id}"><div class="tdin"><button class="tdc" data-a="tdck" data-id="${x.id}" aria-label="${t('tdDoneA')}">${dn?'✓':''}</button><button class="tdn" data-a="tded" data-id="${x.id}"><span>${esc(x.t)}${m!=null?` · <b>${x.tm}</b>`:''}</span>${sub?`<small>${sub}</small>`:''}</button></div><button class="tddl" data-a="tddel" data-id="${x.id}">${t('tdDel')}</button></div>`}
+  return `<div class="tdr${dn?' dn':''}" data-id="${x.id}"><div class="tdin"><button class="tdc" data-a="tdck" data-id="${x.id}" aria-label="${t('tdDoneA')}">${dn?'✓':''}</button><button class="tdn" data-a="tded" data-id="${x.id}"><span>${esc(x.t)}${m!=null?` · <b>${x.tm}</b>${x.al?' ⏰':''}`:''}</span>${sub?`<small>${sub}</small>`:''}</button></div><button class="tddl" data-a="tddel" data-id="${x.id}">${t('tdDel')}</button></div>`}
 function tdGroups(d,items){const W=tdWins(d),out=[];
   if(!W){const a=items.filter(x=>tdMin(x)!=null),b=items.filter(x=>tdMin(x)==null);return a.map(x=>tdRow(x,d)).join('')+(b.length?`<div class="tdg">${t('tdW6')}</div>`+b.map(x=>tdRow(x,d)).join(''):'')}
   for(const [s,e,k] of W){const L=items.filter(x=>{const m=tdMin(x);return m!=null&&m>=s&&m<e});if(L.length)out.push(`<div class="tdg"><span>${t(k)}</span><i>${k==='tdW0'?t('tdTo').replace('{t}',ptHM(e)):k==='tdW5'?t('tdFrom').replace('{t}',ptHM(s)):ptHM(s)+'–'+ptHM(e)}</i></div>`+L.map(x=>tdRow(x,d)).join(''))}
@@ -3065,7 +3069,7 @@ function tdAll(){const d=tdDay(),d1=addD(d,1),L=tdList(d),L1=tdList(d1),later=td
 /* the form keeps its state in TDF, so a tap on a chip redraws without losing what was typed */
 let TDF=null,TDB='';
 function tdOpen(id){const x=id&&tdS().find(y=>y.id===id);TDB=tab==='home'&&$('#sheetW').hidden?'':'all';
-  TDF=x?{id:x.id,t:x.t,d:x.d,tm:x.tm||'',rep:Array.isArray(x.rep)?x.rep.slice():x.rep||0,rem:x.rem}:{id:'',t:'',d:tdDay(),tm:'',rep:0,rem:15};tdDraw(1)}
+  TDF=x?{id:x.id,t:x.t,d:x.d,tm:x.tm||'',rep:Array.isArray(x.rep)?x.rep.slice():x.rep||0,rem:x.rem,al:!!x.al}:{id:'',t:'',d:tdDay(),tm:'',rep:0,rem:15,al:false};tdDraw(1)}
 function tdRead(){if(!TDF)return;const v=id=>{const e=$('#'+id);return e?e.value:null};const a=v('tdt');if(a!=null)TDF.t=a;const b=v('tdd');if(b)TDF.d=b;const c=v('tdtm');if(c!=null)TDF.tm=c;const r=v('tdrc');if(r)TDF.rem=Math.max(0,Math.min(1440,+r||0))}
 function tdClash(d,tm){const m=tdMin({tm});if(m==null||!S.pt||S.pray==='off')return null;const P=ptCalc(d);if(!P)return null;
   for(const k of PF){const p=Math.round(P[k]);if(m>=p-15&&m<p+15)return {k,p,to:p+15}}return null}
@@ -3090,7 +3094,8 @@ function tdUpd(){const F=TDF;if(!F||!$('#tdDyn'))return;tdGrow();const d0=tdDay(
   <div class="fld">${t('tdRep')}<div class="pills">${ch(rk==='0','tdrep','0',t('tdRep0'))}${ch(rk==='d','tdrep','d',t('tdRepD'))}${ch(rk==='w','tdrep','w',t('tdRepW'))}</div>
   ${rk==='w'?`<div class="pills tdwd">${wd.map((n,i)=>ch(F.rep.includes(i),'tdwd',i,n)).join('')}</div>`:''}</div>
   ${F.tm?`<div class="fld">${t('tdRem')}<div class="pills">${ch(F.rem==null,'tdrem','x',t('tdRep0'))}${TDRM.map(n=>ch(F.rem===n,'tdrem',n,tdRmTx(n))).join('')}${ch(cust,'tdrem','c',cust?t('tdOwn')+' · '+tdRmTx(F.rem):t('tdOwn'))}</div>
-  ${cust?`<label class="fld">${t('tdOwnN')}<input id="tdrc" type="number" inputmode="numeric" min="0" max="1440" value="${F.rem}"></label>`:''}${S.n&&S.n.on?'':`<p class="u-m6px-0-0 mut sm">${t('tdRemOn')}</p>`}</div>`:''}`}
+  ${cust?`<label class="fld">${t('tdOwnN')}<input id="tdrc" type="number" inputmode="numeric" min="0" max="1440" value="${F.rem}"></label>`:''}${S.n&&S.n.on?'':`<p class="u-m6px-0-0 mut sm">${t('tdRemOn')}</p>`}</div>
+  <div class="fld"><div class="pills">${ch(!!F.al,'tdal','1','⏰ '+t('tdAl'))}</div>${F.al?`<p class="u-m6px-0-0 mut sm">${t('tdAlH')}</p>`:''}</div>`:''}`}
 /* ---- reading date, time, repeat and reminder out of a phrase (voice or typed), ru / az / en ---- */
 /* ---- reading date, time, repeat and reminder out of free speech (ru / az / en); later mentions win ---- */
 const TDNUM={один:1,одну:1,одна:1,два:2,две:2,три:3,четыре:4,пять:5,шесть:6,семь:7,восемь:8,девять:9,десять:10,одиннадцать:11,двенадцать:12,пятнадцать:15,двадцать:20,тридцать:30,сорок:40,
@@ -3296,7 +3301,7 @@ function tdRecEnd(R,use){if(R.done)return;R.done=1;if(TDREC===R)TDREC=null;if(R.
   if(TDF&&$('#tdt')){Object.assign(TDF,{t:tx,d:tdDay(),tm:'',rep:0,rem:15});TDV++;tdUpd();tdApply(tx,1)}}
 function tdSave(){tdRead();const F=TDF;if(!F)return;const tt=(F.t||'').replace(/\s+/g,' ').trim();if(!tt){toast(t('tdNeed'));const e=$('#tdt');if(e)e.focus();return}
   let rep=F.rep;if(Array.isArray(rep)){rep=rep.slice().sort();if(!rep.length)rep=0;else if(rep.length===7)rep='d'}
-  const L=tdS(),o=F.id&&L.find(x=>x.id===F.id),x={id:F.id||Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:tt.slice(0,80),d:/^\d{4}-\d\d-\d\d$/.test(F.d)?F.d:tdDay(),tm:/^\d\d:\d\d$/.test(F.tm)?F.tm:'',rep,rem:F.tm?F.rem:null,dn:o?o.dn||{}:{},c:o?o.c:Date.now()};
+  const L=tdS(),o=F.id&&L.find(x=>x.id===F.id),x={id:F.id||Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:tt.slice(0,80),d:/^\d{4}-\d\d-\d\d$/.test(F.d)?F.d:tdDay(),tm:/^\d\d:\d\d$/.test(F.tm)?F.tm:'',rep,rem:F.tm?F.rem:null,dn:o?o.dn||{}:{},c:o?o.c:Date.now()};if(F.tm&&F.al)x.al=1;
   if(o)L[L.indexOf(o)]=x;else L.push(x);TDF=null;save();haptic();toast(t(o?'tdSaved':'tdAdded'));tdSync();if(TDB==='all')tdAll();else closeSheet();render()}
 function tdToggle(id){const x=tdS().find(y=>y.id===id);if(!x)return;const d=x.rep?tdDay():x.d;x.dn=x.dn||{};
   if(x.dn[d])delete x.dn[d];else{x.dn[d]=1;haptic();sfx('tick')}
@@ -3320,6 +3325,7 @@ function tdClick(a,v,b){if(!a.startsWith('td'))return false;const id=b&&b.datase
   if(a==='tdmv')TDF.tm=v;
   if(a==='tdrep')TDF.rep=v==='w'?(Array.isArray(TDF.rep)?TDF.rep:[0,1,2,3,4]):v==='d'?'d':0;
   if(a==='tdwd'){const i=+v,r=Array.isArray(TDF.rep)?TDF.rep:[];TDF.rep=r.includes(i)?r.filter(x=>x!==i):r.concat(i)}
+  if(a==='tdal')TDF.al=!TDF.al;
   if(a==='tdrem')TDF.rem=v==='x'?null:v==='c'?(TDF.rem!=null&&!TDRM.includes(TDF.rem)?TDF.rem:10):+v;
   haptic();tdUpd();return true}
 /* swipe a row left to show «Удалить» */
@@ -5880,6 +5886,14 @@ setTimeout(()=>{if(S.onboarded&&navigator.onLine&&tab!=='top')netLoad('week')},2
   try{history.replaceState(null,'',location.pathname)}catch(e){}}}
 render();
 if(new URLSearchParams(location.search).get('zk')==='e'&&S.onboarded){try{history.replaceState(null,'',location.pathname)}catch(e){}tab='home';setTimeout(()=>openZk('e'),300)}
+/* from an alarm notification: «Сделано», «Через 10 мин», or just opened — each stops the repeats */
+{const q=new URLSearchParams(location.search),ok=q.get('tdok'),sn=q.get('tdsn'),op=q.get('tda'),id=ok||sn||op,d=q.get('d')||'',x=id&&S.onboarded&&tdS().find(y=>y.id===id);
+ if(x&&/^\d{4}-\d\d-\d\d$/.test(d)){x.ak=x.ak||{};x.ak[d]=1;x.sn=x.sn||{};delete x.sn[d];
+  for(const k of Object.keys(x.ak))if(k<addD(tdDay(),-2))delete x.ak[k];
+  if(ok){x.dn=x.dn||{};x.dn[x.rep?d:x.d]=1;setTimeout(()=>{toast('✓ '+x.t);sfx('tick')},400)}
+  if(sn){const f=new Date(Date.now()+10*6e4);f.setSeconds(0,0);x.sn[d]=f.getTime();setTimeout(()=>toast(t('tdSnz')),400)}
+  save();setTimeout(()=>{try{syncNow()}catch(e){tdSync()}},600)}
+ if(id){try{history.replaceState(null,'',location.pathname+(op?'?td=1':''))}catch(e){}}}
 if(new URLSearchParams(location.search).get('td')&&S.onboarded){try{history.replaceState(null,'',location.pathname)}catch(e){}setTimeout(tdAll,300)}
 if(new URLSearchParams(location.search).get('cal')&&S.onboarded){try{history.replaceState(null,'',location.pathname)}catch(e){}setTimeout(openCal,300)}
 gBoot();

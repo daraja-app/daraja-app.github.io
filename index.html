@@ -179,7 +179,7 @@ button{cursor:pointer;-webkit-user-select:none;user-select:none}
 .tdrec::before{content:'';position:absolute;inset:0;border-radius:inherit;background:var(--sheetBg);z-index:-1}.tdrh{display:flex;align-items:center;gap:8px;font-size:15px}.tdrh i{width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px var(--redBg);animation:tdbl 1s ease-in-out infinite}@keyframes tdbl{50%{opacity:.35}}.tdrh span{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--mut)}
 .tdwv{display:flex;align-items:center;justify-content:center;gap:3px;height:56px;margin:10px 0 6px}.tdwv s{display:block;width:4px;height:100%;border-radius:3px;background:var(--accG);transform:scaleY(.1);transition:transform .08s linear}
 .tdrx{margin:0;min-height:44px;font-size:16px;line-height:1.4;text-align:center;color:var(--mut)}.tdrx.on{color:var(--ink)}.tdrb{display:flex;gap:10px;margin-top:10px}.tdrb .btn{flex:1;margin:0}
-.tdgot{margin:8px 0 0;padding:10px 12px;border-radius:14px;background:rgba(52,199,89,.12);font-size:14px;line-height:1.45;display:flex;flex-direction:column;gap:2px}.tdgot b{color:var(--green)}.tdgot span{display:flex;gap:8px}.tdgot i{font-style:normal;color:var(--mut);min-width:96px}.tdgot em{margin-top:4px;color:var(--mut);font-size:12.5px}
+.tdgot{margin:8px 0 0;padding:10px 12px;border-radius:14px;background:rgba(52,199,89,.12);font-size:14px;line-height:1.45;display:flex;flex-direction:column;gap:2px}.tdgot b{color:var(--green)}.tdgot span{display:flex;gap:8px}.tdgot i{font-style:normal;color:var(--mut);min-width:96px}.tdgot .tdai{color:var(--mut);font-size:12.5px;animation:tdbl 1s ease-in-out infinite}.tdgot em{margin-top:4px;color:var(--mut);font-size:12.5px}
 .tdft{display:flex;flex-direction:column;gap:10px;margin-top:16px}.tdft .btn{margin:0}.tdx{color:var(--red)!important}
 .fld input,.fld select{width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--bd);border-radius:16px;background:var(--inBg);font-size:16px;color:var(--ink)}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -1011,7 +1011,7 @@ tdNeed:['Напишите, что сделать','Nə etmək lazım olduğunu y
 tdVoiceH:['Нажмите микрофон и скажите, например: «Спорт по понедельникам, средам и пятницам в 9 утра, напомни за час»','Səslə deyə bilərsiniz: «Sabah saat 11-də Əli ilə görüş, 1 saat əvvəl xatırlat»','You can say it: “Meet Ali tomorrow at 11, remind me an hour before”'],
 tdDay1:['1 день','1 gün','1 day'],tdH1:['1 час','1 saat','1 hour'],tdHS:['ч','saat','h'],tdRemB:['напомнить за {n}','{n} əvvəl xatırlat','remind {n} before'],
 tdMicNo:['Голос здесь недоступен — нажмите микрофон на клавиатуре и скажите дело с датой и временем','Səs burada işləmir — klaviaturadakı mikrofonu basın və işi tarix və vaxtla deyin','Voice isn’t available here — tap the keyboard mic and say the to-do with date and time'],
-tdGot:['Понял так:','Belə başa düşdüm:','Got it:'],tdRecOn:['Идёт запись','Səs yazılır','Recording'],tdRecSay:['Говорите: что сделать, когда и за сколько напомнить','Deyin: nə etmək, nə vaxt və nə qədər əvvəl xatırlatmaq','Say what to do, when, and how early to remind you'],
+tdGot:['Понял так:','Belə başa düşdüm:','Got it:'],tdAiWait:['Уточняю…','Dəqiqləşdirirəm…','Refining…'],tdRecOn:['Идёт запись','Səs yazılır','Recording'],tdRecSay:['Говорите: что сделать, когда и за сколько напомнить','Deyin: nə etmək, nə vaxt və nə qədər əvvəl xatırlatmaq','Say what to do, when, and how early to remind you'],
 tdRecDone:['Готово','Hazırdır','Done'],tdRecNone:['Не расслышал — попробуйте ещё раз','Eşitmədim — yenidən cəhd edin','Didn’t catch that — try again'],tdOver:['перенесено с {d}','{d} tarixindən keçib','carried over from {d}'],
 foTab:['Фокус','Fokus','Focus'],foGarden:['Сад','Bağ','Garden'],
 foT_st:['📚 Учёба','📚 Təhsil','📚 Study'],foT_wk:['💼 Работа','💼 İş','💼 Work'],foT_rd:['📖 Чтение','📖 Mütaliə','📖 Reading'],foT_qr:['🕌 Коран','🕌 Quran','🕌 Quran'],
@@ -2661,7 +2661,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('change',e=>{
   if(e.target.id==='ph'&&e.target.files&&e.target.files[0]){photoIn(e.target.files[0])}
-  if((e.target.id==='tdd'||e.target.id==='tdtm')&&TDF){tdRead();if(e.target.id==='tdd'&&!e.target.value)TDF.d=tdDay();tdUpd();return}
+  if((e.target.id==='tdd'||e.target.id==='tdtm')&&TDF){TDV++;tdRead();if(e.target.id==='tdd'&&!e.target.value)TDF.d=tdDay();tdUpd();return}
   if(e.target.id==='tdt'&&TDF&&!TDREC){tdApply(e.target.value,0);return}
   if(e.target.id==='tdrc'&&TDF){tdRead();tdUpd();return}
   if(e.target.id==='pn'){const n=e.target.value.replace(/\s+/g,' ').trim(),er=nameErr(n);if(er){toast(t(er));e.target.value=S.name;return}S.name=n;render()}
@@ -3147,11 +3147,25 @@ function tdParse(raw){
     const sep=i?parts[i-1]:'';kept.push((kept.length?(/[,.!?;:]/.test(sep)?', ':' '+sep.toLowerCase()+' '):'')+c);ws.forEach(w=>seen.add(stem(w)))}
   let tt=kept.join('').replace(/\s+/g,' ').trim();o.t=tt?tt[0].toUpperCase()+tt.slice(1):'';
   o.any=o.d!=null||o.tm!=null||o.rem!=null||o.rep!=null;return o}
-function tdApply(txt,voice){if(!TDF)return;const o=tdParse(txt);if(!o.any){if(voice){TDF.t=o.t||txt;const e=$('#tdt');if(e)e.value=TDF.t}return}
+function tdFill(o,txt,voice,ai){if(!TDF)return;
   if(o.t)TDF.t=o.t.slice(0,80);if(o.d)TDF.d=o.d;if(o.tm)TDF.tm=o.tm;if(o.rep!=null){TDF.rep=o.rep;if(!o.d)TDF.d=tdDay()}if(o.rem!=null)TDF.rem=o.rem;else if(o.tm&&TDF.rem==null)TDF.rem=15;
+  /* a time already gone today, with no day said, means tomorrow */
+  if(!o.d&&o.rep==null&&o.tm&&TDF.d===tdDay()&&tdMin({tm:o.tm})<=tdNow())TDF.d=addD(tdDay(),1);
   const e=$('#tdt');if(e)e.value=TDF.t;tdUpd();
-  const L=[[t('tdWhat'),TDF.t],[t('tdWhen'),o.d?(o.d===tdDay()?t('tdToday'):o.d===addD(tdDay(),1)?t('tdTom'):dF(pd(o.d),'swdm')):''],[t('tdTime'),o.tm||''],[t('tdRep'),o.rep?tdRepTx({rep:o.rep}):''],[t('tdRem'),o.rem!=null?tdRmTx(o.rem):'']].filter(x=>x[1]);
-  const h=$('#tdHint');if(h){h.innerHTML=`<b>✓ ${t('tdGot')}</b>${L.map(x=>`<span><i>${x[0]}</i>${esc(x[1])}</span>`).join('')}${voice?`<em>«${esc(txt)}»</em>`:''}`;h.className='tdgot'}haptic('medium')}
+  const L=[[t('tdWhat'),TDF.t],[t('tdWhen'),o.d||o.tm&&o.rep==null?(TDF.d===tdDay()?t('tdToday'):TDF.d===addD(tdDay(),1)?t('tdTom'):dF(pd(TDF.d),'swdm')):''],[t('tdTime'),o.tm||''],[t('tdRep'),o.rep?tdRepTx({rep:o.rep}):''],[t('tdRem'),o.rem!=null?tdRmTx(o.rem):'']].filter(x=>x[1]);
+  const h=$('#tdHint');if(h){h.innerHTML=`<b>✓ ${t('tdGot')}</b>${L.map(x=>`<span><i>${x[0]}</i>${esc(x[1])}</span>`).join('')}${ai===1?`<small class="tdai">${t('tdAiWait')}</small>`:''}${voice?`<em>«${esc(txt)}»</em>`:''}`;h.className='tdgot'}}
+function tdApply(txt,voice){if(!TDF)return;const o=tdParse(txt),ai=voice||(o.any||/\d/.test(txt))&&txt.trim().split(/\s+/).length>=4;
+  if(!o.any&&!ai)return;
+  if(!o.any)o.t=o.t||txt;
+  tdFill(o,txt,voice,ai?1:0);haptic('medium');if(ai)tdAi(txt,o,voice)}
+/* the server's AI understands free speech; dates and times the phone already read stay as they are */
+let TDV=0;
+async function tdAi(txt,o,voice){const v=++TDV,F=TDF,p=x=>String(x).padStart(2,'0'),n=new Date();let P=null;try{const c=S.pt&&S.pray!=='off'?ptCalc(tdDay()):null;if(c){P={};for(const k of PF)P[k]=ptHM(Math.round(c[k]))}}catch(e){}
+  let j=null;try{j=await Promise.race([api('/tdai',{txt,now:dk(n)+' '+p(n.getHours())+':'+p(n.getMinutes()),l:S.lang,pt:P}),new Promise(r=>setTimeout(()=>r(null),8000))])}catch(e){}
+  if(v!==TDV||TDF!==F||!$('#tdHint'))return;
+  if(!j||!j.ok){const w=$('#tdHint .tdai');if(w)w.remove();return}
+  const m={t:j.t||o.t,d:o.d||j.d||null,tm:o.tm||j.tm||null,rep:o.rep!=null?o.rep:j.rep,rem:o.rem!=null?o.rem:j.rem};
+  if(m.rep==null)delete m.rep;if(m.rem==null)delete m.rem;tdFill(m,txt,voice,2)}
 /* voice: a clear recording panel (live waves, timer, words as they come); browser speech recognition, keyboard dictation as fallback */
 let TDREC=null;
 function tdMic(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -3193,7 +3207,7 @@ function tdClick(a,v,b){if(!a.startsWith('td'))return false;const id=b&&b.datase
   if(a==='tdsave'){tdSave();return true}
   if(a==='tdmic'){tdRead();tdMic();return true}
   if(a==='tdmicx'){if(TDREC){TDREC.cancel=1;try{TDREC.r.stop()}catch(e){}}return true}
-  if(!TDF)return true;tdRead();
+  if(!TDF)return true;tdRead();TDV++;
   if(a==='tdday')TDF.d=v;
   if(a==='tdnot')TDF.tm='';
   if(a==='tdmv')TDF.tm=v;

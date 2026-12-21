@@ -173,6 +173,8 @@ button{cursor:pointer;-webkit-user-select:none;user-select:none}
 .tdmore{display:block;margin:10px 0 0 auto;border:0;background:none;color:var(--acc);font-weight:600;font-size:15px;padding:6px 2px}
 .tdpk{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center}.tdpk input{position:absolute;inset:0;opacity:0;width:100%;height:100%;min-height:0;padding:0;border:0}
 .pills.tdwd{flex-wrap:nowrap;gap:6px;margin-top:8px}.tdwd .chip{flex:1;min-width:0;padding-left:0;padding-right:0;justify-content:center}.tdw{margin:10px 0;padding:10px 12px;border-radius:14px;background:var(--redBg);font-size:14px;line-height:1.45}.tdw button{display:block;margin-top:8px;border:0;border-radius:12px;padding:8px 12px;background:var(--accG);color:#fff;font-weight:600;font-size:14px}
+.tdtw{position:relative;display:block}.tdtw input{padding-right:54px}.tdmic{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:40px;border:0;border-radius:12px;background:none;color:var(--acc);display:grid;place-items:center}
+.tdmic.on{color:#fff;background:var(--red);animation:tdpl 1.2s ease-in-out infinite}@keyframes tdpl{50%{box-shadow:0 0 0 6px var(--redBg)}}#tdHint.ok{color:var(--green);font-weight:600}
 .tdft{display:flex;flex-direction:column;gap:10px;margin-top:16px}.tdft .btn{margin:0}.tdx{color:var(--red)!important}
 .fld input,.fld select{width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--bd);border-radius:16px;background:var(--inBg);font-size:16px;color:var(--ink)}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -1000,7 +1002,11 @@ tdRep:['Повтор','Təkrar','Repeat'],tdRep0:['Нет','Yox','None'],tdRepD:
 tdRem:['Напомнить за','Xatırlat','Remind'],tdMinS:['мин','dəq','min'],tdOwn:['Своё','Özün','Custom'],tdOwnN:['За сколько минут','Neçə dəqiqə əvvəl','Minutes before'],
 tdRemOn:['Чтобы напоминание пришло, включите уведомления в Профиле.','Xatırlatma gəlsin deyə Profildə bildirişləri açın.','Turn on notifications in Profile to get the reminder.'],
 tdSave:['Сохранить','Yadda saxla','Save'],tdDel:['Удалить','Sil','Delete'],tdDeld:['Дело удалено','İş silindi','To-do deleted'],tdSaved:['Сохранено','Yadda saxlanıldı','Saved'],tdAdded:['Дело добавлено','İş əlavə olundu','To-do added'],
-tdNeed:['Напишите, что сделать','Nə etmək lazım olduğunu yazın','Write what to do'],tdDoneA:['Отметить','İşarələ','Mark done'],tdClose:['Закрыть','Bağla','Close'],tdOver:['перенесено с {d}','{d} tarixindən keçib','carried over from {d}'],
+tdNeed:['Напишите, что сделать','Nə etmək lazım olduğunu yazın','Write what to do'],tdDoneA:['Отметить','İşarələ','Mark done'],tdClose:['Закрыть','Bağla','Close'],tdMicA:['Сказать голосом','Səslə deyin','Say it'],
+tdVoiceH:['Можно сказать голосом: «Встреча с Али завтра в 11, напомни за час»','Səslə deyə bilərsiniz: «Sabah saat 11-də Əli ilə görüş, 1 saat əvvəl xatırlat»','You can say it: “Meet Ali tomorrow at 11, remind me an hour before”'],
+tdDay1:['1 день','1 gün','1 day'],tdH1:['1 час','1 saat','1 hour'],tdHS:['ч','saat','h'],tdRemB:['напомнить за {n}','{n} əvvəl xatırlat','remind {n} before'],
+tdMicNo:['Голос здесь недоступен — нажмите микрофон на клавиатуре и скажите дело с датой и временем','Səs burada işləmir — klaviaturadakı mikrofonu basın və işi tarix və vaxtla deyin','Voice isn’t available here — tap the keyboard mic and say the to-do with date and time'],
+tdListen:['Слушаю…','Dinləyirəm…','Listening…'],tdOver:['перенесено с {d}','{d} tarixindən keçib','carried over from {d}'],
 foTab:['Фокус','Fokus','Focus'],foGarden:['Сад','Bağ','Garden'],
 foT_st:['📚 Учёба','📚 Təhsil','📚 Study'],foT_wk:['💼 Работа','💼 İş','💼 Work'],foT_rd:['📖 Чтение','📖 Mütaliə','📖 Reading'],foT_qr:['🕌 Коран','🕌 Quran','🕌 Quran'],
 foK_palm:['Финиковая пальма','Xurma ağacı','Date palm'],foK_olive:['Олива','Zeytun','Olive'],foK_fig:['Инжир','Əncir','Fig'],foK_pom:['Гранат','Nar','Pomegranate'],foK_vine:['Виноград','Üzüm','Grapevine'],
@@ -2649,7 +2655,9 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('change',e=>{
   if(e.target.id==='ph'&&e.target.files&&e.target.files[0]){photoIn(e.target.files[0])}
-  if((e.target.id==='tdd'||e.target.id==='tdtm')&&TDF){tdRead();if(e.target.id==='tdd'&&!e.target.value)TDF.d=tdDay();tdDraw();return}
+  if((e.target.id==='tdd'||e.target.id==='tdtm')&&TDF){tdRead();if(e.target.id==='tdd'&&!e.target.value)TDF.d=tdDay();tdUpd();return}
+  if(e.target.id==='tdt'&&TDF&&!TDREC){tdApply(e.target.value,0);return}
+  if(e.target.id==='tdrc'&&TDF){tdRead();tdUpd();return}
   if(e.target.id==='pn'){const n=e.target.value.replace(/\s+/g,' ').trim(),er=nameErr(n);if(er){toast(t(er));e.target.value=S.name;return}S.name=n;render()}
   if(e.target.id==='pm'){S.madhab=e.target.value;S.mzOk=1;CAT=null;render()}
   if(e.target.id==='pp'){S.pray=e.target.value;S.prayStart=today();render()}
@@ -3050,19 +3058,87 @@ function tdOpen(id){const x=id&&tdS().find(y=>y.id===id);TDB=tab==='home'&&$('#s
 function tdRead(){if(!TDF)return;const v=id=>{const e=$('#'+id);return e?e.value:null};const a=v('tdt');if(a!=null)TDF.t=a;const b=v('tdd');if(b)TDF.d=b;const c=v('tdtm');if(c!=null)TDF.tm=c;const r=v('tdrc');if(r)TDF.rem=Math.max(0,Math.min(1440,+r||0))}
 function tdClash(d,tm){const m=tdMin({tm});if(m==null||!S.pt||S.pray==='off')return null;const P=ptCalc(d);if(!P)return null;
   for(const k of PF){const p=Math.round(P[k]);if(m>=p-15&&m<p+15)return {k,p,to:p+15}}return null}
-function tdDraw(first){const F=TDF,d0=tdDay(),d1=addD(d0,1),ch=(on,a,v,tx)=>`<button class="chip${on?' sel':''}" data-a="${a}" data-v="${v}">${tx}</button>`;
-  const cl=tdClash(F.d,F.tm),wd=t('tdWd').split(','),rk=Array.isArray(F.rep)?'w':F.rep==='d'?'d':'0',RM=[5,15,30,60],cust=F.rem!=null&&!RM.includes(F.rem);
+function tdDraw(first){const F=TDF,d0=tdDay(),d1=addD(d0,1),ch=(on,a,v,tx,id)=>`<button class="chip${on?' sel':''}" data-a="${a}" data-v="${v}"${id?` id="${id}"`:''}>${tx}</button>`;
   sheet(`<h2 class="u-fs22px h2">${t(F.id?'tdEdit':'tdNewT')}</h2>
-  <label class="fld">${t('tdWhat')}<input id="tdt" maxlength="80" value="${esc(F.t)}" placeholder="${t('tdPh')}" autocomplete="off"></label>
-  <div class="fld">${t('tdWhen')}<div class="pills">${ch(F.d===d0,'tdday',d0,t('tdToday'))}${ch(F.d===d1,'tdday',d1,t('tdTom'))}<label class="chip${F.d!==d0&&F.d!==d1?' sel':''} tdpk">${F.d!==d0&&F.d!==d1?esc(dF(pd(F.d),'swdm')):t('tdDate')}<input id="tdd" type="date" value="${F.d}"></label></div></div>
-  <div class="fld">${t('tdTime')}<div class="pills"><label class="chip${F.tm?' sel':''} tdpk">${F.tm||t('tdSetT')}<input id="tdtm" type="time" value="${F.tm}"></label>${ch(!F.tm,'tdnot','',t('tdNoT'))}</div></div>
-  ${cl?`<div class="tdw">${t('tdClash').replace('{t}',F.tm).replace('{p}',nm(cl.k)).replace('{pt}',ptHM(cl.p))} <button data-a="tdmv" data-v="${ptHM(cl.to)}">${t('tdMove').replace('{t}',ptHM(cl.to))}</button></div>`:''}
+  <label class="fld">${t('tdWhat')}<span class="tdtw"><input id="tdt" maxlength="120" value="${esc(F.t)}" placeholder="${t('tdPh')}" autocomplete="off"><button type="button" class="tdmic" data-a="tdmic" aria-label="${t('tdMicA')}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button></span></label>
+  <p id="tdHint" class="u-m6px-0-0 mut sm">${t('tdVoiceH')}</p>
+  <div class="fld">${t('tdWhen')}<div class="pills">${ch(0,'tdday',d0,t('tdToday'),'tdD0')}${ch(0,'tdday',d1,t('tdTom'),'tdD1')}<label class="chip tdpk" id="tdDL"><span id="tddL"></span><input id="tdd" type="date" value="${F.d}"></label></div></div>
+  <div class="fld">${t('tdTime')}<div class="pills"><label class="chip tdpk" id="tdTL"><span id="tdtmL"></span><input id="tdtm" type="time" value="${F.tm}"></label>${ch(0,'tdnot','',t('tdNoT'),'tdNT')}</div></div>
+  <div id="tdDyn"></div>
+  <div class="tdft"><button class="btn" data-a="tdsave">${t('tdSave')}</button>${F.id?`<button class="btn ghost tdx" data-a="tdx">${t('tdDel')}</button>`:''}</div>`);
+  tdUpd()}
+const TDRM=[5,15,30,60,1440],tdRmTx=n=>n===1440?t('tdDay1'):n===60?t('tdH1'):n%60===0&&n>60?n/60+' '+t('tdHS'):n+' '+t('tdMinS');
+/* updates the form in place: the date and time inputs are never rebuilt, so a native picker stays open */
+function tdUpd(){const F=TDF;if(!F||!$('#tdDyn'))return;const d0=tdDay(),d1=addD(d0,1),ch=(on,a,v,tx)=>`<button class="chip${on?' sel':''}" data-a="${a}" data-v="${v}">${tx}</button>`,tg=(id,on)=>{const e=$('#'+id);if(e)e.classList.toggle('sel',!!on)};
+  tg('tdD0',F.d===d0);tg('tdD1',F.d===d1);const oth=F.d!==d0&&F.d!==d1;tg('tdDL',oth);$('#tddL').textContent=oth?dF(pd(F.d),'swdm'):t('tdDate');
+  tg('tdTL',F.tm);tg('tdNT',!F.tm);$('#tdtmL').textContent=F.tm||t('tdSetT');
+  const di=$('#tdd');if(di&&di.value!==F.d&&document.activeElement!==di)di.value=F.d;const ti=$('#tdtm');if(ti&&ti.value!==F.tm&&document.activeElement!==ti)ti.value=F.tm;
+  const cl=tdClash(F.d,F.tm),wd=t('tdWd').split(','),rk=Array.isArray(F.rep)?'w':F.rep==='d'?'d':'0',cust=F.rem!=null&&!TDRM.includes(F.rem);
+  $('#tdDyn').innerHTML=`${cl?`<div class="tdw">${t('tdClash').replace('{t}',F.tm).replace('{p}',nm(cl.k)).replace('{pt}',ptHM(cl.p))} <button data-a="tdmv" data-v="${ptHM(cl.to)}">${t('tdMove').replace('{t}',ptHM(cl.to))}</button></div>`:''}
   <div class="fld">${t('tdRep')}<div class="pills">${ch(rk==='0','tdrep','0',t('tdRep0'))}${ch(rk==='d','tdrep','d',t('tdRepD'))}${ch(rk==='w','tdrep','w',t('tdRepW'))}</div>
   ${rk==='w'?`<div class="pills tdwd">${wd.map((n,i)=>ch(F.rep.includes(i),'tdwd',i,n)).join('')}</div>`:''}</div>
-  ${F.tm?`<div class="fld">${t('tdRem')}<div class="pills">${ch(F.rem==null,'tdrem','x',t('tdRep0'))}${RM.map(n=>ch(F.rem===n,'tdrem',n,n+' '+t('tdMinS'))).join('')}${ch(cust,'tdrem','c',t('tdOwn'))}</div>
-  ${cust?`<label class="fld">${t('tdOwnN')}<input id="tdrc" type="number" inputmode="numeric" min="0" max="1440" value="${F.rem}"></label>`:''}${S.n&&S.n.on?'':`<p class="u-m6px-0-0 mut sm">${t('tdRemOn')}</p>`}</div>`:''}
-  <div class="tdft"><button class="btn" data-a="tdsave">${t('tdSave')}</button>${F.id?`<button class="btn ghost tdx" data-a="tdx">${t('tdDel')}</button>`:''}</div>`);
-  if(!first){const s=$('#sheetW .sh');if(s)s.style.animation='none'}}
+  ${F.tm?`<div class="fld">${t('tdRem')}<div class="pills">${ch(F.rem==null,'tdrem','x',t('tdRep0'))}${TDRM.map(n=>ch(F.rem===n,'tdrem',n,tdRmTx(n))).join('')}${ch(cust,'tdrem','c',cust?t('tdOwn')+' · '+tdRmTx(F.rem):t('tdOwn'))}</div>
+  ${cust?`<label class="fld">${t('tdOwnN')}<input id="tdrc" type="number" inputmode="numeric" min="0" max="1440" value="${F.rem}"></label>`:''}${S.n&&S.n.on?'':`<p class="u-m6px-0-0 mut sm">${t('tdRemOn')}</p>`}</div>`:''}`}
+/* ---- reading date, time, repeat and reminder out of a phrase (voice or typed), ru / az / en ---- */
+const TDNUM={один:1,одну:1,одна:1,два:2,две:2,три:3,четыре:4,пять:5,шесть:6,семь:7,восемь:8,девять:9,десять:10,одиннадцать:11,двенадцать:12,пятнадцать:15,двадцать:20,тридцать:30,сорок:40,полчаса:30,
+ bir:1,iki:2,üç:3,dörd:4,beş:5,altı:6,yeddi:7,səkkiz:8,doqquz:9,on:10,'on beş':15,iyirmi:20,otuz:30,qırx:40,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,fifteen:15,twenty:20,thirty:30,forty:40,an:1,a:1};
+const TDMON=[['январ','yanvar','jan'],['феврал','fevral','feb'],['март','mart','mar'],['апрел','aprel','apr'],['ма[яй]','may','may'],['июн','iyun','jun'],['июл','iyul','jul'],['август','avqust','aug'],['сентябр','sentyabr','sep'],['октябр','oktyabr','oct'],['ноябр','noyabr','nov'],['декабр','dekabr','dec']];
+const TDWDR=[['понедельник','bazar ertəsi','monday'],['вторник','çərşənbə axşamı','tuesday'],['сред[ау]','çərşənbə','wednesday'],['четверг','cümə axşamı','thursday'],['пятниц[ау]','cümə','friday'],['суббот[ау]','şənbə','saturday'],['воскресень[ея]','bazar','sunday']];
+const TDPR={fajr:'фаджр[аеу]?|утренн[a-zа-яёəöüğışç]* намаз[a-zа-яёəöüğışç]*|sübh|fajr|fəcr',dhuhr:'зухр[аеу]?|обеденн[a-zа-яёəöüğışç]* намаз[a-zа-яёəöüğışç]*|zöhr|dhuhr|zuhr',asr:'аср[аеу]?|əsr|asr',maghrib:'магриб[аеу]?|məğrib|maghrib',isha:'иш[аиеуы]|işa|isha'};
+function tdParse(raw){let s=' '+String(raw||'').replace(/\s+/g,' ').trim()+' ';const o={},lo=()=>s.toLowerCase(),num=w=>{w=(w||'').toLowerCase();return /^\d+$/.test(w)?+w:TDNUM[w]};
+  const cut=re=>{const m=lo().match(re);if(!m)return null;const i=m.index;s=s.slice(0,i)+' '+s.slice(i+m[0].length);return m};
+  const W='(\\d+|[a-zа-яёəöüğışç]+)',now=new Date(),d0=tdDay();let m;
+  /* reminder: «напомни за час», «за 1 день», «за 30 минут», «1 saat əvvəl», «1 hour before», «remind me a day before» */
+  if(m=cut(new RegExp('\\s(?:напомн[a-zа-яёəöüğışç]*\\s*(?:мне\\s*)?)?(?:за\\s+)'+'(?:'+W+'\\s+)?(минут[a-zа-яёəöüğışç]*|мин|час[a-zа-яёəöüğışç]*|полчаса|дн[яеь][a-zа-яёəöüğışç]*|день|сутк[a-zа-яёəöüğışç]*)(?:\\s+до\\s+\\S+)?','i'))){const n=m[2]==='полчаса'||/полчаса/i.test(m[0])?30:num(m[1])||1;o.rem=/мин/i.test(m[2])?n:/полчаса/i.test(m[0])?30:/час/i.test(m[2])?n*60:n*1440}
+  else if(m=cut(new RegExp('\\s(?:'+W+'\\s+)?(dəqiqə|dəq|saat|gün|minutes?|mins?|hours?|days?)\\s+(?:əvvəl|qabaq|before|earlier)(?:\\s+(?:xatırlat[a-zа-яёəöüğışç]*|remind[a-zа-яёəöüğışç]*))?','i'))){const n=num(m[1])||1;o.rem=/^(dəq|min)/i.test(m[2])?n:/^(saat|hour)/i.test(m[2])?n*60:n*1440}
+  if(o.rem!=null)o.rem=Math.max(0,Math.min(1440,o.rem));
+  /* repeat */
+  if(cut(/\s(каждый день|ежедневно|hər gün|every day|daily)(?=[\s,.!?])/i))o.rep='d';
+  else if(cut(/\s(по будням|в будни|iş günləri|on weekdays|every weekday)(?=[\s,.!?])/i))o.rep=[0,1,2,3,4];
+  else{const L=[];TDWDR.forEach((r,i)=>{if(cut(new RegExp('\\s(?:(?:по\\s+)?'+r[0].replace(/\[[^\]]+\]$/,'')+'[ая]м|кажд[a-zа-яёəöüğışç]+\\s+'+r[0]+'|hər\\s+'+r[1]+'|every\\s+'+r[2]+'|on\\s+'+r[2]+'s)(?=[\\s,.!?])','i')))L.push(i)});if(L.length)o.rep=L.sort()}
+  /* date */
+  const set=d=>{o.d=d};
+  if(cut(/\s(послезавтра|birigün|day after tomorrow)(?=[\s,.!?])/i))set(addD(d0,2));
+  else if(cut(/\s(завтра|sabah|tomorrow)(?=[\s,.!?])/i))set(addD(d0,1));
+  else if(cut(/\s(сегодня|bu gün|bugün|today|tonight)(?=[\s,.!?])/i))set(d0);
+  if(!o.d&&(m=cut(/\s(?:через|in)\s+(\d+|[a-zа-яё]+)\s+(дн[яей][a-zа-яёəöüğışç]*|день|недел[a-zа-яёəöüğışç]*|days?|weeks?)(?=[\s,.!?])/i))){const n=num(m[1])||1;set(addD(d0,/нед|week/i.test(m[2])?n*7:n))}
+  if(!o.d){const mr=TDMON.map(x=>x[0]+'[a-zа-яёəöüğışç]*|'+x[1]+'[a-zа-яёəöüğışç]*|'+x[2]+'[a-zа-яёəöüğışç]*').join('|');
+    m=cut(new RegExp('\\s(\\d{1,2})(?:-?(?:го|е|ого|i|ı|u|ü|th|st|nd|rd))?\\s+('+mr+')(?=[\\s,.!?])','i'))||cut(new RegExp('\\s('+mr+')(?:ın|in|un|ün)?\\s+(\\d{1,2})(?:-?(?:i|ı|u|ü|si|sı|th|st|nd|rd))?(?=[\\s,.!?])','i'));
+    if(m){let dd=+m[1],mw=m[2];if(isNaN(dd)){dd=+m[2];mw=m[1]}const mi=TDMON.findIndex(x=>new RegExp('^('+x[0]+'|'+x[1]+'|'+x[2]+')','i').test(mw));if(mi>=0&&dd>=1&&dd<=31){let y=now.getFullYear(),k=dk(new Date(y,mi,dd));if(k<d0)k=dk(new Date(y+1,mi,dd));set(k)}}
+    else if(m=cut(/\s(\d{1,2})[./](\d{1,2})(?:[./](\d{2,4}))?(?=[\s,.!?])/)){const dd=+m[1],mm=+m[2];if(dd<=31&&mm>=1&&mm<=12){let y=m[3]?(+m[3]<100?2000+ +m[3]:+m[3]):now.getFullYear(),k=dk(new Date(y,mm-1,dd));if(!m[3]&&k<d0)k=dk(new Date(y+1,mm-1,dd));set(k)}}}
+  if(!o.d&&!o.rep){TDWDR.forEach((r,i)=>{if(o.d)return;if(cut(new RegExp('\\s(?:во?\\s+|on\\s+)?(?:'+r[0]+'|'+r[1]+'(?:\\s+günü)?|'+r[2]+')(?=[\\s,.!?])','i'))){let k=addD(d0,1);while(tdWd(k)!==i)k=addD(k,1);set(k)}})}
+  /* time: relative to a prayer, «через 2 часа», «в 11:00», «в 3 часа дня», «saat 11-də», «at 5 pm» */
+  const P=S.pt&&S.pray!=='off'?ptCalc(o.d||d0):null;
+  for(const k of PF){if(o.tm)break;if(m=cut(new RegExp('\\s(после|перед|до|after|before)\\s+(?:намаз[a-zа-яёəöüğışç]*\\s+)?(?:'+TDPR[k]+')(?=[\\s,.!?])|\\s(?:'+TDPR[k]+')(?:\\s+namaz[a-zа-яёəöüğışç]*)?(?:dan|dən|tan|tən)?\\s+(sonra|əvvəl|qabaq)(?=[\\s,.!?])','i'))){
+    if(P){const after=/после|after|sonra/i.test(m[1]||m[2]);o.tm=ptHM(Math.max(0,Math.min(1439,Math.round(P[k])+(after?20:-30))))}}}
+  if(!o.tm&&(m=cut(/\s(?:через|in)\s+(\d+|[a-zа-яё]+)\s+(час[a-zа-яёəöüğışç]*|минут[a-zа-яёəöüğışç]*|hours?|minutes?|mins?)(?=[\s,.!?])/i))){const n=num(m[1])||1,f=new Date(now.getTime()+(/час|hour/i.test(m[2])?n*60:n)*6e4),p=x=>String(x).padStart(2,'0');o.tm=p(f.getHours())+':'+p(f.getMinutes());if(!o.d)o.d=dk(f)}
+  if(!o.tm&&(m=cut(/\s(?:в|во|к|at|saat)?\s*(\d{1,2})[:.](\d{2})(?:-?(?:də|da|dа))?\s*(утра|дня|вечера|ночи|am|pm|a\.m\.|p\.m\.|səhər|axşam|gecə)?(?=[\s,.!?])/i)||cut(/\s(?:в|во|к|at|saat)\s+(\d{1,2})()(?:-?(?:də|da|ə|a|ya|yə))?\s*(?:час[a-zа-яёəöüğışç]*|o'?clock)?\s*(утра|дня|вечера|ночи|am|pm|səhər|axşam|gecə)?(?=[\s,.!?])/i)||cut(/\s(\d{1,2})()\s*(am|pm)(?=[\s,.!?])/i)||cut(/\s()()(полдень|в полдень|noon|günorta)(?=[\s,.!?])/i))){
+    let h=m[3]&&/полдень|noon|günorta/i.test(m[3])?12:+m[1],mi=+(m[2]||0);const q=(m[3]||'').toLowerCase();
+    if(/дня|вечера|pm|p\.m|axşam/.test(q)&&h<12)h+=12;else if(/ночи|gecə/.test(q)&&h===12)h=0;else if(!q&&h>=1&&h<=6)h+=12;
+    if(h<24&&mi<60)o.tm=String(h).padStart(2,'0')+':'+String(mi).padStart(2,'0')}
+  s=s.replace(/\s(напомн[a-zа-яёəöüğışç]*|напомин[a-zа-яёəöüğışç]*)(\s+мне)?(?=[\s,.!?])/gi,' ').replace(/\s(xatırlat[a-zа-яёəöüğışç]*|remind me( to)?)(?=[\s,.!?])/gi,' ').replace(/\s([,.;:!?])/g,'$1').replace(/\s+/g,' ').replace(/^[\s,.;:–-]+|[\s,.;:–-]+$/g,'');
+  /* dangling words left at the end: «в», «на», «и» */
+  s=s.replace(/(\s(в|во|на|и|к|at|on|and|in|до))+$/i,'').trim();
+  o.t=s?s[0].toUpperCase()+s.slice(1):'';o.any=o.d!=null||o.tm!=null||o.rem!=null||o.rep!=null;return o}
+function tdApply(txt,voice){if(!TDF)return;const o=tdParse(txt);if(!o.any){if(voice)TDF.t=o.t||txt;return}
+  if(o.t)TDF.t=o.t;if(o.d)TDF.d=o.d;if(o.tm)TDF.tm=o.tm;if(o.rep!=null)TDF.rep=o.rep;if(o.rem!=null)TDF.rem=o.rem;else if(o.tm&&TDF.rem==null)TDF.rem=15;
+  if(o.rep&&!o.d)TDF.d=tdDay();
+  const e=$('#tdt');if(e)e.value=TDF.t;tdUpd();
+  const parts=[o.d?(o.d===tdDay()?t('tdToday'):o.d===addD(tdDay(),1)?t('tdTom'):dF(pd(o.d),'swdm')):'',o.tm||'',o.rep?tdRepTx({rep:o.rep}):'',o.rem!=null?t('tdRemB').replace('{n}',tdRmTx(o.rem)):''].filter(Boolean);
+  const h=$('#tdHint');if(h){h.textContent='✓ '+parts.join(' · ');h.classList.add('ok')}haptic()}
+/* voice: the browser's own speech recognition where it exists; otherwise the keyboard microphone works too */
+let TDREC=null;
+function tdMic(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition,b=$('#sheetW .tdmic'),h=$('#tdHint');
+  if(TDREC){try{TDREC.stop()}catch(e){}return}
+  if(!SR){toast(t('tdMicNo'));const e=$('#tdt');if(e)e.focus();return}
+  let r;try{r=new SR()}catch(e){toast(t('tdMicNo'));return}
+  r.lang={ru:'ru-RU',az:'az-AZ',en:'en-US'}[S.lang]||'ru-RU';r.interimResults=true;r.maxAlternatives=1;TDREC=r;let fin='';
+  if(b)b.classList.add('on');if(h){h.classList.remove('ok');h.textContent=t('tdListen')}
+  r.onresult=e=>{let tx='';fin='';for(const x of e.results){tx+=x[0].transcript;if(x.isFinal)fin+=x[0].transcript}const el=$('#tdt');if(el)el.value=tx};
+  r.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed')toast(t('tdMicNo'))};
+  r.onend=()=>{TDREC=null;const bb=$('#sheetW .tdmic');if(bb)bb.classList.remove('on');const el=$('#tdt'),tx=(fin||(el&&el.value)||'').trim();
+    if(tx&&TDF){TDF.t=tx;tdApply(tx,1)}else{const hh=$('#tdHint');if(hh)hh.textContent=t('tdVoiceH')}};
+  try{r.start();haptic()}catch(e){TDREC=null;if(b)b.classList.remove('on');toast(t('tdMicNo'))}}
 function tdSave(){tdRead();const F=TDF;if(!F)return;const tt=(F.t||'').replace(/\s+/g,' ').trim();if(!tt){toast(t('tdNeed'));const e=$('#tdt');if(e)e.focus();return}
   let rep=F.rep;if(Array.isArray(rep)){rep=rep.slice().sort();if(!rep.length)rep=0;else if(rep.length===7)rep='d'}
   const L=tdS(),o=F.id&&L.find(x=>x.id===F.id),x={id:F.id||Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:tt.slice(0,80),d:/^\d{4}-\d\d-\d\d$/.test(F.d)?F.d:tdDay(),tm:/^\d\d:\d\d$/.test(F.tm)?F.tm:'',rep,rem:F.tm?F.rem:null,dn:o?o.dn||{}:{},c:o?o.c:Date.now()};
@@ -3080,14 +3156,15 @@ function tdClick(a,v,b){if(!a.startsWith('td'))return false;const id=b&&b.datase
   if(a==='tdx'){if(TDF&&TDF.id)tdDel(TDF.id);return true}
   if(a==='tdall'){tdAll();return true}
   if(a==='tdsave'){tdSave();return true}
+  if(a==='tdmic'){tdRead();tdMic();return true}
   if(!TDF)return true;tdRead();
   if(a==='tdday')TDF.d=v;
   if(a==='tdnot')TDF.tm='';
   if(a==='tdmv')TDF.tm=v;
   if(a==='tdrep')TDF.rep=v==='w'?(Array.isArray(TDF.rep)?TDF.rep:[0,1,2,3,4]):v==='d'?'d':0;
   if(a==='tdwd'){const i=+v,r=Array.isArray(TDF.rep)?TDF.rep:[];TDF.rep=r.includes(i)?r.filter(x=>x!==i):r.concat(i)}
-  if(a==='tdrem')TDF.rem=v==='x'?null:v==='c'?(TDF.rem!=null&&![5,15,30,60].includes(TDF.rem)?TDF.rem:10):+v;
-  haptic();tdDraw();return true}
+  if(a==='tdrem')TDF.rem=v==='x'?null:v==='c'?(TDF.rem!=null&&!TDRM.includes(TDF.rem)?TDF.rem:10):+v;
+  haptic();tdUpd();return true}
 /* swipe a row left to show «Удалить» */
 let tdSwT=0;
 {let sx=0,sy=0,row=null,dx=0;

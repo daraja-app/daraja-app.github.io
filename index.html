@@ -963,7 +963,10 @@ const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return dk(d)};
 const diffD=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
 /* the DARAJA day runs from Fajr to Fajr (04:00 when no city is chosen): Isha prayed after midnight still belongs to its day */
 let TDc={t:0,v:''};
-function dayEndMin(cal){try{if(S&&S.pt){const P=ptCalc(cal);if(P&&isFinite(P.fajr))return Math.round(P.fajr)}}catch(e){}return 240}
+function dayEndMin(cal){try{if(S&&S.pt){const P=ptCalc(cal);if(P&&isFinite(P.fajr))return Math.round(P.fajr)}
+  /* no city on this device: use the prayer times the account's other device sent (10 days ahead), so the day ends at the same Fajr everywhere */
+  if(S&&typeof S.ptAcc==='string'&&S.ptAcc){const [d0,r]=S.ptAcc.split('|'),i=Math.round((Date.parse(cal)-Date.parse(d0))/864e5),x=(r||'').split(';')[i];
+    if(i>=0&&x){const f=+((x.split(':')[1]||'').split(',')[0]);if(f>0&&f<720)return f}}}catch(e){}return 240}
 const today=()=>{const n=Date.now();if(TDc.v&&n-TDc.t<15000)return TDc.v;const now=new Date(n),cal=dk(now),m=now.getHours()*60+now.getMinutes();
   let ok=1,f=240;try{f=dayEndMin(cal);void S}catch(e){ok=0}const v=m<f?addD(cal,-1):cal;if(ok)TDc={t:n,v};return v};
 const todayFix=()=>{TDc.v=''};
@@ -2745,7 +2748,7 @@ async function syncNow(){
   for(const k of Object.keys(S.days).sort())if(full||k>=lo)d[k]=rPts(k);
   /* reminders follow the streak rule: count fard prayers (+witr) when prayers are on; hayd → nothing due */
   let [dn,nd]=todayDone(),nk=0;{const d0=today(),F=activeFard(d0);if(isHayd(d0)){dn=0;nd=0}else if(F.length){nd=F.length+(witrReq(d0)?1:0);dn=nd-skLeft(d0);nk=1}else{nd=tNeed(d0);dn=Math.min(nd,tDone(d0))}}
-  const p={nf:nurOn()==='f'?'':nurOn(),fz:S.freezes||0,fr:dhS().on||(S.dh.off?'0':''),n:S.name,r:S.rank,t:S.tier||0,g:S.gender,a:S.gender==='f'&&S.ava!=null?S.ava:null,l:S.lang,tz:-new Date().getTimezoneOffset(),s:S.streak,td:today(),dn,nd,nk,mz:S.madhab,pub:S.pub===0?0:1,src:tg?'tg':isSA()?'app':'web',mc:(S.ach||[]).length,ml:S.mdPub===0?'':medML(),xp:calc().xp,pt:ptPack(),pdn:today()+'|'+ptDone(),cev:calPush()};
+  const p={nf:nurOn()==='f'?'':nurOn(),fz:S.freezes||0,fr:dhS().on||(S.dh.off?'0':''),n:S.name,r:S.rank,t:S.tier||0,g:S.gender,a:S.gender==='f'&&S.ava!=null?S.ava:null,l:S.lang,tz:-new Date().getTimezoneOffset(),s:S.streak,td:today(),dn,nd,nk,mz:S.madhab,pub:S.pub===0?0:1,src:tg?'tg':isSA()?'app':'web',mc:(S.ach||[]).length,ml:S.mdPub===0?'':medML(),xp:calc().xp,pt:!S.pt&&S.pray!=='off'?undefined:ptPack(),pdn:today()+'|'+ptDone(),cev:calPush()};
   const phK=S.gender==='m'&&S.photo?S.photo.length+':'+S.photo.slice(-40):'';
   const up=!!(phK&&S.phK===phK&&!S.phHD&&S.phs==='ok'&&Date.now()<Date.UTC(2027,0,1));
   const body={p,d},sig=JSON.stringify(body)+'|'+phK+(full?'|F':'')+(up?'|U':'');
@@ -2754,7 +2757,7 @@ async function syncNow(){
   if(full&&S.rst)body.reset=1;
   if(tg&&tg.initData)body.tg=tg.initData;
   const j=await api('/sync',body);
-  lastSent=sig;S.synced=1;if(j.gf)gfIn(j.gf);if(p.phb)S.phHD=1;if(S.phK!==phK)S.phs=phK?'wait':'no';S.phK=phK;delete S.rst;if(j.code)S.code=j.code;
+  lastSent=sig;S.synced=1;if(!S.pt&&typeof j.ptt==='string'&&j.ptt!==(S.ptAcc||'')){S.ptAcc=j.ptt;save();todayFix();if(S.onboarded&&$('#sheetW').hidden)render()}if(j.gf)gfIn(j.gf);if(p.phb)S.phHD=1;if(S.phK!==phK)S.phs=phK?'wait':'no';S.phK=phK;delete S.rst;if(j.code)S.code=j.code;
   if(j.inv){S.inv=j.inv;if((S.bonus||0)!==j.inv.bonus){S.bonus=j.inv.bonus;save();if(S.onboarded&&$('#sheetW').hidden)render()}}
   if(j.req!==NET.req){NET.req=j.req||0;updBadge()}
   if(j.phs&&S.gender==='m'){if(j.phs==='no'&&S.photo&&S.phK&&phK===S.phK){delete S.photo;S.phK='';lastSent='';toast(t('phRej'))}if(S.phs!==j.phs){S.phs=j.phs;save();if(tab==='profile'&&$('#sheetW').hidden)render()}}

@@ -179,7 +179,7 @@ button{cursor:pointer;-webkit-user-select:none;user-select:none}
 .tdrec::before{content:'';position:absolute;inset:0;border-radius:inherit;background:var(--sheetBg);z-index:-1}.tdrh{display:flex;align-items:center;gap:8px;font-size:15px}.tdrh i{width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px var(--redBg);animation:tdbl 1s ease-in-out infinite}@keyframes tdbl{50%{opacity:.35}}.tdrh span{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--mut)}
 .tdlg{display:flex;gap:6px;margin-top:10px}.tdlg .chip{flex:1;justify-content:center;margin:0;padding-left:0;padding-right:0;font-size:14px}
 .tdwv{display:flex;align-items:center;justify-content:center;gap:3px;height:56px;margin:10px 0 6px}.tdwv s{display:block;width:4px;height:100%;border-radius:3px;background:var(--accG);transform:scaleY(.1);transition:transform .08s linear}
-.tdrx{margin:0;min-height:44px;font-size:16px;line-height:1.4;text-align:center;color:var(--mut)}.tdrx.on{color:var(--ink)}.tdrx.wn{color:var(--red);font-size:14px}.tdrb{display:flex;gap:10px;margin-top:10px}.tdrb .btn{flex:1;margin:0}
+.tdrx{margin:0;min-height:44px;font-size:16px;line-height:1.4;text-align:center;color:var(--mut)}.tdrx.on{color:var(--ink)}.tdrec.busy .tdrh i{display:none}.tdrec.busy .tdwv s{animation:tdbz 1s ease-in-out infinite}.tdrec.busy .tdwv s:nth-child(odd){animation-delay:.25s}@keyframes tdbz{50%{transform:scaleY(.35)}}.tdrx.wn{color:var(--red);font-size:14px}.tdrb{display:flex;gap:10px;margin-top:10px}.tdrb .btn{flex:1;margin:0}
 .tdgot{margin:8px 0 0;padding:10px 12px;border-radius:14px;background:rgba(52,199,89,.12);font-size:14px;line-height:1.45;display:flex;flex-direction:column;gap:2px}.tdgot b{color:var(--green)}.tdgot span{display:flex;gap:8px}.tdgot i{font-style:normal;color:var(--mut);min-width:96px}.tdgot .tdai{color:var(--mut);font-size:12.5px;animation:tdbl 1s ease-in-out infinite}.tdgot em{margin-top:4px;color:var(--mut);font-size:12.5px}
 .tdft{display:flex;flex-direction:column;gap:10px;margin-top:16px}.tdft .btn{margin:0}.tdx{color:var(--red)!important}
 .fld input,.fld select{width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--bd);border-radius:16px;background:var(--inBg);font-size:16px;color:var(--ink)}
@@ -1013,7 +1013,7 @@ tdVoiceH:['Нажмите микрофон и скажите, например: 
 tdDay1:['1 день','1 gün','1 day'],tdH1:['1 час','1 saat','1 hour'],tdHS:['ч','saat','h'],tdRemB:['напомнить за {n}','{n} əvvəl xatırlat','remind {n} before'],
 tdMicNo:['Голос здесь недоступен — нажмите микрофон на клавиатуре и скажите дело с датой и временем','Səs burada işləmir — klaviaturadakı mikrofonu basın və işi tarix və vaxtla deyin','Voice isn’t available here — tap the keyboard mic and say the to-do with date and time'],
 tdGot:['Понял так:','Belə başa düşdüm:','Got it:'],tdAiWait:['Уточняю…','Dəqiqləşdirirəm…','Refining…'],tdRecOn:['Идёт запись','Səs yazılır','Recording'],tdRecSay:['Говорите: что сделать, когда и за сколько напомнить','Deyin: nə etmək, nə vaxt və nə qədər əvvəl xatırlatmaq','Say what to do, when, and how early to remind you'],
-tdMicLang:['Этот язык голосом здесь недоступен — нажмите микрофон на клавиатуре','Bu dil səslə burada işləmir — klaviaturadakı mikrofonu basın','This language isn’t available for voice here — use the keyboard mic'],tdRecQuiet:['Не слышу вас. Говорите ближе к телефону или проверьте язык выше','Sizi eşitmirəm. Telefona yaxın danışın və ya yuxarıda dili yoxlayın','I can’t hear you. Speak closer or check the language above'],tdRecAzIos:['Не слышу. На iPhone азербайджанский голос может не работать — нажмите «Готово» и используйте микрофон на клавиатуре','Eşitmirəm. iPhone-da Azərbaycan dili səslə işləməyə bilər — «Hazırdır» basın və klaviaturadakı mikrofondan istifadə edin','Nothing heard. Azerbaijani voice may not work on iPhone — tap Done and use the keyboard mic'],tdRecDone:['Готово','Hazırdır','Done'],tdRecNone:['Не расслышал — попробуйте ещё раз','Eşitmədim — yenidən cəhd edin','Didn’t catch that — try again'],tdOver:['перенесено с {d}','{d} tarixindən keçib','carried over from {d}'],
+tdMicLang:['Этот язык голосом здесь недоступен — нажмите микрофон на клавиатуре','Bu dil səslə burada işləmir — klaviaturadakı mikrofonu basın','This language isn’t available for voice here — use the keyboard mic'],tdRecQuiet:['Не слышу вас. Говорите ближе к телефону или проверьте язык выше','Sizi eşitmirəm. Telefona yaxın danışın və ya yuxarıda dili yoxlayın','I can’t hear you. Speak closer or check the language above'],tdRecAzIos:['Не слышу. На iPhone азербайджанский голос может не работать — нажмите «Готово» и используйте микрофон на клавиатуре','Eşitmirəm. iPhone-da Azərbaycan dili səslə işləməyə bilər — «Hazırdır» basın və klaviaturadakı mikrofondan istifadə edin','Nothing heard. Azerbaijani voice may not work on iPhone — tap Done and use the keyboard mic'],tdRecSayA:['Говорите на любом языке: что сделать, когда и за сколько напомнить','İstənilən dildə deyin: nə etmək, nə vaxt və nə qədər əvvəl xatırlatmaq','Speak in any language: what to do, when, and how early to remind you'],tdRecBusy:['Распознаю…','Tanıyıram…','Recognizing…'],tdRecQuiet0:['Микрофон ничего не слышит — говорите ближе к телефону','Mikrofon heç nə eşitmir — telefona yaxın danışın','The mic hears nothing — speak closer to the phone'],tdMicDenied:['Нет доступа к микрофону — разрешите его в настройках телефона','Mikrofona icazə yoxdur — telefonun ayarlarında icazə verin','No microphone access — allow it in the phone settings'],tdVoiceFail:['Не удалось распознать — попробуйте ещё раз или напишите текстом','Tanımaq alınmadı — yenidən cəhd edin və ya yazın','Couldn’t recognize it — try again or type it'],tdVoiceLim:['Голос на сегодня исчерпан — напишите текстом или используйте микрофон клавиатуры','Bu günlük səs limiti bitdi — yazın və ya klaviatura mikrofonundan istifadə edin','Voice limit for today is used up — type it or use the keyboard mic'],tdRecDone:['Готово','Hazırdır','Done'],tdRecNone:['Не расслышал — попробуйте ещё раз','Eşitmədim — yenidən cəhd edin','Didn’t catch that — try again'],tdOver:['перенесено с {d}','{d} tarixindən keçib','carried over from {d}'],
 foTab:['Фокус','Fokus','Focus'],foGarden:['Сад','Bağ','Garden'],
 foT_st:['📚 Учёба','📚 Təhsil','📚 Study'],foT_wk:['💼 Работа','💼 İş','💼 Work'],foT_rd:['📖 Чтение','📖 Mütaliə','📖 Reading'],foT_qr:['🕌 Коран','🕌 Quran','🕌 Quran'],
 foK_palm:['Финиковая пальма','Xurma ağacı','Date palm'],foK_olive:['Олива','Zeytun','Olive'],foK_fig:['Инжир','Əncir','Fig'],foK_pom:['Гранат','Nar','Pomegranate'],foK_vine:['Виноград','Üzüm','Grapevine'],
@@ -3168,12 +3168,55 @@ async function tdAi(txt,o,voice){const v=++TDV,F=TDF,p=x=>String(x).padStart(2,'
   let j=null;try{j=await Promise.race([api('/tdai',{txt,now:dk(n)+' '+p(n.getHours())+':'+p(n.getMinutes()),l:voice?(['ru','az','en'].includes(S.tdVL)?S.tdVL:S.lang):'',pt:P}),new Promise(r=>setTimeout(()=>r(null),8000))])}catch(e){}
   if(v!==TDV||TDF!==F||!$('#tdHint'))return;
   if(!j||!j.ok){const w=$('#tdHint .tdai');if(w)w.remove();return}
-  /* the AI title may use only words that were said (any form): an invented word means the phone's own title stays */
+  tdMerge(txt,o,j,voice)}
+function tdMerge(txt,o,j,voice){  /* the AI title may use only words that were said (any form): an invented word means the phone's own title stays */
   const wds=z=>(String(z||'').toLowerCase().match(/[\p{L}\d]+/gu)||[]),said=new Set(wds(txt).map(w=>w.slice(0,4))),aiT=j.t&&wds(j.t).filter(w=>w.length>=3).every(w=>said.has(w.slice(0,4)))?j.t:'';
   /* «Call Dentist» → «Call dentist»: after the first word, keep a capital only where the speaker had one (names) */
   const low=new Set(wds(txt).filter((w,i,a)=>!new RegExp('(^|[^\\p{L}])'+w.charAt(0).toUpperCase()+w.slice(1)+'($|[^\\p{L}])','u').test(txt)).map(w=>w.slice(0,4))),aiC=aiT?aiT.split(' ').map((w,i)=>i&&low.has(w.toLowerCase().slice(0,4))?w.toLowerCase():w).join(' '):'';
   const m={t:aiC||o.t,d:o.d||j.d||null,tm:o.tm||j.tm||null,rep:o.rep!=null?o.rep:j.rep,rem:o.rem!=null?o.rem:j.rem};
   if(m.rep==null)delete m.rep;if(m.rem==null)delete m.rem;tdFill(m,txt,voice,2)}
+/* voice by recording: works where the browser has no speech recognition (iPhone home-screen app, Telegram);
+   the server's Whisper finds the language itself. Waves follow the real loudness. */
+const tdCanRec=()=>!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&(window.AudioContext||window.webkitAudioContext));
+function tdRecA(){const sh=$('#sheetW .sh');if(!sh)return;
+  const R=TDREC={kind:'a',t0:Date.now(),buf:[],len:0,lvl:0,done:0,raf:0,hist:new Array(28).fill(.06),ht:0,peak:0};
+  const box=R.box=document.createElement('div');box.className='tdrec';
+  box.innerHTML=`<div class="tdrh"><i></i><b>${t('tdRecOn')}</b><span id="tdrt">0:00</span></div><div class="tdwv">${'<s></s>'.repeat(28)}</div><p id="tdrx" class="tdrx">${t('tdRecSayA')}</p><div class="tdrb"><button class="btn ghost" data-a="tdmicx">${t('cancel')}</button><button class="btn" data-a="tdmic">${t('tdRecDone')}</button></div>`;
+  sh.appendChild(box);const bars=[...box.querySelectorAll('.tdwv s')],td=new Uint8Array(512);
+  const tick=()=>{if(TDREC!==R||R.done)return;if(!box.isConnected){tdRecEnd(R,0);return}
+    if(R.an){R.an.getByteTimeDomainData(td);let q=0;for(let i=0;i<td.length;i++){const v=(td[i]-128)/128;q+=v*v}const rms=Math.sqrt(q/td.length);R.lvl=Math.max(R.lvl*.8,Math.min(1,rms*5))}
+    const now=Date.now();if(now-R.ht>70){R.ht=now;R.hist.shift();R.hist.push(Math.max(.06,R.lvl))}
+    bars.forEach((b,i)=>{b.style.transform=`scaleY(${R.hist[i]})`});
+    const tm=Math.floor((now-R.t0)/1000),te=box.querySelector('#tdrt');if(te)te.textContent=Math.floor(tm/60)+':'+String(tm%60).padStart(2,'0');
+    if(R.ok&&!R.warn&&R.peak<.02&&now-R.t0>6000){R.warn=1;tdRecMsg(R,t('tdRecQuiet0'))}
+    if(now-R.t0>40000){tdRecEnd(R,1);return}
+    R.raf=requestAnimationFrame(tick)};
+  R.raf=requestAnimationFrame(tick);haptic('medium');
+  const AC=window.AudioContext||window.webkitAudioContext;let ac;try{ac=R.ac=new AC();if(ac.state==='suspended')ac.resume().catch(()=>{})}catch(e){}
+  navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,channelCount:1}}).then(st=>{
+    if(R.done||!ac){st.getTracks().forEach(x=>x.stop());return}
+    R.st=st;if(ac.state==='suspended')ac.resume().catch(()=>{});
+    const src=ac.createMediaStreamSource(st),an=R.an=ac.createAnalyser();an.fftSize=512;const sp=R.sp=ac.createScriptProcessor(4096,1,1);
+    sp.onaudioprocess=e=>{if(R.done)return;const d=e.inputBuffer.getChannelData(0);let m=0;for(let i=0;i<d.length;i+=16){const a=Math.abs(d[i]);if(a>m)m=a}if(m>R.peak)R.peak=m;R.buf.push(new Float32Array(d));R.len+=d.length};
+    src.connect(an);src.connect(sp);sp.connect(ac.destination);R.sr=ac.sampleRate;R.ok=1;R.t0=Date.now();
+  }).catch(e=>{if(R.done)return;tdRecEnd(R,0);toast(t(e&&e.name==='NotAllowedError'?'tdMicDenied':'tdMicNo'))})}
+function tdWav(R){const ratio=R.sr/16000,n=Math.floor(R.len/ratio),out=new Int16Array(n),all=new Float32Array(R.len);let o=0;for(const b of R.buf){all.set(b,o);o+=b.length}
+  for(let i=0;i<n;i++){const a=Math.floor(i*ratio),z=Math.min(R.len,Math.floor((i+1)*ratio));let s=0,c=0;for(let j=a;j<z;j++){s+=all[j];c++}const v=Math.max(-1,Math.min(1,c?s/c:0));out[i]=v<0?v*32768:v*32767}
+  const buf=new ArrayBuffer(44+n*2),dv=new DataView(buf),w=(p,s)=>{for(let i=0;i<s.length;i++)dv.setUint8(p+i,s.charCodeAt(i))};
+  w(0,'RIFF');dv.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,1,true);dv.setUint32(24,16000,true);dv.setUint32(28,32000,true);dv.setUint16(32,2,true);dv.setUint16(34,16,true);w(36,'data');dv.setUint32(40,n*2,true);
+  new Int16Array(buf,44).set(out);const u8=new Uint8Array(buf);let bin='';for(let i=0;i<u8.length;i+=0x8000)bin+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(bin)}
+async function tdRecAEnd(R,use){cancelAnimationFrame(R.raf);
+  try{R.sp&&(R.sp.onaudioprocess=null)}catch(e){}try{R.st&&R.st.getTracks().forEach(x=>x.stop())}catch(e){}try{R.ac&&R.ac.close()}catch(e){}
+  if(!use||!R.ok){R.box.remove();return}
+  if(R.len/R.sr<.6||R.peak<.02){R.box.remove();toast(t('tdRecNone'));return}
+  /* «Распознаю…»: the panel stays, calm waves, no buttons */
+  R.box.classList.add('busy');const h=R.box.querySelector('.tdrh b');if(h)h.textContent=t('tdRecBusy');const rb=R.box.querySelector('.tdrb');if(rb)rb.remove();const rx=R.box.querySelector('#tdrx');if(rx){rx.textContent='';rx.classList.remove('wn')}
+  const p=x=>String(x).padStart(2,'0'),n=new Date();let P=null;try{const c=S.pt&&S.pray!=='off'?ptCalc(tdDay()):null;if(c){P={};for(const k of PF)P[k]=ptHM(Math.round(c[k]))}}catch(e){}
+  let j=null;try{j=await Promise.race([api('/tdvoice',{a:tdWav(R),now:dk(n)+' '+p(n.getHours())+':'+p(n.getMinutes()),pt:P,al:S.lang}),new Promise(r=>setTimeout(()=>r(null),25000))])}catch(e){}
+  R.box.remove();if(!TDF||!$('#tdt'))return;
+  if(!j||!j.ok||!j.txt){toast(t(j&&j.lim?'tdVoiceLim':'tdVoiceFail'));return}
+  const tx=j.txt;Object.assign(TDF,{t:tx,d:tdDay(),tm:'',rep:0,rem:15});TDV++;const o=tdParse(tx);if(!o.any)o.t=o.t||tx;
+  tdFill(o,tx,1,0);haptic('medium');tdMerge(tx,o,j,1)}
 /* voice: a clear recording panel (live waves, timer, words as they come, language buttons).
    Every start uses a fresh recognizer; an old one is cut off and ignored, so fast taps and language switches never hang.
    «Готово» / «Отмена» finish at once with the words already heard, without waiting for the phone. */
@@ -3181,6 +3224,7 @@ let TDREC=null;
 const tdSR=()=>window.SpeechRecognition||window.webkitSpeechRecognition;
 function tdMic(){
   if(TDREC){tdRecEnd(TDREC,1);return}
+  if(tdCanRec()&&!S.tdLive){tdRecA();return}
   if(!tdSR()){toast(t('tdMicNo'));const e=$('#tdt');if(e)e.focus();return}
   const sh=$('#sheetW .sh');if(!sh)return;
   const lg=['ru','az','en'].includes(S.tdVL)?S.tdVL:['ru','az','en'].includes(S.lang)?S.lang:'ru';
@@ -3217,7 +3261,7 @@ function tdRecGo(R,delay){if(R.done||TDREC!==R)return;tdRecDrop(R);const g=++R.g
 function tdRecLang(v){const R=TDREC;S.tdVL=v;save();haptic();if(!R)return;if(R.lg===v)return;
   R.lg=v;R.base='';R.tx='';R.retry=0;R.err='';R.box.querySelectorAll('.tdlg .chip').forEach(c=>c.classList.toggle('sel',c.dataset.v===v));
   const p=R.box.querySelector('#tdrx');if(p){p.textContent=t('tdRecSay');p.classList.remove('on','wn')}R.lvl=.15;tdRecGo(R,300)}
-function tdRecEnd(R,use){if(R.done)return;R.done=1;if(TDREC===R)TDREC=null;cancelAnimationFrame(R.raf);R.gen++;tdRecDrop(R);R.box.remove();
+function tdRecEnd(R,use){if(R.done)return;R.done=1;if(TDREC===R)TDREC=null;if(R.kind==='a'){tdRecAEnd(R,use);return}cancelAnimationFrame(R.raf);R.gen++;tdRecDrop(R);R.box.remove();
   if(!use)return;const tx=R.tx.trim();if(!tx){toast(t('tdRecNone'));return}
   if(TDF&&$('#tdt')){Object.assign(TDF,{t:tx,d:tdDay(),tm:'',rep:0,rem:15});TDV++;tdUpd();tdApply(tx,1)}}
 function tdSave(){tdRead();const F=TDF;if(!F)return;const tt=(F.t||'').replace(/\s+/g,' ').trim();if(!tt){toast(t('tdNeed'));const e=$('#tdt');if(e)e.focus();return}

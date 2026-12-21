@@ -173,7 +173,7 @@ button{cursor:pointer;-webkit-user-select:none;user-select:none}
 .tdmore{display:block;margin:10px 0 0 auto;border:0;background:none;color:var(--acc);font-weight:600;font-size:15px;padding:6px 2px}
 .tdpk{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center}.tdpk input{position:absolute;inset:0;opacity:0;width:100%;height:100%;min-height:0;padding:0;border:0}
 .pills.tdwd{flex-wrap:nowrap;gap:6px;margin-top:8px}.tdwd .chip{flex:1;min-width:0;padding-left:0;padding-right:0;justify-content:center}.tdw{margin:10px 0;padding:10px 12px;border-radius:14px;background:var(--redBg);font-size:14px;line-height:1.45}.tdw button{display:block;margin-top:8px;border:0;border-radius:12px;padding:8px 12px;background:var(--accG);color:#fff;font-weight:600;font-size:14px}
-.tdtw{position:relative;display:block}.tdtw input{padding-right:54px}.tdmic{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:40px;border:0;border-radius:12px;background:none;color:var(--acc);display:grid;place-items:center}
+.tdtw{position:relative;display:block}.fld .tdtw textarea{display:block;width:100%;min-height:48px;padding:12px 52px 12px 14px;border:1px solid var(--bd);border-radius:16px;background:var(--inBg);font:inherit;font-size:16px;line-height:1.35;color:var(--ink);resize:none;overflow:hidden}.tdmic{top:4px!important;transform:none!important}.tdmic{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:40px;border:0;border-radius:12px;background:none;color:var(--acc);display:grid;place-items:center}
 .tdmic.on{color:#fff;background:var(--red);animation:tdpl 1.2s ease-in-out infinite}@keyframes tdpl{50%{box-shadow:0 0 0 6px var(--redBg)}}#tdHint.ok{color:var(--green);font-weight:600}
 .tdrec{position:sticky;bottom:0;margin:14px -6px 0;padding:14px 16px 16px;border-radius:22px;background:var(--sheetBg);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border:1px solid var(--bd);box-shadow:0 -10px 30px rgba(0,0,0,.25);z-index:3;animation:up .25s ease-out}
 .tdrec::before{content:'';position:absolute;inset:0;border-radius:inherit;background:var(--sheetBg);z-index:-1}.tdrh{display:flex;align-items:center;gap:8px;font-size:15px}.tdrh i{width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px var(--redBg);animation:tdbl 1s ease-in-out infinite}@keyframes tdbl{50%{opacity:.35}}.tdrh span{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--mut)}
@@ -2659,6 +2659,8 @@ document.addEventListener('click',e=>{
     if(obStep<5){obStep++;if(obStep===3&&S.pray==='off')obStep++;haptic();renderOb();$('#ob').scrollTo(0,0);return}
     S.onboarded=true;S.created=today();S.prayStart=today();S.lastFinal=null;S.hSet=today();OBH=null;if(S.gender==='f'&&S.obHy){S.hayd=today();getDay(today()).hayd=1}delete S.obHy;haptic('heavy');render();if(canAsk())setTimeout(ntfSheet,500);return}
 });
+document.addEventListener('input',e=>{if(e.target.id==='tdt'){if(/\n/.test(e.target.value))e.target.value=e.target.value.replace(/\s*\n\s*/g,' ');tdGrow()}});
+document.addEventListener('keydown',e=>{if(e.target.id==='tdt'&&e.key==='Enter'){e.preventDefault();e.target.blur()}});
 document.addEventListener('change',e=>{
   if(e.target.id==='ph'&&e.target.files&&e.target.files[0]){photoIn(e.target.files[0])}
   if((e.target.id==='tdd'||e.target.id==='tdtm')&&TDF){TDV++;tdRead();if(e.target.id==='tdd'&&!e.target.value)TDF.d=tdDay();tdUpd();return}
@@ -3066,7 +3068,7 @@ function tdClash(d,tm){const m=tdMin({tm});if(m==null||!S.pt||S.pray==='off')ret
   for(const k of PF){const p=Math.round(P[k]);if(m>=p-15&&m<p+15)return {k,p,to:p+15}}return null}
 function tdDraw(first){const F=TDF,d0=tdDay(),d1=addD(d0,1),ch=(on,a,v,tx,id)=>`<button class="chip${on?' sel':''}" data-a="${a}" data-v="${v}"${id?` id="${id}"`:''}>${tx}</button>`;
   sheet(`<h2 class="u-fs22px h2">${t(F.id?'tdEdit':'tdNewT')}</h2>
-  <label class="fld">${t('tdWhat')}<span class="tdtw"><input id="tdt" maxlength="120" value="${esc(F.t)}" placeholder="${t('tdPh')}" autocomplete="off"><button type="button" class="tdmic" data-a="tdmic" aria-label="${t('tdMicA')}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button></span></label>
+  <label class="fld">${t('tdWhat')}<span class="tdtw"><textarea id="tdt" rows="1" maxlength="120" placeholder="${t('tdPh')}" autocomplete="off" enterkeyhint="done">${esc(F.t)}</textarea><button type="button" class="tdmic" data-a="tdmic" aria-label="${t('tdMicA')}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button></span></label>
   <p id="tdHint" class="u-m6px-0-0 mut sm">${t('tdVoiceH')}</p>
   <div class="fld">${t('tdWhen')}<div class="pills">${ch(0,'tdday',d0,t('tdToday'),'tdD0')}${ch(0,'tdday',d1,t('tdTom'),'tdD1')}<label class="chip tdpk" id="tdDL"><span id="tddL"></span><input id="tdd" type="date" value="${F.d}"></label></div></div>
   <div class="fld">${t('tdTime')}<div class="pills"><label class="chip tdpk" id="tdTL"><span id="tdtmL"></span><input id="tdtm" type="time" value="${F.tm}"></label>${ch(0,'tdnot','',t('tdNoT'),'tdNT')}</div></div>
@@ -3075,7 +3077,8 @@ function tdDraw(first){const F=TDF,d0=tdDay(),d1=addD(d0,1),ch=(on,a,v,tx,id)=>`
   tdUpd()}
 const TDRM=[5,15,30,60,1440],tdRmTx=n=>n===1440?t('tdDay1'):n===60?t('tdH1'):n%60===0&&n>60?n/60+' '+t('tdHS'):n+' '+t('tdMinS');
 /* updates the form in place: the date and time inputs are never rebuilt, so a native picker stays open */
-function tdUpd(){const F=TDF;if(!F||!$('#tdDyn'))return;const d0=tdDay(),d1=addD(d0,1),ch=(on,a,v,tx)=>`<button class="chip${on?' sel':''}" data-a="${a}" data-v="${v}">${tx}</button>`,tg=(id,on)=>{const e=$('#'+id);if(e)e.classList.toggle('sel',!!on)};
+function tdGrow(){const e=$('#tdt');if(e){e.style.height='auto';e.style.height=e.scrollHeight+2+'px'}}
+function tdUpd(){const F=TDF;if(!F||!$('#tdDyn'))return;tdGrow();const d0=tdDay(),d1=addD(d0,1),ch=(on,a,v,tx)=>`<button class="chip${on?' sel':''}" data-a="${a}" data-v="${v}">${tx}</button>`,tg=(id,on)=>{const e=$('#'+id);if(e)e.classList.toggle('sel',!!on)};
   tg('tdD0',F.d===d0);tg('tdD1',F.d===d1);const oth=F.d!==d0&&F.d!==d1;tg('tdDL',oth);$('#tddL').textContent=oth?dF(pd(F.d),'swdm'):t('tdDate');
   tg('tdTL',F.tm);tg('tdNT',!F.tm);$('#tdtmL').textContent=F.tm||t('tdSetT');
   const di=$('#tdd');if(di&&di.value!==F.d&&document.activeElement!==di)di.value=F.d;const ti=$('#tdtm');if(ti&&ti.value!==F.tm&&document.activeElement!==ti)ti.value=F.tm;
@@ -3139,9 +3142,9 @@ function tdParse(raw){
   if(o.remAt){if(!o.tm)o.tm=o.remAt;else if(o.rem==null&&o.remAt<o.tm)o.rem=tdMin({tm:o.tm})-tdMin({tm:o.remAt})}
   if(o.rem!=null)o.rem=Math.max(0,Math.min(1440,o.rem));
   /* the title: what is left, without fillers; clauses that only repeat earlier words are dropped */
-  s=s.replace(new RegExp('\\s(?:(?:напомин\\p{L}*|напомн\\p{L}*)(?:\\s+(?:мне|нам|ему|ей))?|напоминание|у\\s+меня|у\\s+нас|remind(?:\\s+me)?(?:\\s+(?:to|about))?|reminder|xatırlat\\p{L}*|мне\\s+нужно|мне\\s+надо|нужно|надо|i\\s+need\\s+to|i\\s+have\\s+to|need\\s+to|lazımdır|lazım|это|этом|об\\s+этом|пожалуйста|будет|будут|please|will\\s+be|it|this|bunu|olacaq|lütfən|ещё|еще|тоже|также|потом|затем|also|then|давай|часов|часа|o\'?clock)'+E,'giu'),' ');
+  s=s.replace(new RegExp('\\s(?:(?:сделать|сделай\\p{L}*|постав\\p{L}*|созда\\p{L}*|добав\\p{L}*|запиш\\p{L}*|запис\\p{L}*|set|add|create|make)\\s+(?:мне\\s+|me\\s+|a\\s+)?(?:напоминани\\p{L}*|дело|задач\\p{L}*|reminder|task|to-?do)|(?:запиши|добавь|создай|xatırlatma\\s+qoy|xatırlatma\\s+yarat)|(?:напомин\\p{L}*|напомн\\p{L}*)(?:\\s+(?:мне|нам|ему|ей))?|напоминание|у\\s+меня|у\\s+нас|remind(?:\\s+me)?(?:\\s+(?:to|about))?|reminder|xatırlat\\p{L}*|мне\\s+нужно|мне\\s+надо|нужно|надо|i\\s+need\\s+to|i\\s+have\\s+to|need\\s+to|lazımdır|lazım|это|этом|об\\s+этом|пожалуйста|будет|будут|please|will\\s+be|it|this|bunu|olacaq|lütfən|ещё|еще|тоже|также|потом|затем|also|then|давай|часов|часа|o\'?clock)'+E,'giu'),' ');
   const parts=s.split(/\s([,.!?;:]|и|а|но|and|but|və|amma)(?=\s)/iu),kept=[],seen=new Set(),stem=w=>w.toLowerCase().slice(0,4);
-  for(let i=0;i<parts.length;i+=2){let c=(parts[i]||'').replace(/\s+/g,' ').trim().replace(/^((в|во|на|к|с|по|до|at|on|in|by|to|for|and|и|а|мне|нам|что|чтобы|that|me|ki)\s+)+/iu,'').replace(/(\s+(в|во|на|к|с|по|до|at|on|in|by|to|for|saat))+$/iu,'').trim();
+  for(let i=0;i<parts.length;i+=2){let c=(parts[i]||'').replace(/\s+/g,' ').trim().replace(/^((в|во|на|к|с|по|до|at|on|in|by|to|for|and|и|а|мне|нам|что|чтобы|that|me|ki)\s+)+/iu,'').replace(/(\s+(в|во|на|к|с|по|до|at|on|in|by|to|for|saat|сделать|сделай|поставь|поставить|создай|создать|set|make))+$/iu,'').trim();
     const ws=(c.match(/[\p{L}\d]+/gu)||[]).filter(w=>w.length>=3);if(!c||!/[\p{L}]{2}/u.test(c))continue;
     if(kept.length&&ws.length&&ws.every(w=>seen.has(stem(w))))continue;
     const sep=i?parts[i-1]:'';kept.push((kept.length?(/[,.!?;:]/.test(sep)?', ':' '+sep.toLowerCase()+' '):'')+c);ws.forEach(w=>seen.add(stem(w)))}
@@ -3152,7 +3155,7 @@ function tdFill(o,txt,voice,ai){if(!TDF)return;
   /* a time already gone today, with no day said, means tomorrow */
   if(!o.d&&o.rep==null&&o.tm&&TDF.d===tdDay()&&tdMin({tm:o.tm})<=tdNow())TDF.d=addD(tdDay(),1);
   const e=$('#tdt');if(e)e.value=TDF.t;tdUpd();
-  const L=[[t('tdWhat'),TDF.t],[t('tdWhen'),o.d||o.tm&&o.rep==null?(TDF.d===tdDay()?t('tdToday'):TDF.d===addD(tdDay(),1)?t('tdTom'):dF(pd(TDF.d),'swdm')):''],[t('tdTime'),o.tm||''],[t('tdRep'),o.rep?tdRepTx({rep:o.rep}):''],[t('tdRem'),o.rem!=null?tdRmTx(o.rem):'']].filter(x=>x[1]);
+  const L=[[t('tdWhen'),o.d||o.tm&&o.rep==null?(TDF.d===tdDay()?t('tdToday'):TDF.d===addD(tdDay(),1)?t('tdTom'):dF(pd(TDF.d),'swdm')):''],[t('tdTime'),o.tm||''],[t('tdRep'),o.rep?tdRepTx({rep:o.rep}):''],[t('tdRem'),o.rem!=null?tdRmTx(o.rem):'']].filter(x=>x[1]);
   const h=$('#tdHint');if(h){h.innerHTML=`<b>✓ ${t('tdGot')}</b>${L.map(x=>`<span><i>${x[0]}</i>${esc(x[1])}</span>`).join('')}${ai===1?`<small class="tdai">${t('tdAiWait')}</small>`:''}${voice?`<em>«${esc(txt)}»</em>`:''}`;h.className='tdgot'}}
 function tdApply(txt,voice){if(!TDF)return;const o=tdParse(txt),ai=voice||(o.any||/\d/.test(txt))&&txt.trim().split(/\s+/).length>=4;
   if(!o.any&&!ai)return;
@@ -3164,7 +3167,9 @@ async function tdAi(txt,o,voice){const v=++TDV,F=TDF,p=x=>String(x).padStart(2,'
   let j=null;try{j=await Promise.race([api('/tdai',{txt,now:dk(n)+' '+p(n.getHours())+':'+p(n.getMinutes()),l:S.lang,pt:P}),new Promise(r=>setTimeout(()=>r(null),8000))])}catch(e){}
   if(v!==TDV||TDF!==F||!$('#tdHint'))return;
   if(!j||!j.ok){const w=$('#tdHint .tdai');if(w)w.remove();return}
-  const m={t:j.t||o.t,d:o.d||j.d||null,tm:o.tm||j.tm||null,rep:o.rep!=null?o.rep:j.rep,rem:o.rem!=null?o.rem:j.rem};
+  /* the AI title may use only words that were said (any form): an invented word means the phone's own title stays */
+  const wds=z=>(String(z||'').toLowerCase().match(/[\p{L}\d]+/gu)||[]),said=new Set(wds(txt).map(w=>w.slice(0,4))),aiT=j.t&&wds(j.t).filter(w=>w.length>=3).every(w=>said.has(w.slice(0,4)))?j.t:'';
+  const m={t:aiT||o.t,d:o.d||j.d||null,tm:o.tm||j.tm||null,rep:o.rep!=null?o.rep:j.rep,rem:o.rem!=null?o.rem:j.rem};
   if(m.rep==null)delete m.rep;if(m.rem==null)delete m.rem;tdFill(m,txt,voice,2)}
 /* voice: a clear recording panel (live waves, timer, words as they come); browser speech recognition, keyboard dictation as fallback */
 let TDREC=null;
@@ -3186,7 +3191,7 @@ function tdMic(){const SR=window.SpeechRecognition||window.webkitSpeechRecogniti
   r.onend=()=>{cancelAnimationFrame(R.raf);if(TDREC!==R)return;
     if(!R.done&&!R.cancel&&!R.err&&Date.now()-R.t0<45000){R.base=R.tx;try{r.start();R.raf=requestAnimationFrame(tick);return}catch(e){}}/* iOS stops after a pause: keep listening until «Готово» */
     TDREC=null;box.remove();const tx=(R.tx||R.fin).trim();
-    if(R.cancel)return;if(!tx){toast(t('tdRecNone'));return}if(TDF){TDF.t=tx;tdApply(tx,1)}};
+    if(R.cancel)return;if(!tx){toast(t('tdRecNone'));return}if(TDF){Object.assign(TDF,{t:tx,d:tdDay(),tm:'',rep:0,rem:15});TDV++;tdUpd();tdApply(tx,1)}};
   try{r.start();haptic('medium');R.raf=requestAnimationFrame(tick)}catch(e){TDREC=null;box.remove();toast(t('tdMicNo'))}}
 function tdSave(){tdRead();const F=TDF;if(!F)return;const tt=(F.t||'').replace(/\s+/g,' ').trim();if(!tt){toast(t('tdNeed'));const e=$('#tdt');if(e)e.focus();return}
   let rep=F.rep;if(Array.isArray(rep)){rep=rep.slice().sort();if(!rep.length)rep=0;else if(rep.length===7)rep='d'}

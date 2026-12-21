@@ -177,6 +177,7 @@ button{cursor:pointer;-webkit-user-select:none;user-select:none}
 .tdmic.on{color:#fff;background:var(--red);animation:tdpl 1.2s ease-in-out infinite}@keyframes tdpl{50%{box-shadow:0 0 0 6px var(--redBg)}}#tdHint.ok{color:var(--green);font-weight:600}
 .tdrec{position:sticky;bottom:0;margin:14px -6px 0;padding:14px 16px 16px;border-radius:22px;background:var(--sheetBg);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border:1px solid var(--bd);box-shadow:0 -10px 30px rgba(0,0,0,.25);z-index:3;animation:up .25s ease-out}
 .tdrec::before{content:'';position:absolute;inset:0;border-radius:inherit;background:var(--sheetBg);z-index:-1}.tdrh{display:flex;align-items:center;gap:8px;font-size:15px}.tdrh i{width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px var(--redBg);animation:tdbl 1s ease-in-out infinite}@keyframes tdbl{50%{opacity:.35}}.tdrh span{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--mut)}
+.tdlg{display:flex;gap:6px;margin-top:10px}.tdlg .chip{flex:1;justify-content:center;margin:0;padding-left:0;padding-right:0;font-size:14px}
 .tdwv{display:flex;align-items:center;justify-content:center;gap:3px;height:56px;margin:10px 0 6px}.tdwv s{display:block;width:4px;height:100%;border-radius:3px;background:var(--accG);transform:scaleY(.1);transition:transform .08s linear}
 .tdrx{margin:0;min-height:44px;font-size:16px;line-height:1.4;text-align:center;color:var(--mut)}.tdrx.on{color:var(--ink)}.tdrb{display:flex;gap:10px;margin-top:10px}.tdrb .btn{flex:1;margin:0}
 .tdgot{margin:8px 0 0;padding:10px 12px;border-radius:14px;background:rgba(52,199,89,.12);font-size:14px;line-height:1.45;display:flex;flex-direction:column;gap:2px}.tdgot b{color:var(--green)}.tdgot span{display:flex;gap:8px}.tdgot i{font-style:normal;color:var(--mut);min-width:96px}.tdgot .tdai{color:var(--mut);font-size:12.5px;animation:tdbl 1s ease-in-out infinite}.tdgot em{margin-top:4px;color:var(--mut);font-size:12.5px}
@@ -1012,7 +1013,7 @@ tdVoiceH:['Нажмите микрофон и скажите, например: 
 tdDay1:['1 день','1 gün','1 day'],tdH1:['1 час','1 saat','1 hour'],tdHS:['ч','saat','h'],tdRemB:['напомнить за {n}','{n} əvvəl xatırlat','remind {n} before'],
 tdMicNo:['Голос здесь недоступен — нажмите микрофон на клавиатуре и скажите дело с датой и временем','Səs burada işləmir — klaviaturadakı mikrofonu basın və işi tarix və vaxtla deyin','Voice isn’t available here — tap the keyboard mic and say the to-do with date and time'],
 tdGot:['Понял так:','Belə başa düşdüm:','Got it:'],tdAiWait:['Уточняю…','Dəqiqləşdirirəm…','Refining…'],tdRecOn:['Идёт запись','Səs yazılır','Recording'],tdRecSay:['Говорите: что сделать, когда и за сколько напомнить','Deyin: nə etmək, nə vaxt və nə qədər əvvəl xatırlatmaq','Say what to do, when, and how early to remind you'],
-tdRecDone:['Готово','Hazırdır','Done'],tdRecNone:['Не расслышал — попробуйте ещё раз','Eşitmədim — yenidən cəhd edin','Didn’t catch that — try again'],tdOver:['перенесено с {d}','{d} tarixindən keçib','carried over from {d}'],
+tdMicLang:['Этот язык голосом здесь недоступен — нажмите микрофон на клавиатуре','Bu dil səslə burada işləmir — klaviaturadakı mikrofonu basın','This language isn’t available for voice here — use the keyboard mic'],tdRecDone:['Готово','Hazırdır','Done'],tdRecNone:['Не расслышал — попробуйте ещё раз','Eşitmədim — yenidən cəhd edin','Didn’t catch that — try again'],tdOver:['перенесено с {d}','{d} tarixindən keçib','carried over from {d}'],
 foTab:['Фокус','Fokus','Focus'],foGarden:['Сад','Bağ','Garden'],
 foT_st:['📚 Учёба','📚 Təhsil','📚 Study'],foT_wk:['💼 Работа','💼 İş','💼 Work'],foT_rd:['📖 Чтение','📖 Mütaliə','📖 Reading'],foT_qr:['🕌 Коран','🕌 Quran','🕌 Quran'],
 foK_palm:['Финиковая пальма','Xurma ağacı','Date palm'],foK_olive:['Олива','Zeytun','Olive'],foK_fig:['Инжир','Əncir','Fig'],foK_pom:['Гранат','Nar','Pomegranate'],foK_vine:['Виноград','Üzüm','Grapevine'],
@@ -3164,12 +3165,14 @@ function tdApply(txt,voice){if(!TDF)return;const o=tdParse(txt),ai=voice||(o.any
 /* the server's AI understands free speech; dates and times the phone already read stay as they are */
 let TDV=0;
 async function tdAi(txt,o,voice){const v=++TDV,F=TDF,p=x=>String(x).padStart(2,'0'),n=new Date();let P=null;try{const c=S.pt&&S.pray!=='off'?ptCalc(tdDay()):null;if(c){P={};for(const k of PF)P[k]=ptHM(Math.round(c[k]))}}catch(e){}
-  let j=null;try{j=await Promise.race([api('/tdai',{txt,now:dk(n)+' '+p(n.getHours())+':'+p(n.getMinutes()),l:S.lang,pt:P}),new Promise(r=>setTimeout(()=>r(null),8000))])}catch(e){}
+  let j=null;try{j=await Promise.race([api('/tdai',{txt,now:dk(n)+' '+p(n.getHours())+':'+p(n.getMinutes()),l:voice?(['ru','az','en'].includes(S.tdVL)?S.tdVL:S.lang):'',pt:P}),new Promise(r=>setTimeout(()=>r(null),8000))])}catch(e){}
   if(v!==TDV||TDF!==F||!$('#tdHint'))return;
   if(!j||!j.ok){const w=$('#tdHint .tdai');if(w)w.remove();return}
   /* the AI title may use only words that were said (any form): an invented word means the phone's own title stays */
   const wds=z=>(String(z||'').toLowerCase().match(/[\p{L}\d]+/gu)||[]),said=new Set(wds(txt).map(w=>w.slice(0,4))),aiT=j.t&&wds(j.t).filter(w=>w.length>=3).every(w=>said.has(w.slice(0,4)))?j.t:'';
-  const m={t:aiT||o.t,d:o.d||j.d||null,tm:o.tm||j.tm||null,rep:o.rep!=null?o.rep:j.rep,rem:o.rem!=null?o.rem:j.rem};
+  /* «Call Dentist» → «Call dentist»: after the first word, keep a capital only where the speaker had one (names) */
+  const low=new Set(wds(txt).filter((w,i,a)=>!new RegExp('(^|[^\\p{L}])'+w.charAt(0).toUpperCase()+w.slice(1)+'($|[^\\p{L}])','u').test(txt)).map(w=>w.slice(0,4))),aiC=aiT?aiT.split(' ').map((w,i)=>i&&low.has(w.toLowerCase().slice(0,4))?w.toLowerCase():w).join(' '):'';
+  const m={t:aiC||o.t,d:o.d||j.d||null,tm:o.tm||j.tm||null,rep:o.rep!=null?o.rep:j.rep,rem:o.rem!=null?o.rem:j.rem};
   if(m.rep==null)delete m.rep;if(m.rem==null)delete m.rem;tdFill(m,txt,voice,2)}
 /* voice: a clear recording panel (live waves, timer, words as they come); browser speech recognition, keyboard dictation as fallback */
 let TDREC=null;
@@ -3177,9 +3180,9 @@ function tdMic(){const SR=window.SpeechRecognition||window.webkitSpeechRecogniti
   if(TDREC){TDREC.done=1;try{TDREC.r.stop()}catch(e){}return}
   if(!SR){toast(t('tdMicNo'));const e=$('#tdt');if(e)e.focus();return}
   let r;try{r=new SR()}catch(e){toast(t('tdMicNo'));return}
-  r.lang={ru:'ru-RU',az:'az-AZ',en:'en-US'}[S.lang]||'ru-RU';r.interimResults=true;r.continuous=true;r.maxAlternatives=1;
-  const R=TDREC={r,fin:'',tx:'',lvl:.15,t0:Date.now(),raf:0,done:0,cancel:0};
-  const box=document.createElement('div');box.className='tdrec';box.innerHTML=`<div class="tdrh"><i></i><b>${t('tdRecOn')}</b><span id="tdrt">0:00</span></div><div class="tdwv">${'<s></s>'.repeat(28)}</div><p id="tdrx" class="tdrx">${t('tdRecSay')}</p><div class="tdrb"><button class="btn ghost" data-a="tdmicx">${t('cancel')}</button><button class="btn" data-a="tdmic">${t('tdRecDone')}</button></div>`;
+  const lg=['ru','az','en'].includes(S.tdVL)?S.tdVL:['ru','az','en'].includes(S.lang)?S.lang:'ru';r.lang={ru:'ru-RU',az:'az-AZ',en:'en-US'}[lg];r.interimResults=true;r.continuous=true;r.maxAlternatives=1;
+  const R=TDREC={r,lg,fin:'',tx:'',lvl:.15,t0:Date.now(),raf:0,done:0,cancel:0};
+  const box=document.createElement('div');box.className='tdrec';box.innerHTML=`<div class="tdrh"><i></i><b>${t('tdRecOn')}</b><span id="tdrt">0:00</span></div><div class="tdlg">${['ru','az','en'].map(l=>`<button class="chip${l===lg?' sel':''}" data-a="tdlg" data-v="${l}">${{ru:'Русский',az:'Azərbaycan',en:'English'}[l]}</button>`).join('')}</div><div class="tdwv">${'<s></s>'.repeat(28)}</div><p id="tdrx" class="tdrx">${t('tdRecSay')}</p><div class="tdrb"><button class="btn ghost" data-a="tdmicx">${t('cancel')}</button><button class="btn" data-a="tdmic">${t('tdRecDone')}</button></div>`;
   const sh=$('#sheetW .sh');if(!sh)return;sh.appendChild(box);
   const bars=[...box.querySelectorAll('.tdwv s')];
   const tick=()=>{if(TDREC!==R)return;if(!box.isConnected){R.cancel=1;try{r.stop()}catch(e){}return}R.lvl=Math.max(.12,R.lvl*.94);const tm=Math.floor((Date.now()-R.t0)/1000),te=$('#tdrt');if(te)te.textContent=Math.floor(tm/60)+':'+String(tm%60).padStart(2,'0');
@@ -3187,7 +3190,7 @@ function tdMic(){const SR=window.SpeechRecognition||window.webkitSpeechRecogniti
     if(Date.now()-R.t0>45000){R.done=1;try{r.stop()}catch(e){}}R.raf=requestAnimationFrame(tick)};
   r.onsoundstart=r.onspeechstart=()=>{R.lvl=Math.max(R.lvl,.7)};
   r.onresult=e=>{let tx='',fin='';for(const x of e.results){tx+=x[0].transcript+' ';if(x.isFinal)fin+=x[0].transcript+' '}R.tx=((R.base||'')+' '+tx).trim();R.fin=((R.base||'')+' '+fin).trim();R.lvl=1;const p=$('#tdrx');if(p){p.textContent=R.tx;p.classList.add('on')}};
-  r.onerror=e=>{R.err=e.error;if(e.error==='not-allowed'||e.error==='service-not-allowed'){R.cancel=1;toast(t('tdMicNo'))}};
+  r.onerror=e=>{R.err=e.error;if(e.error==='not-allowed'||e.error==='service-not-allowed'){R.cancel=1;toast(t('tdMicNo'))}if(e.error==='language-not-supported'){R.cancel=1;toast(t('tdMicLang'))}};
   r.onend=()=>{cancelAnimationFrame(R.raf);if(TDREC!==R)return;
     if(!R.done&&!R.cancel&&!R.err&&Date.now()-R.t0<45000&&box.isConnected&&!$('#sheetW').hidden){R.base=R.tx;try{r.start();R.raf=requestAnimationFrame(tick);return}catch(e){}}/* iOS stops after a pause: keep listening until «Готово» */
     TDREC=null;box.remove();const tx=(R.tx||R.fin).trim();
@@ -3211,6 +3214,7 @@ function tdClick(a,v,b){if(!a.startsWith('td'))return false;const id=b&&b.datase
   if(a==='tdall'){tdAll();return true}
   if(a==='tdsave'){tdSave();return true}
   if(a==='tdmic'){tdRead();tdMic();return true}
+  if(a==='tdlg'){if(['ru','az','en'].includes(v)){S.tdVL=v;save();haptic();if(TDREC){TDREC.cancel=1;try{TDREC.r.stop()}catch(e){}setTimeout(()=>{if(!TDREC&&TDF&&$('#tdt'))tdMic()},350)}}return true}
   if(a==='tdmicx'){if(TDREC){TDREC.cancel=1;try{TDREC.r.stop()}catch(e){}}return true}
   if(!TDF)return true;tdRead();TDV++;
   if(a==='tdday')TDF.d=v;

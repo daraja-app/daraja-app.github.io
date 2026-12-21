@@ -3038,15 +3038,17 @@ function tdWins(d){const P=S.pt&&S.pray!=='off'?ptCalc(d):null;if(!P)return null
   return [[0,r('fajr'),'tdW0'],[r('fajr'),r('dhuhr'),'tdW1'],[r('dhuhr'),r('asr'),'tdW2'],[r('asr'),r('maghrib'),'tdW3'],[r('maghrib'),r('isha'),'tdW4'],[r('isha'),1440,'tdW5']]}
 const tdRepTx=x=>x.rep==='d'?t('tdRepD'):Array.isArray(x.rep)?(x.rep.length===5&&!x.rep.includes(5)&&!x.rep.includes(6)?t('tdRepWk'):x.rep.map(i=>t('tdWd').split(',')[i]).join(', ')):'';
 /* reminder times for the server: 'fire|due' in device time for the next 14 days; the to-do text never leaves the phone */
-function tdPush(){try{const now=new Date(),d0=tdDay(),out=new Set(),p=n=>String(n).padStart(2,'0');
+function tdPush(){try{const now=new Date(),d0=tdDay(),out=new Set(),cnt=new Map(),p=n=>String(n).padStart(2,'0'),add1=k=>cnt.set(k,(cnt.get(k)||0)+1);
   const at=f=>dk(f)+'T'+p(f.getHours())+':'+p(f.getMinutes());
   for(const x of tdS()){const m=tdMin(x);if(m==null||x.rem==null&&!x.al)continue;
-    for(let i=0;i<14;i++){const d=addD(d0,i);if(!tdOn(x,d)||tdDn(x,d))continue;
+    for(let i=0;i<31;i++){const d=addD(d0,i);if(!tdOn(x,d)||tdDn(x,d))continue;
       /* the chosen time before the to-do (|), then the to-do's own time (=); an alarm to-do rings at its time and 2 and 4 minutes later (!) until it is opened */
-      if(x.rem>0){const f=pd(d);f.setHours(0,m-x.rem,0,0);if(f>=now-36e5)out.add(at(f)+'|'+x.tm)}
+      if(x.rem>0){const f=pd(d);f.setHours(0,m-x.rem,0,0);if(f>=now-36e5)add1(at(f)+'|'+x.tm)}
       const ring=(f0,tag)=>{for(const k of [0,2,4]){const f=new Date(f0.getTime()+k*6e4);if(f>=now-36e5)out.add(at(f)+'!'+x.tm+'~'+x.id+'~'+d.replace(/-/g,''))}};
       if(x.al){if(!(x.ak&&x.ak[d])){const f=pd(d);f.setHours(0,m,0,0);ring(f)}if(x.sn&&x.sn[d])ring(new Date(x.sn[d]))}
-      else{const f=pd(d);f.setHours(0,m,0,0);if(f>=now-36e5)out.add(at(f)+'='+x.tm)}}}
+      else{const f=pd(d);f.setHours(0,m,0,0);if(f>=now-36e5)add1(at(f)+'='+x.tm)}}}
+  /* several to-dos at one minute: «…=15:00#2», so the push says «дела» */
+  for(const [k,n] of cnt)out.add(n>1?k+'#'+Math.min(n,9):k);
   return [...out].sort().slice(0,180).join(',')}catch(e){return ''}}
 function tdRow(x,d){const dn=tdDn(x,d),m=tdMin(x),sub=[tdRepTx(x),tdOver(x,d)?t('tdOver').replace('{d}',dF(pd(x.d),'dm')):''].filter(Boolean).join(' · ');
   return `<div class="tdr${dn?' dn':''}" data-id="${x.id}"><div class="tdin"><button class="tdc" data-a="tdck" data-id="${x.id}" aria-label="${t('tdDoneA')}">${dn?'✓':''}</button><button class="tdn" data-a="tded" data-id="${x.id}"><span>${esc(x.t)}${m!=null?` · <b>${x.tm}</b>${x.al?' ⏰':''}`:''}</span>${sub?`<small>${sub}</small>`:''}</button></div><button class="tddl" data-a="tddel" data-id="${x.id}">${t('tdDel')}</button></div>`}
@@ -3122,6 +3124,8 @@ function tdParse(raw){TDAMB=0;
   take('\\s(?:'+TDN+'\\s+)?(dəqiqə|dəq|saat|gün|həftə|minutes?|mins?|hours?|days?|weeks?)\\s+(?:əvvəl|qabaq|öncə|before|earlier|in\\s+advance)(?:\\s+(?:xatırlat\\p{L}*|remind\\p{L}*))?'+E,a=>{o.rem=remU(num(a[1])||1,a[2])});
   /* «напомни в 8» together with a later «в 9» means: remind an hour before */
   take('\\s(?:напомин\\p{L}*|напомн\\p{L}*|remind(?:\\s+me)?|xatırlat\\p{L}*)\\s+(?:(?:мне|нам|это)\\s+)*(?:в|во|at|saat)\\s+'+TDN+'(?:[:.](\\d{2}))?(?:\\s+час\\p{L}*)?(?:\\s+('+TDQ+'))?'+E,a=>{const h=num(a[1]);if(h==null)return false;o.remAt=tdHour(h,+(a[2]||0),a[3])});
+  /* «как будильник», «разбуди меня», «zəngli saat kimi», «as an alarm» */
+  take('\\s(?:(?:как|в\\s+виде|в\\s+режиме|с)\\s+будильник\\p{L}*|(?:постав\\p{L}*|сдела\\p{L}*|включ\\p{L}*)\\s+(?:мне\\s+)?будильник\\p{L}*|разбуди\\p{L}*(?:\\s+меня)?|zəngli\\s+saat\\p{L}*(?:\\s+kimi)?|(?:məni\\s+)?oyat\\p{L}*(?:\\s+məni)?|(?:as|like)\\s+an?\\s+alarm|set\\s+an?\\s+alarm|wake\\s+me(?:\\s+up)?)'+E,()=>{o.al=1});
   /* repeat */
   let daily=0,wkd=0,rs=0;const W=new Set();
   if(take('\\s(каждый\\s+день|ежедневно|hər\\s+gün|every\\s+day|daily)'+E,()=>{}))daily=1;
@@ -3185,13 +3189,13 @@ function tdParse(raw){TDAMB=0;
     if(kept.length&&ws.length&&ws.every(w=>seen.has(stem(w))))continue;
     const sep=i?parts[i-1]:'';kept.push((kept.length?(/[,.!?;:]/.test(sep)?', ':' '+sep.toLowerCase()+' '):'')+c);ws.forEach(w=>seen.add(stem(w)))}
   let tt=kept.join('').replace(/\s+/g,' ').trim();o.t=tt?(tt[0]==='i'&&/[əğışöüç]/i.test(raw)?'İ':tt[0].toUpperCase())+tt.slice(1):'';
-  o.any=o.d!=null||o.tm!=null||o.rem!=null||o.rep!=null;return o}
+  o.any=o.d!=null||o.tm!=null||o.rem!=null||o.rep!=null||!!o.al;return o}
 function tdFill(o,txt,voice,ai){if(!TDF)return;
-  if(o.t)TDF.t=o.t.slice(0,80);if(o.d)TDF.d=o.d;if(o.tm)TDF.tm=o.tm;if(o.rep!=null){TDF.rep=o.rep;if(!o.d)TDF.d=tdDay()}if(o.rem!=null)TDF.rem=o.rem;else if(o.tm&&TDF.rem==null)TDF.rem=15;
+  if(o.t)TDF.t=o.t.slice(0,80);if(o.d)TDF.d=o.d;if(o.tm)TDF.tm=o.tm;if(o.rep!=null){TDF.rep=o.rep;if(!o.d)TDF.d=tdDay()}if(o.rem!=null)TDF.rem=o.rem;else if(o.tm&&TDF.rem==null)TDF.rem=15;if(o.al)TDF.al=true;
   /* a time already gone today, with no day said, means tomorrow */
   if(!o.d&&o.rep==null&&o.tm&&TDF.d===tdDay()&&tdMin({tm:o.tm})<=tdNow())TDF.d=addD(tdDay(),1);
   const e=$('#tdt');if(e)e.value=TDF.t;tdUpd();
-  const L=[[t('tdWhen'),o.d||o.tm&&o.rep==null?(TDF.d===tdDay()?t('tdToday'):TDF.d===addD(tdDay(),1)?t('tdTom'):dF(pd(TDF.d),'swdm')):''],[t('tdTime'),o.tm||''],[t('tdRep'),o.rep?tdRepTx({rep:o.rep}):''],[t('tdRem'),o.rem!=null?tdRmTx(o.rem):'']].filter(x=>x[1]);
+  const L=[[t('tdWhen'),o.d||o.tm&&o.rep==null?(TDF.d===tdDay()?t('tdToday'):TDF.d===addD(tdDay(),1)?t('tdTom'):dF(pd(TDF.d),'swdm')):''],[t('tdTime'),o.tm||''],[t('tdRep'),o.rep?tdRepTx({rep:o.rep}):''],[t('tdRem'),o.rem!=null?tdRmTx(o.rem):''],['⏰',o.al?t('tdAl'):'']].filter(x=>x[1]);
   const h=$('#tdHint');if(h){h.innerHTML=`<b>✓ ${t('tdGot')}</b>${L.map(x=>`<span><i>${x[0]}</i>${esc(x[1])}</span>`).join('')}${ai===1?`<small class="tdai">${t('tdAiWait')}</small>`:''}${voice?`<em>«${esc(txt)}»</em>`:''}`;h.className='tdgot'}}
 function tdApply(txt,voice){if(!TDF)return;const o=tdParse(txt),ai=voice||(o.any||/\d/.test(txt))&&txt.trim().split(/\s+/).length>=4;
   if(!o.any&&!ai)return;
@@ -3208,7 +3212,7 @@ function tdMerge(txt,o,j,voice){  /* the AI title may use only words that were s
   const wds=z=>(String(z||'').toLowerCase().match(/[\p{L}\d]+/gu)||[]),said=new Set(wds(txt).map(w=>w.slice(0,4))),aiT=j.t&&wds(j.t).filter(w=>w.length>=3).every(w=>said.has(w.slice(0,4)))?j.t:'';
   /* «Call Dentist» → «Call dentist»: after the first word, keep a capital only where the speaker had one (names) */
   const low=new Set(wds(txt).filter((w,i,a)=>!new RegExp('(^|[^\\p{L}])'+w.charAt(0).toUpperCase()+w.slice(1)+'($|[^\\p{L}])','u').test(txt)).map(w=>w.slice(0,4))),aiC=aiT?aiT.split(' ').map((w,i)=>i&&low.has(w.toLowerCase().slice(0,4))?w.toLowerCase():w).join(' '):'';
-  const m={t:aiC||o.t,d:o.d||j.d||null,tm:o.tm||j.tm||null,rep:o.rep!=null?o.rep:j.rep,rem:o.rem!=null?o.rem:j.rem};
+  const m={t:aiC||o.t,d:o.d||j.d||null,tm:o.tm||j.tm||null,rep:o.rep!=null?o.rep:j.rep,rem:o.rem!=null?o.rem:j.rem,al:o.al};
   if(m.rep==null)delete m.rep;if(m.rem==null)delete m.rem;tdFill(m,txt,voice,2)}
 /* voice by recording: works where the browser has no speech recognition (iPhone home-screen app, Telegram);
    the server's Whisper finds the language itself. Waves follow the real loudness. */

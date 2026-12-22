@@ -2476,19 +2476,35 @@ let lastAll=null;
 const LAB={home:'tabHome',quests:'tabQ',focus:'foTab',top:'tabT',ranks:'tabR',profile:'tabP'};
 /* keep the active category chip visible (it can sit past the right edge) */
 function segShow(){document.querySelectorAll('#view .seg').forEach(g=>{const o=g.querySelector('.on');if(!o)return;const l=o.offsetLeft-g.offsetLeft,w=o.offsetWidth;if(l<g.scrollLeft||l+w>g.scrollLeft+g.clientWidth)g.scrollLeft=Math.max(0,l-(g.clientWidth-w)/2)})}
+/* Re-render #view without rebuilding cards that did not change: kept cards keep their images and running animations,
+   so background updates (friends, messages, ranking) do not make the screen flicker. A card that appears without a tap unfolds smoothly. */
+let VTAB='',VIN=0;['pointerdown','keydown'].forEach(e=>addEventListener(e,()=>{VIN=Date.now()},true));
+function vSet(html){const v=$('#view');
+  if(VTAB!==tab||!v.firstChild){VTAB=tab;v.innerHTML=html;return}
+  const tp=document.createElement('template');tp.innerHTML=html;const nw=[...tp.content.childNodes],bg=Date.now()-VIN>800;nw.forEach(n=>{if(n.nodeType===1)eiFix(n)});
+  let cur=v.firstChild;
+  nw.forEach((n,k)=>{
+    let m=cur;while(m&&!m.isEqualNode(n))m=m.nextSibling;
+    if(m){while(cur!==m){const x=cur;cur=cur.nextSibling;x.remove()}cur=cur.nextSibling;return}
+    /* the old card here is not needed later: this is its new version, swap it in place without the unfold */
+    if(cur&&!nw.slice(k+1).some(z=>cur.isEqualNode(z))){const x=cur;cur=cur.nextSibling;x.replaceWith(n);return}
+    v.insertBefore(n,cur);
+    if(bg&&n.nodeType===1&&n.offsetHeight>0&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const h=n.offsetHeight,cs=getComputedStyle(n);
+      n.animate([{height:'0px',opacity:0,marginTop:'0px',marginBottom:'0px',paddingTop:'0px',paddingBottom:'0px',overflow:'hidden'},{height:h+'px',opacity:1,marginTop:cs.marginTop,marginBottom:cs.marginBottom,paddingTop:cs.paddingTop,paddingBottom:cs.paddingBottom,overflow:'hidden'}],{duration:320,easing:'cubic-bezier(.2,.7,.2,1)'})}});
+  while(cur){const x=cur;cur=cur.nextSibling;x.remove()}}
 function render(){
   {const sp=document.getElementById('spl');if(sp)sp.remove()}
   document.documentElement.lang=S.lang;
   if(!S.onboarded){renderOb();$('#tabs').hidden=true;save();return}
   $('#ob').hidden=true;$('#ob').innerHTML='';$('#tabs').hidden=false;
-  rid=0;avid=0;
+  rid=0;avid=0;dhCid=0;
   {const hr=new Date().getHours(),bg=$('#bg');if(bg)bg.className=hr>=20||hr<4?'night':hr<7?'dawn':''}
   checkMed();
   const C=calc();
   {const ids=dailyIds(S.rank,today()).map(byId).filter(x=>x&&visible(x)),dy=S.days[today()],ad=!!dy&&ids.length>0&&ids.every(it=>satisfied(it,dy.done[it.id]));if(lastAll===false&&ad){sfx('done');haptic('medium');setTimeout(()=>burst(document.querySelector('.card.dq .bar'),22),80);if(S.honD!==today()){S.honD=today();setTimeout(honAsk,900)}ivMaybe()}lastAll=ad}
   checkSteps(C);
-  $('#view').innerHTML=tab==='home'?vHome(C):tab==='quests'?vQuests(C):tab==='ranks'?vRanks(C):tab==='focus'?vFocus():tab==='top'?vTop():vProfile(C);document.documentElement.classList.toggle('fotab',tab==='focus');segShow();if(tab==='focus')setTimeout(foTick,0);
-  $('#tabs').innerHTML=['home','quests','focus','top','profile'].map(k=>`<button class="tb ${tab===k?'on':''}" data-a="tab" data-v="${k}" aria-label="${t(LAB[k])}"${tab===k?' aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg><span>${t(LAB[k])}</span></button>`).join('');
+  vSet(tab==='home'?vHome(C):tab==='quests'?vQuests(C):tab==='ranks'?vRanks(C):tab==='focus'?vFocus():tab==='top'?vTop():vProfile(C));document.documentElement.classList.toggle('fotab',tab==='focus');segShow();if(tab==='focus')setTimeout(foTick,0);
+  {const tb=$('#tabs'),th=['home','quests','focus','top','profile'].map(k=>`<button class="tb ${tab===k?'on':''}" data-a="tab" data-v="${k}" aria-label="${t(LAB[k])}"${tab===k?' aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg><span>${t(LAB[k])}</span></button>`).join('');if(tb.innerHTML!==th)tb.innerHTML=th}
   updBadge();
   checkTitles(C);
   checkMs(C);checkNurMs();fsTip();

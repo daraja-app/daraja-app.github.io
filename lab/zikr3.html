@@ -34,18 +34,19 @@ function draw(){$('#zk').innerHTML=Z.map((z,i)=>`<button class="${i===zi?'on':''
 $('#zk').onclick=e=>{const b=e.target.closest('button');if(b&&!run){zi=+b.dataset.i;draw()}};draw();
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 if(!SR){$('#st').textContent='Этот браузер не поддерживает распознавание речи. Попробуйте Safari.';$('#go').disabled=true}
-let fin={};
-function startRec(){rec=new SR();rec.lang='ar-SA';rec.continuous=true;rec.interimResults=true;rec.maxAlternatives=1;fin={};
+let fin={},pendT='';
+function startRec(){rec=new SR();rec.lang='ar-SA';rec.continuous=true;rec.interimResults=true;rec.maxAlternatives=1;fin={};pendT='';
   rec.onresult=e=>{let interim='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i],t=r[0].transcript;
      if(r.isFinal&&!fin[i]){fin[i]=1;const n=count(t);cnt+=n;log.unshift({n,t});if(n&&navigator.vibrate)navigator.vibrate(30)}else if(!r.isFinal)interim+=t+' '}
-    const pend=count(interim);$('#cnt').textContent=cnt+(pend?'+'+pend:'');$('#live').textContent=interim;
+    pendT=interim;const pend=count(interim);$('#cnt').textContent=cnt+(pend?'+'+pend:'');$('#live').textContent=interim;
     $('#log').innerHTML=log.slice(0,40).map(l=>`<div><b>${l.n?'+'+l.n:'—'}</b><span class="t">${l.t.replace(/</g,'')}</span></div>`).join('')};
   rec.onerror=e=>{errs.push(e.error);if(e.error==='not-allowed'){run=false;ui();$('#st').textContent='Нет доступа к микрофону/распознаванию'}};
-  rec.onend=()=>{$('#live').textContent='';$('#cnt').textContent=cnt;if(run)setTimeout(()=>{try{startRec()}catch(_){}} ,150)};
+  rec.onend=()=>{if(pendT.trim()){const n=count(pendT);cnt+=n;log.unshift({n,t:pendT.trim()+' ⌁'});pendT='';$('#log').innerHTML=log.slice(0,40).map(l=>`<div><b>${l.n?'+'+l.n:'—'}</b><span class="t">${l.t.replace(/</g,'')}</span></div>`).join('')}
+    $('#live').textContent='';$('#cnt').textContent=cnt;if(run){try{startRec()}catch(_){setTimeout(()=>{try{startRec()}catch(_){}},100)}}};
   rec.start()}
 function ui(){$('#go').textContent=run?'Стоп':'🎙 Считать';$('#go').classList.toggle('stop',run);if(run)$('#st').textContent='🎙 Говорите'}
 $('#go').onclick=()=>{if(run){run=false;try{rec.stop()}catch(_){}ui();$('#st').textContent='Остановлено';return}run=true;ui();try{startRec()}catch(e){run=false;ui();$('#st').textContent='Ошибка: '+e.message}};
 $('#rst').onclick=()=>{cnt=0;log=[];errs=[];$('#cnt').textContent=0;$('#log').innerHTML='';$('#out').hidden=true};
-$('#rep').onclick=()=>{const r={v:'sr2',zikr:Z[zi][2],count:cnt,ua:navigator.userAgent.replace(/\(([^)]*)\)/,(m,x)=>'('+x.split(';').slice(0,2).join(';')+')'),errs,log:log.slice(0,60).map(l=>[l.n,l.t])};
+$('#rep').onclick=()=>{const r={v:'sr3',zikr:Z[zi][2],count:cnt,ua:navigator.userAgent.replace(/\(([^)]*)\)/,(m,x)=>'('+x.split(';').slice(0,2).join(';')+')'),errs,log:log.slice(0,60).map(l=>[l.n,l.t])};
   const o=$('#out');o.hidden=false;o.value=JSON.stringify(r);o.select();try{navigator.clipboard.writeText(o.value).then(()=>$('#st').textContent='Отчёт скопирован',()=>{})}catch(_){}};
 </script></body></html>

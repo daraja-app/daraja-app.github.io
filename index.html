@@ -31,7 +31,7 @@
    LAYOUT one column up to 520px, floating capsule tab bar; onboarding as full screens */
 :root{--greenD:#14A05A;--gold:#E8C46A;--goldD:#9A7414;--blue:#2F6BFF;--ice:#8CC0FF;--navy:#0B1530;--green:#34C759;--ink0:#F2F6FF;--deep:#0D2347;--glowGold:0 0 22px rgba(232,196,106,.45);--glowBronze:0 0 18px rgba(205,139,90,.4);--glowSilver:0 0 18px rgba(201,211,224,.4);--glowIce:0 0 24px rgba(158,231,255,.55);--glowSoft:0 0 14px rgba(120,170,255,.35);--e1:0 2px 8px rgba(0,0,0,.18);--e2:0 6px 18px rgba(0,0,0,.25);--e3:0 12px 32px rgba(0,0,0,.32);--eA:0 8px 20px rgba(61,123,255,.30);color-scheme:dark;
 --bgimg:radial-gradient(80% 40% at 15% 0%,rgba(120,170,255,.35),transparent 70%),linear-gradient(180deg,#16356E 0%,var(--deep) 45%,var(--navy) 100%);
---ink:var(--ink0);--mut:#B4C2DE;--card:rgba(255,255,255,.1);--card2:rgba(255,255,255,.1);--bd:rgba(255,255,255,.16);
+--ink:var(--ink0);--mut:#B4C2DE;--fsG:#E8C46A;--card:rgba(255,255,255,.1);--card2:rgba(255,255,255,.1);--bd:rgba(255,255,255,.16);
 --acc:var(--ice);--accG:linear-gradient(180deg,var(--blue),#2A62F0);--title:linear-gradient(180deg,#fff,#CFE1FF);--track:rgba(255,255,255,.16);
 --tab:rgba(30,52,96,.62);--tabOn:#fff;--tabOnInk:var(--deep);--red:#FF9494;--redBg:rgba(255,110,110,.12);--ckBd:rgba(255,255,255,.34);
 --heroBg:rgba(255,255,255,.1);--heroInk:var(--ink0);--heroMut:#B4C2DE;
@@ -40,7 +40,7 @@
 --rgT1:#fff;--rgT2:#A9CCFF;--rgA1:var(--ink0);--rgTrack:rgba(255,255,255,.16)}
 :root[data-theme=light]{color-scheme:light;
 --bgimg:radial-gradient(80% 40% at 100% 0%,rgba(120,170,255,.35),transparent 70%),radial-gradient(70% 40% at 0% 100%,rgba(120,170,255,.35),transparent 70%),linear-gradient(var(--ink0),var(--ink0));
---ink:var(--navy);--mut:#56627F;--card:rgba(255,255,255,.80);--card2:rgba(255,255,255,.96);--bd:rgba(20,60,140,.10);
+--ink:var(--navy);--mut:#56627F;--fsG:#7A5A0C;--card:rgba(255,255,255,.80);--card2:rgba(255,255,255,.96);--bd:rgba(20,60,140,.10);
 --acc:var(--blue);--accG:linear-gradient(180deg,var(--blue),#2A62F0);--title:linear-gradient(180deg,var(--navy),#1E3F8F);--track:rgba(20,60,140,.10);
 --tab:rgba(255,255,255,.88);--tabOn:var(--navy);--tabOnInk:#fff;--red:#D93A40;--redBg:rgba(229,72,77,.08);--ckBd:rgba(11,21,48,.24);
 --heroBg:linear-gradient(160deg,#16356E,var(--navy));--heroInk:var(--ink0);--heroMut:rgba(226,234,255,.74);
@@ -49,7 +49,7 @@
 --rgT1:#16356E;--rgT2:var(--blue);--rgA1:var(--ice);--rgTrack:rgba(20,60,140,.13)}
 @media (prefers-color-scheme:light){:root:not([data-theme=dark]){color-scheme:light;
 --bgimg:radial-gradient(80% 40% at 100% 0%,rgba(120,170,255,.35),transparent 70%),radial-gradient(70% 40% at 0% 100%,rgba(120,170,255,.35),transparent 70%),linear-gradient(var(--ink0),var(--ink0));
---ink:var(--navy);--mut:#56627F;--card:rgba(255,255,255,.80);--card2:rgba(255,255,255,.96);--bd:rgba(20,60,140,.10);
+--ink:var(--navy);--mut:#56627F;--fsG:#7A5A0C;--card:rgba(255,255,255,.80);--card2:rgba(255,255,255,.96);--bd:rgba(20,60,140,.10);
 --acc:var(--blue);--accG:linear-gradient(180deg,var(--blue),#2A62F0);--title:linear-gradient(180deg,var(--navy),#1E3F8F);--track:rgba(20,60,140,.10);
 --tab:rgba(255,255,255,.88);--tabOn:var(--navy);--tabOnInk:#fff;--red:#D93A40;--redBg:rgba(229,72,77,.08);--ckBd:rgba(11,21,48,.24);
 --heroBg:linear-gradient(160deg,#16356E,var(--navy));--heroInk:var(--ink0);--heroMut:rgba(226,234,255,.74);
@@ -280,6 +280,13 @@ button{cursor:pointer;-webkit-user-select:none;user-select:none}
 .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:10px;padding:12px 0;font-size:15px;font-weight:600}.faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:'+';color:var(--mut);font-weight:400;font-size:20px;line-height:1}.faq details[open] summary::after{content:'−'}
 .faq p{margin:0 0 12px;font-size:14px;line-height:1.5;color:var(--mut)}
+.fs .hd{margin-bottom:8px}.fsrw{display:inline-flex;align-items:center;gap:3px;font-weight:700;font-size:13px;color:var(--fsG);background:rgba(232,196,106,.2);border-radius:999px;padding:3px 9px 3px 5px}.fsrw .ic{width:20px;height:18px}
+.fsl{margin-top:6px}.fsr{display:flex;align-items:center;gap:12px;min-height:48px;border-top:1px solid var(--line,rgba(127,140,170,.16));font-size:15px}.fsr:first-child{border-top:0}
+.fsr .ck{width:24px;height:24px;flex:none;border-radius:50%;border:2px solid var(--mut);opacity:.55;display:grid;place-items:center}.fsr.on .ck{background:var(--accG);border-color:transparent;opacity:1;color:#fff}.fsr.on .ck svg{width:14px;height:14px}
+.fsr s{color:var(--mut);text-decoration-thickness:1px}.fsgo{flex:none;border:0;background:none;color:var(--blue);font:inherit;font-weight:600;font-size:14px;padding:12px 0 12px 8px;cursor:pointer}
+#fsTip{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);width:min(92vw,420px);z-index:45;background:var(--deep);color:#fff;border-radius:18px;padding:14px 14px 14px 16px;display:flex;gap:12px;align-items:center;font-size:15px;line-height:1.4;box-shadow:var(--e3);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+#fsTip.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}#fsTip button{flex:none;border:0;border-radius:999px;padding:9px 14px;font:inherit;font-weight:700;background:rgba(255,255,255,.16);color:#fff}
+.fswin{width:96px;height:88px}
 .intro ol{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.45}.intro li{margin-top:6px}
 .nq{padding:12px 16px}.nqi{display:flex;align-items:center;gap:12px;width:100%;padding:9px 0;color:inherit;font:inherit;text-align:left;background:none;border:0;border-top:1px solid var(--bd);cursor:pointer}.nqi:first-of-type{border-top:0}.nqe{font-size:22px;width:30px;text-align:center}
 .pmore{display:flex;align-items:center;gap:10px;width:100%;color:inherit;font:inherit;text-align:left;cursor:pointer}
@@ -1288,7 +1295,7 @@ deep:['Глубокая работа или учёба, 2 ч','Dərin iş və ya
 m_eidf:['Ид аль-Фитр','Ramazan bayramı','Eid al-Fitr'],m_eida:['Ид аль-Адха','Qurban bayramı','Eid al-Adha'],m_qurb:['Курбан','Qurban','Qurbani'],m_zakat:['Выплатил закят','Zəkat verdim','Paid zakat'],m_jum1:['Первая Джума','İlk cümə','First Jumu’a'],
 m_surah:['Выучена сура','Surə əzbərlədim','Learned a surah'],m_juz:['Джуз Амма наизусть','Amma cüzü əzbər','Juz Amma by heart'],m_hafiz:['Хафиз — весь Коран','Hafiz — bütün Quran','Hafiz — the whole Quran'],m_salah:['Выучен намаз','Namazı öyrəndim','Learned the prayer'],
 m_ram:['Весь Рамадан постом','Bütün Ramazan oruc','Fasted all Ramadan'],m_shaw:['6 дней Шавваля','Şəvvalın 6 günü','6 days of Shawwal'],m_tree:['Посадил дерево','Ağac əkdim','Planted a tree'],m_sadj:['Садака джария','Sədəqeyi-cariyə','Sadaqa jariya'],m_teach:['Научил намазу или Корану','Namaz və ya Quran öyrətdim','Taught prayer or Quran'],
-m_s30:['Нур 30 дней','30 gün Nur','30-day Nur'],m_s66:['Нур 66 дней','66 gün Nur','66-day Nur'],m_s100:['Нур 100 дней','100 gün Nur','100-day Nur'],m_s365:['Нур 365 дней','365 gün Nur','365-day Nur'],m_qada:['Все каза восполнены','Bütün qəzaları ödədim','Made up all qada'],m_inv3:['Позвал трёх друзей','Üç dostu dəvət etdim','Invited three friends'],m_qlis:['Прослушал весь Коран','Bütün Quranı dinlədim','Listened to the whole Quran'],
+m_s30:['Нур 30 дней','30 gün Nur','30-day Nur'],m_s66:['Нур 66 дней','66 gün Nur','66-day Nur'],m_s100:['Нур 100 дней','100 gün Nur','100-day Nur'],m_s365:['Нур 365 дней','365 gün Nur','365-day Nur'],m_qada:['Все каза восполнены','Bütün qəzaları ödədim','Made up all qada'],m_fs:['Первые шаги','İlk addımlar','First steps'],m_inv3:['Позвал трёх друзей','Üç dostu dəvət etdim','Invited three friends'],m_qlis:['Прослушал весь Коран','Bütün Quranı dinlədim','Listened to the whole Quran'],
 jumua:['Джума-намаз','Cümə namazı','Jumu’a prayer'],s_jum_b4:['4 ракаата перед Джума','Cümədən əvvəl 4 rükət','4 before Jumu’a'],s_jum_b2:['2 ракаата перед Джума','Cümədən əvvəl 2 rükət','2 before Jumu’a'],s_jum_a4:['4 ракаата после Джума','Cümədən sonra 4 rükət','4 after Jumu’a'],s_jum_a2:['2 ракаата после Джума','Cümədən sonra 2 rükət','2 after Jumu’a'],s_jum_a24:['2 или 4 ракаата после Джума','Cümədən sonra 2 və ya 4 rükət','2 or 4 after Jumu’a'],qh_m:['Первый час после Фаджра без телефона','Fəcrdən sonra ilk saat telefonsuz','First hour after Fajr without the phone'],qh_e:['Час без экрана перед сном','Yatmazdan əvvəl bir saat ekransız','An hour without screens before sleep'],mulk:['Сура «аль-Мульк» перед сном','Yatmazdan əvvəl «əl-Mülk» surəsi','Surah al-Mulk before sleep'],wudsl:['Омовение перед сном','Yatmazdan əvvəl dəstəmaz','Wudu before sleep'],eidP:['Праздничный намаз','Bayram namazı','Eid prayer'],duaF:['Час принятия дуа','Duaların qəbul saatı','The hour of answered dua'],ghuslF:['Гусль в пятницу','Cümə qüslü','Friday ghusl'],salF:['Салават','Salavat','Salawat'],kahf:['Сура «Аль-Кахф»','«əl-Kəhf» surəsi','Surah al-Kahf'],
 hajj:['Хадж','Həcc','Hajj'],umrah:['Умра','Ümrə','Umrah'],khatm:['Хатм Корана','Quranı xətm','Completed the Quran'],
 surah_s:['Выучена короткая сура (до 10 аятов)','Qısa surə əzbərlədim (10 ayəyədək)','Memorized a short surah (up to 10 ayahs)'],surah_m:['Выучена сура средней длины','Orta surə əzbərlədim','Memorized a medium surah'],surah_l:['Выучена длинная сура (100+ аятов)','Uzun surə əzbərlədim (100+ ayə)','Memorized a long surah (100+ ayahs)'],
@@ -1372,7 +1379,7 @@ function catalogue(){
 }
 const byId=id=>catalogue().find(x=>x.id===id);
 const nm=id=>{const it=byId(id);if(it&&it.custom){const c=S.custom.find(x=>x.id===id);return c?esc(c.name):''}const k=(it&&it.nk)||id;return L3(NM[k]||[k])};
-const ACH={fo_first:50,fo_oasis1:100,fo_oasis2:200,fo_oasis3:300,fo_oasis4:500,fo_hours1:100,fo_hours2:200,fo_hours3:300,fo_hours4:500,fo_daily1:100,fo_daily2:300,fo_daily3:500,fo_pray:200,fo_zikr1:100,fo_zikr2:300,fo_zikr3:500,m_qlis:300,hajj:5000,umrah:1500,khatm:500,surah_s:20,surah_m:80,surah_l:300,m_eidf:100,m_eida:100,m_qurb:300,m_zakat:300,m_jum1:100,m_juz:500,m_hafiz:10000,m_salah:200,m_ram:500,m_shaw:150,m_tree:100,m_sadj:300,m_teach:300,m_s30:0,m_s66:0,m_s100:0,m_s365:0,m_qada:500,m_rqp1:100,m_rqp2:300,m_rqp3:500,m_rqs1:100,m_rqs2:300,m_rqs3:500,m_lis1:100,m_lis2:200,m_lis3:300,m_lis4:500,m_me1:100,m_me2:300,m_me3:500,m_ot1:100,m_ot2:300,m_ot3:500,m_white:150,m_inv10:300,m_inv30:1000,m_rec1:50,m_rec2:150,m_rec3:300,m_fz:100};
+const ACH={fo_first:50,fo_oasis1:100,fo_oasis2:200,fo_oasis3:300,fo_oasis4:500,fo_hours1:100,fo_hours2:200,fo_hours3:300,fo_hours4:500,fo_daily1:100,fo_daily2:300,fo_daily3:500,fo_pray:200,fo_zikr1:100,fo_zikr2:300,fo_zikr3:500,m_qlis:300,hajj:5000,umrah:1500,khatm:500,surah_s:20,surah_m:80,surah_l:300,m_eidf:100,m_eida:100,m_qurb:300,m_zakat:300,m_jum1:100,m_juz:500,m_hafiz:10000,m_salah:200,m_ram:500,m_shaw:150,m_tree:100,m_sadj:300,m_teach:300,m_s30:0,m_s66:0,m_s100:0,m_s365:0,m_qada:500,m_rqp1:100,m_rqp2:300,m_rqp3:500,m_rqs1:100,m_rqs2:300,m_rqs3:500,m_lis1:100,m_lis2:200,m_lis3:300,m_lis4:500,m_me1:100,m_me2:300,m_me3:500,m_ot1:100,m_ot2:300,m_ot3:500,m_white:150,m_inv10:300,m_inv30:1000,m_rec1:50,m_rec2:150,m_rec3:300,m_fz:100,m_fs:200};
 const HMIN=[3,4,5,6,7,8];
 const witrReq=d=>S.madhab==='hanafi'&&activeFard(d).length===5;
 function dailyIds(rank,d){
@@ -2229,11 +2236,11 @@ function vHome(C){
   const cal=dk(new Date()),night=d!==cal,dt=night?pd(d):new Date();rpAuto();
   let h=vInApp()+`<header class="u-dflex u-jcspace-between u-aicenter u-g12px">
   <div class="wal"><button class="wpl" data-a="shop" aria-label="${t('shop')}: ${fmt(dhBal(C))} ${plT('dhN',dhBal(C))}">${dhCoin(32)}${fmt(dhBal(C))}</button><button class="wsh" data-a="shop">${t('shop')} ›</button></div><button class="av${myFm()}" data-a="tab" data-v="profile" aria-label="${t('tabP')}">${avatar()}</button></header>
-  <div class="u-mt8px mut sm">${t('salS')}, ${esc(S.name||'—')} · ${esc(dF(dt,'wdm'))}${night?` · 🌙 ${t('dayNight').replace('{t}',ptHM(dayEndMin(cal)))}`:''}${(()=>{const h=hij(d);return h&&h.m===9?`<span class="rmd">🌙 ${t('rmd',h.d)}</span>`:''})()}</div>${vGiftHome()}${canAsk()&&!S.nSkip?`<section class="u-dflex u-aicenter u-g12px card"><div class="u-fx1"><b>${t('nAskT')}</b><div class="u-mt2px mut sm">${t('nAskS')}</div><button class="u-mnh44px u-fs15px u-mt10px btn" data-a="ntfask">${t('ntfOn')}</button></div><button class="u-asflex-start chip" data-a="ntfskip" aria-label="${t('cancel')}">✕</button></section>`:''}
+  <div class="u-mt8px mut sm">${t('salS')}, ${esc(S.name||'—')} · ${esc(dF(dt,'wdm'))}${night?` · 🌙 ${t('dayNight').replace('{t}',ptHM(dayEndMin(cal)))}`:''}${(()=>{const h=hij(d);return h&&h.m===9?`<span class="rmd">🌙 ${t('rmd',h.d)}</span>`:''})()}</div>${vGiftHome()}${canAsk()&&!S.nSkip&&!fsShow()?`<section class="u-dflex u-aicenter u-g12px card"><div class="u-fx1"><b>${t('nAskT')}</b><div class="u-mt2px mut sm">${t('nAskS')}</div><button class="u-mnh44px u-fs15px u-mt10px btn" data-a="ntfask">${t('ntfOn')}</button></div><button class="u-asflex-start chip" data-a="ntfskip" aria-label="${t('cancel')}">✕</button></section>`:''}
   ${hyCard(d)}${mzCard()}`;
   const heroS=hStrip(C);
   const extra=vNews()+(fresh3?'':vCalHome()+vIvHome());
-  h+=heroS+vQhHome()+(fresh3?extra:'');
+  h+=heroS+vFirst()+vQhHome()+(fresh3?extra:'');
   let qh='';
   if(penaltyActive()){
     let body='';
@@ -2448,7 +2455,7 @@ function render(){
   $('#tabs').innerHTML=['home','quests','focus','top','profile'].map(k=>`<button class="tb ${tab===k?'on':''}" data-a="tab" data-v="${k}" aria-label="${t(LAB[k])}"${tab===k?' aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg><span>${t(LAB[k])}</span></button>`).join('');
   updBadge();
   checkTitles(C);
-  checkMs(C);checkNurMs();
+  checkMs(C);checkNurMs();fsTip();
   if(typeof krDock==='function')krDock();
   save();
   syncSoon();
@@ -5296,7 +5303,7 @@ const MED=[
  {id:'m_surah',ic:'book',rep:'many',multi:['surah_s','surah_m','surah_l']},{id:'m_juz',ic:'b30'},{id:'m_hafiz',ic:'hafiz'},{id:'m_salah',ic:'mat'},
  {id:'m_ram',ic:'ramz',auto:1,rep:'year'},{id:'m_shaw',ic:'six',auto:1,rep:'year'},{id:'m_tree',ic:'tree',rep:'gap'},{id:'m_sadj',ic:'drop',rep:'gap',sec:1},{id:'m_teach',ic:'teach',rep:'gap'},
  {id:'m_s30',ic:'flame',auto:1,tr:'mtb',n:30},{id:'m_s66',ic:'flame',auto:1,tr:'mts',n:66},{id:'m_s100',ic:'flame',auto:1,tr:'mtg',n:100},{id:'m_s365',ic:'flame',auto:1,tr:'mtd',n:365},{id:'m_qada',ic:'check',auto:1},{id:'m_inv3',nm:'m_inv',ic:'med',auto:1,tm:1,multi:['m_inv3','m_inv10','m_inv30']},{id:'m_rqp',ic:'shield',auto:1,tm:1,multi:['m_rqp1','m_rqp2','m_rqp3']},{id:'m_rqs',ic:'cure',auto:1,tm:1,multi:['m_rqs1','m_rqs2','m_rqs3']},{id:'m_lis',ic:'phones',auto:1,tm:1,multi:['m_lis1','m_lis2','m_lis3','m_lis4']},{id:'m_me',ic:'sunmoon',auto:1,tm:1,multi:['m_me1','m_me2','m_me3']},{id:'m_ot',ic:'mosque',auto:1,tm:1,multi:['m_ot1','m_ot2','m_ot3']},{id:'m_white',ic:'moons3',auto:1},{id:'m_rec',ic:'up',auto:1,tm:1,multi:['m_rec1','m_rec2','m_rec3']},{id:'m_fz',ic:'snow',auto:1},{id:'m_qlis',ic:'quran',auto:1},
- {id:'fo_first',ic:'sprout',auto:1,fo:1},{id:'fo_oasis',ic:'palm',auto:1,fo:1,multi:['fo_oasis1','fo_oasis2','fo_oasis3','fo_oasis4']},{id:'fo_hours',ic:'hglass',auto:1,fo:1,multi:['fo_hours1','fo_hours2','fo_hours3','fo_hours4']},{id:'fo_daily',ic:'flame',auto:1,fo:1,multi:['fo_daily1','fo_daily2','fo_daily3']},{id:'fo_pray',ic:'mosque',auto:1,fo:1},{id:'fo_zikr',ic:'beads',auto:1,fo:1,multi:['fo_zikr1','fo_zikr2','fo_zikr3']}];
+ {id:'m_fs',ic:'sprout',auto:1,fs:1},{id:'fo_first',ic:'sprout',auto:1,fo:1},{id:'fo_oasis',ic:'palm',auto:1,fo:1,multi:['fo_oasis1','fo_oasis2','fo_oasis3','fo_oasis4']},{id:'fo_hours',ic:'hglass',auto:1,fo:1,multi:['fo_hours1','fo_hours2','fo_hours3','fo_hours4']},{id:'fo_daily',ic:'flame',auto:1,fo:1,multi:['fo_daily1','fo_daily2','fo_daily3']},{id:'fo_pray',ic:'mosque',auto:1,fo:1},{id:'fo_zikr',ic:'beads',auto:1,fo:1,multi:['fo_zikr1','fo_zikr2','fo_zikr3']}];
 const TMV={
  m_inv3:[[3,10,30],()=>invS().act||0],
  m_rqp:[[7,30,100],()=>(S.rqPD||[]).length],
@@ -5317,7 +5324,7 @@ const medIds=m=>m.multi||[m.id];
 const medEnt=m=>{const L=medIds(m);return (S.ach||[]).filter(a=>L.includes(a.id))};
 const medPts=m=>m.multi?(()=>{const v=m.multi.map(x=>ACH[x]||0);return '+'+fmt(Math.min(...v))+'…'+fmt(Math.max(...v))})():ACH[m.id]?'+'+fmt(ACH[m.id]):t('mdNoPts');
 const medSvg=(ic,cls)=>`<svg class="${cls||'ic'}" viewBox="0 0 120 110" aria-hidden="true">${MIC[ic]||MIC.med}</svg>`;
-const medVis=()=>MED.filter(m=>!(m.men&&S.gender!=='m'));
+const medVis=()=>MED.filter(m=>!(m.men&&S.gender!=='m')&&!(m.fs&&!fsBase()&&!medEnt(m).length));
 function medYear(m){
   const h=hij(today());if(!h)return 'g'+today().slice(0,4);
   if(m.yr==='fitr')return h.m>=10?h.y:h.y-1;
@@ -5405,6 +5412,7 @@ function checkMed(){
   if(typeof rqPlanN==='function'&&RQTX&&RQON&&rqPlanN()===3){S.rqPD=S.rqPD||[];if(!S.rqPD.includes(today())){S.rqPD.push(today());save()}}
   for(const [k,d] of medWhite())if(!has('m_white',k))add('m_white',d,k);
   if(!has('m_fz')&&medFz())add('m_fz');
+  if(!has('m_fs')&&fsWin()){add('m_fs');S.fs.win=1}
   if(!has('m_qada')&&S.qt&&S.qt.set){const ks=Object.keys(S.qt.set).filter(k=>S.qt.set[k]>0);if(ks.length&&ks.every(k=>(S.qt.done&&S.qt.done[k]||0)>=S.qt.set[k]))add('m_qada')}
   const th=hij(today());
   if(th){const R={},W={};
@@ -5538,6 +5546,18 @@ penFoot:['Фард-намазы — самое важное. Пропущенн�
 nsDone:['выполнено {a} из {b}','{b} tələbdən {a} tamam','{a} of {b} done'],
 tAll:['Показать все ({n})','Hamısını göstər ({n})','Show all ({n})'],
 hiT:['Как это работает','Necə işləyir','How it works'],
+fsT:['Первые шаги','İlk addımlar','First steps'],fsCnt:['{a} из 5 · осталось {d}','{a}/5 · {d} qaldı','{a} of 5 · {d} left'],fsDay:[['день','дня','дней'],['gün'],['day','days']],
+fs1:['Отметьте первое задание','İlk tapşırığı qeyd edin','Mark your first task'],fs2:['Включите уведомления','Bildirişləri açın','Turn on notifications'],fs2i:['Добавьте DARAJA на экран «Домой»','DARAJA-nı əsas ekrana əlavə edin','Add DARAJA to your Home Screen'],
+fs3:['Закройте первый день — зажгите Нур','İlk günü bağlayın — Nuru yandırın','Close your first day — light your Nur'],fs4:['Добавьте своё дело','Öz işinizi əlavə edin','Add a to-do of your own'],fs5:['Закройте второй день подряд','İkinci günü də ardıcıl bağlayın','Close a second day in a row'],
+fsGo:['Отметить','Qeyd et','Mark'],fsOn:['Включить','Aç','Turn on'],fsHow:['Как?','Necə?','How?'],fsAdd:['Добавить','Əlavə et','Add'],fsTmr:['Завтра','Sabah','Tomorrow'],
+fsRw:['Награда: медаль «Первые шаги» и 20 дирхамов','Mükafat: «İlk addımlar» medalı və 20 dirhəm','Reward: the “First steps” medal and 20 dirhams'],
+fsWinT:['Первые шаги пройдены','İlk addımlar tamamlandı','First steps complete'],fsWinS:['Медаль «Первые шаги» и 20 дирхамов — ваши. Теперь главное — не прерывать Нур: каждый закрытый день его продлевает.','«İlk addımlar» medalı və 20 dirhəm sizindir. İndi əsas odur ki, Nuru kəsməyəsiniz: hər bağlanan gün onu uzadır.','The “First steps” medal and 20 dirhams are yours. Now the main thing is to keep your Nur going: every closed day extends it.'],fsWinB:['Отлично','Əla','Great'],
+fsH1:['Первая отметка — машаАллах! Отметьте все фард-намазы за день — и загорится Нур.','İlk qeyd — maşaAllah! Günün bütün fərz namazlarını qeyd edin — Nur yanacaq.','Your first mark — mashaAllah! Mark every fard prayer of the day and your Nur lights up.'],
+fsH1o:['Первая отметка — машаАллах! Выполните 3 любых задания за день — и загорится Нур.','İlk qeyd — maşaAllah! Gün ərzində istənilən 3 tapşırığı edin — Nur yanacaq.','Your first mark — mashaAllah! Finish any 3 tasks today and your Nur lights up.'],
+fsH2:['День закроется в {t}. Успейте отметить все фард-намазы — и загорится Нур.','Gün {t}-də bağlanacaq. Bütün fərz namazlarını qeyd etməyə çatın — Nur yanacaq.','The day closes at {t}. Mark every fard prayer before then and your Nur lights up.'],
+fsH2o:['День закроется в {t}. Успейте выполнить 3 задания — и загорится Нур.','Gün {t}-də bağlanacaq. 3 tapşırığı etməyə çatın — Nur yanacaq.','The day closes at {t}. Finish 3 tasks before then and your Nur lights up.'],
+fsH3:['Нур горит уже 1 день. Не прерывайте: закройте и сегодняшний день.','Nur artıq 1 gündür yanır. Ara verməyin: bu günü də bağlayın.','Your Nur has been burning for 1 day. Keep it going: close today too.'],fsOk:['Понятно','Aydındır','Got it'],
+mdD_m_fs:['Пройдите «Первые шаги» в первые дни в DARAJA','DARAJA-da ilk günlərdə «İlk addımlar»ı keçin','Complete “First steps” in your first days in DARAJA'],
 hi1:['Отмечайте дела в «Задании дня» — так растут очки и ранг.','«Günün tapşırığı»nda etdiklərinizi qeyd edin — xal və rütbə belə artır.','Mark tasks in the Daily quest — that is how points and rank grow.'],
 hi2o:['Выполняйте 3 любых задания каждый день — Нур растёт, очки умножаются.','Hər gün istənilən 3 tapşırığı edin — Nur artır, xallar çoxalır.','Do any 3 tasks every day — your Nur grows and points multiply.'],hi2:['Отмечайте фард-намазы каждый день — Нур растёт, очки умножаются.','Hər gün fərz namazlarını qeyd edin — Nur artır, xallar çoxalır.','Mark the fard prayers every day — your Nur grows and points multiply.'],
 obHsOff:['Начните с того, что вам близко. Добавьте минимум 3 привычки. Намаз можно добавить позже, когда будете готовы.','Sizə yaxın olandan başlayın. Ən azı 3 vərdiş əlavə edin. Namazı sonra, hazır olanda əlavə edə bilərsiniz.','Start with what feels close to you. Add at least 3 habits. You can add prayer later, when you are ready.'],hi3o:['Не успели отметить — завтра приложение само спросит о вчерашнем дне.','Qeyd etməyə çatmadınız — sabah tətbiq dünənki günü özü soruşacaq.','Did not mark in time — tomorrow the app will ask about yesterday.'],hi3:['Не успели отметить — завтра приложение само спросит о вчерашних намазах.','Qeyd etməyə çatmadınız — sabah tətbiq dünənki namazları özü soruşacaq.','Did not mark in time — tomorrow the app will ask about yesterday’s prayers.'],
@@ -5572,12 +5592,41 @@ const FAQ=[
  ['Прогресс хранится на телефоне, а резервная копия — на сервере DARAJA (Cloudflare), чтобы его можно было вернуть по коду или через Google. В рейтинге всем видны имя, ранг, Нур, очки и количество медалей; какие именно медали — только если вы их не скрыли в «Медалях». Убрать себя из мирового рейтинга можно в Профиле. Данные не продаются и не передаются третьим лицам.','İrəliləyiş telefonda, ehtiyat nüsxəsi isə DARAJA serverində (Cloudflare) saxlanılır ki, kodla və ya Google ilə qaytarmaq mümkün olsun. Reytinqdə hamı adınızı, rütbənizi, Nurunuzu, xallarınızı və medal sayınızı görür; hansı medallar olduğunu isə yalnız «Medallar»da gizlətməmisinizsə. Dünya reytinqindən Profildə çıxa bilərsiniz. Məlumatlar satılmır və üçüncü tərəflərə verilmir.','Progress is stored on your phone, with a backup on the DARAJA server (Cloudflare) so you can restore it with a code or Google. Everyone in the ranking sees your name, rank, Nur, points and number of medals; which medals, only if you have not hidden them under Medals. You can leave the world ranking in Profile. Your data is not sold or shared with third parties.']],
 ];
 const faqList=()=>`<div class="faq">${FAQ.map(([q,a])=>`<details><summary>${L3(q)}</summary><p>${L3(a)}</p></details>`).join('')}</div>`;
+/* First steps: a 3-day checklist for new users + one-time tips */
+const FS0='2026-12-20';
+const fsBase=()=>!!S.created&&S.created>=FS0;
+const fsAge=()=>diffD(S.created||today(),today());
+const fsS=()=>{if(!S.fs||typeof S.fs!=='object')S.fs={d:{}};if(!S.fs.d)S.fs.d={};return S.fs};
+const fsNtfOk=()=>{if(tg)return true;try{if(nP().on)return true;if(!pushOK())return !isIOS;return Notification.permission==='denied'}catch(e){return true}};
+function fsLive(){const ds=Object.keys(S.days).filter(k=>k>=S.created).sort(),ok=ds.filter(k=>skOk(k,S.days[k])&&(k<today()||k===today()));
+  return {tick:ds.some(k=>Object.values(S.days[k].done||{}).some(Boolean)),ntf:fsNtfOk(),day1:ok.length>0,todo:(S.todo||[]).length>0,day2:ok.some(k=>ok.includes(addD(k,1)))}}
+const FSK=['tick','ntf','day1','todo','day2'];
+function fsRec(){if(!fsBase()||fsAge()>2)return fsS().d;const F=fsS(),L=fsLive();let ch=0;for(const k of FSK)if(L[k]&&!F.d[k]){F.d[k]=today();ch=1}if(ch)save();return F.d}
+const fsWin=()=>{if(!fsBase())return false;const d=fsRec();return FSK.every(k=>d[k])};
+const fsShow=()=>fsBase()&&fsAge()<=2&&!FSK.every(k=>fsS().d[k]);
+function vFirst(){if(!fsShow())return '';const d=fsRec(),n=FSK.filter(k=>d[k]).length,left=3-fsAge(),pOff=!activeFard(today()).length;
+  const iosI=isIOS&&!isSA()&&!tg&&!nP().on;
+  const act={tick:['fsgo','fsGo'],ntf:[iosI?'obinst':'fsntf',iosI?'fsHow':'fsOn'],day1:['fshow','fsHow'],todo:['tdadd','fsAdd'],day2:['fshow','fsHow']};
+  const lab={tick:'fs1',ntf:iosI?'fs2i':'fs2',day1:'fs3',todo:'fs4',day2:'fs5'};
+  const rows=FSK.map(k=>{const on=!!d[k],wait=k==='day2'&&!on&&d.day1===today();
+    return `<div class="fsr${on?' on':''}"><span class="ck" aria-hidden="true">${on?CK:''}</span><span class="u-fx1">${on?`<s>${t(lab[k])}</s>`:t(lab[k])}</span>${on?'':wait?`<span class="mut sm">${t('fsTmr')}</span>`:`<button class="fsgo" data-a="${act[k][0]}">${t(act[k][1])} ›</button>`}</div>`}).join('');
+  return `<section class="card fs"><div class="hd"><h2 class="h2">${t('fsT')}</h2><span class="fsrw" title="${t('fsRw')}" aria-label="${t('fsRw')}">${medSvg('sprout','')}+${dhCoin(16)}20</span></div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="${n}"><i style="width:${n*20}%"></i></div><div class="u-mt6px mut sm">${t('fsCnt').replace('{a}',n).replace('{d}',plTn('fsDay',left))}</div><div class="fsl">${rows}</div></section>`}
+function fsTipShow(txt){let el=$('#fsTip');if(!el){el=document.createElement('div');el.id='fsTip';el.setAttribute('role','status');document.body.appendChild(el)}
+  el.innerHTML=`<span>${esc(txt)}</span><button data-a="fstipx">${t('fsOk')}</button>`;el.className='on';clearTimeout(el._t);el._t=setTimeout(()=>{el.className=''},14000)}
+function fsTip(){if(!fsBase()||fsAge()>2||!$('#sheetW').hidden)return;const F=fsS(),L=fsLive(),pOff=!activeFard(today()).length;
+  if(F.win===1){F.win=2;save();setTimeout(()=>{if(!$('#sheetW').hidden)return;sheet(`<div class="u-tacenter">${medSvg('sprout','fswin')}</div><h2 class="u-fs22px u-tacenter h2">${t('fsWinT')}</h2><p class="u-tacenter u-m6px-0-12px mut">${t('fsWinS')}</p><button class="btn" data-a="close">${t('fsWinB')}</button>`);sfx('up');haptic('heavy')},900);return}
+  if(!F.h1&&L.tick){F.h1=1;save();fsTipShow(t(pOff?'fsH1o':'fsH1'));return}
+  if(fsAge()===0&&!F.h2&&!L.day1&&tab==='home'){const hr=new Date().getHours(),cal=dk(new Date());if(hr>=18||today()!==cal){F.h2=1;save();fsTipShow(t(pOff?'fsH2o':'fsH2').replace('{t}',ptHM(dayEndMin(cal))));return}}
+  if(fsAge()===1&&!F.h3&&tab==='home'&&skOk(S.created,S.days[S.created])&&!skOk(today(),S.days[today()])){F.h3=1;save();fsTipShow(t('fsH3'))}}
 function vIntro(){
-  if(S.introOk||diffD(S.created||today(),today())>14)return '';
+  if(S.introOk||fsBase()||diffD(S.created||today(),today())>14)return '';
   return `<section class="card intro"><div class="hd"><h2 class="h2">${t('hiT')}</h2></div><ol>${['hi1',S.pray==='off'?'hi2o':'hi2',S.pray==='off'?'hi3o':'hi3'].map(k=>`<li>${t(k)}</li>`).join('')}</ol><div class="u-mt10px pills"><button class="chip sel" data-a="introok">${t('hiOk')}</button><button class="chip" data-a="faq">${t('faqT')}</button></div></section>`;
 }
 function helpClick(a){
   if(a==='introok'){S.introOk=1;save();render();return true}
+  if(a==='fstipx'){const el=$('#fsTip');if(el)el.className='';return true}
+  if(a==='fsgo'||a==='fshow'){const el=document.querySelector('.card.dq');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});if(a==='fshow')toast(t(activeFard(today()).length?'skStart':'skStartT'));return true}
+  if(a==='fsntf'){if(canAsk())pushOn();else if(isIOS&&!isSA())instGuide();else ntfSheet();return true}
   if(a==='faq'){sheet(`<h2 class="u-fs22px h2">${t('faqT')}</h2>${faqList()}<p class="u-m12px-0-0 mut sm">${t('discl')}</p><button class="btn ghost" data-a="close">${t('cancel')}</button>`);return true}
   if(a==='tall'){tAllOpen=!tAllOpen;render();return true}
   return false;

@@ -2288,7 +2288,7 @@ function vHome(C){
   const d=today(),day=getDay(d),R=RANKS[S.rank];
   const cal=dk(new Date()),night=d!==cal,dt=night?pd(d):new Date();rpAuto();
   let h=vInApp()+`<header class="u-dflex u-jcspace-between u-aicenter u-g12px">
-  <div class="wal"><button class="wpl" data-a="shop" aria-label="${t('shop')}: ${fmt(dhBal(C))} ${plT('dhN',dhBal(C))}">${dhCoin(32)}${fmt(dhBal(C))}</button><button class="wsh" data-a="shop">${t('shop')} ›</button></div>${drMini()}<span class="avw"><button class="av${myFm()}" data-a="phset" aria-label="${t(phHas()?(S.gender==='f'&&!S.photo?'avChgB':'phChgB'):(S.gender==='f'?'avSetB':'phSetB'))}">${avatar()}</button>${CAMB}</span></header>
+  <div class="wal"><button class="wpl" data-a="shop" aria-label="${t('shop')}: ${fmt(dhBal(C))} ${plT('dhN',dhBal(C))}">${dhCoin(32)}${fmt(dhBal(C))}</button><button class="wsh" data-a="shop">${t('shop')} ›</button></div><span class="avw"><button class="av${myFm()}" data-a="phset" aria-label="${t(phHas()?(S.gender==='f'&&!S.photo?'avChgB':'phChgB'):(S.gender==='f'?'avSetB':'phSetB'))}">${avatar()}</button>${CAMB}</span></header>
   <div class="u-mt8px mut sm">${t('salS')}, ${esc(S.name||'—')} · ${esc(dF(dt,'wdm'))}${night?` · 🌙 ${t('dayNight').replace('{t}',ptHM(dayEndMin(cal)))}`:''}${(()=>{const h=hij(d);return h&&h.m===9?`<span class="rmd">🌙 ${t('rmd',h.d)}</span>`:''})()}</div>${pr('ph')}${vGiftHome()}${vFrHome('mb')}${pr('nt')}
   ${hyCard(d)}${mzCard()}`;
   const heroS=hStrip(C);
@@ -2312,7 +2312,7 @@ function vHome(C){
   const sk=vStreakBar(d,dn,ids.length);
   h+=vTrv();
   h+=`<section class="card dq">${sk.warn}<div class="hd"><h2 class="h2">${t('daily')}</h2>${fardChip(d)}${S.gender==='f'&&!isHayd(d)?`<button class="chip hych" data-a="hydask">🌙 ${t('hydChip')}</button>`:''}<small>${dn} / ${ids.length}</small></div>${sk.bar}`+pr('ot')+`${(()=>{const hd=it=>DQH[it.id]>Date.now(),L=ids.filter(it=>!satisfied(it,day.done[it.id])||hd(it)),D=ids.filter(it=>satisfied(it,day.done[it.id])&&!hd(it));return L.map(it=>hd(it)?rowFor(it,d).replace('class="row','class="row dqh'):rowFor(it,d)).join('')+(D.length?`<button class="dqd${DQX?' on':''}" data-a="dqx" aria-expanded="${DQX}"><span>${t('dqDone').replace('{n}',D.length)}</span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>${dqLearn()&&!S.dqHx&&!DQX?`<div class="dqhint"><span>${t('dqHint')}</span><button data-a="dqhx" aria-label="${t('cancel')}">✕</button></div>`:''}${DQX?D.map(it=>rowFor(it,d)).join(''):''}`:'')})()}${(()=>{const n=otN(day);if(!n)return '';return `<p class="otl">${n>=5?t('otAll'):t('otSum').replace('{n}',n)}</p>`})()}${foot.trim()?`<p class="u-m10px-2px-0 mut sm">${foot.trim()}</p>`:''}${nb?`<p class="hon">🤍 ${t('honFoot')}</p>`:''}<button class="u-mt10px chip" data-a="habits">${t('myH')} · ${t('hEdit')}</button>${S.pray!=='off'?`<button class="u-m10px-0-0-6px chip" data-a="qibla">🧭 ${t('qbT')}</button>`:''}</section>`;
-  h+=vDayRing()+vSleep()+vLantern(d)+vTodo()+vFrHome('feed');
+  h+=vSleep()+vLantern(d)+vTodo()+vFrHome('feed');
   if(!fresh3)h+=vEidHome(d)+vFriHome(d)+needC+extra+vPtAsk()+vRkHome();
   if(fresh3)h+=vIntro()+vPtAsk()+vEidHome(d)+vFriHome(d);
   h+=vOffCard()+qh+(fresh3?vCalHome()+pr('iv'):'')+(fresh3?'':vIntro())+vRcNudge()+vZkHome()+foHome();

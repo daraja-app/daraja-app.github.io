@@ -932,6 +932,7 @@ html.fotab #bg{background:linear-gradient(180deg,#040C20 0%,var(--deep) 55%,var(
 .slbig{font-size:28px;font-weight:900;letter-spacing:-.4px;margin-top:8px}.slw{display:flex;align-items:flex-end;gap:8px;height:96px;margin-top:10px}.slw div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px}.slw i{display:block;width:100%;border-radius:6px}.slw small{font-size:11px;color:var(--mut)}
 .drm{display:flex;align-items:center;gap:16px;margin-top:8px}.drl div{display:flex;align-items:center;gap:6px;font-size:14px;margin:6px 0}.drl i{width:10px;height:10px;border-radius:50%;flex:none}.drw{display:flex;justify-content:space-between;margin-top:12px}.drw div{display:flex;flex-direction:column;align-items:center;gap:2px}.drw small{font-size:10.5px;color:var(--mut)}
 .wal+.drmini{margin-left:auto}.drmini{width:44px;height:44px;border:0;background:none;padding:0;display:grid;place-items:center;cursor:pointer;flex:none}
+.foalb{margin-bottom:12px;background:var(--gold);color:#0B1530;animation:foalp 1s ease-in-out infinite alternate}@keyframes foalp{from{transform:scale(1)}to{transform:scale(1.03)}}
 </style>
 </head>
 <body>
@@ -1084,6 +1085,8 @@ foBrk:['Перерыв {t} · зикр','Fasilə {t} · zikr','Break {t} · dhik
 foTap:['Нажимайте на карточку','Kartı toxunun','Tap the card'],
 foNext:['Следующая сессия','Növbəti sessiya','Next session'],foEnd:['Завершить','Bitir','Finish'],
 foWhat:['Чем займётесь','Nə ilə məşğul olacaqsınız','What are you doing'],foLen:['Длительность','Müddət','Duration'],foTree:['Дерево','Ağac','Tree'],
+foAlm:['Будильник в конце','Sonda zəngli saat','Alarm at the end'],foAlmS:['Звонит и вибрирует, пока не коснётесь экрана (до 1,5 мин)','Ekrana toxunana qədər zəng çalır və titrəyir (1,5 dəq-yə qədər)','Rings and vibrates until you touch the screen (up to 1.5 min)'],foAlmX:['Время вышло — остановить','Vaxt bitdi — dayandır','Time is up — stop'],
+foSn_rain:['Дождь','Yağış','Rain'],foSn_sea:['Море','Dəniz','Sea'],foSn_stream:['Ручей','Çay','Stream'],foSn_birds:['Птицы','Quşlar','Birds'],foSn_wind:['Ветер','Külək','Wind'],foSn_fire:['Костёр','Ocaq','Fire'],
 foStrict:['Строгий режим','Ciddi rejim','Strict mode'],foStrictS:['Дерево засохнет, если выйти из приложения больше чем на 10 секунд. Блокировать телефон тоже нельзя','Tətbiqdən 10 saniyədən çox çıxsanız, ağac quruyacaq. Telefonu kilidləmək də olmaz','The tree withers if you leave the app for more than 10 seconds. Locking the phone counts too'],
 foLock:['Можно заблокировать телефон — таймер будет на экране блокировки','Telefonu kilidləyə bilərsiniz — taymer kilid ekranında olacaq','You can lock your phone — the timer stays on the lock screen'],
 foTimes:['раз','dəfə','times'],
@@ -5348,18 +5351,34 @@ function foAu(){if(!FAU){FAU=new Audio();FAU.preload='auto';FAU.setAttribute('pl
 function foMs(force){const r=S.fo&&S.fo.r;if(!r||!FAU||FAU.paused||mPlaying()||!('mediaSession' in navigator))return;const m=navigator.mediaSession,now=Date.now();if(!force&&now-(FAU.ps||0)<5000)return;FAU.ps=now;
  try{if(force){m.metadata=new MediaMetadata({title:'🌴 '+t('foTab')+' · '+foTgN(r.tg).replace(/^\S+\s/,''),artist:'DARAJA',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]});m.setActionHandler('play',()=>{FAU.play().catch(()=>{})});m.setActionHandler('pause',()=>{FAU.play().catch(()=>{})});try{m.setActionHandler('nexttrack',null);m.setActionHandler('previoustrack',null);m.setActionHandler('seekto',null)}catch(_){}}
  m.playbackState='playing';if(m.setPositionState)m.setPositionState({duration:r.dur*60,position:Math.min(r.dur*60,Math.max(0,foEl(r)/1e3)),playbackRate:1})}catch(_){}}
-const FOSN=['off','desert','spring','night'];
+const FOSN=['off','desert','spring','night','rain','sea','stream','birds','wind','fire'];
+/* the three oasis loops live in fo/, the other sounds are the Quran player's backgrounds */
+const foSnU=k=>['desert','spring','night'].includes(k)?'fo/amb_'+k+'.m4a':krBgU(k);
 const foSnOn=()=>!!(S.fo&&S.fo.snd&&S.fo.snd!=='off');
 /* the background loop doubles as the keep-alive track: the chosen oasis sound, or silence */
 function foAuKill(){if(!FAU)return;const a=FAU;FAU=null;try{a.pause();a.removeAttribute('src');a.load()}catch(_){}}
-function foAuOn(){const r=S.fo&&S.fo.r;if(!r||r.pa||mPlaying()||(S.fo.strict&&!foSnOn()))return;const u=foSnOn()?'fo/amb_'+S.fo.snd+'.m4a':'fo/silence.mp3';if(FAU&&!FAU.src.endsWith(u))foAuKill();const a=foAu();a.dataset.k='run';if(!a.src.endsWith(u))a.src=u;a.loop=true;mSess(true);a.play().then(()=>foMs(1)).catch(()=>{})}
-let FPV=0;function foPv(k){if(mPlaying())return;foAuKill();const a=foAu();clearTimeout(FPV);a.dataset.k='pv';a.loop=false;a.src='fo/amb_'+k+'.m4a';mSess(true);a.play().catch(()=>{});FPV=setTimeout(()=>{if(FAU&&FAU.dataset.k==='pv')foAuOff()},4500)}
+function foAuOn(){const r=S.fo&&S.fo.r;if(!r||r.pa||mPlaying()||(S.fo.strict&&!foSnOn()))return;const u=foSnOn()?foSnU(S.fo.snd):'fo/silence.mp3';if(FAU&&!FAU.src.endsWith(u))foAuKill();const a=foAu();a.dataset.k='run';if(!a.src.endsWith(u))a.src=u;a.loop=true;mSess(true);a.play().then(()=>foMs(1)).catch(()=>{})}
+let FPV=0;function foPv(k){if(mPlaying())return;foAuKill();const a=foAu();clearTimeout(FPV);a.dataset.k='pv';a.loop=false;a.src=foSnU(k);mSess(true);a.play().catch(()=>{});FPV=setTimeout(()=>{if(FAU&&FAU.dataset.k==='pv')foAuOff()},4500)}
 function foSnApply(){const f=fo(),r=f.r;if(!r||r.pa)return;if(!foSnOn()&&f.strict)foAuOff();else foAuOn()}
 function foDrop(){if(!foSnOn()||document.hidden||mPlaying())return;try{const x=krAX();if(x.state!=='running')x.resume().catch(()=>{});const t0=x.currentTime+.02,o=x.createOscillator(),g=x.createGain();o.type='sine';o.frequency.setValueAtTime(1400,t0);o.frequency.exponentialRampToValueAtTime(520,t0+.16);g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.22,t0+.006);g.gain.exponentialRampToValueAtTime(.001,t0+.4);o.connect(g);g.connect(x.destination);o.start(t0);o.stop(t0+.45);
  const o2=x.createOscillator(),g2=x.createGain(),t1=t0+.17;o2.type='sine';o2.frequency.setValueAtTime(1900,t1);o2.frequency.exponentialRampToValueAtTime(800,t1+.12);g2.gain.setValueAtTime(0,t1);g2.gain.linearRampToValueAtTime(.09,t1+.006);g2.gain.exponentialRampToValueAtTime(.001,t1+.3);o2.connect(g2);g2.connect(x.destination);o2.start(t1);o2.stop(t1+.35)}catch(_){}}
 function foAuOff(){if(!FAU)return;try{FAU.pause();FAU.removeAttribute('src');FAU.load()}catch(_){}FAU.dataset.k='';if(!mPlaying()&&'mediaSession' in navigator)try{navigator.mediaSession.metadata=null;navigator.mediaSession.playbackState='none'}catch(_){}mSess(false)}
-function foBell(title,body){const bg=document.hidden;if(FAU&&FAU.dataset.k==='run'&&!FAU.paused){foAuKill();const a=foAu();a.loop=false;a.dataset.k='end';a.src='fo/done.mp3';a.play().catch(()=>foAuOff())}else{foAuOff();if(!bg)sfx('done')}
- if(bg)try{if(Notification.permission==='granted'&&navigator.serviceWorker)navigator.serviceWorker.getRegistration().then(g=>g&&g.showNotification(title,{body,tag:'fo',icon:'icon-192.png',badge:'icon-192.png'})).catch(()=>{})}catch(_){}}
+/* end of a session: an alarm that keeps ringing (sound + vibration where the phone allows) until any touch, at most 90 s.
+   The same <audio> element that kept the session alive switches to the bell, so it can start with the screen locked. */
+let FAL=null;const foAlmOn=()=>!S.fo||S.fo.alm!==0;
+function foBeep(){try{const x=krAX();if(x.state!=='running')x.resume().catch(()=>{});[[880,0],[1108.7,.32],[1318.5,.64]].forEach(([fr,d])=>{const t0=x.currentTime+.02+d,o=x.createOscillator(),g=x.createGain();o.type='sine';o.frequency.value=fr;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.35,t0+.005);g.gain.exponentialRampToValueAtTime(.001,t0+1.4);o.connect(g);g.connect(x.destination);o.start(t0);o.stop(t0+1.5)})}catch(_){}}
+function foAlarmStop(){if(!FAL)return;clearInterval(FAL.iv);clearTimeout(FAL.to);document.removeEventListener('pointerdown',foAlarmStop,true);FAL=null;try{navigator.vibrate&&navigator.vibrate(0)}catch(_){}if(FAU&&FAU.dataset.k==='alarm')foAuOff();if(tab==='focus')foDraw()}
+function foAlarm(){foAlarmStop();let el=0;const a=FAU&&FAU.dataset.k==='run'&&!FAU.paused?FAU:null;
+ if(a){a.loop=true;a.dataset.k='alarm';a.src='fo/alarm.m4a';a.play().then(()=>{el=1}).catch(()=>{})}
+ const buzz=()=>{try{navigator.vibrate&&navigator.vibrate([600,250,600,250,600])}catch(_){}if(!document.hidden)haptic('heavy');if(!el&&!document.hidden)foBeep()};
+ FAL={iv:setInterval(buzz,3000),to:setTimeout(foAlarmStop,9e4)};buzz();
+ setTimeout(()=>{if(FAL&&tab==='focus'&&!document.hidden)scrollTo({top:0,behavior:'smooth'})},80);
+ /* any touch stops it — the first one only after a short moment, so the tap that was already on its way does not cancel it */
+ setTimeout(()=>{if(FAL)document.addEventListener('pointerdown',foAlarmStop,true)},600)}
+function foBell(title,body){const bg=document.hidden;
+ if(foAlmOn())foAlarm();
+ else if(FAU&&FAU.dataset.k==='run'&&!FAU.paused){const a=FAU;a.loop=false;a.dataset.k='end';a.src='fo/done.mp3';a.play().catch(()=>foAuOff())}else{foAuOff();if(!bg)sfx('done')}
+ if(bg)try{if(Notification.permission==='granted'&&navigator.serviceWorker)navigator.serviceWorker.getRegistration().then(g=>g&&g.showNotification(title,{body,tag:'fo',renotify:true,requireInteraction:true,vibrate:[600,250,600,250,600],icon:'icon-192.png',badge:'icon-192.png'})).catch(()=>{})}catch(_){}}
 async function foWake(on){try{if(on&&!FWL&&navigator.wakeLock){FWL=await navigator.wakeLock.request('screen');FWL.addEventListener('release',()=>{FWL=null})}else if(!on&&FWL){await FWL.release();FWL=null}}catch(e){}}
 function foStart(){const f=fo();f.r={t0:Date.now(),dur:f.d,tg:f.tg,tr:f.un.includes(f.tr)?f.tr:'palm',pz:0,pa:0,lp:Date.now()};FBK=null;FCF=0;save();haptic('medium');if(f.strict)foWake(1);foAuOn();foDraw()}
 function foFail(why){const f=fo(),r=f.r;if(!r)return;if(foEl(r)>=6e4)foLog(r,0);f.r=null;f.fail=why==='cancel'?0:{k:r.tr,why};save();foWake(0);foAuOff();if(why!=='cancel')haptic('heavy');foDraw();render()}
@@ -5403,7 +5422,7 @@ function foFocusH(){const f=fo(),r=f.r;
   <button class="btn ghost" data-a="fogv" id="foCf">${FCF?t('foGive2'):el<1e4?t('foCancel'):t('foGive')}</button>`}
  if(f.fail){const k=f.fail.k;return `<div class="focd">${foScene(k,3,230,1,270)}<div class="fobig">${t('foDead')}</div><div class="u-tacenter u-mt4px mut sm">${t(f.fail.why==='left'?'foDeadL':'foDeadG')}</div></div><button class="btn" data-a="foagain">${t('foAgain')}</button>`}
  if(FBK&&f.last){const L=f.last,c=FBK.c;
-  return `<div class="u-tacenter focd">${foScene(L.k,4,190,0,210)}<div class="fobig">${t('foGrew_'+L.k)}</div><div class="u-mt4px mut sm">${L.dur} ${t('foMin')} · ${foTgN(L.tg)} · +${L.got}${FODT}</div></div>
+  return `${FAL?`<button class="btn foalb" data-a="foalx">⏰ ${t('foAlmX')}</button>`:''}<div class="u-tacenter focd">${foScene(L.k,4,190,0,210)}<div class="fobig">${t('foGrew_'+L.k)}</div><div class="u-mt4px mut sm">${L.dur} ${t('foMin')} · ${foTgN(L.tg)} · +${L.got}${FODT}</div></div>
   <div class="focd fozk" data-a="fozk" role="button"><div class="mut sm" id="foBt">${t('foBrk').replace('{t}','05:00')}</div>
   <div class="foar" dir="rtl" lang="ar">سُبْحَانَ اللهِ العَظِيمِ وَبِحَمْدِهِ</div><div class="fotl">${t('foZtl')}</div><div class="mut sm">${t('foZmn')}</div>
   <div class="fozr fozf"><b>${c}<small>${t('foTimes')}</small></b></div><div class="mut sm">${t('foTap')}</div></div>
@@ -5415,6 +5434,7 @@ function foFocusH(){const f=fo(),r=f.r;
   <div class="folb">${t('foLen')}</div><div class="fochs g4">${FOD.map(d=>`<button class="chip ${f.d===d?'sel':''}" data-a="fodu" data-v="${d}">${d} ${t('foMin')}</button>`).join('')}</div>
   <div class="folb">${t('foSnd')}</div><div class="fochs g4">${FOSN.map(k=>`<button class="chip ${(f.snd||'off')===k?'sel':''}" data-a="fosn" data-v="${k}">${t('foSn_'+k)}</button>`).join('')}</div>
   ${un.length>1?`<div class="folb">${t('foTree')}</div><div class="fochs">${un.map(k=>`<button class="chip ${f.tr===k?'sel':''}" data-a="fotr" data-v="${k}">${foTrN(k)}</button>`).join('')}</div>`:''}
+  <button class="foset" data-a="foalm"><span><b>${t('foAlm')}</b><small>${t('foAlmS')}</small></span><i class="${foAlmOn()?'on':''}"></i></button>
   <button class="foset" data-a="fost"><span><b>${t('foStrict')}</b><small>${t('foStrictS')}</small></span><i class="${f.strict?'on':''}"></i></button></div>
   <button class="btn" data-a="fogo">${t('foStart')} · ${f.d} ${t('foMin')}</button>`}
 function foRange(){const s=FV.seg,now=new Date(),c=dk(now);if(s==='d')return [c,c];if(s==='w'){const a=new Date(now);a.setDate(a.getDate()-6);return [dk(a),c]}const a=new Date(now.getFullYear(),now.getMonth(),1);return [dk(a),c]}
@@ -5478,6 +5498,8 @@ function foClick(a,v,b){if(!a.startsWith('fo'))return false;const f=fo();
  if(a==='fosnc'){if(foSnOn()){f.snl=f.snd;f.snd='off'}else f.snd=f.snl&&f.snl!=='off'?f.snl:'desert';save();haptic();try{krAX().resume()}catch(_){}foSnApply();foDraw();return true}
  if(a==='fotr'){f.tr=v;save();haptic();foDraw();return true}
  if(a==='fost'){f.strict=f.strict?0:1;save();haptic();foDraw();return true}
+  if(a==='foalx'){foAlarmStop();return true}
+  if(a==='foalm'){f.alm=foAlmOn()?0:1;save();haptic();if(f.alm){try{krAX().resume()}catch(_){}foBeep()}foDraw();return true}
  if(a==='fogo'){f.fail=0;foAuOff();if(foSnOn())try{krAX().resume()}catch(_){}foStart();return true}
  if(a==='foagain'){f.fail=0;save();foDraw();return true}
  if(a==='foend'){FBK=null;f.last=0;save();FV.v='g';foDraw();return true}

@@ -22,6 +22,8 @@
 <title>DARAJA</title>
 <meta name="claude:search" content="A premium self-improvement app in deep navy blue with frosted glass cards. The user ticks off daily Islamic worship by madhab and healthy habits, earns points, climbs ranks from E to S over a year, keeps streaks and makes up missed prayers. Russian, Azerbaijani and English; an RPG-style habit tracker.">
 <link rel="preload" href="fonts/inter-lat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{if(/"lang":"az"/.test(localStorage.getItem('daraja_v1')||'')){const l=document.createElement('link');l.rel='preload';l.as='font';l.type='font/woff2';l.crossOrigin='';l.href='fonts/inter-latx.woff2';document.head.appendChild(l)}}catch(e){}</script>
 <style>
 /* VOICE premium everyday: calm, expensive, Apple-like, with a quiet game layer
    IDEA a frosted-glass card system on deep navy, the rank ring as the jewel
@@ -2692,7 +2694,7 @@ document.addEventListener('click',e=>{
   if(a==='undel'){undelAcc();return}
   if(a==='reset'){sheet(`<h2 class="u-fs22px u-cvar-red h2">${t('reset')}</h2><p class="mut">${t('resetQ')}</p><button class="btn red" data-a="reset2">${t('reset')}</button><button class="btn ghost" data-a="close">${t('cancel')}</button>`);return}
   if(a==='reset2'){sheetIn(`<h2 class="u-fs22px u-cvar-red h2">⚠️ ${t('reset2T')}</h2><p class="mut">${t('reset2Q')}</p><button class="btn ghost" data-a="close">${t('reset2No')}</button><button class="u-mt18px btn red" data-a="resetok">${t('reset2Yes')}</button>`);return}
-  if(a==='resetok'){const lang=S.lang,th=S.theme,sy=S.style,acc=S.acc,code=S.code,n=S.n;S=fresh();S.lang=lang;S.theme=th;S.style=sy;if(acc){S.acc=acc;S.code=code;S.rst=1}if(n)S.n=n;lastSent='';NET.week=NET.all=NET.fr=null;NET.at={};netKeep();CAT=null;closeSheet();obStep=0;tab='home';render();return}
+  if(a==='resetok'){const lang=S.lang,th=S.theme,sy=S.style,acc=S.acc,code=S.code,n=S.n;S=fresh();S.lang=lang;S.theme=th;S.style=sy;if(acc){S.acc=acc;S.code=code;S.rst=1}if(n)S.n=n;lastSent='';NET.week=NET.all=NET.fr=NET.mb=null;NET.at={};netKeep();CAT=null;closeSheet();obStep=0;tab='home';render();return}
   if(a==='ytg'){b.classList.toggle('on');return}
   if(a==='yall'){showYesterday('all');if(!document.querySelector('#sheetW .row:not(.on)'))document.querySelector('#sheetW [data-a=yok]').click();return}
   if(a==='ylist'){showYesterday('list');return}
@@ -2786,10 +2788,10 @@ pubT:['Показывать меня в мировом рейтинге','Məni 
 let topSeg='week',frCode='',prT=null,syncT=null,lastSent='',accP=null;
 const NET={week:null,all:null,fr:null,err:{},at:{},req:0};
 /* last rating kept on the device, so the tab opens at once and refreshes quietly */
-try{const c=JSON.parse(localStorage.getItem('daraja_net')||'null');if(c)for(const k of ['week','all','fr'])if(netOk(k,c[k]))NET[k]=c[k]}catch(e){}
+try{const c=JSON.parse(localStorage.getItem('daraja_net')||'null');if(c){for(const k of ['week','all','fr'])if(netOk(k,c[k]))NET[k]=c[k];if(c.mb&&Array.isArray(c.mb.list))NET.mb=c.mb}}catch(e){}
 /* a captive portal / proxy can answer 200 with HTML: never keep a reply without the expected lists */
 function netOk(k,j){return !!j&&Array.isArray(j.list)&&(k!=='fr'||Array.isArray(j.reqs))}
-function netKeep(){try{localStorage.setItem('daraja_net',JSON.stringify({week:NET.week,all:NET.all,fr:NET.fr}))}catch(e){}}
+function netKeep(){try{localStorage.setItem('daraja_net',JSON.stringify({week:NET.week,all:NET.all,fr:NET.fr,mb:NET.mb}))}catch(e){}}
 const rb64=n=>btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(n)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 function ensureAcc(){
   if(S.acc&&S.acc.ok)return Promise.resolve();
@@ -2861,7 +2863,7 @@ function syncSoon(){clearTimeout(syncT);syncT=setTimeout(()=>syncNow().catch(()=
 async function netLoad(seg,force){
   if(!S.onboarded)return;
   if(!force&&NET.at[seg]&&Date.now()-NET.at[seg]<30000)return;
-  NET.at[seg]=Date.now();
+  NET.at[seg]=Date.now();const was=JSON.stringify(NET[seg])+'|'+(NET.err[seg]?1:0)+'|'+(NET.req||0);
   try{
     await syncNow().catch(()=>{});
     const j=seg==='fr'?await api('/friends'):await api('/top?w='+seg);
@@ -2872,6 +2874,7 @@ async function netLoad(seg,force){
     if(j.inv)S.inv=j.inv;
   }catch(e){NET.err[seg]=1}
   updBadge();
+  if(was===JSON.stringify(NET[seg])+'|'+(NET.err[seg]?1:0)+'|'+(NET.req||0))return;
   if(tab==='top'&&topSeg===seg&&$('#sheetW').hidden)render();
   else if(tab==='home'&&seg==='week'&&$('#sheetW').hidden&&!document.querySelector('#view .rkn'))render();
   else if(tab==='home'&&seg==='fr'&&$('#sheetW').hidden)render();
@@ -3411,7 +3414,7 @@ function vFriends(F){
   let h='';
   const fr=(x,extra)=>`<div class="lr"><span class="av">${avFor(x)}</span><span class="nm">${esc(x.n||'—')} <i class="rk">${rl(x.r,x.t)}</i><small>${extra}</small></span>`;
   if(F.reqs.length)h+=card(`${t('reqs')} · ${F.reqs.length}`,'',F.reqs.map(x=>fr(x,t('wants'))+`<button class="chip ok" data-a="facc" data-v="${esc(x.p)}">${t('accept')}</button><button class="chip" data-a="fno" data-v="${esc(x.p)}" aria-label="${t('frNo')}">✕</button><button class="chip" data-a="fblk" data-v="${esc(x.p)}" data-n="${esc(x.n||'')}" aria-label="${t('blk')}">🚫</button></div>`).join(''),'frq');
-  if(F.sent.length)h+=card(t('sentT'),'',F.sent.map(x=>fr(x,t('waiting'))+`<button class="chip" data-a="fcancel" data-v="${esc(x.p)}" aria-label="${t('cancel')}">✕</button></div>`).join(''));
+  if((F.sent||[]).length)h+=card(t('sentT'),'',F.sent.map(x=>fr(x,t('waiting'))+`<button class="chip" data-a="fcancel" data-v="${esc(x.p)}" aria-label="${t('cancel')}">✕</button></div>`).join(''));
   const LA=L.filter(x=>x.me||x.s>0),LZ=L.filter(x=>!x.me&&!(x.s>0));
   const zr=LZ.length?`<button class="frz" data-a="frz" aria-expanded="${FRZ?'true':'false'}"><span class="frzs">${LZ.slice(0,4).map(x=>`<span class="av">${avFor(x)}</span>`).join('')}</span><span class="t">${t('frZero').replace('{n}',LZ.length).replace('{f}',plT('invFr',LZ.length))}</span><em>${FRZ?'⌄':'›'}</em></button>${FRZ?LZ.map(x=>`<div class="frzr"><button class="frzn" data-a="fsheet" data-v="${esc(x.p)}"><span class="av">${avFor(x)}</span><b>${esc(x.n||'—')}${x.st>0?`<small>${t('streakN',x.st)}</small>`:''}</b></button><button class="chip" data-a="nudge" data-s="1" data-v="${esc(x.p)}" ${x.nd?'disabled':''}>${x.nd?t('ndSd'):'🤝 '+t('ndS')}</button></div>`).join(''):''}`:'';
   const rt=card(t('frWeek'),'',(L.length<2?`<p class="u-m0-0-4px mut sm">${t('noFr')}</p>`:'')+`<div class="u-m0 lb">${LA.map((x,i)=>`<button class="lr ${x.me?'mine':''}" ${x.me?'':`data-a="fsheet" data-v="${esc(x.p)}"`}><b class="k">${i+1}</b><span class="av${fmC(x,x.me)}"${x.me&&S.photo?` data-a="myphv" style="cursor:zoom-in"`:''}>${x.me?avatar():avFor(x)}</span><span class="nm">${x.me?t('you'):esc(x.n||'—')} <i class="rk">${rl(x.r,x.t)}</i>${mcChip(x.mc)}<small>${miniLamp(x.me?{nf:nurOn(),st:S.streak}:x)}${t('streakN',x.st)}</small></span><b class="pt">${fmt(x.s)}</b></button>`).join('')}</div>`+zr);
@@ -3460,7 +3463,7 @@ function frDiff(list){if(!Array.isArray(list))return;const P=S.frs=S.frs||{},E=S
   for(const k of Object.keys(P))if(!mine.has(k))delete P[k];
   S.fre=E.filter(e=>e.d>=addD(d,-1)&&mine.has(e.p)).slice(-30);save()}
 async function mbLoad(force){if(!S.acc||!S.acc.ok)return;if(!force&&NET.at.mb&&Date.now()-NET.at.mb<60000)return;NET.at.mb=Date.now();
-  try{const j=await api('/mbox');NET.mb=j;updBadge();if(tab==='home'&&$('#sheetW').hidden)render()}catch(e){}}
+  try{const j=await api('/mbox'),ch=JSON.stringify(j)!==JSON.stringify(NET.mb);NET.mb=j;if(!ch)return;netKeep();updBadge();if(tab==='home'&&$('#sheetW').hidden)render()}catch(e){}}
 const mSent=(p,ev)=>!!((S.frx||{})[p+'|'+ev]||(NET.mb&&(NET.mb.sent||[]).includes(p+'|'+ev)));
 function vFrHome(part){if(!S.onboarded||!S.acc||!S.acc.ok)return '';
   if(part==='mb'){if(!NET.at.fr||Date.now()-NET.at.fr>300000)setTimeout(()=>netLoad('fr'),0);if(!NET.at.mb||Date.now()-NET.at.mb>120000)setTimeout(()=>mbLoad(),0)}
@@ -3503,8 +3506,8 @@ async function mLoad(first){const p=MSG.th;const last=MSG.list.filter(m=>m.id>0)
   try{const j=await api('/mth?p='+encodeURIComponent(p)+(first||!last?'':'&after='+last.id));if(MSG.th!==p)return;
     const tx=j.txt?1:0,ch=tx!==MSG.txt;MSG.txt=tx;
     if(first)MSG.list=j.list.concat(MSG.list.filter(m=>m.id<0));else{for(const m of j.list)if(!MSG.list.some(y=>y.id===m.id))MSG.list.push(m)}
-    if(first&&j.list.some(m=>!m.o)&&NET.mb){NET.mb.list=(NET.mb.list||[]).filter(g=>g.p!==p);updBadge()}
-    if(first||j.list.length){if(!first&&j.list.some(m=>!m.o)&&NET.mb){NET.mb.list=(NET.mb.list||[]).filter(g=>g.p!==p);updBadge()}mDraw(ch||first?'':'list')}
+    if(first&&j.list.some(m=>!m.o)&&NET.mb){NET.mb.list=(NET.mb.list||[]).filter(g=>g.p!==p);netKeep();updBadge()}
+    if(first||j.list.length){if(!first&&j.list.some(m=>!m.o)&&NET.mb){NET.mb.list=(NET.mb.list||[]).filter(g=>g.p!==p);netKeep();updBadge()}mDraw(ch||first?'':'list')}
   }catch(e){if(first){if(e&&e.code==='nf'){closeSheet();toast(t('mGone'))}else{const l=$('#mls');if(l)l.innerHTML=`<p class="mempty mut">${errMsg(e)}</p>`}}}}
 async function mSend(p,k,v,ev,quick){if(!p||!v)return false;if(Date.now()-(mSend.at||0)<900)return false;mSend.at=Date.now();
   const rp=quick?0:MSG.rp,tmp={id:-Date.now(),o:1,k,v,rp,ev:ev||'',ts:Date.now(),rd:0};
@@ -3545,7 +3548,7 @@ function profHtml(x){
     :x.fr===0?`<button class="btn" data-a="fradd" data-v="${esc(x.p)}">${t('frAdd')}</button>`
     :x.fr===2?`<button class="btn" disabled>${t('frSent')}</button>`
     :x.fr===3?`<button class="btn" data-a="facc" data-v="${esc(x.p)}">${t('frAcc')}</button>`:'';
-  return `<div class="u-dflex u-aicenter u-g16px">${ring}<div class="u-mnw0"><h2 class="u-fs22px h2">${esc(x.n||'—')}</h2><div class="u-fw600 u-mt2px sm">${t('r'+x.r)} · ${rl(x.r,x.t)}</div><div class="mut sm">${fmt(xp)} ${t('pts')} · ${x.fr===1?miniLamp(x):''}${t('streakN',x.st)}${x.fr===1&&x.fz!=null?' · '+t('frzN').replace('{n}',x.fz):''}</div><div class="u-mt6px">${x.mc?`<i class="u-m0 mcc">${medSvg('med','')}${t('mdCnt').replace('{n}',x.mc)}</i>`:''}</div></div></div>
+  return `<div class="u-dflex u-aicenter u-g16px">${ring}<div class="u-mnw0"><h2 class="u-fs22px h2">${esc(x.n||'—')}</h2><div class="u-fw600 u-mt2px sm">${t('r'+(x.r||0))} · ${rl(x.r||0,x.t)}</div><div class="mut sm">${fmt(xp)} ${t('pts')} · ${x.fr===1?miniLamp(x):''}${t('streakN',x.st)}${x.fr===1&&x.fz!=null?' · '+t('frzN').replace('{n}',x.fz):''}</div><div class="u-mt6px">${x.mc?`<i class="u-m0 mcc">${medSvg('med','')}${t('mdCnt').replace('{n}',x.mc)}</i>`:''}</div></div></div>
   ${md}
   <div class="u-dgrid u-gtc1fr-1fr u-g8px u-mt12px grid2"><div class="u-dblock u-m0 row"><div class="mut sm">${t('fWk')}</div><b class="u-fs22px">${fmt(x.s)}</b></div><div class="u-dblock u-m0 row"><div class="mut sm">${t('fAll')}</div><b class="u-fs22px">${fmt(all)}</b></div></div>
   ${acts}
@@ -5920,7 +5923,7 @@ async function delAcc(){
   try{await api('/delacc',{ok:1})}catch(e){if(err)err.textContent=errMsg(e);if(bt)bt.disabled=false;return}
   try{localStorage.setItem('daraja_del',JSON.stringify({id:S.acc.id,key:S.acc.key,code:S.code||'',at:Date.now()}))}catch(e){}
   const lang=S.lang,th=S.theme,sy=S.style;S=fresh();S.lang=lang;S.theme=th;S.style=sy;
-  lastSent='';bkLast='';NET.week=NET.all=NET.fr=null;NET.at={};netKeep();CAT=null;OBH=null;obStep=0;tab='home';
+  lastSent='';bkLast='';NET.week=NET.all=NET.fr=NET.mb=null;NET.at={};netKeep();CAT=null;OBH=null;obStep=0;tab='home';
   save();closeSheet();render();toast(t('daDone'));
 }
 async function undelAcc(){
@@ -5938,7 +5941,7 @@ function applyAcc(j){
   if(data&&data.onboarded){const old=S;S=data;if(!S.lang)S.lang=keep.lang;if(old.onboarded&&!(old.acc&&old.acc.id===j.id))mergeLocal(old)}
   else if(!S.onboarded){S.acc={id:j.id,key:j.key,ok:1};S.code=j.code;if(j.email)S.gml=j.email;save();closeSheet();render();toast(t('rsEmpty'));return}
   S.acc={id:j.id,key:j.key,ok:1};S.code=j.code;S.synced=1;S.rcSeen=1;S.bkTs=j.ts||S.bkTs;if(j.email)S.gml=j.email;
-  lastSent='';bkLast='';CAT=null;OBH=null;obStep=0;tab='home';NET.week=NET.all=NET.fr=null;NET.at={};netKeep();
+  lastSent='';bkLast='';CAT=null;OBH=null;obStep=0;tab='home';NET.week=NET.all=NET.fr=NET.mb=null;NET.at={};netKeep();
   save();closeSheet();applyTheme();catchUp();render();toast(data?t('rsOk'):t('rsEmpty'));haptic('heavy');sfx('done');
   if(pendingY)setTimeout(showYesterday,500);
 }
@@ -5984,7 +5987,7 @@ async function openFb(listOnly){
 async function fbLoad(){
   let j;try{j=await api('/fb')}catch(e){return}
   const l=$('#fbl');if(!l)return;
-  S.fbSeen=S.fbr||0;if(j.list.length)S.fbAny=1;save();
+  if(!j||!Array.isArray(j.list))return;S.fbSeen=S.fbr||0;if(j.list.length)S.fbAny=1;save();
   l.innerHTML=j.list.length?`<p class="u-m16px-0-6px mut sm">${t('fbMy')}</p>${j.list.map(fbItem).join('')}`:'';
   if(tab==='profile')render();
 }

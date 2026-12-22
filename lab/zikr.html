@@ -20,7 +20,7 @@ textarea{width:100%;box-sizing:border-box;height:120px;margin-top:8px;background
 <div class="mut">Зикр</div><div class="seg" id="zk"></div>
 <div class="cnt" id="cnt">0</div><div class="st mut" id="st">Нажмите «Начать»</div>
 <div class="lv"><i id="lv"></i></div>
-<button class="go" id="go">Начать</button>
+<button class="go" id="go">🎙 Начать (микрофон)</button>
 <div class="row"><button id="rst">Сбросить</button><button id="rep">Отчёт</button></div>
 <textarea id="out" hidden readonly></textarea>
 <p class="mut">Как проверять: выберите зикр, нажмите «Начать», скажите его 20 раз в обычном темпе. Потом скажите 5 раз что-нибудь другое (например «Ассаляму алейкум», «Бисмилля»). Нажмите «Отчёт» и пришлите текст.</p>
@@ -56,9 +56,9 @@ async function start(){
       if(!speech){floor=floor*.98+Math.min(r,.05)*.02;if(r>Math.max(.012,floor*3.5)){speech=true;sil=0;buf=pre.slice();segLen=buf.reduce((t,b)=>t+b.length,0)}pre.push(fr);if(pre.length>8)pre.shift()}
       else{buf.push(fr);segLen+=fr.length;if(r<Math.max(.008,floor*2.2))sil+=fr.length;else sil=0;
         if(sil>16000*.3||segLen>16000*8){speech=false;const a=new Float32Array(buf.reduce((s,b)=>s+b.length,0));let o=0;for(const b of buf){a.set(b,o);o+=b.length}buf=[];if(a.length>16000*.35){q.push(a);pump()}}}}};
-  src.connect(proc);proc.connect(ctx.destination);run=true;$('#go').textContent='Стоп';$('#go').classList.add('stop');$('#st').textContent='Слушаю…';t0=Date.now()}
+  src.connect(proc);proc.connect(ctx.destination);run=true;$('#go').textContent='Стоп';$('#go').classList.add('stop');$('#st').textContent='🎙 Микрофон включён — говорите';t0=Date.now()}
 let pre=[];
-function stop(){run=false;try{proc.disconnect();src.disconnect();ctx.close();stream.getTracks().forEach(t=>t.stop())}catch(_){}$('#go').textContent='Начать';$('#go').classList.remove('stop');$('#st').textContent='Остановлено';$('#lv').style.width='0'}
+function stop(){run=false;try{proc.disconnect();src.disconnect();ctx.close();stream.getTracks().forEach(t=>t.stop())}catch(_){}$('#go').textContent='🎙 Начать (микрофон)';$('#go').classList.remove('stop');$('#st').textContent='Остановлено';$('#lv').style.width='0'}
 async function pump(){if(busy)return;busy=true;while(q.length){const a=q.shift();const s=Date.now();let txt='';try{const o=await asr(a,{language:'arabic',task:'transcribe'});txt=(o.text||'').trim()}catch(e){txt='ERR '+e.message}
     const d=Date.now()-s;ms.push(d);const [n,sc]=countIn(txt);cnt+=n;$('#cnt').textContent=cnt;log.unshift({txt,n,sc:+sc.toFixed(2),dur:+(a.length/16000).toFixed(1),ms:d});
     $('#log').innerHTML=log.slice(0,40).map(l=>`<div><b>${l.n?'+'+l.n:'—'}</b><span class="t">${l.txt.replace(/</g,'')}</span><small>${l.dur}с · ${l.ms}мс</small></div>`).join('')}busy=false}

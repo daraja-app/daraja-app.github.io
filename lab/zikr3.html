@@ -28,7 +28,7 @@ const Z=[['sub','سبحان الله','СубханАллах'],['ham','الحم
 const $=s=>document.querySelector(s);let zi=0,run=false,cnt=0,log=[],rec=null,base=0,errs=[];
 const norm=s=>s.replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[إأآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[^\u0621-\u064A ]/g,' ').replace(/\s+/g,' ').trim();
 // word-level patterns with tolerant variants
-const PAT={sub:/سبحانه?(?: ?ا?لل?ه)?(?! ?(?:رب|وبحمد|بحمد|العظيم|عظيم))/g,ham:/ا?ل?حمد ?لل?ل?ه(?! ?رب)/g,akb:/ا?لل?ه ?ا?كب[ري]?/g};
+const PAT={sub:/سبحانه?(?: ?ا?لل?ه(?! ?(?:وبحمد|بحمد|العظيم|عظيم))|(?! ?(?:ا?لل?ه|رب)))/g,ham:/ا?ل?حمد ?لل?ل?ه(?! ?رب)/g,akb:/ا?لل?ه ?ا?كب[ري]?/g};
 const count=t=>{const s=norm(t);return (s.match(PAT[Z[zi][0]])||[]).length};
 function draw(){$('#zk').innerHTML=Z.map((z,i)=>`<button class="${i===zi?'on':''}" data-i="${i}"><span class="ar">${z[1]}</span> · ${z[2]}</button>`).join('')}
 $('#zk').onclick=e=>{const b=e.target.closest('button');if(b&&!run){zi=+b.dataset.i;draw()}};draw();

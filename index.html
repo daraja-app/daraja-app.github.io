@@ -3181,9 +3181,9 @@ function ugSleeve2(sl,w,len){if(!sl)return `<path d="M${-w/2} 0h${w}l${w*.35} ${
  if(sl.emb)s+=`<g fill="${sl.emb}">${[-8,0,8].map(x=>`<path d="M${x} 18l3 4-3 4-3-4z"/>`).join('')}</g>`;return s}
 function ugKnees(sl){const c=sl?sl.c:'#6A7488';let s=`<defs><linearGradient id="ugkn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>`;
  [-1,1].forEach(d=>{s+=`<ellipse cx="${180+d*100}" cy="700" rx="122" ry="92" fill="${c}"/><ellipse cx="${180+d*100}" cy="700" rx="122" ry="92" fill="url(#ugkn)"/>`});
- [-1,1].forEach(d=>{s+=`<g transform="translate(${180+d*86} 640) rotate(${d*-6}) scale(${(-d*1.28).toFixed(2)} 1.05)"><g transform="translate(0 2)">${ugSleeve2(sl,32,90)}</g>${ugHand2()}</g>`});
- /* the forearms go on under the bottom edge: let them fade into the clothes there, so nothing looks cut off */
- return s+`<defs><linearGradient id="ugfd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity="0"/><stop offset="1" stop-color="${c}"/></linearGradient></defs><rect x="-400" y="668" width="1160" height="32" fill="url(#ugfd)"/><rect x="-400" y="700" width="1160" height="300" fill="${c}"/>`}
+ /* forearms run out through the sides of the screen, never through the bottom edge (iOS cuts that edge off) */
+ [-1,1].forEach(d=>{const m=(-d*1.2).toFixed(2);s+=`<g transform="translate(${180+d*96} 596) rotate(${-d*50})"><g transform="scale(${m} 1.1)">${ugSleeve2(sl,32,240)}</g><g transform="rotate(${d*34}) scale(${m} 1.1)">${ugHand2()}</g></g>`});
+ return s+`<rect x="-400" y="700" width="1160" height="300" fill="${c}"/>`}
 function ugTBeads(cx,cy,k){let s='';const n=33;for(let i=0;i<n;i++){const a=2*Math.PI*i/n,r=1+.1*Math.sin(3*a+1)+.06*Math.cos(5*a),x=cx+46*k*r*Math.cos(a),y=cy+15*k*r*Math.sin(a),b=3.6*k;
   s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${b.toFixed(1)}" fill="#6B3F22"/><circle cx="${(x-b*.3).toFixed(1)}" cy="${(y-b*.3).toFixed(1)}" r="${(b*.38).toFixed(1)}" fill="#8C5A34"/>`}
  return s+`<g transform="translate(${cx+10*k} ${cy+18*k}) rotate(-70) scale(${k})"><circle r="5.5" fill="#C98A3A"/><path d="M-3 4h6l5 26h-16z" fill="#C98A3A"/><path d="M-2 8l-3 20M0 8v21M2 8l3 20" stroke="#A8702A" stroke-width="1"/></g>`}
@@ -3287,7 +3287,7 @@ function ugView0(tr){const U=ugS(),cc=ugClC(),st={fr:U.fr,vw:U.vw,wl:U.wl,rg:U.r
 Object.assign(T,{ugDy:['День','Gündüz','Day'],ugNt:['Ночь','Gecə','Night'],ugHint:['Нажмите на вещь — она сразу появится в комнате','Əşyaya toxunun — dərhal otaqda görünəcək','Tap an item — it appears in your room right away'],ugHave:['есть','var','yours']});
 function ugRoom(tr,vb,x){const ss=ugSeason();x=x||{};return ugDraw(ugView0(tr),x.n==null?ugNight():x.n,{nur:lampSvg(nurOn(),S.streak||0,70),clock:ugClockT(),ram:ss.ram||tr==='sr',eid:ss.eid||tr==='se',vb,meet:x.meet,tall:x.tall,top:x.top,noHands:x.noHands,beads:x.beads,split:x.split})}
 /* knees, hands and beads stay pinned to the bottom of the screen, whatever its height */
-function ugFront(tr){const st=ugView0(tr),X=new Set(st.x);return `<svg class="ugfr" viewBox="0 520 360 180" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${X.has('rt')?ugTBeads(180,580,1):''}${ugKnees(UGC[st.cl]||null)}</svg>`}
+function ugFront(tr){const st=ugView0(tr),X=new Set(st.x);return `<svg class="ugfr" viewBox="0 520 360 180" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${X.has('rt')?ugTBeads(180,586,.82):''}${ugKnees(UGC[st.cl]||null)}</svg>`}
 /* item pictures: the item alone, centred; hands only for clothes and prayer beads */
 const UG_TV={fr:'98 0 164 176',vw:'98 0 164 176',wl:'0 0 360 300',rg:'80 196 200 110',cl:'80 190 200 110',
  lc:'60 186 240 80',ln:'60 0 240 130',lm:'60 0 240 130',lk:'100 0 160 50',sh:'128 160 104 50',b1:'128 160 104 50',b2:'128 160 104 50',b3:'128 160 104 50',

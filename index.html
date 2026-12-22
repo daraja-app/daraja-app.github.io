@@ -274,7 +274,7 @@ button{cursor:pointer;-webkit-user-select:none;user-select:none}
 .otb{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:600;vertical-align:2px;background:rgba(52,199,120,.16);color:#5BE39A}.otl{margin:10px 2px 0;font-size:13px;font-weight:600;color:#5BE39A}:root[data-theme=light] .otb,:root[data-theme=light] .otl{color:#17824A}
 .zfoot{position:sticky;bottom:calc(-24px - env(safe-area-inset-bottom,0px));margin:12px -18px calc(-24px - env(safe-area-inset-bottom,0px));padding:6px 18px calc(14px + env(safe-area-inset-bottom,0px));background:var(--sheetBg);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-top:1px solid var(--bd)}.zfoot .zcnt{margin:4px 0 0;cursor:pointer;touch-action:pan-x pan-y}.zfoot .zcnt b{font-size:34px}
 .znav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
-.tsb{padding-bottom:22px}.tring{position:relative;width:200px;height:200px;margin:14px auto 6px}.tring .zcnt{position:absolute;inset:0;margin:0;align-items:center;flex-direction:column;gap:0}.tring circle#tc{transition:stroke-dashoffset .2s}.tring.vzh{margin-bottom:44px}.vzb{position:absolute;left:50%;bottom:-32px;transform:translateX(-50%);width:64px;height:64px;border-radius:50%;border:0;background:#2F6BFF;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(47,107,255,.45);touch-action:manipulation;transition:background .2s,box-shadow .2s}.vzb.on{background:#E0475B;box-shadow:0 0 0 10px rgba(224,71,91,.18),0 6px 18px rgba(224,71,91,.45);animation:vzp 1.6s ease-in-out infinite}@keyframes vzp{50%{box-shadow:0 0 0 16px rgba(224,71,91,.08),0 6px 18px rgba(224,71,91,.45)}}.tring.vzl circle#tc{stroke:#3FD08A}.tring.vzl svg{filter:drop-shadow(0 0 14px rgba(63,208,138,.5))}.vzpl{position:absolute;right:18%;top:26%;color:#3FD08A;font-weight:800;font-size:24px;opacity:0;pointer-events:none}.vzpl.go{animation:vzpl .9s ease-out}@keyframes vzpl{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-18px)}}.vzon{color:#3FD08A}@media (prefers-reduced-motion:reduce){.vzb.on,.vzpl.go{animation:none}}
+.tsb{padding-bottom:22px}.tring{position:relative;width:200px;height:200px;margin:14px auto 6px}.tring .zcnt{position:absolute;inset:0;margin:0;align-items:center;flex-direction:column;gap:0}.tring circle#tc{transition:stroke-dashoffset .2s}.tring.vzh{margin-bottom:44px}.vzb{position:absolute;left:50%;bottom:-32px;transform:translateX(-50%);width:64px;height:64px;border-radius:50%;border:0;background:#2F6BFF;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(47,107,255,.45);touch-action:manipulation;transition:background .2s,box-shadow .2s}.vzb.on{background:#E0475B;box-shadow:0 0 0 10px rgba(224,71,91,.18),0 6px 18px rgba(224,71,91,.45);animation:vzp 1.6s ease-in-out infinite}@keyframes vzp{50%{box-shadow:0 0 0 16px rgba(224,71,91,.08),0 6px 18px rgba(224,71,91,.45)}}.tring.vzl circle#tc{stroke:#3FD08A}.tring.vzl svg{filter:drop-shadow(0 0 14px rgba(63,208,138,.5))}.vzpl{position:absolute;right:18%;top:26%;color:#3FD08A;font-weight:800;font-size:24px;opacity:0;pointer-events:none}.vzpl.go{animation:vzpl .9s ease-out}@keyframes vzpl{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-18px)}}.vzon{color:#3FD08A}.zfoot.vzf{position:sticky}.vzbz{left:auto;right:18px;bottom:auto;top:10px;transform:none;width:54px;height:54px}.vzbz svg{width:24px;height:24px}.zfoot .zcnt{position:relative}.zfoot .vzpl{right:auto;left:calc(50% + 72px);top:14px}.zfoot.vzl .zcnt b{color:#3FD08A}@media (prefers-reduced-motion:reduce){.vzb.on,.vzpl.go{animation:none}}
 .zcard{display:flex;align-items:center;gap:12px;cursor:pointer}.zgo{width:44px;height:44px;border-radius:50%;background:var(--accG);color:#fff;display:grid;place-items:center;flex:none}
 .faq details{border-top:1px solid var(--bd);padding:2px 0}.faq details:first-child{border-top:0}
 .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:10px;padding:12px 0;font-size:15px;font-weight:600}.faq summary::-webkit-details-marker{display:none}
@@ -4201,7 +4201,7 @@ function zState(){const d=today();if(!S.zk||S.zk.d!==d)S.zk={d,m:{},e:{},t:{}};S
 const zDone=k=>{const st=zSt(k);return zkList(k).filter(z=>(st[z.id]||0)>=z.n).length};
 let ZV=null;
 function sheetIn(html){const w=$('#sheetW'),sh=w.querySelector('.sh');if(sh&&!w.hidden){sh.innerHTML='<div class="grab"></div>'+html;sh.scrollTop=0}else sheet(html)}
-function openZk(k){const L=zkList(k),st=zSt(k);let i=L.findIndex(z=>(st[z.id]||0)<z.n);if(i<0)i=0;ZV={k,i};drawZk()}
+function openZk(k){vzStop();const L=zkList(k),st=zSt(k);let i=L.findIndex(z=>(st[z.id]||0)<z.n);if(i<0)i=0;ZV={k,i};drawZk()}
 /* audio player: al-Husary recitations for the Quranic adhkar */
 let AUN='';const AUD={kursi:66,ikhlas:28,falaq:41,nas:50,quls:122,baqara:142,h102425:3,h122cf4:12,h177937:4,h194876:12,h22b68a:9,h26881b:1,h289324:10,h2cac0b:3,h383418:8,h3b97c4:45,h439243:23,h4b971e:15,h55cdd2:4,h59c1ec:4,h5d1a97:7,h5fc238:6,h650982:27,h67f55c:3,h6a3f78:6,h7471f4:10,h74bba9:4,h769e3f:6,h7aef63:10,h82ff9e:9,h8637cc:4,h889d99:6,h968c24:21,h99541e:4,h9b59a1:9,ha003d9:5,ha14338:13,ha514f2:2,hafd5fa:4,hb4fd8f:10,hc2515b:7,hc4d421:15,hc612d3:45,hcf5de8:2,hd413d5:8,hdc3c85:8,hdc8e65:2,he9032b:4,head3d5:2,hf1e6ce:28,hf3c15c:6,hf5d760:6,hf6b504:40,hfd346a:5,hfd3c8e:3,hffff17:9};
 const AU_PLAY='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>',AU_PAUSE='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg>',AU_REP='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12"/><path d="M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/></svg>';
@@ -5305,6 +5305,7 @@ function drawZk(){
   if(AU&&AU.k!==zau)auStop();
   const tr=zPick(z.tr,k)[li()===0?0:li()===1?1:2],lat=S.lang==='ru'?zPick(z.cy,k):zPick(z.la,k);
   const dn=zDone(k);
+  if(VZ.run&&VZ.m==='z'&&!vzKey('z'))vzStop();const vzc=vzCan('z');
   sheetIn(`<div class="zhd"><div><h2 class="u-fs20px h2">${me?nm(id):t('zc_'+k)}</h2><div class="mut sm">${dn} / ${L.length}${full?' · ✓':''}</div></div><button class="zx" data-a="close" aria-label="${t('cancel')}">✕</button></div>
   ${me?`<div class="zmode"><button class="chip ${zShort(k)?'sel':''}" data-a="zmode" data-v="s">${t('zmS')} · ${ZK.filter(z=>(!z.o||z.o===k)&&ZSHORT.includes(z.id)).length}</button><button class="chip ${zShort(k)?'':'sel'}" data-a="zmode" data-v="f">${t('zmF')} · ${zkFullN(k)}</button></div>`:''}
   <div class="zdots">${L.map((q,j)=>`<button class="zd${(st[q.id]||0)>=q.n?' ok':''}${j===i?' cur':''}" data-a="zj" data-v="${j}" aria-label="${j+1}">${(st[q.id]||0)>=q.n?'✓':j+1}</button>`).join('')}</div>
@@ -5318,7 +5319,7 @@ function drawZk(){
     <div class="u-fs12px u-mt8px mut">📖 ${esc(zSrc(z))}</div>
   </div>
   ${me&&!full&&i===L.length-1?`<button class="btn" data-a="zman">✓ ${t('zMan')}</button>`:''}
-  <div class="zfoot"><div class="zcnt ${c>=z.n?'ok':''}" data-a="zt"><b id="zc">${c}</b><span>/ ${z.n}</span></div><div class="u-fs12px u-tacenter mut" data-a="zt">${c>=z.n?'✓ '+t(i<L.length-1?'zNext':'zFin'):t('zTap')}</div>
+  <div class="zfoot${vzc?' vzf':''}${vzc&&VZ.run?' vzl':''}"><div class="zcnt ${c>=z.n?'ok':''}" data-a="zt"><b id="zc">${c}</b><span>/ ${z.n}</span>${vzc?'<span class="vzpl" id="vzpl"></span>':''}</div>${vzc?`<button class="vzb vzbz${VZ.run?' on':''}" data-a="vz" data-v="z" aria-label="${t('vzGo')}" aria-pressed="${VZ.run?'true':'false'}">${VZ.run?'<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="#fff"/></svg>':VZIC}</button>`:''}<div class="u-fs12px u-tacenter mut" data-a="zt" id="vzh">${vzc&&VZ.run?vzHint():c>=z.n?'✓ '+t(i<L.length-1?'zNext':'zFin'):t('zTap')}</div>
   <div class="znav"><button class="chip" data-a="zp" ${i?'':'disabled'}>‹ ${t('zPrev')}</button><span class="mut sm">${i+1} / ${L.length}</span>${i<L.length-1?`<button class="chip" data-a="zn">${t('zNext')} ›</button>`:`<button class="chip" data-a="close">${t('zFin')} ✓</button>`}</div></div>`);
   {const d=$('#sheetW .zdots'),c=d&&d.querySelector('.zd.cur');if(c&&d.scrollWidth>d.clientWidth)d.scrollLeft=Math.max(0,c.offsetLeft-d.offsetLeft-(d.clientWidth-c.offsetWidth)/2)}
 }
@@ -5362,7 +5363,7 @@ function drawTsb(){
     <div class="u-tacenter u-fs34px zar" dir="rtl" lang="ar">${X.ar}</div>
     ${zRead(X.ar,S.lang==='ru'?X.cy:X.la,1)}
     <div class="u-tacenter ztr">${L3(X.tr)}</div>
-    <div class="tring${vzCan()?' vzh':''}${VZ.run?' vzl':''}"><svg viewBox="0 0 200 200" width="200" height="200" aria-hidden="true"><circle cx="100" cy="100" r="88" fill="none" style="stroke:var(--rgTrack)" stroke-width="10"/><circle id="tc" cx="100" cy="100" r="88" fill="none" stroke="url(#tg1)" stroke-width="10" stroke-linecap="round" transform="rotate(-90 100 100)" stroke-dasharray="${2*Math.PI*88}" stroke-dashoffset="${2*Math.PI*88*(1-Math.min(1,c/g))}"/><defs><linearGradient id="tg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9CC3FF"/><stop offset="1" stop-color="#2F6BFF"/></linearGradient></defs></svg><div class="zcnt"><b id="zc">${fmt(c)}</b><span id="zg">/ ${fmt(g)}</span></div>${vzCan()?`<span class="vzpl" id="vzpl"></span><button class="vzb${VZ.run?' on':''}" data-a="vz" aria-label="${t('vzGo')}" aria-pressed="${VZ.run?'true':'false'}">${VZ.run?'<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="#fff"/></svg>':VZIC}</button>`:''}</div>
+    <div class="tring${vzCan('t')?' vzh':''}${VZ.run?' vzl':''}"><svg viewBox="0 0 200 200" width="200" height="200" aria-hidden="true"><circle cx="100" cy="100" r="88" fill="none" style="stroke:var(--rgTrack)" stroke-width="10"/><circle id="tc" cx="100" cy="100" r="88" fill="none" stroke="url(#tg1)" stroke-width="10" stroke-linecap="round" transform="rotate(-90 100 100)" stroke-dasharray="${2*Math.PI*88}" stroke-dashoffset="${2*Math.PI*88*(1-Math.min(1,c/g))}"/><defs><linearGradient id="tg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9CC3FF"/><stop offset="1" stop-color="#2F6BFF"/></linearGradient></defs></svg><div class="zcnt"><b id="zc">${fmt(c)}</b><span id="zg">/ ${fmt(g)}</span></div>${vzCan('t')?`<span class="vzpl" id="vzpl"></span><button class="vzb${VZ.run?' on':''}" data-a="vz" data-v="t" aria-label="${t('vzGo')}" aria-pressed="${VZ.run?'true':'false'}">${VZ.run?'<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="#fff"/></svg>':VZIC}</button>`:''}</div>
     <div class="u-tacenter mut sm" id="vzh">${vzHint()}</div>
   </div>
   <div class="znav"><button class="chip" data-a="tminus" ${c?'':'disabled'}>−1</button><button class="chip" data-a="close">${t('done')}</button></div>`);
@@ -5384,24 +5385,27 @@ function tsbTap(d){
 }
 
 /* voice tasbih: phone speech recognition (ar-SA), counts the selected phrase only */
-const VZ={run:false,rec:null,fin:{},pend:''};
+const VZ={run:false,rec:null,fin:{},pend:'',m:'t'};
 const VZIC='<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
 const VZP={istighfar:[/استغفر/g],hamd:[/ا?ل?حمد ?لل?ل?ه(?! ?رب)/g],dz_sb:[/سبحان ?ا?لل?ه ?و?بحمده?/g,/و?بحمده/g],dz_tl:[/لا ?ا?له ?ا?لا ?ا?لل?ه/g,/الا ?ا?لل?ه(?! ?\S*(?:محمد|رسول))/g],dz_hw:[/حول ?و?لا/g,/و?لا ?قو[هت]?/g,/ا?لا ?بالل?ه/g],salF:[/صل\S*(?: \S+){0,3}? ?محمد/g,/اللهم ?صل/g,/صل[يا]? ?عل[يا]/g]};
 VZP.dz_sl=VZP.salF;
+Object.assign(VZP,{sub:[/سبحانه?(?: ?ا?لل?ه(?! ?(?:وبحمد|بحمد|العظيم|عظيم))|(?! ?(?:ا?لل?ه|رب)))/g],akb:[/ا?لل?ه ?ا?كبر/g,/اكبر/g],tahl:[/وحده ?لا ?شريك/g,/قدير/g,/له ?ا?لملك/g],hasbi:[/حسبي ?ا?لل?ه/g,/توكلت/g,/ا?لعرش ?ا?لعظيم/g]});
+const VZZ={sl_ist:'istighfar',dy_ist:'istighfar',sl_sub:'sub',sp_sub:'sub',sl_ham:'hamd',sp_ham:'hamd',sl_akb:'akb',sp_akb:'akb',subhan:'dz_sb',tahlil:'tahl',hasbi:'hasbi'};
+function vzKey(m){m=m||VZ.m;if(m==='t')return TV&&VZP[TV.id]?TV.id:null;if(m==='z'&&ZV){const z=zkList(ZV.k)[ZV.i];return z&&VZZ[z.id]||null}return null}
 const vzSR=()=>window.SpeechRecognition||window.webkitSpeechRecognition;
-function vzCan(){return !!(TV&&VZP[TV.id]&&vzSR())}
+function vzCan(m){return !!(vzKey(m)&&vzSR())}
 function vzNorm(x){return String(x).replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[إأآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[^\u0621-\u064A ]/g,' ').replace(/\s+/g,' ').trim()}
-function vzCount(x){const L=TV&&VZP[TV.id];if(!L)return 0;const t=vzNorm(x);return Math.max(...L.map(P=>{P.lastIndex=0;return (t.match(P)||[]).length}))}
-function vzHint(){return VZ.run?`<span class="vzon">${t('vzOn')}</span><br><span class="u-fs12px">${t('vzNote')}</span>`:t('zTap')}
-function vzUi(){const r=$('#sheetW .tring'),b=$('#sheetW .vzb'),h=$('#vzh');if(r)r.classList.toggle('vzl',VZ.run);if(b){b.classList.toggle('on',VZ.run);b.setAttribute('aria-pressed',VZ.run?'true':'false');b.innerHTML=VZ.run?'<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="#fff"/></svg>':VZIC}if(h)h.innerHTML=vzHint()}
-function vzAdd(n){if(!n||!TV)return;for(let i=0;i<n&&TV;i++)tsbTap(1);const pl=$('#vzpl');if(pl){pl.textContent='+'+n;pl.classList.remove('go');void pl.offsetWidth;pl.classList.add('go')}}
+function vzCount(x){const k=vzKey(),L=k&&VZP[k];if(!L)return 0;const t=vzNorm(x);return Math.max(...L.map(P=>{P.lastIndex=0;return (t.match(P)||[]).length}))}
+function vzHint(){if(VZ.run)return `<span class="vzon">${t('vzOn')}</span><br><span class="u-fs12px">${t('vzNote')}</span>`;if(VZ.m==='z'&&ZV){const L=zkList(ZV.k),z=L[ZV.i],c=zSt(ZV.k)[z.id]||0;return c>=z.n?'✓ '+t(ZV.i<L.length-1?'zNext':'zFin'):t('zTap')}return t('zTap')}
+function vzUi(){const f=$('#sheetW .zfoot');if(f)f.classList.toggle('vzl',VZ.run);const r=$('#sheetW .tring'),b=$('#sheetW .vzb'),h=$('#vzh');if(r)r.classList.toggle('vzl',VZ.run);if(b){b.classList.toggle('on',VZ.run);b.setAttribute('aria-pressed',VZ.run?'true':'false');b.innerHTML=VZ.run?'<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="#fff"/></svg>':VZIC}if(h)h.innerHTML=vzHint()}
+function vzAdd(n){if(!n)return;if(VZ.m==='z'){if(!ZV)return;const L=zkList(ZV.k),z=L[ZV.i],st=zSt(ZV.k);n=Math.min(n,z.n-(st[z.id]||0));if(n<=0)return;for(let i=0;i<n;i++)zTap()}else{if(!TV)return;for(let i=0;i<n&&TV;i++)tsbTap(1)}const pl=$('#vzpl');if(pl){pl.textContent='+'+n;pl.classList.remove('go');void pl.offsetWidth;pl.classList.add('go')}}
 function vzStart(){const SR=vzSR();if(!SR)return;const r=new SR();VZ.rec=r;VZ.fin={};VZ.pend='';r.lang='ar-SA';r.continuous=true;r.interimResults=true;r.maxAlternatives=1;
   r.onresult=e=>{if(VZ.rec!==r)return;let im='';for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];if(x.isFinal){if(!VZ.fin[i]){VZ.fin[i]=1;vzAdd(vzCount(x[0].transcript))}}else im+=x[0].transcript+' '}VZ.pend=im};
   r.onerror=e=>{if(VZ.rec!==r)return;if(e.error==='not-allowed'||e.error==='service-not-allowed'||e.error==='audio-capture'){VZ.run=false;VZ.rec=null;vzUi();toast(t('vzErr'))}};
-  r.onend=()=>{if(VZ.rec!==r)return;if(VZ.pend.trim()){const n=vzCount(VZ.pend);VZ.pend='';vzAdd(n)}if(VZ.run&&TV){try{vzStart()}catch(_){setTimeout(()=>{if(VZ.run&&TV)try{vzStart()}catch(_){vzStop()}},200)}}};
+  r.onend=()=>{if(VZ.rec!==r)return;if(VZ.pend.trim()){const n=vzCount(VZ.pend);VZ.pend='';vzAdd(n)}if(VZ.run){try{vzStart()}catch(_){setTimeout(()=>{if(VZ.run)try{vzStart()}catch(_){vzStop()}},200)}}};
   r.start()}
-function vzStop(){const r=VZ.rec,pd=VZ.pend;VZ.run=false;VZ.rec=null;VZ.pend='';if(r&&pd.trim()&&TV)vzAdd(vzCount(pd));if(r)try{r.onend=null;r.abort()}catch(_){}vzUi()}
-function vzToggle(){if(VZ.run){vzStop();haptic();return}if(!vzCan())return;VZ.run=true;try{vzStart()}catch(_){VZ.run=false;toast(t('vzErr'))}vzUi();haptic()}
+function vzStop(){const r=VZ.rec,pd=VZ.pend;VZ.run=false;VZ.rec=null;VZ.pend='';if(r&&pd.trim())vzAdd(vzCount(pd));if(r)try{r.onend=null;r.abort()}catch(_){}vzUi()}
+function vzToggle(m){if(VZ.run){vzStop();haptic();return}m=m||'t';if(!vzCan(m))return;VZ.m=m;VZ.run=true;try{vzStart()}catch(_){VZ.run=false;toast(t('vzErr'))}vzUi();haptic()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&VZ.run)vzStop()});
 function zkClick(a,v,b){
   if(a==='zk'){openZk(v);return true}
@@ -5419,7 +5423,7 @@ function zkClick(a,v,b){
   if(a==='tsbpen'){openTsb('istighfar',1);return true}
   if(a==='tt'){tsbTap(1);return true}
   if(a==='tminus'){tsbTap(-1);return true}
-  if(a==='vz'){vzToggle();return true}
+  if(a==='vz'){vzToggle(v);return true}
   if(a==='offhide'){S.offHide=today();save();render();return true}
   if(a==='qibla'){openQibla();return true}
   if(a==='obinst'){if(BIP){const b=BIP;b.prompt();b.userChoice.then(r=>{if(r&&r.outcome==='accepted')instDone=1}).finally(()=>{BIP=null;if(!S.onboarded)renderOb();else render()})}else instGuide();return true}

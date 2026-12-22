@@ -2907,6 +2907,8 @@ async function syncNow(){
   if(tg&&tg.initData)body.tg=tg.initData;
   const j=await api('/sync',body);
   lastSent=sig;S.synced=1;if(!S.pt&&typeof j.ptt==='string'&&j.ptt!==(S.ptAcc||'')){S.ptAcc=j.ptt;save();todayFix();if(S.onboarded&&$('#sheetW').hidden)render()}if(j.gf)gfIn(j.gf);if(Array.isArray(j.wkw)&&JSON.stringify(j.wkw)!==JSON.stringify(S.wkw||[])){S.wkw=j.wkw;save();checkMed();if(S.onboarded&&$('#sheetW').hidden)render()}if(p.phb)S.phHD=1;if(S.phK!==phK)S.phs=phK?'wait':'no';S.phK=phK;delete S.rst;if(j.code)S.code=j.code;
+  /* an admin corrected a wrong gender choice (confirmed by the person): take it over */
+  if((j.gx==='f'||j.gx==='m')&&S.gender!==j.gx){S.gender=j.gx;lastSent='';save();if(S.onboarded&&$('#sheetW').hidden)render()}
   if(j.inv){S.inv=j.inv;if((S.bonus||0)!==j.inv.bonus){S.bonus=j.inv.bonus;save();if(S.onboarded&&$('#sheetW').hidden)render()}}
   if(j.req!==NET.req){NET.req=j.req||0;updBadge()}
   if(j.phs&&S.gender==='m'){if(j.phs==='no'&&S.photo&&S.phK&&phK===S.phK){delete S.photo;S.phK='';lastSent='';toast(t('phRej'))}if(S.phs!==j.phs){S.phs=j.phs;save();if(tab==='profile'&&$('#sheetW').hidden)render()}}

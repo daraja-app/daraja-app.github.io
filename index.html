@@ -2283,7 +2283,9 @@ function vHome(C){
   /* at most one "suggestion" card on Status at a time (notifications → photo → new feature → invite); the others wait for later days */
   const ntfC=canAsk()&&!S.nSkip&&!fsShow()?`<section class="u-dflex u-aicenter u-g12px card"><div class="u-fx1"><b>${t('nAskT')}</b><div class="u-mt2px mut sm">${t('nAskS')}</div><button class="u-mnh44px u-fs15px u-mt10px btn" data-a="ntfask">${t('ntfOn')}</button></div><button class="u-asflex-start chip" data-a="ntfskip" aria-label="${t('cancel')}">✕</button></section>`:'';
   const otC=S.pt&&S.pray!=='off'&&!S.otHx?`<div class="dqhint othint"><span>${t('otNew')}</span><button data-a="othx" aria-label="${t('cancel')}">✕</button></div>`:'';
-  const PR={nt:ntfC,ph:vPhHint(),ot:otC,iv:vIvHome()},prK=['nt','ph','ot','iv'].find(k=>PR[k])||'';
+  /* opened in a browser on 3+ days: one card to put the app on the home screen (no reminders in a browser on iPhone); closing it hides it for good */
+  const inC=!tg&&!isSA()&&!inApp&&!instDone&&!S.instX&&(isIOS||isAnd||BIP)&&!fsShow()&&Object.values(S.days||{}).filter(y=>y&&y.done&&Object.keys(y.done).length).length>=3?`<section class="u-dflex u-aicenter u-g12px card"><img src="apple-touch-icon.png" alt="" width="48" height="48" style="border-radius:12px;flex:none;align-self:flex-start"><div class="u-fx1"><b>${t('inT')}</b><div class="u-mt2px mut sm">${t('inS')}</div><button class="u-mnh44px u-fs15px u-mt10px btn" data-a="obinst">${t('inB')}</button></div><button class="u-asflex-start chip" data-a="instx" aria-label="${t('cancel')}">✕</button></section>`:'';
+  const PR={nt:inC||ntfC,ph:vPhHint(),ot:otC,iv:vIvHome()},prK=['nt','ph','ot','iv'].find(k=>PR[k])||'';
   const pr=k=>k===prK?PR[k]:'';
   const d=today(),day=getDay(d),R=RANKS[S.rank];
   const cal=dk(new Date()),night=d!==cal,dt=night?pd(d):new Date();rpAuto();
@@ -3391,6 +3393,9 @@ function ugClick(a,v){
 const ugBanner=()=>{try{ugRwSync()}catch(e){}return `<button class="card ugbn" data-a="ug" aria-label="${t('ugT')}"><span class="ugbv">${ugRoom(0,'0 12 360 222',{noHands:1,beads:1})}</span><span class="ugbl">${t('ugBan')} ›</span></button>`};
 /* ===== Body & dunya: sleep for Fajr, home workouts, the day in three rings ===== */
 Object.assign(T,{
+inT:['Установите DARAJA на экран','DARAJA-nı ekrana əlavə edin','Add DARAJA to your home screen'],
+inS:['Откроется как приложение, и придут напоминания о намазах и делах','Tətbiq kimi açılacaq, namaz və işlər üçün xatırlatmalar gələcək','It opens like an app, and you get prayer and task reminders'],
+inB:['Как установить','Necə əlavə etmək','How to add'],
 slT:['Сон к Фаджру','Fəcrə yuxu','Sleep for Fajr'],
 slFj:['Фаджр завтра в {t}','Sabah Fəcr: {t}','Fajr tomorrow at {t}'],
 slBy:['Лечь до {t}','Saat {t}-dək yatın','In bed by {t}'],
@@ -5917,6 +5922,7 @@ function zkClick(a,v,b){
   if(a==='vz'){vzToggle(v);return true}
   if(a==='offhide'){S.offHide=today();save();render();return true}
   if(a==='qibla'){openQibla();return true}
+  if(a==='instx'){S.instX=1;save();render();return true}
   if(a==='obinst'){if(BIP){const b=BIP;b.prompt();b.userChoice.then(r=>{if(r&&r.outcome==='accepted')instDone=1}).finally(()=>{BIP=null;if(!S.onboarded)renderOb();else render()})}else instGuide();return true}
   if(a==='inst'){if(BIP){BIP.prompt();BIP.userChoice.finally(()=>{BIP=null;render()})}return true}
   if(a==='qbgeo'){qbAfter=1;ptGeo();return true}

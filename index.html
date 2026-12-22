@@ -3320,9 +3320,10 @@ function ugRender(){const f=$('#ugF');if(!f||f.hidden)return;const car=f.querySe
  <div class="ugtop${UGF.ui?'':' ugoff'}"><button class="ugic" data-a="ugx" aria-label="${t('shCl')}">✕</button><span class="wpl">${dhCoin(26)}${fmt(dhBal())}</span>${UGF.tr?`<button class="ugpl" data-a="ugdn">${n?'☾ '+t('ugNt'):'☀ '+t('ugDy')}</button>`:'<span class="ugic" style="visibility:hidden"></span>'}</div>
  <div class="ugbt${UGF.ui?'':' ugoff'}"><div class="ugcats">${UG_CATS.map(k=>`<button class="ugcp${k===UGF.cat?' on':''}" data-a="ugc" data-v="${k}">${t('ugc_'+k)}</button>`).join('')}</div>
  <div class="ugcar">${L.map(ugCard).join('')}</div>${ugAct()}</div>`;
- f.dataset.cat=UGF.cat;
+ f.dataset.cat=UGF.cat;ugPaint();
  const car2=f.querySelector('.ugcar'),cs2=f.querySelector('.ugcats');if(keep){car2.scrollLeft=sl;cs2.scrollLeft=cl}else{const o=cs2.querySelector('.on');if(o)cs2.scrollLeft=Math.max(0,o.offsetLeft-(cs2.clientWidth-o.offsetWidth)/2)}}
-function ugClose(){const f=$('#ugF');if(!f||f.hidden)return;f.hidden=true;f.innerHTML='';document.documentElement.classList.remove('ugopen');UGF.tr=null;render()}
+function ugPaint(){const h=document.documentElement;if(!h.classList.contains('ugopen')){h.style.background='';return}const k=UGC[ugView0(UGF.tr).cl];h.style.background=UGF.ui?'#0A1026':(k?k.c:'#6A7488')}
+function ugClose(){const f=$('#ugF');if(!f||f.hidden)return;f.hidden=true;f.innerHTML='';document.documentElement.classList.remove('ugopen');ugPaint();UGF.tr=null;render()}
 function ugZ(){const e=document.querySelector('#ugF .ugz');if(e)e.style.transform=`translate(${UGF.z.x}px,${UGF.z.y}px) scale(${UGF.z.s})`}
 /* two fingers zoom (1–3×), one finger moves a zoomed room, double tap goes back */
 function ugPinch(f){const P=new Map();let st=null,lastT=0;
@@ -3356,7 +3357,7 @@ function ugClick(a,v){
  if(a==='ugtr0'){UGF.tr=null;UGF.n=null;ugRender();return true}
  if(a==='ugx'){ugClose();return true}
  if(a==='ugdn'){const n=UGF.n==null?ugNight():UGF.n;UGF.n=n?0:1;ugRender();return true}
- if(a==='ugbg'){if(UGF.mv){UGF.mv=0;return true}UGF.ui=UGF.ui?0:1;document.querySelectorAll('#ugF .ugtop,#ugF .ugbt').forEach(e=>e.classList.toggle('ugoff',!UGF.ui));return true}
+ if(a==='ugbg'){if(UGF.mv){UGF.mv=0;return true}UGF.ui=UGF.ui?0:1;document.querySelectorAll('#ugF .ugtop,#ugF .ugbt').forEach(e=>e.classList.toggle('ugoff',!UGF.ui));ugPaint();return true}
  return false}
 const ugBanner=()=>{try{ugRwSync()}catch(e){}return `<button class="card ugbn" data-a="ug" aria-label="${t('ugT')}"><span class="ugbv">${ugRoom(0,'0 12 360 222',{noHands:1,beads:1})}</span><span class="ugbl">${t('ugBan')} ›</span></button>`};
 try{dhS()}catch(e){} /* run the one-time price refund at start */

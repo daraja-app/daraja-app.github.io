@@ -15,7 +15,7 @@ h1{font-size:20px;margin:6px 0 4px}.mut{color:#8FA2D0;font-size:13px;line-height
 textarea{width:100%;box-sizing:border-box;height:120px;margin-top:8px;background:#0B1530;color:#C9D3F0;border:1px solid rgba(255,255,255,.15);border-radius:12px;font-size:12px}
 </style></head><body>
 <h1>Проба голосового зикра</h1>
-<p class="mut">Распознавание работает прямо на телефоне: голос никуда не отправляется. Первый запуск скачивает модель (40–80 МБ), потом она хранится в браузере.</p>
+<p class="mut">Распознавание работает прямо на телефоне: голос никуда не отправляется. Первый запуск скачивает модель (Tiny ≈ 40 МБ, Base ≈ 80 МБ; лучше по Wi‑Fi), потом она хранится в браузере.</p>
 <div class="mut">Модель</div><div class="seg" id="mdl"></div>
 <div class="mut">Зикр</div><div class="seg" id="zk"></div>
 <div class="cnt" id="cnt">0</div><div class="st mut" id="st">Нажмите «Начать»</div>
@@ -27,7 +27,7 @@ textarea{width:100%;box-sizing:border-box;height:120px;margin-top:8px;background
 <div class="log" id="log"></div>
 <script type="module">
 const LIB='https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/dist/transformers.min.js';
-const M=[['onnx-community/whisper-base','Base'],['onnx-community/whisper-tiny','Tiny'],['eventhorizon0/tarteel-ai-onnx-whisper-base-ar-quran','Коран-base']];
+const M=[['onnx-community/whisper-tiny','Tiny'],['onnx-community/whisper-base','Base'],['eventhorizon0/tarteel-ai-onnx-whisper-base-ar-quran','Коран-base']];
 const Z=[['sub','سبحان الله','СубханАллах'],['ham','الحمد لله','Альхамдулиллях'],['akb','الله أكبر','Аллаху Акбар']];
 const NEG=['السلام عليكم','بسم الله','لا اله الا الله','استغفر الله','ان شاء الله','ما شاء الله','سبحان ربي العظيم','سبحان ربي الاعلى','الحمد لله رب العالمين'];
 let mi=0,zi=0,asr=null,asrId='',run=false,cnt=0,log=[],q=[],busy=false,t0=0,ms=[];
@@ -46,8 +46,10 @@ function countIn(text){const t=norm(text),T=norm(Z[zi][1]);if(!t)return [0,0];
 let ctx,src,proc,stream,buf=[],speech=false,sil=0,floor=0.003,segLen=0;
 async function start(){
   $('#st').textContent='Загрузка модели…';
-  if(!asr||asrId!==M[mi][0]){const T=await import(LIB);T.env.allowLocalModels=false;
-    asr=await T.pipeline('automatic-speech-recognition',M[mi][0],{dtype:'q8',device:'wasm',progress_callback:p=>{if(p.status==='progress')$('#st').textContent=`Загрузка модели… ${Math.round(p.progress||0)}%`}});asrId=M[mi][0]}
+  if(asrId!==M[mi][0]){await new Promise((ok,no)=>{W.onmessage=e=>{const d=e.data;
+    if(d.t==='st')$('#st').textContent=d.s==='lib'?'Загрузка библиотеки…':'Подготовка модели (до 1 мин)…';
+    else if(d.t==='pr')$('#st').textContent=`Скачивание модели: ${Math.round(d.a/1048576)} из ${Math.round(d.b/1048576)} МБ`;
+    else if(d.t==='ready'){asrId=M[mi][0];W.onmessage=onW;ok()}else if(d.t==='err')no(new Error(d.m))};W.postMessage({t:'load',id:M[mi][0]})})}
   stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
   ctx=new (window.AudioContext||window.webkitAudioContext)();src=ctx.createMediaStreamSource(stream);proc=ctx.createScriptProcessor(4096,1,1);
   const ratio=ctx.sampleRate/16000;
@@ -57,13 +59,14 @@ async function start(){
       else{buf.push(fr);segLen+=fr.length;if(r<Math.max(.008,floor*2.2))sil+=fr.length;else sil=0;
         if(sil>16000*.3||segLen>16000*8){speech=false;const a=new Float32Array(buf.reduce((s,b)=>s+b.length,0));let o=0;for(const b of buf){a.set(b,o);o+=b.length}buf=[];if(a.length>16000*.35){q.push(a);pump()}}}}};
   src.connect(proc);proc.connect(ctx.destination);run=true;$('#go').textContent='Стоп';$('#go').classList.add('stop');$('#st').textContent='🎙 Микрофон включён — говорите';t0=Date.now()}
-let pre=[];
+let pre=[];const W=new Worker('zikr-w.js?v=1',{type:'module'});let wid=0;const wait={};
+function onW(e){const d=e.data;if(d.t==='txt'&&wait[d.id]){wait[d.id](d);delete wait[d.id]}else if(d.t==='err'){const k=Object.keys(wait)[0];if(k){wait[k]({txt:'ERR '+d.m,ms:0});delete wait[k]}}}
 function stop(){run=false;try{proc.disconnect();src.disconnect();ctx.close();stream.getTracks().forEach(t=>t.stop())}catch(_){}$('#go').textContent='🎙 Начать (микрофон)';$('#go').classList.remove('stop');$('#st').textContent='Остановлено';$('#lv').style.width='0'}
-async function pump(){if(busy)return;busy=true;while(q.length){const a=q.shift();const s=Date.now();let txt='';try{const o=await asr(a,{language:'arabic',task:'transcribe'});txt=(o.text||'').trim()}catch(e){txt='ERR '+e.message}
-    const d=Date.now()-s;ms.push(d);const [n,sc]=countIn(txt);cnt+=n;$('#cnt').textContent=cnt;log.unshift({txt,n,sc:+sc.toFixed(2),dur:+(a.length/16000).toFixed(1),ms:d});
+async function pump(){if(busy)return;busy=true;while(q.length){const a=q.shift();const s=Date.now(),du=a.length/16000;if(run)$('#st').textContent='Распознаю… ('+(q.length+1)+')';
+    const r=await new Promise(ok=>{const i=++wid;wait[i]=ok;W.postMessage({t:'asr',id:i,a},[a.buffer])});const txt=r.txt;if(run)$('#st').textContent='🎙 Микрофон включён — говорите';
+    const d=r.ms||Date.now()-s;ms.push(d);const [n,sc]=countIn(txt);cnt+=n;$('#cnt').textContent=cnt;log.unshift({txt,n,sc:+sc.toFixed(2),dur:+du.toFixed(1),ms:d});
     $('#log').innerHTML=log.slice(0,40).map(l=>`<div><b>${l.n?'+'+l.n:'—'}</b><span class="t">${l.txt.replace(/</g,'')}</span><small>${l.dur}с · ${l.ms}мс</small></div>`).join('')}busy=false}
 $('#go').onclick=()=>{if(run)stop();else start().catch(e=>{stop();$('#st').textContent='Ошибка: '+(e&&e.message||e)})};
 $('#rst').onclick=()=>{cnt=0;log=[];ms=[];$('#cnt').textContent=0;$('#log').innerHTML='';$('#out').hidden=true};
 $('#rep').onclick=()=>{const r={model:M[mi][1],zikr:Z[zi][2],count:cnt,segments:log.length,avg_ms:ms.length?Math.round(ms.reduce((a,b)=>a+b)/ms.length):0,ua:navigator.userAgent.replace(/\(([^)]*)\)/,(m,x)=>'('+x.split(';').slice(0,2).join(';')+')'),log:log.slice(0,60).map(l=>[l.n,l.txt,l.sc,l.dur])};const o=$('#out');o.hidden=false;o.value=JSON.stringify(r);o.select();try{navigator.clipboard.writeText(o.value);$('#st').textContent='Отчёт скопирован'}catch(_){}};
-window.__lab={countIn,norm,setZ:i=>{zi=i},feed:async(a)=>{q.push(a);await pump();return cnt},load:async(i)=>{mi=i;const T=await import(LIB);asr=await T.pipeline('automatic-speech-recognition',M[mi][0],{dtype:'q8',device:'wasm'});asrId=M[mi][0];return true}};
 </script></body></html>

@@ -3045,7 +3045,9 @@ let dhCid=0;
 function dhCoin(sz){const id='dhc'+(dhCid++);return `<svg width="${sz}" height="${sz}" viewBox="0 0 40 40" aria-hidden="true"><defs><radialGradient id="${id}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#D9E2EE"/><stop offset="1" stop-color="#8A9AB2"/></radialGradient></defs><circle cx="20" cy="20" r="18.5" fill="url(#${id})" stroke="#6E7F98" stroke-width="1.2"/><circle cx="20" cy="20" r="14.5" fill="none" stroke="#7D8DA6" stroke-width=".9" stroke-dasharray="1.6 1.6"/><text x="20" y="25.5" text-anchor="middle" font-family="Sch,serif" font-size="13" fill="#4A5A74">درهم</text></svg>`}
 const dhSnow=sz=>`<svg width="${sz}" height="${sz}" viewBox="0 0 120 110" aria-hidden="true"><g stroke="#7FC4FF" stroke-width="9" stroke-linecap="round" fill="none"><path d="M60 10v90M21 32l78 46M21 78l78-46"/><path d="M47 16l13 12l13-12M47 94l13-12l13 12"/></g></svg>`;
 const dhPr=n=>`<span class="shp">${dhCoin(18)}${fmt(n)}</span>`;
-function shopOpen(){if(WPV)wpEnd();
+/* SHL: the shop item last opened, so Back / after buying returns to the same spot (frames, lamps or wallpapers) */
+let SHL=null;
+function shopOpen(){if(WPV)wpEnd();const w0=$('#sheetW'),back=SHL&&!w0.hidden&&w0.querySelector('.sh');
   const D=dhS(),b=dhBal();
   const fr=DHF.map(([k,p])=>{const own=dhOwn(k),on=own&&myFm()===fmCls(k);
     const lk=dhLock(k);
@@ -3054,7 +3056,8 @@ function shopOpen(){if(WPV)wpEnd();
   <button class="shf" data-a="shb" data-v="frz">${dhSnow(34)}<span class="t"><b>${t('shFrz')}</b><span>${t('shFrzS').replace('{n}',S.freezes||0)}</span></span>${dhPr(DH_FRZ)}</button>
   ${nurShop()}${wpShop()}<div class="shl">${t('shFr')}</div><div class="shg">${fr}</div>
   <p class="u-m14px-2px-0 u-tacenter mut sm">${t('shHow')}</p>
-  <button class="btn ghost" data-a="close">${t('shCl')}</button>`)}
+  <button class="btn ghost" data-a="close">${t('shCl')}</button>`);
+  if(back){const sh=w0.querySelector('.sh'),el=sh&&sh.querySelector(`[data-a="${SHL[0]}"][data-v="${SHL[1]}"]`);if(el){const r=el.getBoundingClientRect(),q=sh.getBoundingClientRect();sh.scrollTop=Math.max(0,sh.scrollTop+r.top-q.top-(q.height-r.height)/2)}}else SHL=null}
 function shTry(k){
   const R=rkNow(),me=`<div class="lr mine"><b class="k">${R?R.place:''}</b><span class="av${fmCls(k)}">${avatar()}</span><span class="nm">${t('shYou')}</span><b class="s">${fmt(R?R.mine:0)}</b></div>`;
   if(!R)return `<div class="u-m12px-0-0 lb">${me}</div>`;
@@ -3940,8 +3943,8 @@ let tdSwT=0;
  document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up)}
 
 function shop2Click(a,v,b){
-  if(a==='shn'){nurBuy(v);return true}
-  if(a==='shw'){wpBuy(v);return true}
+  if(a==='shn'){SHL=[a,v];nurBuy(v);return true}
+  if(a==='shw'){SHL=[a,v];wpBuy(v);return true}
   if(a==='wpok'){wpOk(v);return true}
   if(a==='wpm'){if(WPV){haptic();wpBuy(WPV.k,v)}return true}
   if(a==='wpput'){wpPut(v);return true}
@@ -4242,7 +4245,7 @@ function netClick(a,v,b){
   if(a==='shop'){shopOpen();return true}
   if(ugClick(a,v))return true;
   if(dzClick(a,v))return true;
-  if(a==='shb'){shopBuy(v);return true}
+  if(a==='shb'){SHL=[a,v];shopBuy(v);return true}
   if(a==='shok'){shopOk(v);return true}
   if(a==='shon'){shopWear(v);return true}
   if(a==='rktop'){topSeg='week';tab='top';render();scrollTo(0,0);netLoad('week');return true}

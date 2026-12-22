@@ -5386,12 +5386,12 @@ function tsbTap(d){
 /* voice tasbih: phone speech recognition (ar-SA), counts the selected phrase only */
 const VZ={run:false,rec:null,fin:{},pend:''};
 const VZIC='<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
-const VZP={istighfar:/استغفر(?: ?ا?لل?ه)?/g,hamd:/ا?ل?حمد ?لل?ل?ه(?! ?رب)/g,dz_sb:/سبحان ?ا?لل?ه ?و?بحمده?/g,dz_tl:/لا ?ا?له ?ا?لا ?ا?لل?ه/g,dz_hw:/حول ?و?لا ?قو/g,salF:/صل\S*(?: \S+){0,3}? ?محمد/g};
+const VZP={istighfar:[/استغفر/g],hamd:[/ا?ل?حمد ?لل?ل?ه(?! ?رب)/g],dz_sb:[/سبحان ?ا?لل?ه ?و?بحمده?/g,/و?بحمده/g],dz_tl:[/لا ?ا?له ?ا?لا ?ا?لل?ه/g,/الا ?ا?لل?ه(?! ?\S*(?:محمد|رسول))/g],dz_hw:[/حول ?و?لا/g,/و?لا ?قو[هت]?/g,/ا?لا ?بالل?ه/g],salF:[/صل\S*(?: \S+){0,3}? ?محمد/g,/اللهم ?صل/g,/صل[يا]? ?عل[يا]/g]};
 VZP.dz_sl=VZP.salF;
 const vzSR=()=>window.SpeechRecognition||window.webkitSpeechRecognition;
 function vzCan(){return !!(TV&&VZP[TV.id]&&vzSR())}
 function vzNorm(x){return String(x).replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[إأآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[^\u0621-\u064A ]/g,' ').replace(/\s+/g,' ').trim()}
-function vzCount(x){const P=TV&&VZP[TV.id];if(!P)return 0;P.lastIndex=0;return (vzNorm(x).match(P)||[]).length}
+function vzCount(x){const L=TV&&VZP[TV.id];if(!L)return 0;const t=vzNorm(x);return Math.max(...L.map(P=>{P.lastIndex=0;return (t.match(P)||[]).length}))}
 function vzHint(){return VZ.run?`<span class="vzon">${t('vzOn')}</span><br><span class="u-fs12px">${t('vzNote')}</span>`:t('zTap')}
 function vzUi(){const r=$('#sheetW .tring'),b=$('#sheetW .vzb'),h=$('#vzh');if(r)r.classList.toggle('vzl',VZ.run);if(b){b.classList.toggle('on',VZ.run);b.setAttribute('aria-pressed',VZ.run?'true':'false');b.innerHTML=VZ.run?'<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="#fff"/></svg>':VZIC}if(h)h.innerHTML=vzHint()}
 function vzAdd(n){if(!n||!TV)return;for(let i=0;i<n&&TV;i++)tsbTap(1);const pl=$('#vzpl');if(pl){pl.textContent='+'+n;pl.classList.remove('go');void pl.offsetWidth;pl.classList.add('go')}}

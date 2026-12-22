@@ -24,12 +24,12 @@ textarea{width:100%;box-sizing:border-box;height:120px;margin-top:8px;background
 <textarea id="out" hidden readonly></textarea>
 <div class="log" id="log"></div>
 <script>
-const Z=[['sub','سبحان الله','СубханАллах'],['ham','الحمد لله','Альхамдулиллях'],['akb','الله اكبر','Аллаху Акбар']];
+const Z=[['dz_tl','لا إله إلا الله','Ля иляха илляЛлах'],['dz_hw','لا حول ولا قوة إلا بالله','Ля хауля…'],['salF','اللهم صل على محمد','Салават'],['istighfar','أستغفر الله','Истигфар'],['sub','سبحان الله','СубханАллах']];
 const $=s=>document.querySelector(s);let zi=0,run=false,cnt=0,log=[],rec=null,base=0,errs=[];
 const norm=s=>s.replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[إأآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[^\u0621-\u064A ]/g,' ').replace(/\s+/g,' ').trim();
 // word-level patterns with tolerant variants
-const PAT={sub:/سبحانه?(?: ?ا?لل?ه(?! ?(?:وبحمد|بحمد|العظيم|عظيم))|(?! ?(?:ا?لل?ه|رب)))/g,ham:/ا?ل?حمد ?لل?ل?ه(?! ?رب)/g,akb:/ا?لل?ه ?ا?كب[ري]?/g};
-const count=t=>{const s=norm(t);return (s.match(PAT[Z[zi][0]])||[]).length};
+const PAT={istighfar:[/استغفر/g],hamd:[/ا?ل?حمد ?لل?ل?ه(?! ?رب)/g],dz_sb:[/سبحان ?ا?لل?ه ?و?بحمده?/g,/و?بحمده/g],dz_tl:[/لا ?ا?له ?ا?لا ?ا?لل?ه/g,/الا ?ا?لل?ه(?! ?\S*(?:محمد|رسول))/g],dz_hw:[/حول ?و?لا/g,/و?لا ?قو[هت]?/g,/ا?لا ?بالل?ه/g],salF:[/صل\S*(?: \S+){0,3}? ?محمد/g,/اللهم ?صل/g,/صل[يا]? ?عل[يا]/g]};PAT.sub=[/سبحانه?(?: ?ا?لل?ه(?! ?(?:وبحمد|بحمد|العظيم|عظيم))|(?! ?(?:ا?لل?ه|رب)))/g];
+const count=t=>{const x=norm(t);return Math.max(...PAT[Z[zi][0]].map(P=>{P.lastIndex=0;return (x.match(P)||[]).length}))};
 function draw(){$('#zk').innerHTML=Z.map((z,i)=>`<button class="${i===zi?'on':''}" data-i="${i}"><span class="ar">${z[1]}</span> · ${z[2]}</button>`).join('')}
 $('#zk').onclick=e=>{const b=e.target.closest('button');if(b&&!run){zi=+b.dataset.i;draw()}};draw();
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -47,6 +47,6 @@ function startRec(){rec=new SR();rec.lang='ar-SA';rec.continuous=true;rec.interi
 function ui(){$('#go').textContent=run?'Стоп':'🎙 Считать';$('#go').classList.toggle('stop',run);if(run)$('#st').textContent='🎙 Говорите'}
 $('#go').onclick=()=>{if(run){run=false;try{rec.stop()}catch(_){}ui();$('#st').textContent='Остановлено';return}run=true;ui();try{startRec()}catch(e){run=false;ui();$('#st').textContent='Ошибка: '+e.message}};
 $('#rst').onclick=()=>{cnt=0;log=[];errs=[];$('#cnt').textContent=0;$('#log').innerHTML='';$('#out').hidden=true};
-$('#rep').onclick=()=>{const r={v:'sr4',zikr:Z[zi][2],count:cnt,ua:navigator.userAgent.replace(/\(([^)]*)\)/,(m,x)=>'('+x.split(';').slice(0,2).join(';')+')'),errs,log:log.slice(0,60).map(l=>[l.n,l.t])};
+$('#rep').onclick=()=>{const r={v:'sr5',zikr:Z[zi][2],count:cnt,ua:navigator.userAgent.replace(/\(([^)]*)\)/,(m,x)=>'('+x.split(';').slice(0,2).join(';')+')'),errs,log:log.slice(0,60).map(l=>[l.n,l.t])};
   const o=$('#out');o.hidden=false;o.value=JSON.stringify(r);o.select();try{navigator.clipboard.writeText(o.value).then(()=>$('#st').textContent='Отчёт скопирован',()=>{})}catch(_){}};
 </script></body></html>

@@ -3173,16 +3173,18 @@ function ugCeil(){let s='<rect x="-400" y="-600" width="1160" height="560" fill=
  s+='<rect x="-400" y="-40" width="1160" height="22" fill="#E8DCC8"/><rect x="-400" y="-22" width="1160" height="6" fill="#CDBEA4"/><path d="M-400 -40h1160" stroke="#B9A88C" stroke-width="2"/><path d="';for(let x=-400;x<760;x+=24)s+=`M${x} -18l12 8 12-8`;return s+'" fill="none" stroke="#C9B48E" stroke-width="2"/>'}
 function ugPlanks(){let s='<path d="';for(let i=-14;i<=14;i++)s+=`M${180+i*26} 205L${180+i*70} 1000`;s+='" stroke="rgba(110,70,40,.22)" stroke-width="2"/>';for(let k=1;k<14;k++){const y=205+k*k*5;s+=`<path d="M-400 ${y}h1160" stroke="rgba(110,70,40,.18)" stroke-width="${(1+k*.15).toFixed(2)}"/>`}return s}
 const UG_PALM='#E4B992';
-function ugHand2(){const k=UG_SK;return `<path d="M-19 -4q-3-22 2-38h34q5 16 2 38z" fill="${k}"/>${[[-13.5,-68,8.4],[-4.6,-76,8.4],[4.3,-74,8.4],[12.8,-64,7.4]].map(([x,y,w])=>`<rect x="${x-w/2}" y="${y}" width="${w+.5}" height="${-y-28}" rx="${w/2}" fill="${k}"/>`).join('')}<path d="M15 -12q10-8 13-24q1-6-3-7q-4 0-6 5l-7 18z" fill="${k}"/><path d="M-15 -40h30" stroke="${UG_SKD}" stroke-width="1" opacity=".35"/>`}
-function ugSleeve2(sl,w,len){if(!sl)return `<path d="M${-w/2} 0h${w}l${w*.35} ${len}h${-w*1.7}z" fill="${UG_SK}"/>`;
- const ww=sl.wide?w*1.5:w*1.18;let s=`<path d="M${-ww/2} 0h${ww}l${ww*.4} ${len}h${-ww*1.8}z" fill="${sl.c}"/><path d="M${-ww/2} 0h${ww}l1 10h${-ww-2}z" fill="${sl.cuff||sl.c}"/>`;
- if(sl.inner)s=`<path d="M${-w/2-1} -4h${w+2}l2 14h${-w-6}z" fill="${sl.inner}"/>`+s;
- if(sl.trim)s+=`<path d="M${-ww/2} 0l${-ww*.4} ${len}M${ww/2} 0l${ww*.4} ${len}" stroke="${sl.trim}" stroke-width="3"/>`;
- if(sl.emb)s+=`<g fill="${sl.emb}">${[-8,0,8].map(x=>`<path d="M${x} 18l3 4-3 4-3-4z"/>`).join('')}</g>`;return s}
+/* one whole arm: wrist at (0,0); the forearm runs out to the side of the screen, the hand turns forward at the wrist */
+function ugHand2(){const k=UG_SK;return `<path d="M-17 6q-4-24 0-44h34q5 20 0 44z" fill="${k}"/>${[[-12.5,-70,8.2],[-4.2,-78,8.2],[4.2,-76,8.2],[12.2,-66,7.2]].map(([x,y,w])=>`<rect x="${x-w/2}" y="${y}" width="${w+.5}" height="${-y-30}" rx="${w/2}" fill="${k}"/>`).join('')}<path d="M15 -6q11-8 14-24q1-6-3-7q-4 0-6 5l-8 18z" fill="${k}"/><path d="M-14 -38h28" stroke="${UG_SKD}" stroke-width="1" opacity=".35"/>`}
+function ugFore(sl){const w0=15,w1=22,L=260,s0=14;let s=`<path d="M${-w0} 0L${-w1} ${L}H${w1}L${w0} 0z" fill="${UG_SK}"/>`;
+ if(sl){const ww=sl.wide?1.45:1.15,a=w0*ww+2,b=w1*ww*1.3;s+=`<path d="M${-a} ${s0}L${-b} ${L}H${b}L${a} ${s0}z" fill="${sl.c}"/><path d="M${-a} ${s0}h${2*a}l1 9h${-2*a-2}z" fill="${sl.cuff||sl.c}"/>`;
+  if(sl.trim)s+=`<path d="M${-a} ${s0}L${-b} ${L}M${a} ${s0}L${b} ${L}" stroke="${sl.trim}" stroke-width="3"/>`;
+  if(sl.emb)s+=`<g fill="${sl.emb}">${[-8,0,8].map(x=>`<path d="M${x} ${s0+18}l3 4-3 4-3-4z"/>`).join('')}</g>`;
+  if(sl.inner)s=`<path d="M${-w0-2} ${s0-6}h${2*w0+4}l2 14h${-2*w0-8}z" fill="${sl.inner}"/>`+s}
+ return s}
+function ugArm2(d,sl){const a=52,b=40,m=-d;return `<g transform="translate(${180+d*88} 620) scale(1.15)"><g transform="rotate(${-d*a}) scale(${m} 1)">${ugFore(sl)}</g><ellipse cx="0" cy="2" rx="15.5" ry="9" fill="${UG_SK}" transform="rotate(${-d*a/2})"/><g transform="rotate(${-d*a+d*b}) scale(${m} 1)">${ugHand2()}</g></g>`}
 function ugKnees(sl){const c=sl?sl.c:'#6A7488';let s=`<defs><linearGradient id="ugkn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>`;
  [-1,1].forEach(d=>{s+=`<ellipse cx="${180+d*100}" cy="700" rx="122" ry="92" fill="${c}"/><ellipse cx="${180+d*100}" cy="700" rx="122" ry="92" fill="url(#ugkn)"/>`});
- /* forearms run out through the sides of the screen, never through the bottom edge (iOS cuts that edge off) */
- [-1,1].forEach(d=>{const m=(-d*1.2).toFixed(2);s+=`<g transform="translate(${180+d*96} 596) rotate(${-d*50})"><g transform="scale(${m} 1.1)">${ugSleeve2(sl,32,240)}</g><g transform="rotate(${d*34}) scale(${m} 1.1)">${ugHand2()}</g></g>`});
+ [-1,1].forEach(d=>{s+=ugArm2(d,sl)});
  return s+`<rect x="-400" y="700" width="1160" height="300" fill="${c}"/>`}
 function ugTBeads(cx,cy,k){let s='';const n=33;for(let i=0;i<n;i++){const a=2*Math.PI*i/n,r=1+.1*Math.sin(3*a+1)+.06*Math.cos(5*a),x=cx+46*k*r*Math.cos(a),y=cy+15*k*r*Math.sin(a),b=3.6*k;
   s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${b.toFixed(1)}" fill="#6B3F22"/><circle cx="${(x-b*.3).toFixed(1)}" cy="${(y-b*.3).toFixed(1)}" r="${(b*.38).toFixed(1)}" fill="#8C5A34"/>`}
@@ -3287,7 +3289,7 @@ function ugView0(tr){const U=ugS(),cc=ugClC(),st={fr:U.fr,vw:U.vw,wl:U.wl,rg:U.r
 Object.assign(T,{ugDy:['День','Gündüz','Day'],ugNt:['Ночь','Gecə','Night'],ugHint:['Нажмите на вещь — она сразу появится в комнате','Əşyaya toxunun — dərhal otaqda görünəcək','Tap an item — it appears in your room right away'],ugHave:['есть','var','yours']});
 function ugRoom(tr,vb,x){const ss=ugSeason();x=x||{};return ugDraw(ugView0(tr),x.n==null?ugNight():x.n,{nur:lampSvg(nurOn(),S.streak||0,70),clock:ugClockT(),ram:ss.ram||tr==='sr',eid:ss.eid||tr==='se',vb,meet:x.meet,tall:x.tall,top:x.top,noHands:x.noHands,beads:x.beads,split:x.split})}
 /* knees, hands and beads stay pinned to the bottom of the screen, whatever its height */
-function ugFront(tr){const st=ugView0(tr),X=new Set(st.x);return `<svg class="ugfr" viewBox="0 520 360 180" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${X.has('rt')?ugTBeads(180,586,.82):''}${ugKnees(UGC[st.cl]||null)}</svg>`}
+function ugFront(tr){const st=ugView0(tr),X=new Set(st.x);return `<svg class="ugfr" viewBox="0 520 360 180" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${X.has('rt')?ugTBeads(180,598,.82):''}${ugKnees(UGC[st.cl]||null)}</svg>`}
 /* item pictures: the item alone, centred; hands only for clothes and prayer beads */
 const UG_TV={fr:'98 0 164 176',vw:'98 0 164 176',wl:'0 0 360 300',rg:'80 196 200 110',cl:'80 190 200 110',
  lc:'60 186 240 80',ln:'60 0 240 130',lm:'60 0 240 130',lk:'100 0 160 50',sh:'128 160 104 50',b1:'128 160 104 50',b2:'128 160 104 50',b3:'128 160 104 50',

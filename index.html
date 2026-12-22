@@ -1414,9 +1414,11 @@ const nm=id=>{const it=byId(id);if(it&&it.custom){const c=S.custom.find(x=>x.id=
 const ACH={fo_first:50,fo_oasis1:100,fo_oasis2:200,fo_oasis3:300,fo_oasis4:500,fo_hours1:100,fo_hours2:200,fo_hours3:300,fo_hours4:500,fo_daily1:100,fo_daily2:300,fo_daily3:500,fo_pray:200,fo_zikr1:100,fo_zikr2:300,fo_zikr3:500,m_qlis:300,hajj:5000,umrah:1500,khatm:500,surah_s:20,surah_m:80,surah_l:300,m_eidf:100,m_eida:100,m_qurb:300,m_zakat:300,m_jum1:100,m_juz:500,m_hafiz:10000,m_salah:200,m_ram:500,m_shaw:150,m_tree:100,m_sadj:300,m_teach:300,m_s30:0,m_s66:0,m_s100:0,m_s365:0,m_qada:500,m_rqp1:100,m_rqp2:300,m_rqp3:500,m_rqs1:100,m_rqs2:300,m_rqs3:500,m_lis1:100,m_lis2:200,m_lis3:300,m_lis4:500,m_me1:100,m_me2:300,m_me3:500,m_ot1:100,m_ot2:300,m_ot3:500,m_white:150,m_inv10:300,m_inv30:1000,m_rec1:50,m_rec2:150,m_rec3:300,m_fz:100,m_fs:200,m_wk1:200,m_wk2:100,m_wk3:100};
 const HMIN=[3,4,5,6,7,8];
 const witrReq=d=>S.madhab==='hanafi'&&activeFard(d).length===5;
+/* men on Friday: Dhuhr sunnah habits become the Jumu'a sunnahs of the madhhab (none before Jumu'a for Hanbali/Maliki); old Friday records keep their ids */
+function jumMap(id,d){if((id!=='s_dhuhr_b'&&id!=='s_dhuhr_a')||S.gender!=='m'||pd(d).getDay()!==5)return id;const dn=(S.days[d]||{}).done||{};if(id in dn)return id;const j=id==='s_dhuhr_b'?'s_jum_b':'s_jum_a';return byId(j)?j:null}
 function dailyIds(rank,d){
   d=d||today();
-  const hd=isHayd(d);return activeFard(d).concat(witrReq(d)?['witr']:[],(S.habits||[]).filter(id=>{const it=byId(id);return it&&!it.gone&&!(id==='witr'&&witrReq(d))&&!(hd&&PRG.includes(it.g))}));
+  const hd=isHayd(d);return activeFard(d).concat(witrReq(d)?['witr']:[],[...new Set((S.habits||[]).map(id=>jumMap(id,d)).filter(Boolean))].filter(id=>{const it=byId(id);return it&&!it.gone&&!(id==='witr'&&witrReq(d))&&!(hd&&PRG.includes(it.g))}));
 }
 function hPool(){return catalogue().filter(it=>!it.rare&&!(S.pray==='off'&&(it.g==='sunnah'||it.g==='nafl'))&&['sunnah','nafl','quran','dhikr','ilm','good','body','mind','dunya','hobby','custom'].includes(it.g)&&visible(it))}
 const hFree=()=>diffD(S.created||today(),today())<3;
@@ -5702,7 +5704,7 @@ function eidOf(d){const h=hij(d);return h&&(h.m===10&&h.d===1?'f':h.m===12&&h.d=
 function vEidHome(d){const e=eidOf(d);if(!e||S.gender!=='m')return '';return card((e==='f'?'🌙 ':'🕌 ')+t(e==='f'?'eidFT':'eidAT'),'',`<p class="u-m6px-0-2px mut sm">${t('eidS')}</p>`+rowFor(byId('eidP'),d),'frc')}
 function vFriHome(d){
   if(pd(d).getDay()!==5)return '';
-  const ids=(S.gender==='m'?['s_jum_b','jumua','s_jum_a'].filter(id=>byId(id)):[]).concat(isHayd(d)?[]:['ghuslF','kahf']).concat(['duaF','salF']);if(!ids.length)return '';
+  const dI=dailyIds(S.rank,d),ids=(S.gender==='m'?['s_jum_b','jumua','s_jum_a'].filter(id=>byId(id)&&!dI.includes(id)):[]).concat(isHayd(d)?[]:['ghuslF','kahf']).concat(['duaF','salF']);if(!ids.length)return '';
   return card('🕌 '+t('friT'),'',`<p class="u-m6px-0-2px mut sm">${t('friS')}</p>`+ids.map(id=>rowFor(byId(id),d)).join(''),'frc');
 }
 const DICO={pain:'<path d="M3 12h4l2.5-6 5 12 2.5-6H21"/>',rel:'<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/><path d="M12 10.5v4M10 12.5h4"/>',anx:'<path d="M3 9c3-3 6 3 9 0s6 3 9 0M3 15c3-3 6 3 9 0s6 3 9 0"/>',sad:'<path d="M7.5 15a4 4 0 0 1-.6-7.95A5.5 5.5 0 0 1 17.6 8.6 3.3 3.3 0 0 1 17 15z"/><path d="M9 18.5l-.8 2M13 18.5l-.8 2M17 18.5l-.8 2"/>',debt:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M15.5 14.5h2"/>',hard:'<path d="M3 19l6.5-10 4 6 2.5-3.5L21 19z"/>',fear:'<path d="M12 3l7 3v5.5c0 4.6-3.2 7.8-7 9.5-3.8-1.7-7-4.9-7-9.5V6z"/>',ang:'<path d="M12 3c.8 3.2 5.5 5 5.5 10.5a5.5 5.5 0 0 1-11 0c0-2.4 1.2-4 2.3-5 .2 2 1 3.3 2.2 3.3 0-3.3-1-5.2 1-8.8z"/>',trav:'<circle cx="12" cy="12" r="9"/><path d="M15.8 8.2l-2.3 5.3-5.3 2.3 2.3-5.3z"/>'};

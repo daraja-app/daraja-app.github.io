@@ -2944,7 +2944,10 @@ function vTop(){
   <div class="rseg">${[['week','rkWeek'],['all','rkAll'],['fr','rkFr']].map(([k,l])=>`<button class="${topSeg===k?'on':''}" data-a="rseg" data-v="${k}">${t(l)}${k==='fr'&&NET.req?`<span class="bdg">${NET.req}</span>`:''}</button>`).join('')}</div>`;
   const D=NET[topSeg];
   if(!D)return h+(NET.err[topSeg]?`<section class="u-tacenter card"><p class="mut">${t('rkErr')}</p><button class="btn ghost" data-a="rretry">${t('retry')}</button></section>`:`<p class="u-tacenter u-m48px-0-0 u-mnh70vh mut">${t('rkLoad')}</p>`);
-  if(topSeg==='fr')return h+vFriends(D);
+  /* a cut-off or odd server reply must not break the tab: show "retry" instead */
+  const bad=topSeg==='fr'?!Array.isArray(D.list):!Array.isArray(D.list)||!D.me||typeof D.me!=='object';
+  if(bad)return h+`<section class="u-tacenter card"><p class="mut">${t('rkErr')}</p><button class="btn ghost" data-a="rretry">${t('retry')}</button></section>`;
+  if(topSeg==='fr')return h+vFriends({...D,reqs:D.reqs||[],sent:D.sent||[]});
   const L=D.list,me=D.me,mine=x=>x.p===D.mypid;
   if(!L.length)h+=`<section class="u-tacenter card"><p class="u-m6px-0 mut">${t('rkEmpty')}</p></section>`;
   const tp=x=>!mine(x)?` data-a="tpub" data-v="${esc(x.p)}" role="button" style="cursor:pointer"`:'';
@@ -2957,6 +2960,7 @@ function vTop(){
   else if(me.s<=0)ln=t('rkStart');
   else{const a=[t('myPlace',me.place)];if(me.place===1)a.push(t('first'));else if(me.up)a.push(pOrd(t('toNext',me.up),me.place-1));if(me.top>0)a.push(t('toTop',me.top));ln=a.join(' · ')}
   h+=pubCard();
+  h+=`<p class="u-tacenter u-m12px-0-0 mut sm" style="padding:0 12px">${t('nyS')}</p>`;
   h+=`<div style="height:96px"></div><div class="mebar"><div class="t"><b class="k">#${me.pub===0||me.s<=0?'—':me.place}</b><span class="av${myFm()}"${S.photo?` data-a="myphv" style="cursor:zoom-in"`:''}>${avatar()}</span><span class="nm">${t('you')} <i class="rk">${rlab()}</i>${mcChip((S.ach||[]).length)}</span><b class="pt">${fmt(me.s)}</b></div><div class="l">${ln}</div></div>`;
   return h;
 }
@@ -5818,7 +5822,7 @@ const MIC={
  med:'<circle cx="60" cy="56" r="38" fill="none" stroke="currentColor" stroke-width="10"/><path d="M60 32l7 15l16 2l-12 11l3 16l-14-8l-14 8l3-16l-12-11l16-2z" fill="currentColor"/>'};
 const MED=[
  {id:'m_eidf',ic:'moon',men:1,auto:1,rep:'year',yr:'fitr'},{id:'m_eida',ic:'lamp',men:1,auto:1,rep:'year',yr:'adha'},{id:'m_qurb',ic:'ram',rep:'year',yr:'adha',sec:1},{id:'m_zakat',ic:'coin',rep:'year',yr:'h',sec:1},
- {id:'m_jum1',ic:'mosque',men:1,auto:1},{id:'hajj',ic:'kaaba',rep:'gap',gap:365},{id:'umrah',ic:'umrah',rep:'gap',gap:30},{id:'khatm',ic:'quran',rep:'many'},
+ {id:'m_jum1',ic:'mosque',men:1,auto:1},{id:'hajj',ic:'kaaba',rep:'gap',gap:365,sec:1},{id:'umrah',ic:'umrah',rep:'gap',gap:30,sec:1},{id:'khatm',ic:'quran',rep:'many'},
  {id:'m_surah',ic:'book',rep:'many',multi:['surah_s','surah_m','surah_l']},{id:'m_juz',ic:'b30'},{id:'m_hafiz',ic:'hafiz'},{id:'m_salah',ic:'mat'},
  {id:'m_ram',ic:'ramz',auto:1,rep:'year'},{id:'m_shaw',ic:'six',auto:1,rep:'year'},{id:'m_tree',ic:'tree',rep:'gap'},{id:'m_sadj',ic:'drop',rep:'gap',sec:1},{id:'m_teach',ic:'teach',rep:'gap'},
  {id:'m_s30',ic:'flame',auto:1,tr:'mtb',n:30},{id:'m_s66',ic:'flame',auto:1,tr:'mts',n:66},{id:'m_s100',ic:'flame',auto:1,tr:'mtg',n:100},{id:'m_s365',ic:'flame',auto:1,tr:'mtd',n:365},{id:'m_qada',ic:'check',auto:1},{id:'m_inv3',nm:'m_inv',ic:'med',auto:1,tm:1,multi:['m_inv3','m_inv10','m_inv30']},{id:'m_rqp',ic:'shield',auto:1,tm:1,multi:['m_rqp1','m_rqp2','m_rqp3']},{id:'m_rqs',ic:'cure',auto:1,tm:1,multi:['m_rqs1','m_rqs2','m_rqs3']},{id:'m_lis',ic:'phones',auto:1,tm:1,multi:['m_lis1','m_lis2','m_lis3','m_lis4']},{id:'m_me',ic:'sunmoon',auto:1,tm:1,multi:['m_me1','m_me2','m_me3']},{id:'m_ot',ic:'mosque',auto:1,tm:1,multi:['m_ot1','m_ot2','m_ot3']},{id:'m_white',ic:'moons3',auto:1},{id:'m_rec',ic:'up',auto:1,tm:1,multi:['m_rec1','m_rec2','m_rec3']},{id:'m_fz',ic:'snow',auto:1},{id:'m_qlis',ic:'quran',auto:1},

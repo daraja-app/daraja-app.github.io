@@ -3119,8 +3119,8 @@ function ugWall(k){const W=360,H=205,id='ugw'+(ugU++);
  return `<rect width="${W}" height="${H}" fill="#E9EDF0"/>`}
 /* rug (trapezoid on the floor, y 212..300) */
 function ugRug(k){const R={rg:['#9AA3AE'],re:['#2E8C7A','#F4E3B5'],rr:['#9E2F3A','#F2C66D'],rb:['#1F3E7A','#9EC3FF'],rv:['#5B1E3A','#E8C46A'],rm:['#1E5E4E','#E8C46A'],rs:['#14305E','#F5D47A']}[k]||['#9AA3AE'];
- const [b,e]=R;let s=`<path d="M122 214h116l90 262H32z" fill="${b}"/>`;
- if(e)s+=`<path d="M51 476L128 220H232L309 476" fill="none" stroke="${e}" stroke-width="2"/><path d="M164 262q16-30 32 0v40h-32z" fill="none" stroke="${e}" stroke-width="2"/>`;
+ const [b,e]=R;let s=`<path d="M122 214h116L508 1000H-148z" fill="${b}"/>`;
+ if(e)s+=`<path d="M-107 1000L128 220H232L467 1000" fill="none" stroke="${e}" stroke-width="2"/><path d="M164 262q16-30 32 0v40h-32z" fill="none" stroke="${e}" stroke-width="2"/>`;
  if(k==='rv')s+=`<g fill="${e}"><path d="M150 240l4 4-4 4-4-4zM210 240l4 4-4 4-4-4z"/></g>`;
  if(k==='rm')s+=`<g fill="${e}" opacity=".85">${[0,1,2,3,4].map(i=>`<rect x="${132+i*22}" y="228" width="7" height="7" transform="rotate(45 ${135.5+i*22} 231.5)"/>`).join('')}</g>`;
  if(k==='rs')s+=`<path d="M32 476L122 214h116L328 476" fill="none" stroke="#F5D47A" stroke-width="3"/><g fill="#FFF3C4">${[[140,232],[220,232],[180,226]].map(([x,y])=>`<path d="M${x} ${y-5}l1.6 3.4 3.4 1.6-3.4 1.6-1.6 3.4-1.6-3.4-3.4-1.6 3.4-1.6z"/>`).join('')}</g>`;
@@ -3168,10 +3168,27 @@ function ugArt(k){const fr=(inner,bg)=>`<rect x="272" y="30" width="72" height="
 const ugClockL=txt=>txt?`<rect x="4" y="62" width="82" height="16" rx="8" fill="rgba(19,32,61,.82)"/><text x="45" y="73.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff" font-family="Inter,sans-serif">${txt}</text>`:'';
 function ugClock(txt){return `<circle cx="34" cy="38" r="20" fill="#fff" stroke="#8A5A3B" stroke-width="3.5"/><circle cx="34" cy="38" r="1.8" fill="#13203D"/><path d="M34 38v-12M34 38l8 4" stroke="#13203D" stroke-width="2.2" stroke-linecap="round"/>${[0,1,2,3,4].map(i=>{const a=-Math.PI/2+i*1.1;return `<circle cx="${(34+15*Math.cos(a)).toFixed(1)}" cy="${(38+15*Math.sin(a)).toFixed(1)}" r="2.2" fill="#2E8C7A"/>`}).join('')}`}
 /* st: state, n: night, o: {nur:svg string|'' , clock:text, tea, dates} */
+/* full-screen room: wooden ceiling, floor boards, hands resting on the knees, prayer beads lying on the rug */
+function ugCeil(){let s='<rect x="-400" y="-600" width="1160" height="560" fill="#7A4E32"/>';for(let i=0;i<9;i++){const y=-260+i*26;s+=`<rect x="-400" y="${y}" width="1160" height="14" fill="#8A5A3B"/><rect x="-400" y="${y+14}" width="1160" height="3" fill="#6E4529"/>`}
+ s+='<rect x="-400" y="-40" width="1160" height="22" fill="#E8DCC8"/><rect x="-400" y="-22" width="1160" height="6" fill="#CDBEA4"/><path d="M-400 -40h1160" stroke="#B9A88C" stroke-width="2"/><path d="';for(let x=-400;x<760;x+=24)s+=`M${x} -18l12 8 12-8`;return s+'" fill="none" stroke="#C9B48E" stroke-width="2"/>'}
+function ugPlanks(){let s='<path d="';for(let i=-14;i<=14;i++)s+=`M${180+i*26} 205L${180+i*70} 1000`;s+='" stroke="rgba(110,70,40,.22)" stroke-width="2"/>';for(let k=1;k<14;k++){const y=205+k*k*5;s+=`<path d="M-400 ${y}h1160" stroke="rgba(110,70,40,.18)" stroke-width="${(1+k*.15).toFixed(2)}"/>`}return s}
+const UG_PALM='#E4B992';
+function ugHand2(){const k=UG_SK;return `<path d="M-19 -4q-3-22 2-38h34q5 16 2 38z" fill="${k}"/>${[[-13.5,-68,8.4],[-4.6,-76,8.4],[4.3,-74,8.4],[12.8,-64,7.4]].map(([x,y,w])=>`<rect x="${x-w/2}" y="${y}" width="${w+.5}" height="${-y-28}" rx="${w/2}" fill="${k}"/>`).join('')}<path d="M15 -12q10-8 13-24q1-6-3-7q-4 0-6 5l-7 18z" fill="${k}"/><path d="M-15 -40h30" stroke="${UG_SKD}" stroke-width="1" opacity=".35"/>`}
+function ugSleeve2(sl,w,len){if(!sl)return `<path d="M${-w/2} 0h${w}l${w*.35} ${len}h${-w*1.7}z" fill="${UG_SK}"/>`;
+ const ww=sl.wide?w*1.5:w*1.18;let s=`<path d="M${-ww/2} 0h${ww}l${ww*.4} ${len}h${-ww*1.8}z" fill="${sl.c}"/><path d="M${-ww/2} 0h${ww}l1 10h${-ww-2}z" fill="${sl.cuff||sl.c}"/>`;
+ if(sl.inner)s=`<path d="M${-w/2-1} -4h${w+2}l2 14h${-w-6}z" fill="${sl.inner}"/>`+s;
+ if(sl.trim)s+=`<path d="M${-ww/2} 0l${-ww*.4} ${len}M${ww/2} 0l${ww*.4} ${len}" stroke="${sl.trim}" stroke-width="3"/>`;
+ if(sl.emb)s+=`<g fill="${sl.emb}">${[-8,0,8].map(x=>`<path d="M${x} 18l3 4-3 4-3-4z"/>`).join('')}</g>`;return s}
+function ugKnees(sl){const c=sl?sl.c:'#6A7488';let s=`<defs><radialGradient id="ugkn" cx=".5" cy=".3" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></radialGradient></defs>`;
+ [-1,1].forEach(d=>{s+=`<ellipse cx="${180+d*100}" cy="700" rx="122" ry="92" fill="${c}"/><ellipse cx="${180+d*100}" cy="700" rx="122" ry="92" fill="url(#ugkn)"/>`});
+ [-1,1].forEach(d=>{s+=`<g transform="translate(${180+d*86} 660) rotate(${d*-6}) scale(${(-d*1.28).toFixed(2)} 1.05)"><g transform="translate(0 2)">${ugSleeve2(sl,32,90)}</g>${ugHand2()}</g>`});return s}
+function ugTBeads(cx,cy,k){let s='';const n=33;for(let i=0;i<n;i++){const a=2*Math.PI*i/n,r=1+.1*Math.sin(3*a+1)+.06*Math.cos(5*a),x=cx+46*k*r*Math.cos(a),y=cy+15*k*r*Math.sin(a),b=3.6*k;
+  s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${b.toFixed(1)}" fill="#6B3F22"/><circle cx="${(x-b*.3).toFixed(1)}" cy="${(y-b*.3).toFixed(1)}" r="${(b*.38).toFixed(1)}" fill="#8C5A34"/>`}
+ return s+`<g transform="translate(${cx+10*k} ${cy+18*k}) rotate(-70) scale(${k})"><circle r="5.5" fill="#C98A3A"/><path d="M-3 4h6l5 26h-16z" fill="#C98A3A"/><path d="M-2 8l-3 20M0 8v21M2 8l3 20" stroke="#A8702A" stroke-width="1"/></g>`}
 function ugDraw(st,n,o){o=o||{};const X=new Set(st.x||[]);const id='ugg'+(ugU++);
  let s=`<svg viewBox="${o.vb||'0 0 360 300'}" preserveAspectRatio="${o.top?'xMidYMin':'xMidYMid'} ${o.meet?'meet':'slice'}" width="100%" height="100%" style="display:block" aria-hidden="true"><defs><radialGradient id="${id}"><stop offset="0" stop-color="#FFD98A" stop-opacity="1"/><stop offset="1" stop-color="#FFD98A" stop-opacity="0"/></radialGradient><linearGradient id="${id}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9C9AE"/><stop offset="1" stop-color="#CBB894"/></linearGradient></defs>`;
- const wc={wp:'#E9EDF0',wb:'#EFE2CD',wn:'#D7EEE4',wv:'#2B3E73',wr:'#E8E2D4',wl:'#B9875A',wa:'#E9D5BB',wk:'#EFE7D8'}[st.wl]||'#E9EDF0';s+=`<rect x="-400" y="-600" width="1160" height="606" fill="${wc}"/><rect x="-400" y="-8" width="1160" height="8" fill="rgba(0,0,0,.07)"/><rect x="-400" y="205" width="1160" height="800" fill="#CBB894"/><g transform="translate(0 0)"><rect x="-400" y="0" width="400" height="205" fill="${wc}"/><rect x="360" y="0" width="400" height="205" fill="${wc}"/></g>`;
- s+=ugWall(st.wl)+`<rect y="205" width="360" height="95" fill="url(#${id}f)"/><path d="M-400 205h1160" stroke="rgba(0,0,0,.16)" stroke-width="3"/>`;
+ const wc={wp:'#E9EDF0',wb:'#EFE2CD',wn:'#D7EEE4',wv:'#2B3E73',wr:'#E8E2D4',wl:'#B9875A',wa:'#E9D5BB',wk:'#EFE7D8'}[st.wl]||'#E9EDF0';s+=`<rect x="-400" y="-600" width="1160" height="606" fill="${wc}"/>${o.tall?ugCeil():''}<rect x="-400" y="-8" width="1160" height="8" fill="rgba(0,0,0,.07)"/><rect x="-400" y="205" width="1160" height="800" fill="#CBB894"/><g transform="translate(0 0)"><rect x="-400" y="0" width="400" height="205" fill="${wc}"/><rect x="360" y="0" width="400" height="205" fill="${wc}"/></g>`;
+ s+=ugWall(st.wl)+`<rect y="205" width="360" height="95" fill="url(#${id}f)"/><path d="M-400 205h1160" stroke="rgba(0,0,0,.16)" stroke-width="3"/>${o.tall?ugPlanks():''}`;
  if(X.has('se')&&o.eid)s+=UGP.se();
  s+=`<g transform="translate(108 4) scale(.9)">${ugWin(st.fr,ugView(st.vw,n))}</g>`;
  /* sill: Nur left, bakhur centre, flower right — mirrored about x=180 */
@@ -3187,7 +3204,7 @@ function ugDraw(st,n,o){o=o||{};const X=new Set(st.x||[]);const id='ugg'+(ugU++)
   const C=[['#2E8C7A','#E3B341','#3D6FD6','#C94F4F'],['#7A4B8A','#2E9C5A','#D97A3A','#1F3E7A'],['#8A5A3B','#C9A85A','#4A6A8A','#9E2F3A']],B=[];for(let j=0;j<nb;j++)C[j].forEach((c,i)=>B.push([c,16+((i+j)%3)*4]));
   const w=5.6,tot=B.length*w;B.forEach(([c,h],i)=>{s+=`<rect x="${(180-tot/2+i*w+.4).toFixed(1)}" y="${196-h}" width="4.8" height="${h}" rx="1" fill="${c}"/>`})}
  if(X.has('sr')&&o.ram)s+=`<g transform="translate(80 0)">${UGP.sr(n)}</g>`;
- s+=ugRug(st.rg);
+ s+=o.tall?`<g transform="translate(180 344) scale(1.77) translate(-180 -214)">${ugRug(st.rg)}</g>`:ugRug(st.rg);
  if(X.has('cu'))s+=UGP.cu();
  if(X.has('tb'))s+=UGP.tb();
  const ty=X.has('tb')?250:276;
@@ -3202,7 +3219,8 @@ function ugDraw(st,n,o){o=o||{};const X=new Set(st.x||[]);const id='ugg'+(ugU++)
  if(st.lt){const L=ugLight(st.lt,n);if(pair)PX.forEach(dx=>{s+=`<g transform="translate(${dx+(st.lt==='lc'?68:0)} 0)">${L}</g>`});else s+=L}
  if(n)s+=nurG;
  if(X.has('ck'))s+=`<g transform="translate(5 6)">${ugClockL(o.clock)}</g>`;
- if(!o.noHands){const sl=UGC[st.cl]||null;s+=(o.tall?'<g transform="translate(180 470) scale(1.15) translate(-180 -345)">':'<g>')+ugArm(sl,-1)+ugArm(sl,1)+(X.has('rt')?ugBeads():'')+'</g>'}
+ if(o.tall){if(X.has('rt'))s+=ugTBeads(180,540,1);if(!o.noHands)s+=ugKnees(UGC[st.cl]||null)}
+ else{if(o.beads&&X.has('rt'))s+=ugTBeads(180,262,.75);if(!o.noHands){const sl=UGC[st.cl]||null;s+='<g>'+ugArm(sl,-1)+ugArm(sl,1)+(X.has('rt')?ugBeads():'')+'</g>'}}
  return s+'</svg>'}
 /* «Мой уголок»: a prayer corner seen through your own eyes. Everything is bought with dirhams except the start set,
    rewards for deeds (never sold) and seasonal pieces (only in their season). Day/night follows Fajr and Maghrib. */
@@ -3265,7 +3283,7 @@ function ugView0(tr){const U=ugS(),cc=ugClC(),st={fr:U.fr,vw:U.vw,wl:U.wl,rg:U.r
   if(tr==='rs')st.rg='rs'}
  if(st.cl==='cb')st.cl='';return st}
 Object.assign(T,{ugDy:['День','Gündüz','Day'],ugNt:['Ночь','Gecə','Night'],ugHint:['Нажмите на вещь — она сразу появится в комнате','Əşyaya toxunun — dərhal otaqda görünəcək','Tap an item — it appears in your room right away'],ugHave:['есть','var','yours']});
-function ugRoom(tr,vb,x){const ss=ugSeason();x=x||{};return ugDraw(ugView0(tr),x.n==null?ugNight():x.n,{nur:lampSvg(nurOn(),S.streak||0,70),clock:ugClockT(),ram:ss.ram||tr==='sr',eid:ss.eid||tr==='se',vb,meet:x.meet,tall:x.tall,top:x.top})}
+function ugRoom(tr,vb,x){const ss=ugSeason();x=x||{};return ugDraw(ugView0(tr),x.n==null?ugNight():x.n,{nur:lampSvg(nurOn(),S.streak||0,70),clock:ugClockT(),ram:ss.ram||tr==='sr',eid:ss.eid||tr==='se',vb,meet:x.meet,tall:x.tall,top:x.top,noHands:x.noHands,beads:x.beads})}
 /* item pictures: the item alone, centred; hands only for clothes and prayer beads */
 const UG_TV={fr:'98 0 164 176',vw:'98 0 164 176',wl:'0 0 360 300',rg:'80 196 200 110',cl:'80 190 200 110',
  lc:'60 186 240 80',ln:'60 0 240 130',lm:'60 0 240 130',lk:'100 0 160 50',sh:'128 160 104 50',b1:'128 160 104 50',b2:'128 160 104 50',b3:'128 160 104 50',
@@ -3273,8 +3291,9 @@ const UG_TV={fr:'98 0 164 176',vw:'98 0 164 176',wl:'0 0 360 300',rg:'80 196 200
  pk:'264 6 96 76',pn:'264 6 96 76',pq:'264 6 96 76',rc:'264 6 96 76',rh:'134 186 92 64',rt:'90 196 180 104',rs:'80 196 200 110',sr:'140 0 80 100',se:'0 0 360 80'};
 function ugThumb(k){const it=ugIt(k),c=it[1],sl=UG_SLOT[c],st={fr:'fs',vw:'vh',wl:'wp',rg:'rg',lt:'',cl:'',art:'',x:[]};
  if(sl)st[sl]=k==='cb'?'':k;else if(UG_ART.includes(k))st.art=k;else if(k==='rs')st.rg='rs';else{st.x.push(k);if(/^b\d$/.test(k)){st.x.push('sh');for(let i=1;i<+k[1];i++)st.x.push('b'+i)}}
- const hands=sl==='cl'||k==='rt';
- return ugDraw(st,c==='lt'?1:0,{vb:UG_TV[k]||UG_TV[sl==='cl'?'cl':c]||'0 0 360 300',noHands:!hands,ram:k==='sr',eid:k==='se'})}
+ if(sl==='cl')return ugDraw(st,0,{vb:'40 575 280 190',tall:1});
+ if(k==='rt')return ugDraw(st,0,{vb:'115 228 130 72',noHands:1,beads:1});
+ return ugDraw(st,c==='lt'?1:0,{vb:UG_TV[k]||UG_TV[c]||'0 0 360 300',noHands:1,ram:k==='sr',eid:k==='se'})}
 /* the corner: the room on the whole screen; categories and a strip of items below; tapping an item puts it in the room */
 const UGF={cat:'fr',tr:null,n:null,ui:1,z:{s:1,x:0,y:0},mv:0};
 function ugOn(k){const U=ugS(),it=ugIt(k),c=it[1],sl=UG_SLOT[c];return sl?(sl==='cl'?ugView0().cl===(k==='cb'?'':k):U[sl]===k):UG_ART.includes(k)?U.art===k:k==='rs'?U.rg==='rs':U.x.includes(k)}
@@ -3297,7 +3316,7 @@ function ugOpen(c){if(c)UGF.cat=c;ugS();ugRwSync();if(!$('#sheetW').hidden)close
  f.hidden=false;document.documentElement.classList.add('ugopen');shGuard();ugRender()}
 function ugRender(){const f=$('#ugF');if(!f||f.hidden)return;const car=f.querySelector('.ugcar'),sl=car?car.scrollLeft:0,cs=f.querySelector('.ugcats'),cl=cs?cs.scrollLeft:0,keep=f.dataset.cat===UGF.cat;
  const n=UGF.n==null?ugNight():UGF.n,cat=UGF.cat==='cl'?ugClC():UGF.cat,L=UGI.filter(x=>x[1]===cat).map(x=>x[0]),z=UGF.z;
- f.innerHTML=`<div class="ugr" data-a="ugbg"><div class="ugz" style="transform:translate(${z.x}px,${z.y}px) scale(${z.s})">${ugRoom(UGF.tr,'0 -64 360 320',{n,meet:1,tall:1,top:1})}</div></div>
+ f.innerHTML=`<div class="ugr" data-a="ugbg"><div class="ugz" style="transform:translate(${z.x}px,${z.y}px) scale(${z.s})">${ugRoom(UGF.tr,'0 -110 360 320',{n,meet:1,tall:1,top:1})}</div></div>
  <div class="ugtop${UGF.ui?'':' ugoff'}"><button class="ugic" data-a="ugx" aria-label="${t('shCl')}">✕</button><span class="wpl">${dhCoin(26)}${fmt(dhBal())}</span>${UGF.tr?`<button class="ugpl" data-a="ugdn">${n?'☾ '+t('ugNt'):'☀ '+t('ugDy')}</button>`:'<span class="ugic" style="visibility:hidden"></span>'}</div>
  <div class="ugbt${UGF.ui?'':' ugoff'}"><div class="ugcats">${UG_CATS.map(k=>`<button class="ugcp${k===UGF.cat?' on':''}" data-a="ugc" data-v="${k}">${t('ugc_'+k)}</button>`).join('')}</div>
  <div class="ugcar">${L.map(ugCard).join('')}</div>${ugAct()}</div>`;
@@ -3339,7 +3358,7 @@ function ugClick(a,v){
  if(a==='ugdn'){const n=UGF.n==null?ugNight():UGF.n;UGF.n=n?0:1;ugRender();return true}
  if(a==='ugbg'){if(UGF.mv){UGF.mv=0;return true}UGF.ui=UGF.ui?0:1;document.querySelectorAll('#ugF .ugtop,#ugF .ugbt').forEach(e=>e.classList.toggle('ugoff',!UGF.ui));return true}
  return false}
-const ugBanner=()=>{try{ugRwSync()}catch(e){}return `<button class="card ugbn" data-a="ug" aria-label="${t('ugT')}"><span class="ugbv">${ugRoom(0,'0 12 360 222')}</span><span class="ugbl">${t('ugBan')} ›</span></button>`};
+const ugBanner=()=>{try{ugRwSync()}catch(e){}return `<button class="card ugbn" data-a="ug" aria-label="${t('ugT')}"><span class="ugbv">${ugRoom(0,'0 12 360 222',{noHands:1,beads:1})}</span><span class="ugbl">${t('ugBan')} ›</span></button>`};
 try{dhS()}catch(e){} /* run the one-time price refund at start */
 /* Streak repair: a streak of 3+ days that went out without a freeze can be brought back until the end of the next day,
    5 dirhams a day (100–700), at most once in 30 days. */

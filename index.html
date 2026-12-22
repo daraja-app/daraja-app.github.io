@@ -3524,6 +3524,8 @@ function dzClick(a,v){
  if(a==='slrem'){slRem();return true}
  if(a==='drop'){const h=vDayRing(1);if(h)sheet(h.replace('<section class="card drc">','<section class="drc">')+`<button class="btn ghost u-mt12px" data-a="close">${t('shCl')}</button>`);return true}
  return false}
+/* a required field that is hidden at submit time (sheet closing, collapsed block) must not raise the browser's "not focusable" error */
+document.addEventListener('invalid',e=>{const el=e.target;if(el&&!el.offsetParent)e.preventDefault()},true);
 try{dhS()}catch(e){} /* run the one-time price refund at start */
 /* Streak repair: a streak of 3+ days that went out without a freeze can be brought back until the end of the next day,
    5 dirhams a day (100–700), at most once in 30 days. */

@@ -931,6 +931,7 @@ html.fotab #bg{background:linear-gradient(180deg,#040C20 0%,var(--deep) 55%,var(
 .wktm{font-size:60px;font-weight:900;text-align:center;letter-spacing:-1px;margin:14px 0 6px;font-variant-numeric:tabular-nums}.wkbar{height:8px;border-radius:5px;background:var(--bd);overflow:hidden}.wkbar i{display:block;height:100%;background:var(--acc);transition:width .25s linear}
 .slbig{font-size:28px;font-weight:900;letter-spacing:-.4px;margin-top:8px}.slw{display:flex;align-items:flex-end;gap:8px;height:96px;margin-top:10px}.slw div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px}.slw i{display:block;width:100%;border-radius:6px}.slw small{font-size:11px;color:var(--mut)}
 .drm{display:flex;align-items:center;gap:16px;margin-top:8px}.drl div{display:flex;align-items:center;gap:6px;font-size:14px;margin:6px 0}.drl i{width:10px;height:10px;border-radius:50%;flex:none}.drw{display:flex;justify-content:space-between;margin-top:12px}.drw div{display:flex;flex-direction:column;align-items:center;gap:2px}.drw small{font-size:10.5px;color:var(--mut)}
+.wal+.drmini{margin-left:auto}.drmini{width:44px;height:44px;border:0;background:none;padding:0;display:grid;place-items:center;cursor:pointer;flex:none}
 </style>
 </head>
 <body>
@@ -2287,7 +2288,7 @@ function vHome(C){
   const d=today(),day=getDay(d),R=RANKS[S.rank];
   const cal=dk(new Date()),night=d!==cal,dt=night?pd(d):new Date();rpAuto();
   let h=vInApp()+`<header class="u-dflex u-jcspace-between u-aicenter u-g12px">
-  <div class="wal"><button class="wpl" data-a="shop" aria-label="${t('shop')}: ${fmt(dhBal(C))} ${plT('dhN',dhBal(C))}">${dhCoin(32)}${fmt(dhBal(C))}</button><button class="wsh" data-a="shop">${t('shop')} ›</button></div><span class="avw"><button class="av${myFm()}" data-a="phset" aria-label="${t(phHas()?(S.gender==='f'&&!S.photo?'avChgB':'phChgB'):(S.gender==='f'?'avSetB':'phSetB'))}">${avatar()}</button>${CAMB}</span></header>
+  <div class="wal"><button class="wpl" data-a="shop" aria-label="${t('shop')}: ${fmt(dhBal(C))} ${plT('dhN',dhBal(C))}">${dhCoin(32)}${fmt(dhBal(C))}</button><button class="wsh" data-a="shop">${t('shop')} ›</button></div>${drMini()}<span class="avw"><button class="av${myFm()}" data-a="phset" aria-label="${t(phHas()?(S.gender==='f'&&!S.photo?'avChgB':'phChgB'):(S.gender==='f'?'avSetB':'phSetB'))}">${avatar()}</button>${CAMB}</span></header>
   <div class="u-mt8px mut sm">${t('salS')}, ${esc(S.name||'—')} · ${esc(dF(dt,'wdm'))}${night?` · 🌙 ${t('dayNight').replace('{t}',ptHM(dayEndMin(cal)))}`:''}${(()=>{const h=hij(d);return h&&h.m===9?`<span class="rmd">🌙 ${t('rmd',h.d)}</span>`:''})()}</div>${pr('ph')}${vGiftHome()}${vFrHome('mb')}${pr('nt')}
   ${hyCard(d)}${mzCard()}`;
   const heroS=hStrip(C);
@@ -3501,9 +3502,11 @@ function drPart(d){const day=getDay(d),ids=dailyIds(S.rank,d).map(byId).filter(x
  const r={};for(const k in G)r[k]=G[k][1]?G[k][0]/G[k][1]:null;return r}
 const DZW=[['пн','вт','ср','чт','пт','сб','вс'],['B.e.','Ç.a.','Ç.','C.a.','C.','Ş.','B.'],['Mo','Tu','We','Th','Fr','Sa','Su']];
 const DRC={D:'#20B26B',B:'#FF9F43',W:'#5B8CFF'};
-function drRings(r,sz,sw){const c=sz/2,R=[c-sw/2,c-sw*1.6,c-sw*2.7];return `<svg width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-width="${sw}" transform="rotate(-90 ${c} ${c})">${['D','B','W'].map((k,i)=>{const L=2*Math.PI*R[i],v=r[k];return `<circle cx="${c}" cy="${c}" r="${R[i]}" stroke="${DRC[k]}" stroke-opacity=".16"/>${v>0?`<circle cx="${c}" cy="${c}" r="${R[i]}" stroke="${DRC[k]}" stroke-dasharray="${Math.max(.001,L*Math.min(1,v))} ${L+1}"/>`:''}`}).join('')}</g></svg>`}
-function vDayRing(){const now=new Date(),m=now.getHours()*60+now.getMinutes(),F=S.pt&&S.pray!=='off'?ptCalc(dk(now)):null;
- const eve=F&&isFinite(F.isha)?(m>=F.isha||m<F.fajr):(m>=20*60||m<4*60);if(!eve)return '';
+function drRings(r,sz,sw,op){const c=sz/2,R=[c-sw/2,c-sw*1.6,c-sw*2.7];return `<svg width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-width="${sw}" transform="rotate(-90 ${c} ${c})">${['D','B','W'].map((k,i)=>{const L=2*Math.PI*R[i],v=r[k];return `<circle cx="${c}" cy="${c}" r="${R[i]}" stroke="${DRC[k]}" stroke-opacity="${op||.16}"/>${v>0?`<circle cx="${c}" cy="${c}" r="${R[i]}" stroke="${DRC[k]}" stroke-dasharray="${Math.max(.001,L*Math.min(1,v))} ${L+1}"/>`:''}`}).join('')}</g></svg>`}
+function drEve(){const now=new Date(),m=now.getHours()*60+now.getMinutes(),F=S.pt&&S.pray!=='off'?ptCalc(dk(now)):null;return F&&isFinite(F.isha)?(m>=F.isha||m<F.fajr):(m>=20*60||m<4*60)}
+/* small rings at the top of Status, any time of day; a tap opens the full summary */
+function drMini(){try{const r=drPart(today());if(['D','B','W'].every(k=>r[k]==null))return '';return `<button class="drmini" data-a="drop" aria-label="${t('drT')}">${drRings(r,42,5,.32)}</button>`}catch(e){return ''}}
+function vDayRing(force){if(!force&&!drEve())return '';
  const d=today(),r=drPart(d),nm={D:t('drD'),B:t('drB'),W:t('drW')},ks=['D','B','W'].filter(k=>r[k]!=null);if(!ks.length)return '';
  const low=ks.slice().sort((a,b)=>r[a]-r[b])[0],all=ks.every(k=>r[k]>=.8);
  const wk=[...Array(7)].map((_,i)=>addD(d,i-6));
@@ -3519,6 +3522,7 @@ function dzClick(a,v){
  if(a==='wkstop'){const R=WKR;if(!R)return true;const m=Math.min(WKP[R.lv].m,Math.round((Date.now()-R.t0)/6e4));if(m<1){wkEnd(0);closeSheet();return true}if(confirm(t('wkStopQ').replace('{m}',m)))wkEnd(0);return true}
  if(a==='slq'){if(!S.slp)S.slp={};S.slp[dk(new Date())]=+v;haptic();save();render();return true}
  if(a==='slrem'){slRem();return true}
+ if(a==='drop'){const h=vDayRing(1);if(h)sheet(h.replace('<section class="card drc">','<section class="drc">')+`<button class="btn ghost u-mt12px" data-a="close">${t('shCl')}</button>`);return true}
  return false}
 try{dhS()}catch(e){} /* run the one-time price refund at start */
 /* Streak repair: a streak of 3+ days that went out without a freeze can be brought back until the end of the next day,

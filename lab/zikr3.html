@@ -1,0 +1,51 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>DARAJA · голосовой зикр (диктовка)</title>
+<style>
+@font-face{font-family:Sch;src:url(../fonts/sch-ar.woff2)}
+body{margin:0;font-family:-apple-system,Inter,Arial,sans-serif;background:linear-gradient(#0E1C3F,#0A1430);color:#EAF0FF;min-height:100vh;padding:16px 16px calc(24px + env(safe-area-inset-bottom));box-sizing:border-box}
+h1{font-size:20px;margin:6px 0 4px}.mut{color:#8FA2D0;font-size:13px;line-height:1.45}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.seg button{font:inherit;font-size:14px;padding:9px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:#C9D3F0}.seg button.on{background:#2F6BFF;border-color:#2F6BFF;color:#fff}
+.ar{font-family:Sch,serif;font-size:22px}
+.cnt{font-size:84px;font-weight:800;text-align:center;margin:8px 0 0;font-variant-numeric:tabular-nums}
+.st{text-align:center;min-height:20px;margin-bottom:6px}
+.go{display:block;width:100%;font:inherit;font-weight:700;font-size:18px;padding:16px;border-radius:18px;border:0;background:#2F6BFF;color:#fff;margin:10px 0}.go.stop{background:#E0475B}
+.live{font-family:Sch,serif;font-size:20px;direction:rtl;text-align:right;min-height:30px;color:#C9D3F0}
+.log{margin-top:12px;font-size:14px}.log div{display:flex;gap:8px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.07)}.log b{width:30px;text-align:center}.log .t{font-family:Sch,serif;font-size:18px;flex:1;direction:rtl;text-align:right}
+.row{display:flex;gap:8px}.row button{flex:1;font:inherit;font-size:14px;padding:11px;border-radius:14px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:#C9D3F0}
+textarea{width:100%;box-sizing:border-box;height:120px;margin-top:8px;background:#0B1530;color:#C9D3F0;border:1px solid rgba(255,255,255,.15);border-radius:12px;font-size:12px}
+</style></head><body>
+<h1>Голосовой зикр · диктовка</h1>
+<p class="mut">Использует распознавание речи телефона (как голосовой ввод на клавиатуре). Образец не нужен.</p>
+<div class="mut">Зикр</div><div class="seg" id="zk"></div>
+<div class="cnt" id="cnt">0</div><div class="st mut" id="st">Нажмите «Считать»</div>
+<div class="live" id="live"></div>
+<button class="go" id="go">🎙 Считать</button>
+<div class="row"><button id="rst">Сбросить счёт</button><button id="rep">Отчёт</button></div>
+<textarea id="out" hidden readonly></textarea>
+<div class="log" id="log"></div>
+<script>
+const Z=[['sub','سبحان الله','СубханАллах'],['ham','الحمد لله','Альхамдулиллях'],['akb','الله اكبر','Аллаху Акбар']];
+const $=s=>document.querySelector(s);let zi=0,run=false,cnt=0,log=[],rec=null,base=0,errs=[];
+const norm=s=>s.replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[إأآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[^\u0621-\u064A ]/g,' ').replace(/\s+/g,' ').trim();
+// word-level patterns with tolerant variants
+const PAT={sub:/س[بپ]?ح?ان? ?ا?لل?ه/g,ham:/ا?ل?حمد ?لل?ل?ه/g,akb:/ا?لل?ه ?ا?كب[ري]?/g};
+const count=t=>{const s=norm(t);return (s.match(PAT[Z[zi][0]])||[]).length};
+function draw(){$('#zk').innerHTML=Z.map((z,i)=>`<button class="${i===zi?'on':''}" data-i="${i}"><span class="ar">${z[1]}</span> · ${z[2]}</button>`).join('')}
+$('#zk').onclick=e=>{const b=e.target.closest('button');if(b&&!run){zi=+b.dataset.i;draw()}};draw();
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR){$('#st').textContent='Этот браузер не поддерживает распознавание речи. Попробуйте Safari.';$('#go').disabled=true}
+let fin={};
+function startRec(){rec=new SR();rec.lang='ar-SA';rec.continuous=true;rec.interimResults=true;rec.maxAlternatives=1;fin={};
+  rec.onresult=e=>{let interim='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i],t=r[0].transcript;
+     if(r.isFinal&&!fin[i]){fin[i]=1;const n=count(t);cnt+=n;log.unshift({n,t});if(n&&navigator.vibrate)navigator.vibrate(30)}else if(!r.isFinal)interim+=t+' '}
+    const pend=count(interim);$('#cnt').textContent=cnt+(pend?'+'+pend:'');$('#live').textContent=interim;
+    $('#log').innerHTML=log.slice(0,40).map(l=>`<div><b>${l.n?'+'+l.n:'—'}</b><span class="t">${l.t.replace(/</g,'')}</span></div>`).join('')};
+  rec.onerror=e=>{errs.push(e.error);if(e.error==='not-allowed'){run=false;ui();$('#st').textContent='Нет доступа к микрофону/распознаванию'}};
+  rec.onend=()=>{$('#live').textContent='';$('#cnt').textContent=cnt;if(run)setTimeout(()=>{try{startRec()}catch(_){}} ,150)};
+  rec.start()}
+function ui(){$('#go').textContent=run?'Стоп':'🎙 Считать';$('#go').classList.toggle('stop',run);if(run)$('#st').textContent='🎙 Говорите'}
+$('#go').onclick=()=>{if(run){run=false;try{rec.stop()}catch(_){}ui();$('#st').textContent='Остановлено';return}run=true;ui();try{startRec()}catch(e){run=false;ui();$('#st').textContent='Ошибка: '+e.message}};
+$('#rst').onclick=()=>{cnt=0;log=[];errs=[];$('#cnt').textContent=0;$('#log').innerHTML='';$('#out').hidden=true};
+$('#rep').onclick=()=>{const r={v:'sr1',zikr:Z[zi][2],count:cnt,ua:navigator.userAgent.replace(/\(([^)]*)\)/,(m,x)=>'('+x.split(';').slice(0,2).join(';')+')'),errs,log:log.slice(0,60).map(l=>[l.n,l.t])};
+  const o=$('#out');o.hidden=false;o.value=JSON.stringify(r);o.select();try{navigator.clipboard.writeText(o.value).then(()=>$('#st').textContent='Отчёт скопирован',()=>{})}catch(_){}};
+</script></body></html>

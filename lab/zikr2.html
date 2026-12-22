@@ -16,10 +16,10 @@ h1{font-size:20px;margin:6px 0 4px}.mut{color:#8FA2D0;font-size:13px;line-height
 textarea{width:100%;box-sizing:border-box;height:120px;margin-top:8px;background:#0B1530;color:#C9D3F0;border:1px solid rgba(255,255,255,.15);border-radius:12px;font-size:12px}
 </style></head><body>
 <h1>Голосовой зикр · по образцу</h1>
-<p class="mut">Ничего не скачивается, голос не покидает телефон. Сначала запишите образец: скажите зикр 3 раза с паузами. Потом считайте.</p>
+<p class="mut">Ничего не скачивается, голос не покидает телефон. Сначала запишите образец: скажите зикр 5 раз с паузами. Потом считайте.</p>
 <div class="mut">Зикр</div><div class="seg" id="zk"></div>
 <div class="dots" id="dots"></div>
-<button class="go sec" id="enr">① Записать образец (3 раза)</button>
+<button class="go sec" id="enr">① Записать образец (5 раз)</button>
 <div class="cnt" id="cnt">0</div><div class="st mut" id="st">Сначала запишите образец</div>
 <div class="lv"><i id="lv"></i></div>
 <button class="go" id="go">② 🎙 Считать</button>
@@ -30,11 +30,11 @@ textarea{width:100%;box-sizing:border-box;height:120px;margin-top:8px;background
 <script>
 const Z=[['sub','سبحان الله','СубханАллах'],['ham','الحمد لله','Альхамдулиллях'],['akb','الله أكبر','Аллаху Акбар']];
 const $=s=>document.querySelector(s);
-let zi=1,mode='',cnt=0,log=[],TPL=JSON.parse(localStorage.getItem('vz_tpl')||'{}');
+let _c=(()=>{try{const t=JSON.parse(localStorage.getItem('vz_tpl')||'{}');let ch=0;for(const k in t)if(!t[k].f||t[k].f.length<4){delete t[k];ch=1}if(ch)localStorage.setItem('vz_tpl',JSON.stringify(t))}catch(_){}})();let zi=1,mode='',cnt=0,log=[],TPL=JSON.parse(localStorage.getItem('vz_tpl')||'{}');
 const saveT=()=>localStorage.setItem('vz_tpl',JSON.stringify(TPL));
 function draw(){$('#zk').innerHTML=Z.map((z,i)=>`<button class="${i===zi?'on':''}" data-i="${i}"><span class="ar">${z[1]}</span> · ${z[2]}${TPL[z[0]]?' ✓':''}</button>`).join('');
-  const n=(TPL[Z[zi][0]]||{f:[]}).f.length;$('#dots').textContent=n?'●'.repeat(n)+'○'.repeat(Math.max(0,3-n)):'';
-  if(!mode)$('#st').textContent=n>=3?'Образец есть. Нажмите «Считать»':'Сначала запишите образец'}
+  const n=(TPL[Z[zi][0]]||{f:[]}).f.length;$('#dots').textContent=n?'●'.repeat(Math.min(n,5))+'○'.repeat(Math.max(0,5-n)):'';
+  if(!mode)$('#st').textContent=n>=4?'Образец есть. Нажмите «Считать»':'Сначала запишите образец'}
 $('#zk').onclick=e=>{const b=e.target.closest('button');if(b&&!mode){zi=+b.dataset.i;draw()}};draw();
 // ---- features: MFCC 13 + CMN ----
 const N=512,H=160,WL=400,NM=26,NC=13,SR=16000;
@@ -58,14 +58,14 @@ function feats(x){// trim by energy
 function dtw(A,B){const n=A.length,m=B.length;if(!n||!m)return 1e9;let p=new Float32Array(m+1).fill(1e9);p[0]=0;
   for(let i=1;i<=n;i++){const c=new Float32Array(m+1).fill(1e9);for(let j=1;j<=m;j++){let d=0;const a=A[i-1],b=B[j-1];for(let k=0;k<a.length;k++){const t=a[k]-b[k];d+=t*t}d=Math.sqrt(d);c[j]=d+Math.min(p[j],c[j-1],p[j-1])}p=c}return p[m]/(n+m)}
 const rep=(f,k)=>{let r=[];for(let i=0;i<k;i++)r=r.concat(f);return r};
-function judge(F){const T=TPL[Z[zi][0]];if(!T||T.f.length<3)return [0,0,0];
-  const n=Math.max(1,Math.round(F.length/T.len));let best=1e9,bn=1;
-  for(let k=Math.max(1,n-1);k<=Math.min(6,n+1);k++){const d=Math.min(...T.f.map(t=>dtw(F,rep(t,k))));if(d<best){best=d;bn=k}}
+function judge(F){const T=TPL[Z[zi][0]];if(!T||T.f.length<4)return [0,0,0];
+  const n=Math.max(1,Math.round(F.length/T.len));const D1=Math.min(...T.f.map(t=>dtw(F,t)));let best=D1,bn=1;
+  if(F.length>=1.7*T.len)for(let k=2;k<=Math.min(6,n+1);k++){const d=Math.min(...T.f.map(t=>dtw(F,rep(t,k))));if(d<best&&d<D1*.85){best=d;bn=k}}
   let other=1e9;for(const z of Z)if(z[0]!==Z[zi][0]&&TPL[z[0]])other=Math.min(other,...TPL[z[0]].f.map(t=>dtw(F,rep(t,bn))));
   const ok=best<=T.thr&&best<other;return [ok?bn:0,best,T.thr]}
-function enrollAdd(F){const k=Z[zi][0];const T=TPL[k]&&TPL[k].f.length<3?TPL[k]:(TPL[k]={f:[]});T.f.push(F);
-  if(T.f.length>=3){const d=[];for(let i=0;i<3;i++)for(let j=i+1;j<3;j++)d.push(dtw(T.f[i],T.f[j]));T.intra=Math.max(...d);T.thr=+(T.intra*1.6).toFixed(2);T.len=Math.round(T.f.reduce((s,f)=>s+f.length,0)/3);saveT();stopMic();$('#st').textContent='Образец записан ✓ Теперь «Считать»'}
-  else{saveT();$('#st').textContent=`Записано ${T.f.length} из 3 — скажите ещё раз`}draw()}
+function enrollAdd(F){const k=Z[zi][0];const T=TPL[k]&&TPL[k].f.length<5?TPL[k]:(TPL[k]={f:[]});T.f.push(F);
+  if(T.f.length>=5){const M=T.f.map(a=>T.f.map(b=>a===b?0:dtw(a,b)));const sc=M.map(r=>r.reduce((x,y)=>x+y,0)/4);const o=sc.map((v,i)=>[v,i]).sort((a,b)=>a[0]-b[0]);T.f=o.slice(0,4).map(x=>T.f[x[1]]);const d=[];for(let i=0;i<4;i++)for(let j=i+1;j<4;j++)d.push(dtw(T.f[i],T.f[j]));d.sort((a,b)=>a-b);T.intra=(d[2]+d[3])/2;T.thr=+(T.intra*1.2).toFixed(2);T.len=Math.round(T.f.reduce((s,f)=>s+f.length,0)/4);saveT();stopMic();$('#st').textContent='Образец записан ✓ Теперь «Считать»'}
+  else{saveT();$('#st').textContent=`Записано ${T.f.length} из 5 — скажите ещё раз`}draw()}
 // ---- mic + VAD ----
 let ctx,src,proc,stream,buf=[],pre=[],speech=false,sil=0,floor=.003,segLen=0;
 async function startMic(m){stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
@@ -81,11 +81,11 @@ function onSeg(a){const F=feats(a);if(F.length<15)return;if(mode==='enr')return 
   const t=performance.now(),[n,d,thr]=judge(F);cnt+=n;$('#cnt').textContent=cnt;if(n&&navigator.vibrate)navigator.vibrate(30);
   log.unshift({n,d:+d.toFixed(2),thr,dur:+(a.length/SR).toFixed(1),ms:Math.round(performance.now()-t)});
   $('#log').innerHTML=log.slice(0,40).map(l=>`<div><b>${l.n?'+'+l.n:'—'}</b><span style="flex:1">отличие ${l.d} (порог ${l.thr})</span><small>${l.dur}с · ${l.ms}мс</small></div>`).join('')}
-$('#enr').onclick=()=>{if(mode){stopMic();draw();return}TPL[Z[zi][0]]={f:[]};draw();startMic('enr').then(()=>{$('#enr').classList.add('stop');$('#st').textContent='🎙 Скажите зикр 3 раза, с паузой после каждого'}).catch(e=>$('#st').textContent='Ошибка микрофона: '+e.message)};
-$('#go').onclick=()=>{if(mode){stopMic();$('#st').textContent='Остановлено';return}const T=TPL[Z[zi][0]];if(!T||T.f.length<3){$('#st').textContent='Сначала запишите образец (кнопка ①)';return}
+$('#enr').onclick=()=>{if(mode){stopMic();draw();return}TPL[Z[zi][0]]={f:[]};draw();startMic('enr').then(()=>{$('#enr').classList.add('stop');$('#st').textContent='🎙 Скажите зикр 5 раз, с паузой после каждого'}).catch(e=>$('#st').textContent='Ошибка микрофона: '+e.message)};
+$('#go').onclick=()=>{if(mode){stopMic();$('#st').textContent='Остановлено';return}const T=TPL[Z[zi][0]];if(!T||T.f.length<4){$('#st').textContent='Сначала запишите образец (кнопка ①)';return}
   startMic('cnt').then(()=>{$('#go').textContent='Стоп';$('#go').classList.add('stop');$('#st').textContent='🎙 Говорите'}).catch(e=>$('#st').textContent='Ошибка микрофона: '+e.message)};
 $('#rst').onclick=()=>{cnt=0;log=[];$('#cnt').textContent=0;$('#log').innerHTML='';$('#out').hidden=true};
 $('#del').onclick=()=>{if(mode)return;delete TPL[Z[zi][0]];saveT();draw()};
-$('#rep').onclick=()=>{const T=TPL[Z[zi][0]]||{};const r={v:'tpl1',zikr:Z[zi][2],count:cnt,segments:log.length,thr:T.thr,intra:T.intra&&+T.intra.toFixed(2),ua:navigator.userAgent.replace(/\(([^)]*)\)/,(m,x)=>'('+x.split(';').slice(0,2).join(';')+')'),log:log.slice(0,60).map(l=>[l.n,l.d,l.dur])};
+$('#rep').onclick=()=>{const T=TPL[Z[zi][0]]||{};const r={v:'tpl2',zikr:Z[zi][2],count:cnt,segments:log.length,thr:T.thr,intra:T.intra&&+T.intra.toFixed(2),ua:navigator.userAgent.replace(/\(([^)]*)\)/,(m,x)=>'('+x.split(';').slice(0,2).join(';')+')'),log:log.slice(0,60).map(l=>[l.n,l.d,l.dur])};
   const o=$('#out');o.hidden=false;o.value=JSON.stringify(r);o.select();try{navigator.clipboard.writeText(o.value).then(()=>$('#st').textContent='Отчёт скопирован',()=>{})}catch(_){}};
 </script></body></html>

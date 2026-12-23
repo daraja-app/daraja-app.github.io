@@ -7,7 +7,8 @@ const H=window.ILH,{esc,haptic,toast,sfx,save,render,sheetIn,getDay,today,addD}=
 const G='#E9C77B',GD='#B8913E';
 const LV=[{id:'o',n:'Основы',b:'«Аль-Джавахир аль-Каламия»',r:'I'},{id:'t',n:'Начальный',b:'«Акыда ат-Тахавия»',r:'II'},{id:'k',n:'Средний',b:'«Кифаятуль-аввам»',r:'III',soon:20},{id:'b',n:'Продвинутый',b:'Шарх аль-Бабирти',r:'IV',soon:90}];
 const PASS=0.8,RETRY=10*60*1000,NQ=10,NX=20;
-const SUBJ=[['fq',()=>'Фикх ('+(H.S().madhab==='hanafi'?'ханафи':H.S().madhab==='shafii'?'шафии':H.S().madhab==='maliki'?'малики':H.S().madhab==='hanbali'?'ханбали':'ваш мазхаб')+')'],['sr','Сира'],['hd','Хадисы'],['tf','Тафсир'],['ar','Арабский'],['et','Этика'],['fm','Семья'],['ch','Воспитание детей']];
+const SUBJ=[['fq',()=>'Фикх ('+(H.S().madhab==='hanafi'?'ханафи':H.S().madhab==='shafii'?'шафии':H.S().madhab==='maliki'?'малики':H.S().madhab==='hanbali'?'ханбали':'ваш мазхаб')+')'],['sr','Сира'],['hd','Хадисы'],['tf','Тафсир'],['ar','Арабский'],['et','Адаб и ахлак'],['fm','Семья'],['ch','Воспитание детей']];
+const EXT=[['Против атеизма','Доказательства существования Аллаха, ответы на сомнения'],['Другие темы','Короткие циклы по отдельным вопросам']];
 const ADV=[['Усуль аль-фикх','Фикх — начальный, Арабский — базовый'],['Хадисоведение','Хадисы и Акыда — начальный'],['Мантык (логика)','Акыда — средний']];
 const st=()=>H.S().ilm||(H.S().ilm={ls:{},ex:{},rv:{},dy:{},f:{}});
 const lsS=k=>st().ls[k]||(st().ls[k]={h:0,p:0,s:0});
@@ -124,8 +125,9 @@ function knowBody(inPage){
   const L=curLv();
   const rows=`<button class="ilrow" data-a="ilgo" data-v="aq">${star(GD+'33',GD,LV[L].r,GD)}<span style="flex:1"><span class="ilsr" style="font-size:17px">Акыда</span><small>Ступень ${LV[L].r} · ${LV[L].n}</small></span><span class="ilmut">›</span></button>`+
    SUBJ.map(([k,n])=>`<div class="ilrow" style="opacity:.6">${star('none','var(--mut)','','')}<span style="flex:1"><span class="ilsr" style="font-size:17px">${typeof n==='function'?n():n}</span><small>Готовится</small></span></div>`).join('');
+  const ext=EXT.map(([n,d])=>`<div class="ilrow" style="opacity:.6"><span style="width:32px;display:flex;justify-content:center;color:var(--mut)">${ao?'✦':LOCK}</span><span style="flex:1;min-width:0"><span class="ilsr" style="font-size:16px">${n}</span><small>${d} · ${ao?'готовится':'откроется: Акыда — базовый'}</small></span></div>`).join('');
   const adv=ADV.map(([n,c])=>`<div class="ilrow" style="opacity:.6"><span style="width:32px;display:flex;justify-content:center;color:var(--mut)">${LOCK}</span><span style="flex:1;min-width:0"><span class="ilsr" style="font-size:16px">${n}</span><small>Откроется: ${c}</small></span></div>`).join('');
-  const list=`<div class="ilye" style="margin:14px 0 2px">ПРЕДМЕТЫ</div>${rows}<div class="ilye" style="margin:16px 0 2px">НАУКИ ДЛЯ ПРОДВИНУТЫХ</div>${adv}
+  const list=`<div class="ilye" style="margin:14px 0 2px">ПРЕДМЕТЫ</div>${rows}<div class="ilye" style="margin:16px 0 2px">ДОПОЛНИТЕЛЬНЫЕ КУРСЫ</div>${ext}<div class="ilye" style="margin:16px 0 2px">НАУКИ ДЛЯ ПРОДВИНУТЫХ</div>${adv}
   <p class="ilmut" style="margin:14px 2px 4px">Новая ступень открывается после итогового экзамена на 80%. Уроки идут по порядку: следующий — после теста.</p>`;
   return inPage?`<section class="card ilpg">${fund}${list}</section>`:fund+rvBlock()+list}
 function vKnow(){sheetSet(`<div class="ilhd"><span class="ilye">ЗНАНИЯ</span>${CLOSE}</div><div class="ilsr" style="font-size:27px;margin:-6px 0 12px">Путь ученика</div>${knowBody(0)}`)}

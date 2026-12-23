@@ -109,9 +109,9 @@ const AU_URL=k=>'/ilm/'+CRS[crOf(k)].dir+'/'+k[0]+String(nOf(k)).padStart(2,'0')
 try{if(!localStorage.il_mig2){idb().then(db=>{const os=db.transaction('a','readwrite').objectStore('a'),r=os.getAllKeys();r.onsuccess=()=>{for(const x of r.result)if(!String(x).endsWith('@d'))os.delete(x)}});localStorage.il_mig2=1}}catch(_){}
 function hasRec(k){if(!(k in HAS)){HAS[k]=null;idbGet(CK(k)).then(b=>{HAS[k]=!!b;if(V&&V.v==='ls'&&V.k===k&&isOpen())show()})}return true}
 function keep(k){if(HAS[k]||DL[k]||!navigator.onLine)return;DL[k]=1;fetch(AU_URL(k)).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>idbPut(CK(k),b)).then(()=>{HAS[k]=true;delete DL[k];if(V&&V.v==='ls'&&V.k===k&&isOpen()){const e=document.getElementById('ilOff');if(e)e.textContent='✓ Сохранено — можно слушать без интернета'}}).catch(()=>{delete DL[k]})}
-function mkEL(){if(EL)return;EL=new Audio();EL.preload='auto';EL.addEventListener('timeupdate',tick);EL.addEventListener('play',ui);EL.addEventListener('pause',()=>{save1(true);ui()});EL.addEventListener('ended',()=>{save1(true);ui()});EL.addEventListener('loadedmetadata',ui);
+function mkEL(){if(EL)return;EL=new Audio();EL.preload='auto';EL.addEventListener('timeupdate',tick);EL.addEventListener('play',()=>{sess();ui()});EL.addEventListener('pause',()=>{save1(true);ui()});EL.addEventListener('ended',()=>{save1(true);ui()});EL.addEventListener('loadedmetadata',ui);
   /* network failed (offline, old cache): fall back to the copy on the phone */
-  EL.addEventListener('error',()=>{if(ELU||!ELK)return;const k=ELK,t=EL.currentTime;idbGet(CK(k)).then(b=>{if(!b||ELK!==k)return;ELU=URL.createObjectURL(b);EL.src=ELU;try{EL.currentTime=t}catch(_){}EL.play().catch(()=>{})})})}
+  EL.addEventListener('error',()=>{if(ELU||!ELK)return;const k=ELK,t=EL.currentTime;idbGet(CK(k)).then(b=>{if(!b||ELK!==k)return;ELU=URL.createObjectURL(b);EL.src=ELU;try{EL.currentTime=t}catch(_){}sess();EL.play().catch(()=>{})})})}
 function setSrc(k,b){mkEL();if(ELU)URL.revokeObjectURL(ELU);ELU='';if(b){ELU=URL.createObjectURL(b);EL.src=ELU}else{EL.src=AU_URL(k);keep(k)}ELK=k;lastT=-1;
   let p=lsS(k).p||0;if(p>=durOf(k)-10)p=0;if(p){const go=()=>{try{EL.currentTime=p}catch(_){}};EL.readyState>0?go():EL.addEventListener('loadedmetadata',go,{once:true})}
   EL.playbackRate=H.S().ilRate||1}
@@ -120,7 +120,9 @@ function load(k){if(ELK===k&&EL)return Promise.resolve(true);if(navigator.onLine
   return idbGet(CK(k)).then(b=>{if(ELK!==k)setSrc(k,b);return true})}
 function tick(){if(!EL||!ELK)return;const c=EL.currentTime,s=lsS(ELK);if(lastT>=0&&!EL.paused){const d=c-lastT;if(d>0&&d<3){const was=(s.h||0)>=need(ELK);s.h=Math.min((s.h||0)+d,durOf(ELK)*1.2);if(!was&&s.h>=need(ELK))mark(TK.aq);const m=st().tm&&st().tm[0]===today()?st().tm:(st().tm=[today(),0]);m[1]+=d;if(m[1]>=1200&&m[1]-d<1200)mark('ilm')}}lastT=c;s.p=Math.floor(c);save1(false);ui()}
 let svAt=0;function save1(f){if(f||Date.now()-svAt>5000){svAt=Date.now();save()}}
-function pp(){if(!EL)return;if(EL.paused){try{if(H.AU()&&H.AU().el&&!H.AU().el.paused)H.AU().el.pause()}catch(_){}if(EL.ended)EL.currentTime=0;lastT=EL.currentTime;EL.play().catch(()=>{try{EL.load();EL.play().catch(()=>{})}catch(_){}})}else EL.pause()}
+/* iPhone: test sounds switch the page to 'ambient' (silent switch mutes it) — lessons must play as 'playback' */
+function sess(){try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback'}catch(_){}}
+function pp(){if(!EL)return;if(EL.paused){sess();try{if(H.AU()&&H.AU().el&&!H.AU().el.paused)H.AU().el.pause()}catch(_){}if(EL.ended)EL.currentTime=0;lastT=EL.currentTime;EL.play().catch(()=>{try{EL.load();EL.play().catch(()=>{})}catch(_){}})}else EL.pause()}
 function ui(){/* light DOM refresh: player and home card */
   const pr=document.getElementById('ilPr');if(pr&&EL&&ELK&&V&&V.k===ELK){const d=EL.duration||durOf(ELK);if(!pr.matches(':active'))pr.value=Math.floor(EL.currentTime);pr.max=Math.floor(d);const a=document.getElementById('ilT1'),b=document.getElementById('ilT2');if(a)a.textContent=mmss(EL.currentTime);if(b)b.textContent='−'+mmss(d-EL.currentTime);const p=document.getElementById('ilPP');if(p){p.innerHTML=EL.paused?PLAY:PAUSE;p.setAttribute('aria-label',EL.paused?'Слушать':'Пауза')}const ts=document.getElementById('ilTs');if(ts){const h=testBox(ELK);if(ts.dataset.h!==h){ts.dataset.h=h;ts.innerHTML=h}}}
   homeUpd()}
@@ -186,7 +188,7 @@ function testBox(k){const s=lsS(k),h=s.h||0,nd=need(k),sc=s.s||0;
   const w=st().f[k]&&Date.now()-st().f[k]<RETRY;
   return `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span><b>${w?'Пересдача скоро':'Тест открыт'}</b><small class="ilmut" style="display:block">${w?wait(k).replace(/<[^>]+>/g,''):Math.min(NQ,(ILQ[k]||[]).length)+' вопросов · нужно 80%'}</small></span><button class="ilg" data-a="iltest" data-v="${k}" ${w?'disabled':''}>Начать тест</button></div>`}
 
-function vLesson(k){
+function vLesson(k){if(!EL||EL.paused)load(k);/* source ready before the tap, also offline */
   const l=lvOf(k),n=nOf(k),hr=hasRec(k),on=ELK===k&&EL;st().last=k;
   let pl='';
   {const d=on&&EL.duration?EL.duration:durOf(k),c=on?EL.currentTime:(lsS(k).p||0),r=H.S().ilRate||1;
@@ -285,8 +287,10 @@ function click(a,v,b){
   if(a==='ilseek'){const [k,t]=v.split('|');QZ=null;seekPlay(k,+t);return true}
   if(a==='ilskip'){H.S().ilSkip=1;save();V.keep=1;show();return true}
   return false}
-function seekPlay(k,t){V={v:'ls',k};show();load(k).then(()=>{const go=()=>{try{EL.currentTime=Math.max(0,t-5)}catch(_){}lastT=EL.currentTime;ui()};EL.readyState>0?go():EL.addEventListener('loadedmetadata',()=>setTimeout(go,0),{once:true});if(EL.paused)pp();ui()})}
+/* «listen to the explanation»: start inside the tap when possible (iOS blocks play() after an await) */
+function seekPlay(k,t){V={v:'ls',k};show();const run=()=>{const go=()=>{try{EL.currentTime=Math.max(0,t-5)}catch(_){}lastT=EL.currentTime;ui()};EL.readyState>0?go():EL.addEventListener('loadedmetadata',()=>setTimeout(go,0),{once:true});if(EL.paused)pp();ui()};
+  if((ELK===k&&EL)||navigator.onLine){load(k);run()}else load(k).then(run)}
 document.addEventListener('input',e=>{if(e.target&&e.target.id==='ilPr'&&EL){EL.currentTime=+e.target.value;lastT=EL.currentTime;ui()}});
-window.ILM={card,page,due,click,on:()=>true};
+window.ILM={card,page,due,click,on:()=>true,playing:()=>!!(EL&&!EL.paused)};
 if(typeof render==='function')render();
 })();

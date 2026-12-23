@@ -139,8 +139,7 @@ function knowBody(inPage){
   const fund=`<div class="ilhero" style="margin-bottom:12px"><div class="ilpat"></div><div style="display:flex;justify-content:space-between"><span class="ilye">ФУНДАМЕНТ · ФАРД АЙН</span><b style="color:${G};font-size:12px">${(ao?1:0)+(ro?1:0)} из 3</b></div>
   <div class="ilsr" style="font-size:19px;margin:6px 0 8px">Сначала — обязательное</div>
   <div style="display:flex;gap:8px;font-size:14px;margin-bottom:5px"><b style="color:${ao?'#3FB68B':G};width:14px">${ao?'✓':'○'}</b><span style="flex:1">Акыда — базовый</span><span style="opacity:.7">${ao?st().ex.o+'%':lsDoneN('o')+'/'+cnt('o')}</span></div>
-  <button data-a="ilgo" data-v="rd" style="display:flex;gap:8px;font-size:14px;width:100%;background:none;border:0;padding:0;color:inherit;font-family:inherit;text-align:left"><b style="color:${ro?'#3FB68B':G};width:14px">${ro?'✓':'○'}</b><span style="flex:1">Ридда — основы</span><span style="opacity:.7">${ro?st().ex.r+'%':lsDoneN('r')+'/'+cnt('r')} ›</span></button>
-  <div style="font-size:12px;opacity:.65;margin:-2px 0 6px 22px">Что выводит из ислама и как сохранить иман</div>
+  <button data-a="ilgo" data-v="rd" style="display:flex;gap:8px;font-size:14px;margin-bottom:5px;width:100%;background:none;border:0;padding:0;color:inherit;font-family:inherit;text-align:left"><b style="color:${ro?'#3FB68B':G};width:14px">${ro?'✓':'○'}</b><span style="flex:1">Ридда — базовый</span><span style="opacity:.7">${ro?st().ex.r+'%':lsDoneN('r')+'/'+cnt('r')} ›</span></button>
   <div style="display:flex;gap:8px;font-size:14px"><b style="color:${G};width:14px">○</b><span style="flex:1">Фикх — базовый</span><span style="opacity:.7">готовится</span></div>
   <div style="font-size:12px;opacity:.7;margin-top:8px">После этого откроются все предметы</div></div>`;
   const L=curLv(LVA),RL=curLv(LVR)>0&&LVR[curLv(LVR)].soon?0:curLv(LVR);

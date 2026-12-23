@@ -130,9 +130,11 @@ function go(v,k){V={v,k};show()}
 
 function knowBody(inPage){
   const ao=(st().ex.o||0)>=80;
-  const fund=`<div class="ilhero" style="margin-bottom:12px"><div class="ilpat"></div><div style="display:flex;justify-content:space-between"><span class="ilye">ФУНДАМЕНТ · ФАРД АЙН</span><b style="color:${G};font-size:12px">${ao?1:0} из 2</b></div>
+  const fund=`<div class="ilhero" style="margin-bottom:12px"><div class="ilpat"></div><div style="display:flex;justify-content:space-between"><span class="ilye">ФУНДАМЕНТ · ФАРД АЙН</span><b style="color:${G};font-size:12px">${ao?1:0} из 3</b></div>
   <div class="ilsr" style="font-size:19px;margin:6px 0 8px">Сначала — обязательное</div>
   <div style="display:flex;gap:8px;font-size:14px;margin-bottom:5px"><b style="color:${ao?'#3FB68B':G};width:14px">${ao?'✓':'○'}</b><span style="flex:1">Акыда — базовый</span><span style="opacity:.7">${ao?st().ex.o+'%':lsDoneN('o')+'/'+cnt('o')}</span></div>
+  <div style="display:flex;gap:8px;font-size:14px"><b style="color:${G};width:14px">○</b><span style="flex:1">Ридда — основы</span><span style="opacity:.7">готовится</span></div>
+  <div style="font-size:12px;opacity:.65;margin:-2px 0 6px 22px">Что выводит из ислама и как сохранить иман</div>
   <div style="display:flex;gap:8px;font-size:14px"><b style="color:${G};width:14px">○</b><span style="flex:1">Фикх — базовый</span><span style="opacity:.7">готовится</span></div>
   <div style="font-size:12px;opacity:.7;margin-top:8px">После этого откроются все предметы</div></div>`;
   const L=curLv();
@@ -161,7 +163,15 @@ function vLadder(){
   const ex=st().ex[C.id]||0,can=lvDone(C.id);
   const exam=`<div class="ilhero" style="margin-top:12px"><div class="ilpat"></div><div class="ilye">ИТОГОВЫЙ ЭКЗАМЕН · СТУПЕНЬ ${C.r}</div><div class="ilsr" style="font-size:18px;margin:6px 0 4px">${ex>=80?'Сдан — '+ex+'%':'20 вопросов по всем урокам'}</div><div style="font-size:12.5px;opacity:.75;margin-bottom:10px">${can?'Нужно 80% — тогда откроется следующая ступень':'Откроется, когда пройдёте все уроки ступени'}</div>${can?`<button class="ilg" data-a="ilex" data-v="${C.id}">${ex>=80?'Пересдать':'Начать экзамен'}</button>${wait('x'+C.id)}`:''}</div>`;
   sheetSet(`<div class="ilhd">${BACK}<span class="ilye">АКЫДА</span>${CLOSE}</div><div class="ilsr" style="font-size:27px;margin:0 0 12px">Лестница акыды</div>${lv}
-  <div class="ilcard" style="padding:6px 12px"><div class="ilye" style="padding:8px 2px 2px">УРОКИ СТУПЕНИ ${C.r} · ${C.n.toUpperCase()}</div>${list}</div>${exam}`)}
+  <div class="ilcard" style="padding:6px 12px"><div class="ilye" style="padding:8px 2px 2px">УРОКИ СТУПЕНИ ${C.r} · ${C.n.toUpperCase()}</div>${list}</div>${dlBox(C.id)}${exam}`)}
+/* download every lesson of a level for offline listening, one by one */
+let DLV=null;function dlLevel(id){if(DLV)return;if(!navigator.onLine){toast('Нет интернета');return}DLV={id,i:0,n:cnt(id)};show();
+  const step=()=>{if(DLV.i>=DLV.n){DLV=null;toast('✓ Все уроки сохранены на телефоне');if(isOpen())show();return}const k=id+(DLV.i+1);
+    idbGet(CK(k)).then(b=>{if(b){HAS[k]=true;return}return fetch(AU_URL(k)).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(x=>idbPut(CK(k),x)).then(()=>{HAS[k]=true})}).then(()=>{DLV.i++;const e=document.getElementById('ilDl');if(e)e.textContent='Сохраняю… '+DLV.i+' из '+DLV.n;step()}).catch(()=>{DLV=null;toast('Не удалось скачать — проверьте интернет');if(isOpen())show()})};step()}
+function dlBox(id){const n=cnt(id),have=Array.from({length:n},(_,i)=>HAS[id+(i+1)]).filter(Boolean).length,mb=Math.round(ILD[id].reduce((a,b)=>a+b,0)*5/1024);
+  for(let i=1;i<=n;i++)if(!((id+i) in HAS))hasRec(id+i);
+  if(have>=n)return `<p class="ilmut" style="text-align:center;font-size:12.5px;margin:10px 0 0">✓ Все уроки ступени сохранены — работают без интернета</p>`;
+  return `<button id="ilDl" class="ilo" style="width:100%;margin-top:10px" data-a="ildl" data-v="${id}" ${DLV?'disabled':''}>${DLV?'Сохраняю… '+DLV.i+' из '+DLV.n:`Скачать все уроки для офлайна · ≈${mb} МБ`}</button>`}
 function wait(k){const f=st().f[k];if(!f||Date.now()-f>=RETRY)return '';return `<div style="font-size:12.5px;opacity:.75;margin-top:8px">Пересдать можно через ${mins((RETRY-(Date.now()-f))/1000)} мин</div>`}
 
 function testBox(k){const s=lsS(k),h=s.h||0,nd=need(k),sc=s.s||0;
@@ -254,6 +264,7 @@ function click(a,v,b){
   if(!a.startsWith('il'))return false;
   if(a==='ilgo'){haptic();if(v==='home'||v==='aq')go(v);else if(v.startsWith('ls:')){const k=v.slice(3),nx=b&&b.dataset.auto;QZ=null;if(nx&&EL&&!EL.paused)EL.pause();if(nx&&navigator.onLine){load(k);pp()}go('ls',k);if(nx&&!navigator.onLine)load(k).then(()=>{pp();ui()})}return true}
   if(a==='ilback'){if(V&&V.v==='ls')go('aq');else go('home');return true}
+  if(a==='ildl'){haptic();dlLevel(v);return true}
   if(a==='ilpp'){if(ELK!==v&&navigator.onLine){load(v);pp()}else if(ELK!==v)load(v).then(()=>pp());else pp();haptic();return true}
   if(a==='ilsk'){if(EL){EL.currentTime=Math.max(0,Math.min((EL.duration||1e9)-1,EL.currentTime+(+v)));lastT=EL.currentTime;ui()}return true}
   if(a==='ilrate'){H.S().ilRate=+v;if(EL)EL.playbackRate=+v;save();V.keep=1;show();return true}

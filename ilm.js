@@ -11,7 +11,7 @@ const CRS={aq:{n:'Акыда',L:LVA,dir:'aqida'},rd:{n:'Ридда',L:LVR,dir:'r
 const crOf=k=>LVR.some(l=>l.id===k[0])?'rd':'aq';
 let CC='aq',LV=LVA;const useC=c=>{CC=c;LV=CRS[c].L};
 const PASS=0.8,RETRY=10*60*1000,NQ=10,NX=20;
-const SUBJ=[['fq',()=>'Фикх ('+(H.S().madhab==='hanafi'?'ханафи':H.S().madhab==='shafii'?'шафии':H.S().madhab==='maliki'?'малики':H.S().madhab==='hanbali'?'ханбали':'ваш мазхаб')+')'],['sr','Сира'],['hd','Хадисы'],['tf','Тафсир'],['ar','Арабский'],['et','Адаб и ахлак'],['fm','Семья'],['ch','Воспитание детей']];
+const SUBJ=[['fq','Фикх'],['sr','Сира'],['hd','Хадисы'],['tf','Тафсир'],['ar','Арабский'],['et','Адаб и ахлак'],['fm','Семья'],['ch','Воспитание детей']];
 const EXT=[['Против атеизма','Доказательства существования Аллаха, ответы на сомнения'],['Другие темы','Короткие циклы по отдельным вопросам']];
 /* which «Уроки» task each course ticks; everything else counts for «Изучение религии» */
 const TK={aq:'l_aqida',ath:'l_aqida',fq:'l_fiqh',uf:'l_fiqh',hd:'l_hadith',hs:'l_hadith',tf:'l_tafsir',sr:'l_sira',ar:'l_arabic'};
@@ -143,8 +143,9 @@ function knowBody(inPage){
   <div style="font-size:12px;opacity:.65;margin:-2px 0 6px 22px">Что выводит из ислама и как сохранить иман</div>
   <div style="display:flex;gap:8px;font-size:14px"><b style="color:${G};width:14px">○</b><span style="flex:1">Фикх — базовый</span><span style="opacity:.7">готовится</span></div>
   <div style="font-size:12px;opacity:.7;margin-top:8px">После этого откроются все предметы</div></div>`;
-  const L=curLv(LVA);
+  const L=curLv(LVA),RL=curLv(LVR)>0&&LVR[curLv(LVR)].soon?0:curLv(LVR);
   const rows=`<button class="ilrow" data-a="ilgo" data-v="aq">${star(GD+'33',GD,LVA[L].r,GD)}<span style="flex:1"><span class="ilsr" style="font-size:17px">Акыда</span><small>Ступень ${LVA[L].r} · ${LVA[L].n}</small></span><span class="ilmut">›</span></button>`+
+   `<button class="ilrow" data-a="ilgo" data-v="rd">${star(GD+'33',GD,LVR[RL].r,GD)}<span style="flex:1"><span class="ilsr" style="font-size:17px">Ридда</span><small>Ступень ${LVR[RL].r} · ${LVR[RL].n}</small></span><span class="ilmut">›</span></button>`+
    SUBJ.map(([k,n])=>`<div class="ilrow" style="opacity:.6">${star('none','var(--mut)','','')}<span style="flex:1"><span class="ilsr" style="font-size:17px">${typeof n==='function'?n():n}</span><small>Готовится</small></span></div>`).join('');
   const ext=EXT.map(([n,d])=>`<div class="ilrow" style="opacity:.6"><span style="width:32px;display:flex;justify-content:center;color:var(--mut)">${ao?'✦':LOCK}</span><span style="flex:1;min-width:0"><span class="ilsr" style="font-size:16px">${n}</span><small>${d} · ${ao?'готовится':'откроется: Акыда — базовый'}</small></span></div>`).join('');
   const adv=ADV.map(([n,c])=>`<div class="ilrow" style="opacity:.6"><span style="width:32px;display:flex;justify-content:center;color:var(--mut)">${LOCK}</span><span style="flex:1;min-width:0"><span class="ilsr" style="font-size:16px">${n}</span><small>Откроется: ${c}</small></span></div>`).join('');

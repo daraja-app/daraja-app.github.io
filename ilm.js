@@ -24,7 +24,7 @@ const lvOf=k=>CRS[crOf(k)].L.find(l=>l.id===k[0]);
 const nOf=k=>+k.slice(1);
 const durOf=k=>ILD[k[0]][nOf(k)-1];
 const cnt=id=>(ILD[id]||[]).length;
-const need=k=>Math.min(900,Math.round(durOf(k)*0.8));
+const need=k=>Math.round(durOf(k)*0.95);
 const mmss=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const mins=s=>Math.max(1,Math.round(s/60));
 const isAdm=()=>['DRJ-449A','DRJ-BH6R'].includes(H.S().code);

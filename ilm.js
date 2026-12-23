@@ -6,7 +6,7 @@ const ILD={"r": [3574, 3911, 2160, 2419, 1211], "o": [886, 1430, 1288, 1478, 158
 const H=window.ILH,{esc,haptic,toast,sfx,save,render,sheetIn,getDay,today,addD}=H;
 const G='#E9C77B',GD='#B8913E';
 const LVA=[{id:'o',n:'Основы',b:'«Аль-Джавахир аль-Каламия»',r:'I'},{id:'t',n:'Начальный',b:'«Акыда ат-Тахавия»',r:'II'},{id:'k',n:'Средний',b:'«Кифаятуль-аввам»',r:'III',soon:20},{id:'b',n:'Продвинутый',b:'Шарх аль-Бабирти',r:'IV',soon:90}];
-const LVR=[{id:'r',n:'Основы',b:'Что выводит из ислама и как сохранить иман',r:'I'},{id:'f',n:'Ступень II',b:'«Фикх аль-Акбар»',r:'II',soon:27},{id:'m',n:'Ступень III',b:'«аль-Фикх аль-Манхаджи»',r:'III',soon:10}];
+const LVR=[{id:'r',n:'Основы',b:'Лекции о ридде',r:'I'},{id:'f',n:'Начальный',b:'«Фикх аль-Акбар»',r:'II',soon:27},{id:'m',n:'Средний',b:'«аль-Фикх аль-Манхаджи»',r:'III',soon:10}];
 const CRS={aq:{n:'Акыда',L:LVA,dir:'aqida'},rd:{n:'Ридда',L:LVR,dir:'ridda'}};
 const crOf=k=>LVR.some(l=>l.id===k[0])?'rd':'aq';
 let CC='aq',LV=LVA;const useC=c=>{CC=c;LV=CRS[c].L};

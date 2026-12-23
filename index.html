@@ -2287,7 +2287,7 @@ function hStrip(C){const sk=S.streak||0,R=RANKS[S.rank],ns=nextStep();let steps=
 let DQX=false;
 /* closed «Знания» section: loaded only for listed accounts */
 const ILU=['DRJ-449A','DRJ-BH6R'],ilU=()=>ILU.includes(S.code);
-function ilLoad(){if(window.ILM||!ilU()||document.getElementById('ilmjs'))return;window.ILH={S:()=>S,AU:()=>AU,esc,haptic,toast,sfx,save,render,sheetIn,getDay,today,addD};const s=document.createElement('script');s.id='ilmjs';s.src='ilm.js?v=11';document.head.appendChild(s)}
+function ilLoad(){if(window.ILM||!ilU()||document.getElementById('ilmjs'))return;window.ILH={S:()=>S,AU:()=>AU,esc,haptic,toast,sfx,save,render,sheetIn,getDay,today,addD};const s=document.createElement('script');s.id='ilmjs';s.src='ilm.js?v=12';document.head.appendChild(s)}
 function vHome(C){
   const fresh3=diffD(S.created||today(),today())<3&&!S.introOk;
   /* at most one "suggestion" card on Status at a time (notifications → photo → new feature → invite); the others wait for later days */

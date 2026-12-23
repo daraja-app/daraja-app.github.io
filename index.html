@@ -2286,7 +2286,7 @@ function hStrip(C){const sk=S.streak||0,R=RANKS[S.rank],ns=nextStep();let steps=
   const nw=hNews();return (nw?'<div class="card hsw">':'')+`<button class="${nw?'':'card '}hstr" data-a="tab" data-v="ranks" aria-label="${t('rank')} ${rlab()} · ${t('allRk')}"><span class="hsB" style="--rc:${R.c}"><b>${R.l}</b><span class="hstS" aria-hidden="true">${[0,1,2].map(i=>i<=(S.tier||0)?'★':'<i>★</i>').join('')}</span></span><span class="hstT"><span class="hsN"><b>${t('r'+S.rank)} <small class="mut">${rlab()}</small></b></span>${steps}<span class="hsP"><span><b>${fmt(C.xp)}</b> ${plT('rkPtN',C.xp)}</span><span aria-label="${t('bonusP')}"><svg width="15" height="15" viewBox="0 0 24 24" fill="#8EC5FF" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><b>×${S.lang==='en'?String(curMult()):String(curMult()).replace('.',',')}</b></span><span aria-label="${t('frzP')}">❄<b>${S.freezes||0}</b></span></span></span></button>`+(nw?nw+'</div>':'')}
 let DQX=false;
 /* closed «Знания» section: loaded only for listed accounts */
-function ilLoad(){if(window.ILM||!['DRJ-449A','DRJ-BH6R'].includes(S.code)||document.getElementById('ilmjs'))return;window.ILH={S:()=>S,AU:()=>AU,esc,haptic,toast,sfx,save,render,sheetIn,getDay,today,addD};const s=document.createElement('script');s.id='ilmjs';s.src='ilm.js?v=1';document.head.appendChild(s)}
+function ilLoad(){if(window.ILM||!['DRJ-449A','DRJ-BH6R'].includes(S.code)||document.getElementById('ilmjs'))return;window.ILH={S:()=>S,AU:()=>AU,esc,haptic,toast,sfx,save,render,sheetIn,getDay,today,addD};const s=document.createElement('script');s.id='ilmjs';s.src='ilm.js?v=2';document.head.appendChild(s)}
 function vHome(C){
   const fresh3=diffD(S.created||today(),today())<3&&!S.introOk;
   /* at most one "suggestion" card on Status at a time (notifications → photo → new feature → invite); the others wait for later days */
@@ -2304,7 +2304,7 @@ function vHome(C){
   ${hyCard(d)}${mzCard()}`;
   const heroS=hStrip(C);
   const extra=(fresh3?'':vCalHome()+pr('iv'));
-  ilLoad();h+=heroS+(window.ILM?ILM.card():'')+vFirst()+vQhHome()+(fresh3?extra:'');
+  ilLoad();h+=heroS+vFirst()+vQhHome()+(fresh3?extra:'');
   let qh='';
   if(penaltyActive()){
     let body='';
@@ -2356,9 +2356,11 @@ function vQuests(C){
   const d=today();
   /* someone who does not pray: worship goes last, and the tab opens on the next section */
   const off=S.pray==='off',SK=off?['body','mind','ibadah']:['ibadah','body','mind'];
+  ilLoad();const ICS=window.ILM?`<button class="pill ilchip ${seg==='course'?'on':''}" data-a="seg" data-v="course">✦ Курс</button>`:'';
+  if(seg==='course'&&window.ILM)return `<h1 class="h1 grad">${t('tabQ')}</h1><div class="seg seg4">${SK.map(k=>`<button class="pill" data-a="seg" data-v="${k}">${t('s_'+k)}</button>`).join('')}${ICS}</div>`+ILM.page();
   if(!SEGS[seg]||seg==='ach'||(off&&seg==='ibadah'&&!segPick))seg=SK[0];
   const inMore=SEGM.includes(seg);
-  let h=`<h1 class="h1 grad">${t('tabQ')}</h1><div class="seg seg4">${SK.map(k=>`<button class="pill ${seg===k||(inMore&&k==='mind')?'on':''}" data-a="seg" data-v="${k}">${t('s_'+k)}</button>`).join('')}</div>`;
+  let h=`<h1 class="h1 grad">${t('tabQ')}</h1><div class="seg seg4">${SK.map(k=>`<button class="pill ${seg===k||(inMore&&k==='mind')?'on':''}" data-a="seg" data-v="${k}">${t('s_'+k)}</button>`).join('')}${ICS}</div>`;
   if(inMore)h+=`<div class="smcr"><button class="chip" data-a="seg" data-v="mind">‹ ${t('s_mind')}</button><b>${t('s_'+seg)}</b></div>`;
   if(seg==='ibadah')h+=`<div class="sub">${Object.keys(SUBS).map(k=>`<button class="chip ${sub===k?'sel':''}" data-a="sub" data-v="${k}">${t('u_'+k)}</button>`).join('')}</div>`;
   const hd=isHayd(d);
@@ -2549,7 +2551,7 @@ function render(){
   {const ids=dailyIds(S.rank,today()).map(byId).filter(x=>x&&visible(x)),dy=S.days[today()],ad=!!dy&&ids.length>0&&ids.every(it=>satisfied(it,dy.done[it.id]));if(lastAll===false&&ad){sfx('done');haptic('medium');setTimeout(()=>burst(document.querySelector('.card.dq .bar'),22),80);if(S.honD!==today()){S.honD=today();setTimeout(honAsk,900)}ivMaybe()}lastAll=ad}
   checkSteps(C);
   vSet(tab==='home'?vHome(C):tab==='quests'?vQuests(C):tab==='ranks'?vRanks(C):tab==='focus'?vFocus():tab==='top'?vTop():vProfile(C));document.documentElement.classList.toggle('fotab',tab==='focus');segShow();if(tab==='focus')setTimeout(foTick,0);
-  {const tb=$('#tabs'),th=['home','quests','focus','top','profile'].map(k=>`<button class="tb ${tab===k?'on':''}" data-a="tab" data-v="${k}" aria-label="${t(LAB[k])}"${tab===k?' aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg><span>${t(LAB[k])}</span></button>`).join('');if(tb.innerHTML!==th)tb.innerHTML=th}
+  {const tb=$('#tabs'),th=['home','quests','focus','top','profile'].map(k=>`<button class="tb ${tab===k?'on':''}" data-a="tab" data-v="${k}" aria-label="${t(LAB[k])}"${tab===k?' aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg><span>${t(LAB[k])}</span>${k==='quests'&&window.ILM&&ILM.due()?'<i class="ildot" aria-hidden="true"></i>':''}</button>`).join('');if(tb.innerHTML!==th)tb.innerHTML=th}
   updBadge();
   checkTitles(C);
   checkMs(C);checkNurMs();fsTip();

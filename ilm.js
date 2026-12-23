@@ -7,7 +7,7 @@ const H=window.ILH,{esc,haptic,toast,sfx,save,render,sheetIn,getDay,today,addD}=
 const G='#E9C77B',GD='#B8913E';
 const LV=[{id:'o',n:'Основы',b:'«Аль-Джавахир аль-Каламия»',r:'I'},{id:'t',n:'Начальный',b:'«Акыда ат-Тахавия»',r:'II'},{id:'k',n:'Средний',b:'«Кифаятуль-аввам»',r:'III',soon:20},{id:'b',n:'Продвинутый',b:'Шарх аль-Бабирти',r:'IV',soon:90}];
 const PASS=0.8,RETRY=10*60*1000,NQ=10,NX=20;
-const SUBJ=[['fq',()=>'Фикх ('+(H.S().madhab==='hanafi'?'ханафи':H.S().madhab==='shafii'?'шафии':H.S().madhab==='maliki'?'малики':H.S().madhab==='hanbali'?'ханбали':'ваш мазхаб')+')'],['sr','Сира'],['hd','Хадисы'],['tf','Тафсир'],['ar','Арабский'],['et','Этика']];
+const SUBJ=[['fq',()=>'Фикх ('+(H.S().madhab==='hanafi'?'ханафи':H.S().madhab==='shafii'?'шафии':H.S().madhab==='maliki'?'малики':H.S().madhab==='hanbali'?'ханбали':'ваш мазхаб')+')'],['sr','Сира'],['hd','Хадисы'],['tf','Тафсир'],['ar','Арабский'],['et','Этика'],['fm','Семья'],['ch','Воспитание детей']];
 const ADV=[['Усуль аль-фикх','Фикх — начальный, Арабский — базовый'],['Хадисоведение','Хадисы и Акыда — начальный'],['Мантык (логика)','Акыда — средний']];
 const st=()=>H.S().ilm||(H.S().ilm={ls:{},ex:{},rv:{},dy:{},f:{}});
 const lsS=k=>st().ls[k]||(st().ls[k]={h:0,p:0,s:0});
@@ -80,6 +80,10 @@ const css=document.createElement('style');css.textContent=`
 .ilfile input{position:absolute;width:1px;height:1px;opacity:0}
 .ilring{width:150px;height:150px;margin:10px auto 6px;position:relative}.ilring b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:400}
 .ilhc .ilhb{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}
+.pill.ilchip{background:radial-gradient(120% 120% at 85% 0%,#25459A,#0F1D4A 60%);color:${G};border-color:#0F1D4A;white-space:nowrap}
+.pill.ilchip.on{box-shadow:0 0 0 2px ${G} inset;color:${G}}
+.ildot{position:absolute;top:7px;left:calc(50% + 9px);width:8px;height:8px;border-radius:50%;background:#D9AE5C;box-shadow:0 0 0 2px var(--card2,#fff)}
+.ilpg{padding:14px 14px 6px}.ilpg .ilhero{margin-bottom:10px}
 .ilmini{display:flex;align-items:center;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.14);width:100%;background:none;border-left:0;border-right:0;border-bottom:0;color:#fff;font-family:inherit;text-align:left}
 `;document.head.appendChild(css);
 
@@ -110,7 +114,7 @@ function show(){if(!V)return;const sh=document.querySelector('#sheetW .sh'),sc=s
   const s2=document.querySelector('#sheetW .sh');if(s2&&sc)s2.scrollTop=sc}
 function go(v,k){V={v,k};show()}
 
-function vKnow(){
+function knowBody(inPage){
   const ao=(st().ex.o||0)>=80;
   const fund=`<div class="ilhero" style="margin-bottom:12px"><div class="ilpat"></div><div style="display:flex;justify-content:space-between"><span class="ilye">ФУНДАМЕНТ · ФАРД АЙН</span><b style="color:${G};font-size:12px">${ao?1:0} из 2</b></div>
   <div class="ilsr" style="font-size:19px;margin:6px 0 8px">Сначала — обязательное</div>
@@ -121,9 +125,12 @@ function vKnow(){
   const rows=`<button class="ilrow" data-a="ilgo" data-v="aq">${star(GD+'33',GD,LV[L].r,GD)}<span style="flex:1"><span class="ilsr" style="font-size:17px">Акыда</span><small>Ступень ${LV[L].r} · ${LV[L].n}</small></span><span class="ilmut">›</span></button>`+
    SUBJ.map(([k,n])=>`<div class="ilrow" style="opacity:.6">${star('none','var(--mut)','','')}<span style="flex:1"><span class="ilsr" style="font-size:17px">${typeof n==='function'?n():n}</span><small>Готовится</small></span></div>`).join('');
   const adv=ADV.map(([n,c])=>`<div class="ilrow" style="opacity:.6"><span style="width:32px;display:flex;justify-content:center;color:var(--mut)">${LOCK}</span><span style="flex:1;min-width:0"><span class="ilsr" style="font-size:16px">${n}</span><small>Откроется: ${c}</small></span></div>`).join('');
-  sheetSet(`<div class="ilhd"><span class="ilye">ЗНАНИЯ</span>${CLOSE}</div><div class="ilsr" style="font-size:27px;margin:-6px 0 12px">Путь ученика</div>${fund}
-  ${rvBlock()}<div class="ilye" style="margin:14px 0 2px">ПРЕДМЕТЫ</div>${rows}<div class="ilye" style="margin:16px 0 2px">НАУКИ ДЛЯ ПРОДВИНУТЫХ</div>${adv}
-  <p class="ilmut" style="margin:14px 2px 4px">Новая ступень открывается после итогового экзамена на 80%. Уроки идут по порядку: следующий — после теста.</p>`)}
+  const list=`<div class="ilye" style="margin:14px 0 2px">ПРЕДМЕТЫ</div>${rows}<div class="ilye" style="margin:16px 0 2px">НАУКИ ДЛЯ ПРОДВИНУТЫХ</div>${adv}
+  <p class="ilmut" style="margin:14px 2px 4px">Новая ступень открывается после итогового экзамена на 80%. Уроки идут по порядку: следующий — после теста.</p>`;
+  return inPage?`<section class="card ilpg">${fund}${list}</section>`:fund+rvBlock()+list}
+function vKnow(){sheetSet(`<div class="ilhd"><span class="ilye">ЗНАНИЯ</span>${CLOSE}</div><div class="ilsr" style="font-size:27px;margin:-6px 0 12px">Путь ученика</div>${knowBody(0)}`)}
+function page(){return card(1)+knowBody(1)}
+const due=()=>{try{return !!curLs()&&!st().dy[today()]}catch(_){return false}};
 const lsDoneN=id=>{let n=0;for(let i=1;i<=cnt(id);i++)if(lsPass(id+i))n++;return n};
 function rvBlock(){const n=rvDue().length;return n?`<button class="ilcard" data-a="ilrv" style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;color:inherit;font-family:inherit;margin-top:2px"><span style="flex:1"><b>Повторение дня</b><small class="ilmut" style="display:block">${Math.min(n,5)} ${plQ(Math.min(n,5))} · 1 мин</small></span><span class="ilo">Начать</span></button>`:''}
 const plQ=n=>n%10===1&&n%100!==11?'вопрос':n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'вопроса':'вопросов';
@@ -216,18 +223,18 @@ function vRes(){const r=QZ.res,pass=r.pct>=80||QZ.mode==='rv',C=276.5;
   if(r.first&&pass){haptic('heavy');try{sfx('rank')}catch(_){}}}
 
 /* ---------- home card ---------- */
-function card(){
+function card(pg){
   const k=curLs(),sk=streak(),rv=rvDue().length;const L=LV[curLv()];
   let main;
   if(k){const s=lsS(k),d=durOf(k),pl=ELK===k&&EL&&!EL.paused;
-    main=`<div style="display:flex;justify-content:space-between;gap:8px"><span class="ilye">ЗНАНИЯ · АКЫДА · СТУПЕНЬ ${lvOf(k).r}</span>${sk?`<b style="color:${G};font-size:12px">${sk} ${sk===1?'день':sk<5?'дня':'дней'} подряд</b>`:''}</div>
+    main=`<div style="display:flex;justify-content:space-between;gap:8px"><span class="ilye">КУРС · АКЫДА · СТУПЕНЬ ${lvOf(k).r}</span>${sk?`<b style="color:${G};font-size:12px">${sk} ${sk===1?'день':sk<5?'дня':'дней'} подряд</b>`:''}</div>
     <div class="ilsr" style="font-size:23px;margin:9px 0 2px">${lvOf(k).n} · Урок ${nOf(k)}</div><div style="opacity:.75;font-size:13px">${lvOf(k).b}</div>
     <div style="display:flex;align-items:center;gap:10px;margin:13px 0 2px"><div class="ilbar" style="flex:1"><i style="width:${Math.min(100,(s.p||0)/d*100)}%"></i></div><span style="font-size:12px;opacity:.75">${mins(s.p||0)} / ${mins(d)} мин</span></div>
-    <div class="ilhb"><button class="ilg" data-a="ilgo" data-v="ls:${k}">${pl?'Слушается…':(s.p?'Продолжить':'Начать урок')}</button><button class="illk" data-a="ilgo" data-v="home">Все предметы ›</button></div>`}
-  else main=`<span class="ilye">ЗНАНИЯ</span><div class="ilsr" style="font-size:22px;margin:8px 0 4px">${L.soon?'Ступень «'+L.n+'» готовится':'Итоговый экзамен'}</div><div class="ilhb"><button class="ilg" data-a="ilgo" data-v="aq">Открыть</button><button class="illk" data-a="ilgo" data-v="home">Все предметы ›</button></div>`;
+    <div class="ilhb"><button class="ilg" data-a="ilgo" data-v="ls:${k}">${pl?'Слушается…':(s.p?'Продолжить':'Начать урок')}</button>${pg?'':`<button class="illk" data-a="ilgo" data-v="home">Все предметы ›</button>`}</div>`}
+  else main=`<span class="ilye">ЗНАНИЯ</span><div class="ilsr" style="font-size:22px;margin:8px 0 4px">${L.soon?'Ступень «'+L.n+'» готовится':'Итоговый экзамен'}</div><div class="ilhb"><button class="ilg" data-a="ilgo" data-v="aq">Открыть</button>${pg?'':`<button class="illk" data-a="ilgo" data-v="home">Все предметы ›</button>`}</div>`;
   const rvh=rv?`<button class="ilmini" data-a="ilrv"><span style="flex:1"><b style="font-size:14px">Повторение дня</b><small style="display:block;opacity:.7;font-size:12px">${Math.min(rv,5)} ${plQ(Math.min(rv,5))} · 1 мин</small></span><span style="color:${G};font-weight:700;font-size:13.5px">Начать ›</span></button>`:'';
   return `<section class="card ilhero ilhc"><div class="ilpat"></div><div>${main}${rvh}</div></section>`}
-let hcH='';function homeUpd(){const c=document.querySelector('#view .ilhc');if(!c)return;const h=card();if(h===hcH)return;hcH=h;const w=document.createElement('div');w.innerHTML=h;c.replaceWith(w.firstElementChild)}
+let hcH='';function homeUpd(){const c=document.querySelector('#view .ilhc');if(!c)return;const h=card(1);if(h===hcH)return;hcH=h;const w=document.createElement('div');w.innerHTML=h;c.replaceWith(w.firstElementChild)}
 
 /* ---------- events ---------- */
 function click(a,v,b){
@@ -252,6 +259,6 @@ function seekPlay(k,t){V={v:'ls',k};show();load(k).then(ok=>{if(!ok){toast('Сн
 document.addEventListener('input',e=>{if(e.target&&e.target.id==='ilPr'&&EL){EL.currentTime=+e.target.value;lastT=EL.currentTime;ui()}});
 document.addEventListener('change',e=>{const f=e.target&&e.target.dataset&&e.target.dataset.ilf;if(!f||!e.target.files||!e.target.files[0])return;const file=e.target.files[0];
   idbPut(f,file).then(()=>{HAS[f]=true;if(ELK===f){if(EL)EL.pause();ELK=''}toast('Запись сохранена на телефоне');if(isOpen())show();load(f).then(()=>ui())}).catch(()=>toast('Не удалось сохранить запись'))});
-window.ILM={card,click,on:()=>true};
+window.ILM={card,page,due,click,on:()=>true};
 if(typeof render==='function')render();
 })();

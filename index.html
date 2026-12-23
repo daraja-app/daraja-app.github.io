@@ -1323,7 +1323,7 @@ fajr:['Фаджр','Sübh','Fajr'],dhuhr:['Зухр','Zöhr','Dhuhr'],asr:['Ас
 jamaat:['Намазов в джамаате','Camaatla namaz','Prayers in congregation'],witr:['Витр','Vitr','Witr'],shafwitr:['Шафъ и витр','Şəf və vitr','Shaf\' and witr'],
 s_fajr:['2 ракаата перед Фаджром','Sübhdən əvvəl 2 rükət','2 before Fajr'],s_dhuhr_b4:['4 ракаата перед Зухром','Zöhrdən əvvəl 4 rükət','4 before Dhuhr'],s_dhuhr_b2:['2 ракаата перед Зухром','Zöhrdən əvvəl 2 rükət','2 before Dhuhr'],
 s_dhuhr_a:['2 ракаата после Зухра','Zöhrdən sonra 2 rükət','2 after Dhuhr'],s_maghrib:['2 ракаата после Магриба','Şamdan sonra 2 rükət','2 after Maghrib'],s_isha:['2 ракаата после Иши','Xiftəndən sonra 2 rükət','2 after Isha'],
-s_asr:['4 ракаата перед Асром','Əsrdən əvvəl 4 rükət','4 before Asr'],s_isha_b:['4 ракаата перед Ишой','Xiftəndən əvvəl 4 rükət','4 before Isha'],
+s_asr:['4 ракаата перед Асром','Əsrdən əvvəl 4 rükət','4 before Asr'],s_dhuhr_a2:['Ещё 2 ракаата после Зухра','Zöhrdən sonra daha 2 rükət','2 more after Dhuhr'],s_isha_a2:['Ещё 2 ракаата после Иши','Xiftəndən sonra daha 2 rükət','2 more after Isha'],s_isha_b:['4 ракаата перед Ишой','Xiftəndən əvvəl 4 rükət','4 before Isha'],
 m_fajr:['Рагиба фаджра (2 ракаата)','Sübhün rağibəsi (2 rükət)','Raghiba of Fajr (2)'],m_dhuhr_b:['Нафиль до Зухра','Zöhrdən əvvəl nafilə','Nafl before Dhuhr'],m_dhuhr_a:['Нафиль после Зухра','Zöhrdən sonra nafilə','Nafl after Dhuhr'],
 m_maghrib:['Нафиль после Магриба','Şamdan sonra nafilə','Nafl after Maghrib'],m_isha:['Нафиль после Иши','Xiftəndən sonra nafilə','Nafl after Isha'],
 j_fajr:['Нафила Фаджра (2 ракаата)','Sübh nafiləsi (2 rükət)','Fajr nafila (2)'],j_dhuhr:['Нафила Зухра (8 ракаатов)','Zöhr nafiləsi (8 rükət)','Dhuhr nafila (8)'],j_asr:['Нафила Асра (8 ракаатов)','Əsr nafiləsi (8 rükət)','Asr nafila (8)'],
@@ -1415,10 +1415,12 @@ function catalogue(){
     it.push({id:'s_fajr',g:'sunnah',s:'iman',p:3,nk:ML?'m_fajr':'s_fajr'},
       {id:'s_dhuhr_b',g:'sunnah',s:'iman',p:2,nk:H?'s_dhuhr_b4':ML?'m_dhuhr_b':'s_dhuhr_b2'},
       {id:'s_dhuhr_a',g:'sunnah',s:'iman',p:2,nk:ML?'m_dhuhr_a':'s_dhuhr_a'},
+      ...(H?[{id:'s_dhuhr_a2',g:'sunnah',s:'iman',p:1,note:'sasr'}]:[]),
       {id:'s_asr',g:'sunnah',s:'iman',p:2,note:'sasr'},
       {id:'s_maghrib',g:'sunnah',s:'iman',p:2,nk:ML?'m_maghrib':'s_maghrib'},
       ...(H?[{id:'s_isha_b',g:'sunnah',s:'iman',p:2,note:'sasr'}]:[]),
-      {id:'s_isha',g:'sunnah',s:'iman',p:2,nk:ML?'m_isha':'s_isha'},WSL,
+      {id:'s_isha',g:'sunnah',s:'iman',p:2,nk:ML?'m_isha':'s_isha'},
+      ...(H?[{id:'s_isha_a2',g:'sunnah',s:'iman',p:1,note:'sasr'}]:[]),WSL,
       {id:'duha',g:'nafl',s:'iman',p:5},{id:'tahajjud',g:'nafl',s:'iman',p:15});
     /* Jumu'a sunnahs (men, Friday card): Hanafi 4 before and 4 after, Shafi'i 2 and 2 like Dhuhr, Hanbali only after (2 or 4), Maliki none */
     const JB=H?'s_jum_b4':M==='shafii'?'s_jum_b2':'',JA=H?'s_jum_a4':M==='shafii'?'s_jum_a2':M==='hanbali'?'s_jum_a24':'';
@@ -1435,7 +1437,7 @@ const ACH={fo_first:50,fo_oasis1:100,fo_oasis2:200,fo_oasis3:300,fo_oasis4:500,f
 const HMIN=[3,4,5,6,7,8];
 const witrReq=d=>S.madhab==='hanafi'&&activeFard(d).length===5;
 /* men on Friday: Dhuhr sunnah habits become the Jumu'a sunnahs of the madhhab (none before Jumu'a for Hanbali/Maliki); old Friday records keep their ids */
-function jumMap(id,d){if((id!=='s_dhuhr_b'&&id!=='s_dhuhr_a')||S.gender!=='m'||pd(d).getDay()!==5)return id;const dn=(S.days[d]||{}).done||{};if(id in dn)return id;const j=id==='s_dhuhr_b'?'s_jum_b':'s_jum_a';return byId(j)?j:null}
+function jumMap(id,d){if(id==='s_dhuhr_a2'&&S.gender==='m'&&pd(d).getDay()===5)return null;if((id!=='s_dhuhr_b'&&id!=='s_dhuhr_a')||S.gender!=='m'||pd(d).getDay()!==5)return id;const dn=(S.days[d]||{}).done||{};if(id in dn)return id;const j=id==='s_dhuhr_b'?'s_jum_b':'s_jum_a';return byId(j)?j:null}
 function dailyIds(rank,d){
   d=d||today();
   const hd=isHayd(d);return activeFard(d).concat(witrReq(d)?['witr']:[],[...new Set((S.habits||[]).map(id=>jumMap(id,d)).filter(Boolean))].filter(id=>{const it=byId(id);return it&&!it.gone&&!(id==='witr'&&witrReq(d))&&!(hd&&PRG.includes(it.g))}));
@@ -2094,7 +2096,7 @@ sadaqa:['Садака — добровольное пожертвование','
 sM:['Сунна муаккада — Пророк ﷺ совершал её постоянно. Не оставляйте без причины','Müəkkəd sünnə — Peyğəmbər ﷺ onu daim qılırdı. Səbəbsiz tərk etməyin','Sunnah mu’akkadah — the Prophet ﷺ prayed it regularly. Don’t leave it without a reason'],
 sD:['Сунна — по примеру Пророка ﷺ, желательно','Sünnə — Peyğəmbərin ﷺ nümunəsi, müstəhəbdir','Sunnah — following the Prophet ﷺ, recommended']};
 /* the regular sunnahs around the fard are mu'akkadah (Maliki: recommended nafl); before Asr and before Isha: recommended */
-['s_fajr','s_dhuhr_b','s_dhuhr_a','s_maghrib','s_isha','s_jum_b'].forEach(k=>GLOS[k]=0);['s_asr','s_isha_b'].forEach(k=>GLOS[k]=GLOS.sD);
+['s_fajr','s_dhuhr_b','s_dhuhr_a','s_maghrib','s_isha','s_jum_b'].forEach(k=>GLOS[k]=0);['s_asr','s_isha_b','s_dhuhr_a2','s_isha_a2'].forEach(k=>GLOS[k]=GLOS.sD);
 /* first week with the app: a ticked task stays a moment before it moves to "Done", with a hint */
 const dqLearn=()=>diffD(S.dqL||today(),today())<7;
 let DQH={};

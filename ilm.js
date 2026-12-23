@@ -9,6 +9,10 @@ const LV=[{id:'o',n:'Основы',b:'«Аль-Джавахир аль-Кала�
 const PASS=0.8,RETRY=10*60*1000,NQ=10,NX=20;
 const SUBJ=[['fq',()=>'Фикх ('+(H.S().madhab==='hanafi'?'ханафи':H.S().madhab==='shafii'?'шафии':H.S().madhab==='maliki'?'малики':H.S().madhab==='hanbali'?'ханбали':'ваш мазхаб')+')'],['sr','Сира'],['hd','Хадисы'],['tf','Тафсир'],['ar','Арабский'],['et','Адаб и ахлак'],['fm','Семья'],['ch','Воспитание детей']];
 const EXT=[['Против атеизма','Доказательства существования Аллаха, ответы на сомнения'],['Другие темы','Короткие циклы по отдельным вопросам']];
+/* which «Уроки» task each course ticks; everything else counts for «Изучение религии» */
+const TK={aq:'l_aqida',ath:'l_aqida',fq:'l_fiqh',uf:'l_fiqh',hd:'l_hadith',hs:'l_hadith',tf:'l_tafsir',sr:'l_sira',ar:'l_arabic'};
+const TN={l_aqida:'Урок по акыде',l_fiqh:'Урок по фикху',l_hadith:'Урок по хадисам',l_tafsir:'Урок по тафсиру',l_sira:'Урок по сире',l_arabic:'Урок арабского',ilm:'Изучение религии'};
+function mark(id){const day=getDay(today());if(day.done[id])return 0;day.done[id]=true;save();try{toast('✓ '+TN[id])}catch(_){}try{render()}catch(_){}return 1}
 const ADV=[['Усуль аль-фикх','Фикх — начальный, Арабский — базовый'],['Хадисоведение','Хадисы и Акыда — начальный'],['Мантык (логика)','Акыда — средний']];
 const st=()=>H.S().ilm||(H.S().ilm={ls:{},ex:{},rv:{},dy:{},f:{}});
 const lsS=k=>st().ls[k]||(st().ls[k]={h:0,p:0,s:0});
@@ -30,7 +34,7 @@ const streak=()=>{const D=st().dy;let d=today(),n=0;if(!D[d])d=addD(d,-1);while(
 const rvDue=()=>{const R=st().rv,d=today();return Object.keys(R).filter(q=>R[q][0]<=d&&qById(q))};
 const qById=id=>{const m=/^([a-z]\d+)\.(\d+)$/.exec(id);if(!m)return null;const a=ILQ[m[1]];return a&&a[+m[2]]};
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const star=(fill,stroke,txt,tc,sz=32)=>`<svg width="${sz}" height="${sz}" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2l5 9 10 1-7 7 2 10-10-5-10 5 2-10-7-7 10-1z" fill="${fill}" stroke="${stroke}" stroke-width="1.4"/><text x="20" y="24.5" fill="${tc}" font-size="10" text-anchor="middle" font-weight="800" font-family="Georgia,serif">${txt}</text></svg>`;
+const star=(fill,stroke,txt,tc,sz=38)=>`<svg width="${sz}" height="${sz}" viewBox="0 0 40 40" aria-hidden="true"><path d="M20.0 2.5L26.2 12.9L38.1 15.6L30.1 24.8L31.2 36.9L20.0 32.1L8.8 36.9L9.9 24.8L1.9 15.6L13.8 12.9Z" fill="${fill}" stroke="${stroke}" stroke-width="1.4" stroke-linejoin="round"/><text x="20" y="22.3" dominant-baseline="central" fill="${tc}" font-size="${String(txt).length>2?9.5:11.5}" text-anchor="middle" font-weight="800" font-family="Georgia,serif">${txt}</text></svg>`;
 const oct=n=>`<svg width="140" height="140" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="${G}" stroke-width=".8"><path d="M50 6l13 31 31 13-31 13-13 31-13-31L6 50l31-13z"/><rect x="22" y="22" width="56" height="56" transform="rotate(45 50 50)"/><rect x="22" y="22" width="56" height="56"/><circle cx="50" cy="50" r="15"/></g><text x="50" y="57" text-anchor="middle" fill="${G}" font-size="19" font-family="Georgia,serif">${n}</text></svg>`;
 const LOCK=`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>`;
 const PLAY='<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>',PAUSE='<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/></svg>';
@@ -99,7 +103,7 @@ function load(k){if(ELK===k&&EL)return Promise.resolve(true);return idbGet(k).th
   if(!EL){EL=new Audio();EL.preload='auto';EL.addEventListener('timeupdate',tick);EL.addEventListener('play',ui);EL.addEventListener('pause',()=>{save1(true);ui()});EL.addEventListener('ended',()=>{save1(true);ui()});EL.addEventListener('loadedmetadata',ui)}
   if(ELU)URL.revokeObjectURL(ELU);ELU=URL.createObjectURL(b);EL.src=ELU;ELK=k;lastT=-1;const p=lsS(k).p||0;if(p){const go=()=>{try{EL.currentTime=p}catch(_){}};EL.readyState>0?go():EL.addEventListener('loadedmetadata',go,{once:true})}
   EL.playbackRate=H.S().ilRate||1;return true})}
-function tick(){if(!EL||!ELK)return;const c=EL.currentTime,s=lsS(ELK);if(lastT>=0&&!EL.paused){const d=c-lastT;if(d>0&&d<3)s.h=Math.min((s.h||0)+d,durOf(ELK)*1.2)}lastT=c;s.p=Math.floor(c);save1(false);ui()}
+function tick(){if(!EL||!ELK)return;const c=EL.currentTime,s=lsS(ELK);if(lastT>=0&&!EL.paused){const d=c-lastT;if(d>0&&d<3){const was=(s.h||0)>=need(ELK);s.h=Math.min((s.h||0)+d,durOf(ELK)*1.2);if(!was&&s.h>=need(ELK))mark(TK.aq);const m=st().tm&&st().tm[0]===today()?st().tm:(st().tm=[today(),0]);m[1]+=d;if(m[1]>=1200&&m[1]-d<1200)mark('ilm')}}lastT=c;s.p=Math.floor(c);save1(false);ui()}
 let svAt=0;function save1(f){if(f||Date.now()-svAt>5000){svAt=Date.now();save()}}
 function pp(){if(!EL)return;if(EL.paused){try{if(H.AU()&&H.AU().el&&!H.AU().el.paused)H.AU().el.pause()}catch(_){}lastT=EL.currentTime;EL.play().catch(()=>{})}else EL.pause()}
 function ui(){/* light DOM refresh: player and home card */

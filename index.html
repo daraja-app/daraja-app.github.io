@@ -1247,7 +1247,7 @@ honFix:['Исправлю отметки','Qeydləri düzəldəcəyəm','I\'ll f
 dailyNote:['Отметьте все фард-намазы — и Нур разгорится. Выполните всё задание — день получит ★.','Bütün fərz namazlarını qeyd edin — Nur artacaq. Bütün tapşırığı edin — gün ★ alacaq.','Mark every fard prayer and your Nur grows. Finish the whole quest and the day gets a ★.'],
 newPrayer:['Следующий намаз добавится в задание через {n} {pl:skDay}.','Növbəti namaz {n} gün sonra tapşırığa əlavə olunacaq.','The next prayer joins your quest in {n} {pl:skDay}.'],
 pen:['Каза намазы','Qəza namazları','Qada prayers'],penNote:['Пропущенный фард остаётся долгом. Совершите его, когда сможете, и нажмите «Восполнено».','Buraxılmış fərz borc olaraq qalır. İmkan olanda qılın və «Qəza etdim» düyməsini basın.','A missed fard stays a debt. Make it up when you can and tap “Made up”.'],
-qadaBtn:['Восполнено','Qəza etdim','Made up'],penTipT:['Пропуск — не конец пути','Buraxılış yolun sonu deyil','A miss is not the end of the road'],penTipS:['Пропущенный фард записан в «Каза» (−15 очков) — потому что фард важнее всего. Совершите его, когда сможете, и нажмите «Восполнено»: восполнение тоже засчитывается.','Buraxılmış fərz «Qəza»ya yazıldı (−15 xal) — çünki fərz hər şeydən önəmlidir. İmkan olanda qılın və «Qəza etdim» düyməsini basın: qəza da hesaba alınır.','The missed fard was added to “Qada” (−15 points), because fard matters most. Make it up when you can and tap “Made up”: making up counts too.'],penTipA:['«Воистину, Аллах любит кающихся» — аль-Бакара, 2:222','«Həqiqətən, Allah tövbə edənləri sevir» — əl-Bəqərə, 2:222','“Indeed, Allah loves those who turn back to Him” — al-Baqarah 2:222'],penTipGo:['Открыть каза','Qəzaya keçin','Open qada'],istPen:['100 истигфаров','100 istiğfar','100 × istighfar'],done:['Готово','Hazır','Done'],qadaW:['Каза','Qəza','Qada'],fastW:['пост','oruc','fast'],
+qadaBtn:['Восполнено','Qəza etdim','Made up'],nmKeep:['Восполните пропущенный фард до конца сегодняшнего дня — серия «без пропуска» ({n} дн.) сохранится','Buraxılmış fərzi bu günün sonuna qədər qəza edin — «buraxmadan» seriyası ({n} gün) qorunacaq','Make up the missed fard by the end of today and your no-miss series ({n} days) is kept'],penTipT:['Пропуск — не конец пути','Buraxılış yolun sonu deyil','A miss is not the end of the road'],penTipS:['Пропущенный фард записан в «Каза» (−15 очков) — потому что фард важнее всего. Совершите его, когда сможете, и нажмите «Восполнено»: восполнение тоже засчитывается.','Buraxılmış fərz «Qəza»ya yazıldı (−15 xal) — çünki fərz hər şeydən önəmlidir. İmkan olanda qılın və «Qəza etdim» düyməsini basın: qəza da hesaba alınır.','The missed fard was added to “Qada” (−15 points), because fard matters most. Make it up when you can and tap “Made up”: making up counts too.'],penTipA:['«Воистину, Аллах любит кающихся» — аль-Бакара, 2:222','«Həqiqətən, Allah tövbə edənləri sevir» — əl-Bəqərə, 2:222','“Indeed, Allah loves those who turn back to Him” — al-Baqarah 2:222'],penTipGo:['Открыть каза','Qəzaya keçin','Open qada'],istPen:['100 истигфаров','100 istiğfar','100 × istighfar'],done:['Готово','Hazır','Done'],qadaW:['Каза','Qəza','Qada'],fastW:['пост','oruc','fast'],
 pMore:['Ещё','Daha çox','More'],pMoreS:['стиль, звуки, вопросы, сброс','üslub, səslər, suallar, sıfırlama','style, sounds, FAQ, reset'],iman:['Иман','İman','Iman'],body:['Тело','Bədən','Body'],mind:['Разум','Ağıl','Mind'],disc:['Дисциплина','İntizam','Discipline'],dunya:['Дунья','Dünya','Dunya'],
 nextRank:['Следующий ранг','Növbəti rütbə','Next rank'],exam:['Пройти экзамен на ранг','Rütbə imtahanından keçin','Take the rank exam'],missPen:['пропуск −','buraxsanız −','miss −'],
 s_ibadah:['Ибадат','İbadət','Worship'],s_hobby:['Хобби','Hobbi','Hobbies'],g_hobby:['Хобби','Hobbi','Hobbies'],
@@ -1931,7 +1931,10 @@ function finalizeDay(d,extra,asked){
   else if(S.streak>0&&S.freezes>0){S.freezes--;day.frozen=true;S.sWhy={d,m:ms,fz:1,nv:nv&&has&&skOk(d,day)?1:0,...tq}}
   else{if(S.streak>=3)S.sLost={n:S.streak,d};if(s0>0)S.sWhy={d,m:ms,n:s0,nv:nv&&has&&skOk(d,day)?1:0,...tq};S.streak=0}
   S.bestStreak=Math.max(S.bestStreak,S.streak);
-  if(has&&S.pray!=='off'&&!missed.some(k=>FARD.includes(k)))S.noMiss++;else S.noMiss=0;
+  /* a missed fard keeps the no-miss series if it is made up (qada) by the end of the next day; the missed day itself does not count */
+  if(S.nmP&&S.nmP.d!==d){if(S.qada.some(q=>q.d===S.nmP.d&&FARD.includes(q.k)))S.noMiss=0;delete S.nmP}
+  const fm=missed.filter(k=>FARD.includes(k));
+  if(has&&S.pray!=='off'&&!fm.length)S.noMiss++;else if(has&&S.pray!=='off'&&S.noMiss>0)S.nmP={d};else S.noMiss=0;
   S.bestNoMiss=Math.max(S.bestNoMiss,S.noMiss);
   day.final=true;S.lastFinal=d;
 }
@@ -2312,7 +2315,7 @@ function vHome(C){
   if(penaltyActive()){
     let body='';
     S.qada.forEach((q,i)=>{body+=`<div class="row"><span class="lb"><span>${t('qadaW')}: ${q.k==='fast'?t('fastW'):nm(q.k)}</span><em>${esc(dF(pd(q.d),'num'))}</em></span><button class="chip" data-a="qada" data-i="${i}">${t('qadaBtn')}</button></div>`});
-    qh=card(t('pen'),String(S.qada.length),body+`<p class="u-m10px-2px-0 mut sm">${t('penNote')}</p>`);
+    qh=card(t('pen'),String(S.qada.length),(S.nmP&&S.noMiss>0&&S.qada.some(q=>q.d===S.nmP.d&&FARD.includes(q.k))?`<p class="u-m6px-0-6px sm">${t('nmKeep',S.noMiss)}</p>`:'')+body+`<p class="u-m10px-2px-0 mut sm">${t('penNote')}</p>`);
   }
   const ids=dailyIds(S.rank,d).map(byId).filter(x=>x&&visible(x));
   const dn=ids.filter(it=>satisfied(it,day.done[it.id])).length,all=dn===ids.length;

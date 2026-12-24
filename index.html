@@ -2920,13 +2920,13 @@ async function syncNow(){
   const p={ug:(()=>{try{const U=ugS();return{fr:U.fr,vw:U.vw,wl:U.wl,rg:U.rg,lt:U.lt,cl:U.cl,art:U.art,x:U.x,n:(U.o||[]).length}}catch(e){return undefined}})(),nf:nurOn()==='f'?'':nurOn(),fz:S.freezes||0,fr:dhS().on||(S.dh.off?'0':''),n:S.name,r:S.rank,t:S.tier||0,g:S.gender,a:S.gender==='f'&&S.ava!=null?S.ava:null,l:S.lang,tz:-new Date().getTimezoneOffset(),s:S.streak,td:today(),dn,nd,nk,mz:S.madhab,pub:S.pub===0?0:1,src:tg?'tg':isSA()?'app':'web',mc:(S.ach||[]).length,ml:S.mdPub===0?'':medML(),xp:calc().xp,pt:!S.pt&&S.pray!=='off'?undefined:ptPack(),pdn:today()+'|'+ptDone(),cev:calPush(),tdr:tdPush()};
   const phK=S.gender==='m'&&S.photo?S.photo.length+':'+S.photo.slice(-40):'';
   const up=!!(phK&&S.phK===phK&&!S.phHD&&S.phs==='ok'&&Date.now()<Date.UTC(2027,0,1));
-  const body={p,d},sig=JSON.stringify(body)+'|'+phK+(full?'|F':'')+(up?'|U':'');
+  const body={p,d,gack:(S.gAck||[]).slice(0,20)},sig=JSON.stringify(body)+'|'+phK+(full?'|F':'')+(up?'|U':'');
   if(sig===lastSent)return;
   if((S.phK||'')!==phK||up){const th=phK?await thumb():null;p.ph=th?th.s:null;if(th)p.phb=th.b;if(up&&th)p.phup=1}
   if(full&&S.rst)body.reset=1;
   if(tg&&tg.initData)body.tg=tg.initData;
   const j=await api('/sync',body);
-  lastSent=sig;S.synced=1;if(!S.pt&&typeof j.ptt==='string'&&j.ptt!==(S.ptAcc||'')){S.ptAcc=j.ptt;save();todayFix();if(S.onboarded&&$('#sheetW').hidden)render()}if(j.gf)gfIn(j.gf);if(Array.isArray(j.wkw)&&JSON.stringify(j.wkw)!==JSON.stringify(S.wkw||[])){S.wkw=j.wkw;save();checkMed();if(S.onboarded&&$('#sheetW').hidden)render()}if(p.phb)S.phHD=1;if(S.phK!==phK)S.phs=phK?'wait':'no';S.phK=phK;delete S.rst;if(j.code)S.code=j.code;
+  lastSent=sig;S.synced=1;if(body.gack.length){S.gAck=(S.gAck||[]).filter(x=>!body.gack.includes(x));save()}if(!S.pt&&typeof j.ptt==='string'&&j.ptt!==(S.ptAcc||'')){S.ptAcc=j.ptt;save();todayFix();if(S.onboarded&&$('#sheetW').hidden)render()}if(j.gf)gfIn(j.gf);if(Array.isArray(j.wkw)&&JSON.stringify(j.wkw)!==JSON.stringify(S.wkw||[])){S.wkw=j.wkw;save();checkMed();if(S.onboarded&&$('#sheetW').hidden)render()}if(p.phb)S.phHD=1;if(S.phK!==phK)S.phs=phK?'wait':'no';S.phK=phK;delete S.rst;if(j.code)S.code=j.code;
   /* an admin corrected a wrong gender choice (confirmed by the person): take it over */
   if((j.gx==='f'||j.gx==='m')&&S.gender!==j.gx){S.gender=j.gx;lastSent='';save();if(S.onboarded&&$('#sheetW').hidden)render()}
   if(j.inv){S.inv=j.inv;if((S.bonus||0)!==j.inv.bonus){S.bonus=j.inv.bonus;save();if(S.onboarded&&$('#sheetW').hidden)render()}}
@@ -3630,9 +3630,9 @@ function gfSheet(p){const x=gfFr(p);if(!x)return;const b=dhBal(),lack=GF_P-b;
 async function gfOk(p,b){const x=gfFr(p);if(!x||dhBal()<GF_P)return;b.disabled=true;
   try{await api('/gift',{p});dhS().s=(dhS().s||0)+GF_P;x.gd=7;x.fz=(x.fz||0)+1;save();closeSheet();sfx('up');haptic('heavy');toast(t('gfOk'));render()}
   catch(e){b.disabled=false;toast(e&&e.code==='gap'?t('gfGap'):e&&e.code==='full'?t('gfFull'):e&&e.code==='funds'?t('gfFunds'):errMsg(e))}}
-function gfIn(list){if(!list||!list.length)return;const G=S.gIn=(S.gIn||[]);
-  for(const g of list){if(G.some(y=>y.id===g.id))continue;S.freezes=Math.min(3,(S.freezes||0)+1);G.push({id:g.id,n:g.n||'',ts:g.ts})}
-  S.gIn=G.slice(-5);save();if($('#sheetW').hidden&&tab==='home')render()}
+function gfIn(list){if(!list||!list.length)return;const G=S.gIn=(S.gIn||[]),A=S.gAck=(S.gAck||[]);
+  for(const g of list){if(!A.includes(g.id))A.push(g.id);if(G.some(y=>y.id===g.id))continue;S.freezes=Math.min(3,(S.freezes||0)+1);G.push({id:g.id,n:g.n||'',ts:g.ts})}
+  S.gIn=G.slice(-20);save();syncSoon();if($('#sheetW').hidden&&tab==='home')render()}
 function vGiftHome(){const g=(S.gIn||[]).filter(y=>!y.th&&!y.x).pop();if(!g)return '';
   return `<section class="card gfc"><button class="gfx" data-a="gfx" data-v="${g.id}" aria-label="${t('shCl')}">✕</button>${dhSnow(48)}<h2 class="u-fs20px u-fw700 u-m8px-0-4px h2">${t('gfIn2').replace('{n}',esc(g.n||'—'))}</h2><p class="u-m0 mut sm">${t('gfInS').replace('{k}',S.freezes||0)}</p><button class="btn" data-a="gfthx" data-v="${g.id}">${t('gfThx')}</button><p class="u-m8px-0-0 mut sm">${t('gfThxS')}</p></section>`}
 async function gfThx(id,b){const g=(S.gIn||[]).find(y=>y.id===id);if(!g)return;b.disabled=true;

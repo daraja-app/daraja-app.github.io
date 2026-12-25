@@ -1322,7 +1322,7 @@ fo_hours1:['Часы пользы · 10 ч','Faydalı saatlar · 10 saat','Hours
 fo_daily1:['Фокус 7 дней подряд','7 gün ardıcıl fokus','Focus 7 days in a row'],fo_daily2:['Фокус 30 дней подряд','30 gün ardıcıl fokus','Focus 30 days in a row'],fo_daily3:['Фокус 100 дней подряд','100 gün ardıcıl fokus','Focus 100 days in a row'],
 fo_zikr1:['Пальмы в Раю · 100','Cənnətdə xurmalar · 100','Palms in Paradise · 100'],fo_zikr2:['Пальмы в Раю · 1000','Cənnətdə xurmalar · 1000','Palms in Paradise · 1000'],fo_zikr3:['Пальмы в Раю · 10 000','Cənnətdə xurmalar · 10 000','Palms in Paradise · 10,000'],
 fajr:['Фаджр','Sübh','Fajr'],dhuhr:['Зухр','Zöhr','Dhuhr'],asr:['Аср','Əsr','Asr'],maghrib:['Магриб','Şam','Maghrib'],isha:['Иша','Xiftən','Isha'],
-jamaat:['Намазов в джамаате','Camaatla namaz','Prayers in congregation'],witr:['Витр','Vitr','Witr'],shafwitr:['Шафъ и витр','Şəf və vitr','Shaf\' and witr'],
+jamaat:['Намазов в джамаате','Camaatla namaz','Prayers in congregation'],awwal:['Намазов в начале времени','Vaxtının əvvəlində namaz','Prayers at the start of their time'],zuhrF:['Зухр в пятницу в начале времени','Cümə günü zöhr vaxtının əvvəlində','Friday Dhuhr at the start of its time'],witr:['Витр','Vitr','Witr'],shafwitr:['Шафъ и витр','Şəf və vitr','Shaf\' and witr'],
 s_fajr:['2 ракаата перед Фаджром','Sübhdən əvvəl 2 rükət','2 before Fajr'],s_dhuhr_b4:['4 ракаата перед Зухром','Zöhrdən əvvəl 4 rükət','4 before Dhuhr'],s_dhuhr_b2:['2 ракаата перед Зухром','Zöhrdən əvvəl 2 rükət','2 before Dhuhr'],
 s_dhuhr_a:['2 ракаата после Зухра','Zöhrdən sonra 2 rükət','2 after Dhuhr'],s_maghrib:['2 ракаата после Магриба','Şamdan sonra 2 rükət','2 after Maghrib'],s_isha:['2 ракаата после Иши','Xiftəndən sonra 2 rükət','2 after Isha'],
 s_asr:['4 ракаата перед Асром','Əsrdən əvvəl 4 rükət','4 before Asr'],s_dhuhr_a2:['Ещё 2 ракаата после Зухра','Zöhrdən sonra daha 2 rükət','2 more after Dhuhr'],s_isha_a2:['Ещё 2 ракаата после Иши','Xiftəndən sonra daha 2 rükət','2 more after Isha'],s_isha_b:['4 ракаата перед Ишой','Xiftəndən əvvəl 4 rükət','4 before Isha'],
@@ -1354,7 +1354,7 @@ jumua:['Джума-намаз','Cümə namazı','Jumu’a prayer'],s_jum_b4:['4 
 hajj:['Хадж','Həcc','Hajj'],umrah:['Умра','Ümrə','Umrah'],khatm:['Хатм Корана','Quranı xətm','Completed the Quran'],
 surah_s:['Выучена короткая сура (до 10 аятов)','Qısa surə əzbərlədim (10 ayəyədək)','Memorized a short surah (up to 10 ayahs)'],surah_m:['Выучена сура средней длины','Orta surə əzbərlədim','Memorized a medium surah'],surah_l:['Выучена длинная сура (100+ аятов)','Uzun surə əzbərlədim (100+ ayə)','Memorized a long surah (100+ ayahs)'],
 };
-const NOTE={jumA:['сунна после Джума (Муслим 881, аль-Бухари 937)','cümədən sonrakı sünnə (Müslim 881, əl-Buxari 937)','the sunnah after Jumu’a (Muslim 881, al-Bukhari 937)'],qhmN:['начать можно от азана Фаджра до восхода','Fəcr azanından gün çıxana qədər başlamaq olar','start between the Fajr adhan and sunrise'],qheN:['начать можно с 21:00 до 00:00','21:00-dan 00:00-a qədər başlamaq olar','start between 21:00 and 00:00'],jumN:['вместо зухра: зухр отметится сам · пропуск без штрафа','zöhrün yerinə: zöhr özü qeyd olunur · buraxılsa cərimə yoxdur','instead of Dhuhr: Dhuhr is ticked for you · no penalty if missed'],salN:['увеличивайте салават в пятницу · Абу Дауд 1047','cümə günü salavatı artırın · Əbu Davud 1047','send abundant salawat on Friday · Abu Dawud 1047'],kahfN:['сунна пятницы','cümənin sünnəsi','a Friday sunnah'],hHard:['сложное хобби','çətin hobbi','demanding hobby'],q_hifz:['хоть один аят — с повторением','bir ayə də olsa — təkrarlayın','even one ayah — with revision'],les:['15+ минут: книга, урок или лекция','15+ dəqiqə: kitab, dərs və ya mühazirə','15+ min: a book, class or lecture'],tongue:['следи за словами весь день','bütün gün sözlərinizə diqqət edin','watch your words all day'],cold:['не при болезнях сердца','ürək xəstəliyində yox','not with heart conditions'],quran:['любой объём: страница или 5 минут — главное постоянство','istənilən həcm: bir səhifə və ya 5 dəqiqə — əsas olan davamlılıqdır','any amount, a page or 5 minutes: consistency is what counts'],jamaat:['+3 за каждый, до 5','hər biri +3, 5-ə qədər','+3 each, up to 5'],
+const NOTE={jumA:['сунна после Джума (Муслим 881, аль-Бухари 937)','cümədən sonrakı sünnə (Müslim 881, əl-Buxari 937)','the sunnah after Jumu’a (Muslim 881, al-Bukhari 937)'],qhmN:['начать можно от азана Фаджра до восхода','Fəcr azanından gün çıxana qədər başlamaq olar','start between the Fajr adhan and sunrise'],qheN:['начать можно с 21:00 до 00:00','21:00-dan 00:00-a qədər başlamaq olar','start between 21:00 and 00:00'],jumN:['вместо зухра: зухр отметится сам · пропуск без штрафа','zöhrün yerinə: zöhr özü qeyd olunur · buraxılsa cərimə yoxdur','instead of Dhuhr: Dhuhr is ticked for you · no penalty if missed'],salN:['увеличивайте салават в пятницу · Абу Дауд 1047','cümə günü salavatı artırın · Əbu Davud 1047','send abundant salawat on Friday · Abu Dawud 1047'],kahfN:['сунна пятницы','cümənin sünnəsi','a Friday sunnah'],hHard:['сложное хобби','çətin hobbi','demanding hobby'],q_hifz:['хоть один аят — с повторением','bir ayə də olsa — təkrarlayın','even one ayah — with revision'],les:['15+ минут: книга, урок или лекция','15+ dəqiqə: kitab, dərs və ya mühazirə','15+ min: a book, class or lecture'],tongue:['следи за словами весь день','bütün gün sözlərinizə diqqət edin','watch your words all day'],cold:['не при болезнях сердца','ürək xəstəliyində yox','not with heart conditions'],quran:['любой объём: страница или 5 минут — главное постоянство','istənilən həcm: bir səhifə və ya 5 dəqiqə — əsas olan davamlılıqdır','any amount, a page or 5 minutes: consistency is what counts'],jamaat:['+3 за каждый, до 5','hər biri +3, 5-ə qədər','+3 each, up to 5'],awwal:['+3 за каждый, до 5','hər biri +3, 5-ə qədər','+3 each, up to 5'],zuhrFN:['намаз дома, не откладывая','evdə, gecikdirmədən','at home, without delay'],
 witrH:['ваджиб в ханафитском мазхабе','Hənəfi məzhəbində vacib','wajib in the Hanafi school'],witrS:['сунна муаккада','müəkkəd sünnə','sunnah mu\'akkadah'],sasr:['желательная сунна','müstəhəb sünnə','optional sunnah']};
 
 /* ---------------- state ---------------- */
@@ -1405,7 +1405,7 @@ const COMMON=[
 {id:'skill',g:'dunya',s:'dunya',p:10},{id:'budget',g:'dunya',s:'dunya',p:3},{id:'saved',g:'dunya',s:'dunya',p:3}];
 let CAT=null,CATK='';
 function catalogue(){
-  const key=S.madhab+'|'+S.custom.map(c=>c.id+c.p+c.s).join();
+  const nw=today()>=NEWD,key=S.madhab+'|'+nw+'|'+S.custom.map(c=>c.id+c.p+c.s).join();
   if(CAT&&CATK===key)return CAT;
   const M=S.madhab,J=M==='jafari',ML=M==='maliki',H=M==='hanafi';
   const it=[{id:'fajr',g:'fard',s:'iman',p:5,pen:15},{id:'dhuhr',g:'fard',s:'iman',p:3,pen:15},{id:'asr',g:'fard',s:'iman',p:3,pen:15},{id:'maghrib',g:'fard',s:'iman',p:3,pen:15},{id:'isha',g:'fard',s:'iman',p:3,pen:15},
@@ -1431,7 +1431,8 @@ function catalogue(){
   } else {
     it.push({id:'j_fajr',g:'sunnah',s:'iman',p:3},{id:'j_dhuhr',g:'sunnah',s:'iman',p:4},{id:'j_asr',g:'sunnah',s:'iman',p:4},{id:'j_maghrib',g:'sunnah',s:'iman',p:3},{id:'j_isha',g:'sunnah',s:'iman',p:2},WSL,{id:'j_layl',g:'nafl',s:'iman',p:15});
   }
-  CAT=it.concat(COMMON,S.custom.map(c=>({id:c.id,g:'custom',s:c.s,p:c.p,custom:1})));CATK=key;return CAT;
+  const W=[{id:'awwal',g:'fard',s:'iman',p:3,t:'count',max:5,wom:1,from:NEWD,note:'awwal'},{id:'zuhrF',g:'fri',s:'iman',p:15,wom:1,from:NEWD,note:'zuhrFN'}];
+  CAT=it.concat(W,COMMON,S.custom.map(c=>({id:c.id,g:'custom',s:c.s,p:c.p,custom:1})));if(nw)CAT=CAT.map(x=>x.g==='fard'&&FP2[x.id]?Object.assign({},x,{pOld:x.p,p:FP2[x.id]}):x);CATK=key;return CAT;
 }
 const byId=id=>catalogue().find(x=>x.id===id);
 const nm=id=>{const it=byId(id);if(it&&it.custom){const c=S.custom.find(x=>x.id===id);return c?esc(c.name):''}const k=(it&&it.nk)||id;return L3(NM[k]||[k])};
@@ -1831,7 +1832,7 @@ shaban:{n:['Шаабан','Şaban','Sha‘ban'],s:['Ни в каком меся�
 /* ---------------- points ---------------- */
 const TOLD_TO='2026-12-17',TOLD=[[100,5],[1000,30]];
 function rawPts(it,v,d){
-  if(!v)return 0;
+  if(!v)return 0;if((it.from&&d&&d<it.from)||(it.wom&&S.gender!=='f'))return 0;if(it.pOld!=null&&d&&d<NEWD)it=Object.assign({},it,{p:it.pOld});
   if(it.t==='count')return Math.min(+v||0,it.max)*it.p;
   if(it.t==='tier'){const o=it.tOld&&d&&d<TOLD_TO&&TOLD.find(x=>x[0]===v);if(o)return o[1];const tr=it.tiers.find(x=>x[0]===v);return tr?tr[1]:0}
   return it.p;
@@ -1842,22 +1843,28 @@ const multFor=s=>s>=66?1.5:s>=30?1.25:s>=7?1.1:1;
 const curMult=()=>multFor(S.streak);
 function getDay(d){if(!S.days[d]){S.days[d]={done:{},mult:curMult()};if(S.gender==='f'&&S.hayd&&d>=S.hayd)S.days[d].hayd=1}return S.days[d]}
 const CCUT='2026-12-11',CCAP=15;
+/* points rules from Monday 2026-12-28: fard worth more, hobbies capped per day, rating without the streak multiplier, women's own items */
+const NEWD='2026-12-28',HCAP=15,FP2={fajr:8,dhuhr:6,asr:6,maghrib:6,isha:6};
 function customToday(d){const day=S.days[d];if(!day)return 0;const m=day.mult||1;let cu=0;for(const c of S.custom)if(day.done[c.id])cu+=Math.round(c.p*m);return Math.min(cu,CCAP)}
 function haydCredit(d){const y=S.days[d];return !!y&&isHayd(d)&&(Object.keys(y.done).some(k=>k!=='fastEx'&&y.done[k])||!!(y.zb&&Object.keys(y.zb).length))}
 /* Friday salawat is one deed shown in two places: from this date it earns points once (the higher of salF and dz_sl) */
 const SALD='2026-12-25';function salDup(it,day,d){if(d<SALD||(it.id!=='salF'&&it.id!=='dz_sl'))return false;const a=rawPts(byId('salF'),day.done.salF,d),b=rawPts(byId('dz_sl'),day.done.dz_sl,d);if(!a||!b)return false;return it.id==='salF'?a<=b:b<a}
+const fpAt=(f,d)=>{const it=byId(f);return (it.pOld!=null&&d<NEWD?it.pOld:it.p)||0};
 function dayEarn(d){
   const day=S.days[d],m=day.mult||1,st={iman:0,body:0,mind:0,dunya:0};let pts=0;
   let cu=0;
+  let hb=0;const hc=d>=NEWD;
   for(const it of catalogue()){const r=rawPts(it,day.done[it.id],d);if(r>0&&!salDup(it,day,d)){
+    if(hc&&it.g==='hobby'){hb+=r;continue}
     if(it.custom){const c=d<CCUT&&S.custom.find(x=>x.id===it.id);const v=Math.round((c&&c.p0||r)*m);cu+=v;continue}
     const v=Math.round(r*m);pts+=v;st[it.s]=(st[it.s]||0)+v}}
+  if(hb){const v=Math.round(Math.min(hb,HCAP)*m);pts+=v;st.mind+=v}
   if(cu){if(d>=CCUT)cu=Math.min(cu,CCAP);pts+=cu;st.mind+=cu}
   if(day.done.fast){const fi=fastInfo(d);if(fi.p>0){const v=Math.round(fi.p*m);pts+=v;st.iman+=v}}
   if(day.zb){const v=Math.round(3*Object.keys(day.zb).length*m);pts+=v;st.iman+=v}
   {const o=otPts(day);if(o){const v=Math.round(o*m);pts+=v;st.iman+=v}}
   /* hayd: the usual points for her fard prayers, if she marked at least one good deed that day */
-  if(haydCredit(d)){const v=Math.round(fardSet(d).reduce((a,f)=>a+(byId(f).p||0),0)*m);pts+=v;st.iman+=v}
+  if(haydCredit(d)){const v=Math.round(fardSet(d).reduce((a,f)=>a+fpAt(f,d),0)*m);pts+=v;st.iman+=v}
   pts+=day.pen||0;
   return {pts,st};
 }
@@ -1884,7 +1891,8 @@ function calc(){
   xp+=S.bonus||0;
   st.disc=ok*10+S.bestNoMiss*2+S.bestStreak*3;
   const cnt=id=>S.ach.filter(a=>a.id===id).length;
-  return {xp:Math.max(0,xp),rx:Math.max(0,xp-fx),st,tah,khatm:cnt('khatm'),hajj:cnt('hajj'),umrah:cnt('umrah'),wi,daysIn:diffD(S.created,today())+1};
+  const rkx=today()>=NEWD?S.ach.reduce((a,x)=>a+(['hajj','umrah','m_hafiz'].includes(x.id)?(ACH[x.id]||0):0),0)+(wi?wi.pts:0):0;
+  return {xp:Math.max(0,xp),rx:Math.max(0,xp-fx-rkx),st,tah,khatm:cnt('khatm'),hajj:cnt('hajj'),umrah:cnt('umrah'),wi,daysIn:diffD(S.created,today())+1};
 }
 const reqVal=(k,C)=>k==='streak'?S.bestStreak:k==='nomiss'?S.bestNoMiss:k==='tah'?C.tah:k==='khatm'?C.khatm:k==='days'?C.daysIn:C.rx;
 const reqRows=R=>[['xp',R.x],['days',R.days]].concat(R.req);
@@ -2082,7 +2090,7 @@ function ring(r,pct,size,tier){
   pct=Math.max(0,Math.min(1,pct||0));
   return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="${t('rank')} ${R.l}" class="u-fxnone"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--rgA1)"/><stop offset="1" stop-color="${R.c}"/></linearGradient><linearGradient id="${id}t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--rgT1)"/><stop offset="1" ${r===5?'stop-color="#F5C86B"':'style="stop-color:var(--rgT2)"'}/></linearGradient></defs><circle cx="${size/2}" cy="${size/2}" r="${rad}" fill="none" style="stroke:var(--rgTrack)" stroke-width="6"/><circle cx="${size/2}" cy="${size/2}" r="${rad}" fill="none" stroke="url(#${id})" stroke-width="6" stroke-linecap="round" stroke-dasharray="${(c*pct).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 ${size/2} ${size/2})"/><text x="50%" y="${(size/2+size*0.155).toFixed(1)}" text-anchor="middle" font-family="Inter,sans-serif" font-weight="400" font-size="${(size*0.44).toFixed(1)}" fill="url(#${id}t)">${R.l}</text>${tier!=null?[0,1,2].map(i=>{const x0=size/2+(i-1)*size*0.13,y0=size/2+rad*0.7,o=size*0.056,q=o*0.45,P=[];for(let k=0;k<10;k++){const ang=-Math.PI/2+k*Math.PI/5,rr=k%2?q:o;P.push((x0+rr*Math.cos(ang)).toFixed(1)+','+(y0+rr*Math.sin(ang)).toFixed(1))}return `<polygon points="${P.join(' ')}" ${i<=tier?'fill="#F5C86B"':'style="fill:var(--rgTrack)"'}/>`}).join(''):''}</svg>`;
 }
-const visible=it=>!it.gone&&!(it.men&&S.gender!=='m');
+const visible=it=>!it.gone&&!(it.men&&S.gender!=='m')&&!(it.wom&&S.gender!=='f')&&!(it.from&&today()<it.from);
 /* one-line explanations of Islamic terms for the first 14 days */
 const GLOS={adh_m:['Азкары — короткие поминания Аллаха утром','Zikrlər — səhər Allahı xatırlamaq üçün qısa dualar','Adhkar — short remembrances of Allah in the morning'],
 adh_e:['Азкары — короткие поминания Аллаха вечером','Zikrlər — axşam Allahı xatırlamaq üçün qısa dualar','Adhkar — short remembrances of Allah in the evening'],
@@ -2905,8 +2913,10 @@ async function api(p,body){
 }
 function rPts(d){
   const day=S.days[d];if(!day)return 0;
-  const m=day.mult||1;let p=0;
-  for(const it of catalogue()){if(it.custom)continue;const r=rawPts(it,day.done[it.id],d);if(r>0&&!salDup(it,day,d))p+=Math.round(r*m)}
+  const nw=d>=NEWD,m=nw?1:(day.mult||1);let p=0,hb=0;
+  for(const it of catalogue()){if(it.custom)continue;const r=rawPts(it,day.done[it.id],d);if(r>0&&!salDup(it,day,d)){if(nw&&it.g==='hobby')hb+=r;else p+=Math.round(r*m)}}
+  if(hb)p+=Math.min(hb,HCAP);
+  if(nw&&haydCredit(d))p+=fardSet(d).reduce((a,f)=>a+fpAt(f,d),0);
   if(day.done.fast){const fi=fastInfo(d);if(fi.p>0)p+=Math.round(fi.p*m)}
   if(day.zb)p+=Math.round(3*Object.keys(day.zb).length*m);
   {const o=otPts(day);if(o)p+=Math.round(o*m)}
@@ -6317,7 +6327,7 @@ function eidOf(d){const h=hij(d);return h&&(h.m===10&&h.d===1?'f':h.m===12&&h.d=
 function vEidHome(d){const e=eidOf(d);if(!e||S.gender!=='m')return '';return card((e==='f'?'🌙 ':'🕌 ')+t(e==='f'?'eidFT':'eidAT'),'',`<p class="u-m6px-0-2px mut sm">${t('eidS')}</p>`+rowFor(byId('eidP'),d),'frc')}
 function vFriHome(d){
   if(pd(d).getDay()!==5)return '';
-  const dI=dailyIds(S.rank,d),ids=(S.gender==='m'?['s_jum_b','jumua','s_jum_a'].filter(id=>byId(id)&&!dI.includes(id)):[]).concat(isHayd(d)?[]:['ghuslF','kahf']).concat(['duaF','salF']);if(!ids.length)return '';
+  const dI=dailyIds(S.rank,d),ids=(S.gender==='m'?['s_jum_b','jumua','s_jum_a'].filter(id=>byId(id)&&!dI.includes(id)):S.gender==='f'&&d>=NEWD&&!isHayd(d)?['zuhrF']:[]).concat(isHayd(d)?[]:['ghuslF','kahf']).concat(['duaF','salF']);if(!ids.length)return '';
   /* folded to one line (count + next deed); the full list opens on tap */
   const day=getDay(d),ok=id=>satisfied(byId(id),day.done[id]),n=ids.filter(ok).length,nx=ids.find(id=>!ok(id));
   const head=`<button class="frch" data-a="frix" aria-expanded="${FRIX}"><span class="u-fx1 u-mnw0"><b>🕌 ${t('friT')} · ${n===ids.length?'✓ ':''}${n} / ${ids.length}</b>${!FRIX&&nx?`<span class="mut sm">${t('friNx')}: ${nm(nx)}</span>`:''}</span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;

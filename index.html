@@ -2728,7 +2728,7 @@ document.addEventListener('click',e=>{
   if(a==='frix'){FRIX=!FRIX;haptic();render();return}
   if(a==='dqhx'){S.dqHx=1;save();render();return}
   if(a==='othx'){S.otHx=1;save();render();return}
-  if(a==='tier'){const day=getDay(d),n=+v;if(day.done[id]===n)delete day.done[id];else day.done[id]=n;haptic();sfx(day.done[id]?'tick':'untick');dqHold(b,id,d);render();return}
+  if(a==='tier'){const day=getDay(d),n=+v;if(day.done[id]===n)delete day.done[id];else day.done[id]=n;salSync(day,id,d);haptic();sfx(day.done[id]?'tick':'untick');dqHold(b,id,d);render();return}
   if(a==='qada'){if(Date.now()-(window.QDT||0)<500)return;window.QDT=Date.now();const sn=JSON.stringify(S),q=S.qada.splice(+b.dataset.i,1)[0];if(q)S.qadaPts=(S.qadaPts||0)+(q.k==='fast'?5:1);haptic();sfx('tick');render();if(q)undoToast(`✓ ${t('qadaW')}: ${q.k==='fast'?t('fastW'):nm(q.k)}`,sn);return}
   if(a==='penist'){const sn=JSON.stringify(S);S.penIst=Math.max(0,S.penIst-100);haptic();sfx('tick');render();undoToast('✓ '+t('istPen'),sn);return}
   if(a==='ach'){
@@ -5972,10 +5972,13 @@ function drawTsb(){
   </div>
   <div class="znav"><button class="chip" data-a="tminus" ${c?'':'disabled'}>−1</button><button class="chip" data-a="close">${t('done')}</button></div>`);
 }
+/* Friday: the salawat deed (salF) and the dhikr salawat (dz_sl) move together; each takes the highest of its own tiers that the count reaches */
+function salSync(day,id,d){const o=id==='salF'?'dz_sl':id==='dz_sl'?'salF':null;if(!o||pd(d).getDay()!==5)return;const it=byId(o);if(!it||!it.tiers)return;
+  const n=+day.done[id]||0;if(!n){delete day.done[o];return}let best=0;for(const x of it.tiers)if(n>=x[0])best=x[0];if(best)day.done[o]=best}
 function tsbApply(c){
   const it=byId(TV.id),day=getDay(today());
   if(TV.pen){if(c>=100&&S.penIst>0){S.penIst=Math.max(0,S.penIst-100);zState().t.pen=0;haptic('heavy');toast('✓');save();closeSheet();TV=null;render();return true}return false}
-  if(it&&it.tiers){let best=0;for(const x of it.tiers)if(c>=x[0])best=x[0];if(best&&(+day.done[TV.id]||0)<best){day.done[TV.id]=best;haptic('heavy');toast(`${nm(TV.id)} · ${fmt(best)} ✓`)}}
+  if(it&&it.tiers){let best=0;for(const x of it.tiers)if(c>=x[0])best=x[0];if(best&&(+day.done[TV.id]||0)<best){day.done[TV.id]=best;salSync(day,TV.id,today());haptic('heavy');toast(`${nm(TV.id)} · ${fmt(best)} ✓`)}}
   save();return false;
 }
 function tsbTap(d){

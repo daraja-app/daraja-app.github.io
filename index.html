@@ -1844,10 +1844,12 @@ function getDay(d){if(!S.days[d]){S.days[d]={done:{},mult:curMult()};if(S.gender
 const CCUT='2026-12-11',CCAP=15;
 function customToday(d){const day=S.days[d];if(!day)return 0;const m=day.mult||1;let cu=0;for(const c of S.custom)if(day.done[c.id])cu+=Math.round(c.p*m);return Math.min(cu,CCAP)}
 function haydCredit(d){const y=S.days[d];return !!y&&isHayd(d)&&(Object.keys(y.done).some(k=>k!=='fastEx'&&y.done[k])||!!(y.zb&&Object.keys(y.zb).length))}
+/* Friday salawat is one deed shown in two places: from this date it earns points once (the higher of salF and dz_sl) */
+const SALD='2026-12-25';function salDup(it,day,d){if(d<SALD||(it.id!=='salF'&&it.id!=='dz_sl'))return false;const a=rawPts(byId('salF'),day.done.salF,d),b=rawPts(byId('dz_sl'),day.done.dz_sl,d);if(!a||!b)return false;return it.id==='salF'?a<=b:b<a}
 function dayEarn(d){
   const day=S.days[d],m=day.mult||1,st={iman:0,body:0,mind:0,dunya:0};let pts=0;
   let cu=0;
-  for(const it of catalogue()){const r=rawPts(it,day.done[it.id],d);if(r>0){
+  for(const it of catalogue()){const r=rawPts(it,day.done[it.id],d);if(r>0&&!salDup(it,day,d)){
     if(it.custom){const c=d<CCUT&&S.custom.find(x=>x.id===it.id);const v=Math.round((c&&c.p0||r)*m);cu+=v;continue}
     const v=Math.round(r*m);pts+=v;st[it.s]=(st[it.s]||0)+v}}
   if(cu){if(d>=CCUT)cu=Math.min(cu,CCAP);pts+=cu;st.mind+=cu}
@@ -2904,7 +2906,7 @@ async function api(p,body){
 function rPts(d){
   const day=S.days[d];if(!day)return 0;
   const m=day.mult||1;let p=0;
-  for(const it of catalogue()){if(it.custom)continue;const r=rawPts(it,day.done[it.id],d);if(r>0)p+=Math.round(r*m)}
+  for(const it of catalogue()){if(it.custom)continue;const r=rawPts(it,day.done[it.id],d);if(r>0&&!salDup(it,day,d))p+=Math.round(r*m)}
   if(day.done.fast){const fi=fastInfo(d);if(fi.p>0)p+=Math.round(fi.p*m)}
   if(day.zb)p+=Math.round(3*Object.keys(day.zb).length*m);
   {const o=otPts(day);if(o)p+=Math.round(o*m)}

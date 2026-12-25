@@ -289,6 +289,8 @@ button{cursor:pointer;-webkit-user-select:none;user-select:none}
 .stk.in{width:132px}.stk.in .stkp{width:112px;height:112px;border-radius:30px}.stk.in .stkp svg{width:92px;height:92px}.stk.in b{font-size:12.5px;max-width:132px}
 .mbx{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:inherit;border:0;cursor:pointer}.mbx .av{width:44px;height:44px;flex:none}.mbp{display:block;font-size:14px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mbr{flex:none;color:var(--blue);font-weight:600;font-size:14px}
 .frfi{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--bd)}.frfi:first-of-type{border-top:0}.frfi .av{width:38px;height:38px;flex:none}.frfc{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.frfc .chip{min-height:36px;font-size:13px;padding:6px 11px}
+.frs{align-items:center;padding:8px 0}.frs .av{width:34px;height:34px}.frst{font-size:14px;line-height:1.3}.frst b,.frst span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.frst span{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.frs .chip{min-height:36px;font-size:13px;padding:6px 11px;flex:none}
+.frch{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;padding:0;color:inherit;font:inherit;text-align:left;min-height:44px;cursor:pointer}.frch b{display:block;font-size:16px}.frch svg{flex:none;color:var(--mut,#8090AE);transition:transform .2s}.frc.on .frch svg{transform:rotate(90deg)}
 .sh.msh{height:88vh;height:88dvh;max-height:88vh;max-height:88dvh;overflow:hidden;overscroll-behavior:contain;display:flex;flex-direction:column;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}.mth{display:flex;flex-direction:column;flex:1;min-height:0}
 .mhd{display:flex;align-items:center;gap:8px;padding-bottom:8px;border-bottom:1px solid var(--bd);flex:none;position:relative;z-index:2;touch-action:manipulation}.mhd .chip{min-width:44px;min-height:44px}.mhd .bk{flex:none;width:40px;height:40px;border:0;background:none;display:grid;place-items:center;color:var(--blue);padding:0}.mhd .bk svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.mwho{flex:1;display:flex;align-items:center;gap:10px;background:none;border:0;font:inherit;color:inherit;text-align:left;min-width:0}.mwho .av{width:40px;height:40px;flex:none}.mwho small{display:block;font-size:12px}
 .mmenu{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--bd)}
@@ -2289,7 +2291,7 @@ function hyCard(d){if(!isHayd(d))return '';const n=diffD(S.hayd||d,d)+1;return `
 function hStrip(C){const sk=S.streak||0,R=RANKS[S.rank],ns=nextStep();let steps='';
   if(ns){const q=reqRows(ns.R),k=q.filter(r=>reqVal(r[0],C)>=r[1]).length;steps=`<span class="hsSg" role="img" aria-label="${t('hsTo').replace('{r}',rlab(ns.rank,ns.tier)).replace('{a}',k).replace('{b}',q.length)}">${q.map((_,i)=>`<i${i<k?' class="on"':''}></i>`).join('')}</span>`}
   const nw=hNews();return (nw?'<div class="card hsw">':'')+`<button class="${nw?'':'card '}hstr" data-a="tab" data-v="ranks" aria-label="${t('rank')} ${rlab()} · ${t('allRk')}"><span class="hsB" style="--rc:${R.c}"><b>${R.l}</b><span class="hstS" aria-hidden="true">${[0,1,2].map(i=>i<=(S.tier||0)?'★':'<i>★</i>').join('')}</span></span><span class="hstT"><span class="hsN"><b>${t('r'+S.rank)} <small class="mut">${rlab()}</small></b></span>${steps}<span class="hsP"><span><b>${fmt(C.xp)}</b> ${plT('rkPtN',C.xp)}</span><span aria-label="${t('bonusP')}"><svg width="15" height="15" viewBox="0 0 24 24" fill="#8EC5FF" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><b>×${S.lang==='en'?String(curMult()):String(curMult()).replace('.',',')}</b></span><span aria-label="${t('frzP')}">❄<b>${S.freezes||0}</b></span></span></span></button>`+(nw?nw+'</div>':'')}
-let DQX=false;
+let DQX=false,FRIX=false;
 /* closed «Знания» section: loaded only for listed accounts */
 const ILU=['DRJ-449A','DRJ-BH6R'],ilU=()=>ILU.includes(S.code);
 function ilLoad(){if(window.ILM||!ilU()||document.getElementById('ilmjs'))return;window.ILH={S:()=>S,AU:()=>AU,esc,haptic,toast,sfx,save,render,sheetIn,getDay,today,addD};const s=document.createElement('script');s.id='ilmjs';s.src='ilm.js?v=18';document.head.appendChild(s)}
@@ -2721,6 +2723,7 @@ document.addEventListener('click',e=>{
   if(a==='tg'){const day=getDay(d);day.done[id]=!day.done[id];if(!day.done[id])delete day.done[id];if(id==='jumua'){if(day.done.jumua&&!day.done.dhuhr){day.done.dhuhr=true;day.jz=1}else if(!day.done.jumua&&day.jz){delete day.done.dhuhr;delete day.jz}}const ok=otSet(day,id==='jumua'?'dhuhr':id,d);if(ok)toast('✓ '+t('otT'));haptic();sfx(day.done[id]?'tick':'untick');dqHold(b,id,d);render();return}
   if(a==='inc'||a==='dec'){const it=byId(id),day=getDay(d);let n=(+day.done[id]||0)+(a==='inc'?1:-1);n=Math.max(0,Math.min(it.max,n));if(n)day.done[id]=n;else delete day.done[id];haptic();sfx(a==='inc'?'tick':'untick');dqHold(b,id,d);render();return}
   if(a==='dqx'){DQX=!DQX;haptic();render();return}
+  if(a==='frix'){FRIX=!FRIX;haptic();render();return}
   if(a==='dqhx'){S.dqHx=1;save();render();return}
   if(a==='othx'){S.otHx=1;save();render();return}
   if(a==='tier'){const day=getDay(d),n=+v;if(day.done[id]===n)delete day.done[id];else day.done[id]=n;haptic();sfx(day.done[id]?'tick':'untick');dqHold(b,id,d);render();return}
@@ -4030,16 +4033,22 @@ function frDiff(list){if(!Array.isArray(list))return;const P=S.frs=S.frs||{},E=S
 async function mbLoad(force){if(!S.acc||!S.acc.ok)return;if(!force&&NET.at.mb&&Date.now()-NET.at.mb<60000)return;NET.at.mb=Date.now();
   try{const j=await api('/mbox'),ch=JSON.stringify(j)!==JSON.stringify(NET.mb);NET.mb=j;if(!ch)return;netKeep();updBadge();if(tab==='home'&&$('#sheetW').hidden)render()}catch(e){}}
 const mSent=(p,ev)=>!!((S.frx||{})[p+'|'+ev]||(NET.mb&&(NET.mb.sent||[]).includes(p+'|'+ev)));
+const FRQ={st:['p6','p1'],md:['p1','p2'],rk:['p4','p7']};
+function frEv(){return (S.fre||[]).filter(e=>e.d===today()&&frX(e.p)).slice(-10).reverse()}
+function frAll(){const ev=frEv();if(!ev.length){$('#sheetW').hidden=true;return}
+  sheet(`<div class="krhd" id="frall"><div class="h2">${t('frTd')}</div></div>${ev.map(e=>{const x=frX(e.p),k=e.ev.slice(0,2),sent=mSent(e.p,e.ev);
+    return `<div class="frfi"><span class="av">${avFor(x)}</span><div class="u-fx1 u-mnw0"><div><b>${esc(x.n||'—')}</b> ${esc(evTxt(e.ev,x.g))}</div><div class="frfc">${sent?`<span class="chip sel">✓ ${t('mSent')}</span>`:(FRQ[k]||['p1','p4']).map(q=>`<button class="chip" data-a="mq" data-v="${esc(e.p)}" data-ph="${q}" data-ev="${esc(e.ev)}">${esc(phT(q))}</button>`).join('')+`<button class="chip" data-a="mopen" data-v="${esc(e.p)}" data-pan="s" data-ev="${esc(e.ev)}">✦ ${t('mStk1')}</button><button class="chip" data-a="mopen" data-v="${esc(e.p)}" data-pan="p" data-ev="${esc(e.ev)}" aria-label="${t('mPh')}">…</button>`}</div></div></div>`}).join('')}`)}
 function vFrHome(part){if(!S.onboarded||!S.acc||!S.acc.ok)return '';
   if(part==='mb'){if(!NET.at.fr||Date.now()-NET.at.fr>300000)setTimeout(()=>netLoad('fr'),0);if(!NET.at.mb||Date.now()-NET.at.mb>120000)setTimeout(()=>mbLoad(),0)}
   let h='';const mb=(NET.mb&&NET.mb.list)||[];
   for(const g of mb.slice(0,3)){const x=frX(g.p)||{p:g.p,n:''};
     h+=`<button class="card mbx" data-a="mopen" data-v="${esc(g.p)}"><span class="av">${avFor(x)}</span><span class="u-fx1 u-mnw0"><b>${esc(x.n||'—')}</b> <span class="mut sm">· ${t('mNewN').replace('{n}',g.n)}</span><span class="mbp">${esc(mPrev(g.last))}</span></span><span class="mbr">${t('mReply')} ›</span></button>`}
   if(part==='mb')return h;h='';
-  const ev=(S.fre||[]).filter(e=>e.d===today()&&frX(e.p)).slice(-5).reverse();
-  if(ev.length){const Q={st:['p6','p1'],md:['p1','p2'],rk:['p4','p7']};
-    h+=`<section class="card frf"><div class="hd"><h2 class="h2">${t('frTd')}</h2></div>${ev.map(e=>{const x=frX(e.p),k=e.ev.slice(0,2),sent=mSent(e.p,e.ev);
-      return `<div class="frfi"><span class="av">${avFor(x)}</span><div class="u-fx1 u-mnw0"><div><b>${esc(x.n||'—')}</b> ${esc(evTxt(e.ev,x.g))}</div><div class="frfc">${sent?`<span class="chip sel">✓ ${t('mSent')}</span>`:(Q[k]||['p1','p4']).map(q=>`<button class="chip" data-a="mq" data-v="${esc(e.p)}" data-ph="${q}" data-ev="${esc(e.ev)}">${esc(phT(q))}</button>`).join('')+`<button class="chip" data-a="mopen" data-v="${esc(e.p)}" data-pan="s" data-ev="${esc(e.ev)}">✦ ${t('mStk1')}</button><button class="chip" data-a="mopen" data-v="${esc(e.p)}" data-pan="p" data-ev="${esc(e.ev)}" aria-label="${t('mPh')}">…</button>`}</div></div></div>`}).join('')}</section>`}
+  const ev=frEv();
+  if(ev.length){const Q=FRQ;
+    /* two short rows with a one-tap reaction; stickers, other phrases and the rest of the friends open in a sheet */
+    h+=`<section class="card frf"><div class="hd"><h2 class="h2">${t('frTd')}</h2><button class="krlk" data-a="frall">${t('frAll')} ${ev.length} ›</button></div>${ev.slice(0,2).map(e=>{const x=frX(e.p),k=e.ev.slice(0,2),sent=mSent(e.p,e.ev),q=(Q[k]||['p1'])[0];
+      return `<div class="frfi frs"><span class="av">${avFor(x)}</span><div class="u-fx1 u-mnw0 frst"><b>${esc(x.n||'—')}</b><span class="mut sm">${esc(evTxt(e.ev,x.g))}</span></div>${sent?`<span class="chip sel">✓</span>`:`<button class="chip" data-a="mq" data-v="${esc(e.p)}" data-ph="${q}" data-ev="${esc(e.ev)}">${esc(phT(q))}</button>`}</div>`}).join('')}</section>`}
   return h}
 /* ---- the conversation ---- */
 function mTime(ts){const d=new Date(ts),k=dk(d),hm=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');return k===dk(new Date())?hm:dF(d,'num')+' '+hm}
@@ -4078,10 +4087,11 @@ async function mSend(p,k,v,ev,quick){if(!p||!v)return false;if(Date.now()-(mSend
   const rp=quick?0:MSG.rp,tmp={id:-Date.now(),o:1,k,v,rp,ev:ev||'',ts:Date.now(),rd:0};
   if(!quick&&MSG.th===p){MSG.list.push(tmp);MSG.rp=0;MSG.ev='';MSG.sel=0;if(k!=='t')MSG.pan='';mDraw('list');mDraw('foot');const l=$('#mls');if(l)l.scrollTop=l.scrollHeight}
   try{const j=await api('/msend',{p,k,v,rp,ev:ev||''});tmp.id=j.id;tmp.ts=j.ts||tmp.ts;if(ev){S.frx=S.frx||{};S.frx[p+'|'+ev]=1;for(const q of Object.keys(S.frx))if(Object.keys(S.frx).length>60)delete S.frx[q];save()}
-    haptic('light');sfx('tick');if(quick){toast('✓ '+t('mSent'));if(tab==='home'&&$('#sheetW').hidden)render()}else mDraw('list');return true}
+    haptic('light');sfx('tick');if(quick){toast('✓ '+t('mSent'));if(tab==='home'&&$('#sheetW').hidden)render();else if($('#frall'))frAll()}else mDraw('list');return true}
   catch(e){MSG.list=MSG.list.filter(m=>m!==tmp);if(!quick)mDraw('list');const c=e&&e.code;toast(c==='badw'?t('mBad'):c==='limit'?t('mLim'):c==='gender'?t('mNoTxt'):c==='fast'?t('mFast'):errMsg(e));return false}}
 function msgClick(a,v,b){
   if(a==='mopen'){mOpen(v,b.dataset.pan,b.dataset.ev);return true}
+  if(a==='frall'){frAll();return true}
   if(a==='mq'){b.disabled=true;mSend(v,'p',b.dataset.ph,b.dataset.ev,1).then(ok=>{if(!ok)b.disabled=false});return true}
   if(a==='msnd'){mSend(MSG.th,b.dataset.k,v,MSG.ev);return true}
   if(a==='mpan'){MSG.pan=MSG.pan===v?'':v;mDraw('foot');return true}
@@ -6301,7 +6311,10 @@ function vEidHome(d){const e=eidOf(d);if(!e||S.gender!=='m')return '';return car
 function vFriHome(d){
   if(pd(d).getDay()!==5)return '';
   const dI=dailyIds(S.rank,d),ids=(S.gender==='m'?['s_jum_b','jumua','s_jum_a'].filter(id=>byId(id)&&!dI.includes(id)):[]).concat(isHayd(d)?[]:['ghuslF','kahf']).concat(['duaF','salF']);if(!ids.length)return '';
-  return card('🕌 '+t('friT'),'',`<p class="u-m6px-0-2px mut sm">${t('friS')}</p>`+ids.map(id=>rowFor(byId(id),d)).join(''),'frc');
+  /* folded to one line (count + next deed); the full list opens on tap */
+  const day=getDay(d),ok=id=>satisfied(byId(id),day.done[id]),n=ids.filter(ok).length,nx=ids.find(id=>!ok(id));
+  const head=`<button class="frch" data-a="frix" aria-expanded="${FRIX}"><span class="u-fx1 u-mnw0"><b>🕌 ${t('friT')} · ${n===ids.length?'✓ ':''}${n} / ${ids.length}</b>${!FRIX&&nx?`<span class="mut sm">${t('friNx')}: ${nm(nx)}</span>`:''}</span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
+  return `<section class="card frc${FRIX?' on':''}">${head}${FRIX?`<p class="u-m6px-0-2px mut sm">${t('friS')}</p>`+ids.map(id=>rowFor(byId(id),d)).join(''):''}</section>`;
 }
 const DICO={pain:'<path d="M3 12h4l2.5-6 5 12 2.5-6H21"/>',rel:'<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/><path d="M12 10.5v4M10 12.5h4"/>',anx:'<path d="M3 9c3-3 6 3 9 0s6 3 9 0M3 15c3-3 6 3 9 0s6 3 9 0"/>',sad:'<path d="M7.5 15a4 4 0 0 1-.6-7.95A5.5 5.5 0 0 1 17.6 8.6 3.3 3.3 0 0 1 17 15z"/><path d="M9 18.5l-.8 2M13 18.5l-.8 2M17 18.5l-.8 2"/>',debt:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M15.5 14.5h2"/>',hard:'<path d="M3 19l6.5-10 4 6 2.5-3.5L21 19z"/>',fear:'<path d="M12 3l7 3v5.5c0 4.6-3.2 7.8-7 9.5-3.8-1.7-7-4.9-7-9.5V6z"/>',ang:'<path d="M12 3c.8 3.2 5.5 5 5.5 10.5a5.5 5.5 0 0 1-11 0c0-2.4 1.2-4 2.3-5 .2 2 1 3.3 2.2 3.3 0-3.3-1-5.2 1-8.8z"/>',trav:'<circle cx="12" cy="12" r="9"/><path d="M15.8 8.2l-2.3 5.3-5.3 2.3 2.3-5.3z"/>'};
 function duaCard(){
@@ -6344,7 +6357,7 @@ mReply:['Ответить','Cavab ver','Reply'],mRep:['Пожаловаться'
 mBad:['Не отправлено: уберите грубые слова','Göndərilmədi: kobud sözləri silin','Not sent: please remove rude words'],mLim:['Лимит сообщений на сегодня исчерпан','Bu günün mesaj limiti bitdi','Daily message limit reached'],mFast:['Слишком быстро — подождите секунду','Çox sürətli — bir saniyə gözləyin','Too fast — wait a second'],
 mEmpty:['Поддержите друга — отправьте фразу или стикер','Dostunuzu dəstəkləyin — ifadə və ya stiker göndərin','Cheer your friend on — send a phrase or a sticker'],mSent:['Отправлено','Göndərildi','Sent'],mKeep:['Сообщения хранятся 30 дней','Mesajlar 30 gün saxlanılır','Messages are kept for 30 days'],
 mNewN:['новых: {n}','yeni: {n}','new: {n}'],mMore:['Ещё','Daha','More'],mProf:['Профиль','Profil','Profile'],mGone:['Этот человек больше не в друзьях','Bu şəxs artıq dostlarınızda deyil','This person is no longer your friend'],mToEv:['К событию: ','Hadisəyə: ','About: '],
-frTd:['У друзей сегодня','Dostlarda bu gün','Friends today'],evSt:['закрыл день · {s}','günü bağladı · {s}','closed the day · {s}'],evStF:['закрыла день · {s}','günü bağladı · {s}','closed the day · {s}'],
+frTd:['У друзей сегодня','Dostlarda bu gün','Friends today'],frAll:['Все','Hamısı','All'],friNx:['Дальше','Növbəti','Next'],evSt:['закрыл день · {s}','günü bağladı · {s}','closed the day · {s}'],evStF:['закрыла день · {s}','günü bağladı · {s}','closed the day · {s}'],
 evMd:['получил медаль «{m}»','«{m}» medalını aldı','earned the “{m}” medal'],evMdF:['получила медаль «{m}»','«{m}» medalını aldı','earned the “{m}” medal'],evRk:['теперь {r}','indi {r}','is now {r}'],
 fsT:['Первые шаги','İlk addımlar','First steps'],fsCnt:['{a} из 5 · осталось {d}','{a}/5 · {d} qaldı','{a} of 5 · {d} left'],fsDay:[['день','дня','дней'],['gün'],['day','days']],
 fs1:['Отметьте первое задание','İlk tapşırığı qeyd edin','Mark your first task'],fs2:['Включите уведомления','Bildirişləri açın','Turn on notifications'],fs2i:['Добавьте DARAJA на экран «Домой»','DARAJA-nı əsas ekrana əlavə edin','Add DARAJA to your Home Screen'],

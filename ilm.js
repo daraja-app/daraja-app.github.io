@@ -135,7 +135,7 @@ function setSrc(k,b){mkEL();if(ELU)URL.revokeObjectURL(ELU);ELU='';if(b){ELU=URL
 /* online: set the source synchronously, so a tap can start playback at once (iOS needs play() inside the tap) */
 function load(k){if(ELK===k&&EL)return Promise.resolve(true);if(navigator.onLine){setSrc(k,null);return Promise.resolve(true)}
   return idbGet(CK(k)).then(b=>{if(ELK!==k)setSrc(k,b);return true})}
-function tick(){if(!EL||!ELK)return;const c=EL.currentTime,s=lsS(ELK);if(lastT>=0&&!EL.paused){const d=c-lastT;if(d>0&&d<3){const was=(s.h||0)>=need(ELK);s.h=Math.min((s.h||0)+d,durOf(ELK)*1.2);if(!was&&s.h>=need(ELK))mark(TK[crOf(ELK)]||TK.aq);const m=st().tm&&st().tm[0]===today()?st().tm:(st().tm=[today(),0]);m[1]+=d;if(m[1]>=1200&&m[1]-d<1200)mark('ilm')}}lastT=c;s.p=Math.floor(c);save1(false);ui()}
+function tick(){if(!EL||!ELK)return;const c=EL.currentTime,s=lsS(ELK);if(lastT>=0&&!EL.paused){const d=c-lastT;if(d>0&&d<3){const was=(s.h||0)>=need(ELK);s.h=Math.min((s.h||0)+d,durOf(ELK)*1.2);const m=st().tm&&st().tm[0]===today()?st().tm:(st().tm=[today(),0]);m[1]+=d;if(m[1]>=1200&&m[1]-d<1200)mark('ilm')}}lastT=c;s.p=Math.floor(c);save1(false);ui()}
 let svAt=0;function save1(f){if(f||Date.now()-svAt>5000){svAt=Date.now();save()}}
 /* iPhone: test sounds switch the page to 'ambient' (silent switch mutes it) — lessons must play as 'playback' */
 function sess(){try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback'}catch(_){}}
@@ -266,7 +266,7 @@ function answer(j){if(QZ.pick>=0)return;const x=QZ.items[QZ.i];QZ.pick=j;const o
   haptic(ok?'light':'medium');try{sfx(ok?'tick':'untick')}catch(_){}save();V.keep=1;show()}
 function finish(){const N=QZ.items.length,ok=QZ.ans.filter(Boolean).length,pct=Math.round(ok/N*100);QZ.res={ok,N,pct};const d=today();
   if(QZ.mode==='ls'){const s=lsS(QZ.src),was=lsPass(QZ.src);if(pct>s.s)s.s=pct;if(pct>=80){delete st().f[QZ.src];st().dy[d]=1;
-      if(!was&&(s.h||0)>=need(QZ.src)){const day=getDay(d);if(!day.done.l_aqida){day.done.l_aqida=true;QZ.res.task=1}}}else st().f[QZ.src]=Date.now();QZ.res.first=!was&&pct>=80}
+      if(!was&&(s.h||0)>=need(QZ.src)){const day=getDay(d),tk=TK[crOf(QZ.src)]||TK.aq;if(!day.done[tk]){day.done[tk]=true;QZ.res.task=tk}}}else st().f[QZ.src]=Date.now();QZ.res.first=!was&&pct>=80}
   else if(QZ.mode==='ex'||QZ.mode==='cx'){const was=(st().ex[QZ.src]||0)>=80;if(pct>(st().ex[QZ.src]||0))st().ex[QZ.src]=pct;if(pct>=80){delete st().f['x'+QZ.src];st().dy[d]=1}else st().f['x'+QZ.src]=Date.now();QZ.res.first=!was&&pct>=80}
   else st().dy[d]=1;
   save();if(typeof render==='function')render();go('res')}
@@ -288,7 +288,7 @@ function vRes(){const r=QZ.res,pass=r.pct>=80||QZ.mode==='rv',C=276.5;
     :`<button class="ilg" style="width:100%" data-a="ilgo" data-v="${crOf(QZ.src)}">К лестнице</button>`;
   sheetSet(`<div class="ilhd"><span class="ilye">${ttl}</span>${CLOSE}</div>
   <div class="ilring"><svg viewBox="0 0 100 100" width="150" height="150"><circle cx="50" cy="50" r="44" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="5"/><circle cx="50" cy="50" r="44" fill="none" stroke="${pass?G:'#E5736B'}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${r.pct/100*C} ${C}" transform="rotate(-90 50 50)"/></svg><b><span class="ilsr" style="font-size:38px">${r.ok}/${r.N}</span><span style="font-size:12px;opacity:.7">${r.pct}%</span></b></div>
-  <div style="text-align:center;margin-bottom:14px"><div class="ilsr" style="font-size:21px">${QZ.mode==='rv'?'Повторение сделано':pass?'Машаллах!':'Почти! Нужно 80%'}</div><div class="ilmut">${r.task?'Задание «Урок по акыде» отмечено ✓':!pass?'Переслушайте места ниже — пересдать можно через 10 минут':''}</div></div>
+  <div style="text-align:center;margin-bottom:14px"><div class="ilsr" style="font-size:21px">${QZ.mode==='rv'?'Повторение сделано':pass?'Машаллах!':'Почти! Нужно 80%'}</div><div class="ilmut">${r.task?'Задание «'+(TN[r.task]||TN.l_aqida)+'» отмечено ✓':!pass?'Переслушайте места ниже — пересдать можно через 10 минут':''}</div></div>
   ${next}${mist}${sk?`<div class="ilcard" style="display:flex;gap:12px;align-items:center"><b style="color:${G};width:32px;text-align:center">${sk}</b><span><b>${sk===1?'день':sk<5?'дня':'дней'} учёбы подряд</b></span></div>`:''}
   <div style="margin-top:8px">${btn}</div>`,true);
   if(r.first&&pass){haptic('heavy');try{sfx('rank')}catch(_){}}}

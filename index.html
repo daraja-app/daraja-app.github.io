@@ -2303,7 +2303,7 @@ function hStrip(C){const sk=S.streak||0,R=RANKS[S.rank],ns=nextStep();let steps=
   const nw=hNews();return (nw?'<div class="card hsw">':'')+`<button class="${nw?'':'card '}hstr" data-a="tab" data-v="ranks" aria-label="${t('rank')} ${rlab()} · ${t('allRk')}"><span class="hsB" style="--rc:${R.c}"><b>${R.l}</b><span class="hstS" aria-hidden="true">${[0,1,2].map(i=>i<=(S.tier||0)?'★':'<i>★</i>').join('')}</span></span><span class="hstT"><span class="hsN"><b>${t('r'+S.rank)} <small class="mut">${rlab()}</small></b></span>${steps}<span class="hsP"><span><b>${fmt(C.xp)}</b> ${plT('rkPtN',C.xp)}</span><span aria-label="${t('bonusP')}"><svg width="15" height="15" viewBox="0 0 24 24" fill="#8EC5FF" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><b>×${S.lang==='en'?String(curMult()):String(curMult()).replace('.',',')}</b></span><span aria-label="${t('frzP')}">❄<b>${S.freezes||0}</b></span></span></span></button>`+(nw?nw+'</div>':'')}
 let DQX=false,FRIX=false;
 /* closed «Знания» section: loaded only for listed accounts */
-const ILU=['DRJ-449A','DRJ-BH6R'],ilU=()=>ILU.includes(S.code);
+const ILU=['DRJ-449A','DRJ-BH6R','DRJ-3DSB'],ilU=()=>ILU.includes(S.code);
 function ilLoad(){if(window.ILM||!ilU()||document.getElementById('ilmjs'))return;window.ILH={S:()=>S,AU:()=>AU,esc,haptic,toast,sfx,save,render,sheetIn,getDay,today,addD};const s=document.createElement('script');s.id='ilmjs';s.src='ilm.js?v=20';document.head.appendChild(s)}
 function vHome(C){
   const fresh3=diffD(S.created||today(),today())<3&&!S.introOk;

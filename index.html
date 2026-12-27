@@ -3681,7 +3681,7 @@ function tdPush(){try{const now=new Date(),d0=tdDay(),out=new Set(),cnt=new Map(
   /* several to-dos at one minute: «…=15:00#2», so the push says «дела» */
   for(const [k,n] of cnt)out.add(n>1?k+'#'+Math.min(n,9):k);
   /* a running focus session: the server rings at its end and every minute after, for 15 minutes, even with the app closed */
-  {const r=S.fo&&S.fo.r;if(r&&!r.pa){const e=r.t0+r.dur*6e4+(r.pz||0);for(let k=0;k<15;k++){const x=new Date(Math.ceil((e+k*6e4)/6e4)*6e4);if(x>=now)out.add(at(x)+'^fo')}}}
+  {const r=S.fo&&S.fo.r,rg=S.fo&&S.fo.rg;if(rg&&!r){for(let k=0;k<15;k++){const x=new Date(Math.ceil((rg+k*6e4)/6e4)*6e4);if(x>=now)out.add(at(x)+'^fo')}}if(r&&!r.pa){const e=r.t0+r.dur*6e4+(r.pz||0);for(let k=0;k<15;k++){const x=new Date(Math.ceil((e+k*6e4)/6e4)*6e4);if(x>=now)out.add(at(x)+'^fo')}}}
   return [...out].sort().slice(0,180).join(',')}catch(e){return ''}}
 function tdRow(x,d){const dn=tdDn(x,d),m=tdMin(x),sub=[tdRepTx(x),tdOver(x,d)?t('tdOver').replace('{d}',dF(pd(x.d),'dm')):''].filter(Boolean).join(' · ');
   return `<div class="tdr${dn?' dn':''}" data-id="${x.id}"><div class="tdin"><button class="tdc" data-a="tdck" data-id="${x.id}" aria-label="${t('tdDoneA')}">${dn?'✓':''}</button><button class="tdn" data-a="tded" data-id="${x.id}"><span>${esc(x.t)}${m!=null?` · <b>${x.tm}</b>${x.al?' ⏰':''}`:''}</span>${sub?`<small>${sub}</small>`:''}</button></div><button class="tddl" data-a="tddel" data-id="${x.id}">${t('tdDel')}</button></div>`}
@@ -5470,7 +5470,9 @@ function foAuOff(){if(!FAU)return;try{FAU.pause();FAU.removeAttribute('src');FAU
    The same <audio> element that kept the session alive switches to the bell, so it can start with the screen locked. */
 let FAL=null;const foAlmOn=()=>!S.fo||S.fo.alm!==0;
 function foBeep(){try{const x=krAX();if(x.state!=='running')x.resume().catch(()=>{});[[880,0],[1108.7,.32],[1318.5,.64]].forEach(([fr,d])=>{const t0=x.currentTime+.02+d,o=x.createOscillator(),g=x.createGain();o.type='sine';o.frequency.value=fr;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.35,t0+.005);g.gain.exponentialRampToValueAtTime(.001,t0+1.4);o.connect(g);g.connect(x.destination);o.start(t0);o.stop(t0+1.5)})}catch(_){}}
-function foAlarmStop(){if(!FAL)return;clearInterval(FAL.iv);clearTimeout(FAL.to);document.removeEventListener('pointerdown',foAlarmStop,true);FAL=null;try{navigator.vibrate&&navigator.vibrate(0)}catch(_){}if(FAU&&FAU.dataset.k==='alarm')foAuOff();if(tab==='focus')foDraw()}
+function foRgOff(){if(S.fo&&S.fo.rg&&!document.hidden){delete S.fo.rg;save();syncNow().catch(()=>{})}}
+document.addEventListener('visibilitychange',foRgOff);
+function foAlarmStop(){foRgOff();if(!FAL)return;clearInterval(FAL.iv);clearTimeout(FAL.to);document.removeEventListener('pointerdown',foAlarmStop,true);FAL=null;try{navigator.vibrate&&navigator.vibrate(0)}catch(_){}if(FAU&&FAU.dataset.k==='alarm')foAuOff();if(tab==='focus')foDraw()}
 function foAlarm(){foAlarmStop();let el=0;const a=FAU&&FAU.dataset.k==='run'&&!FAU.paused?FAU:null;
  if(a){a.loop=true;a.dataset.k='alarm';a.src='fo/alarm.m4a';a.play().then(()=>{el=1}).catch(()=>{})}
  const buzz=()=>{try{navigator.vibrate&&navigator.vibrate([600,250,600,250,600])}catch(_){}if(!document.hidden)haptic('heavy');if(!el&&!document.hidden)foBeep()};
@@ -5483,9 +5485,9 @@ function foBell(title,body){const bg=document.hidden;
  else if(FAU&&FAU.dataset.k==='run'&&!FAU.paused){const a=FAU;a.loop=false;a.dataset.k='end';a.src='fo/done.mp3';a.play().catch(()=>foAuOff())}else{foAuOff();if(!bg)sfx('done')}
  if(bg)try{if(Notification.permission==='granted'&&navigator.serviceWorker)navigator.serviceWorker.getRegistration().then(g=>g&&g.showNotification(title,{body,tag:'fo',renotify:true,requireInteraction:true,vibrate:[600,250,600,250,600],icon:'icon-192.png',badge:'icon-192.png'})).catch(()=>{})}catch(_){}}
 async function foWake(on){try{if(on&&!FWL&&navigator.wakeLock){FWL=await navigator.wakeLock.request('screen');FWL.addEventListener('release',()=>{FWL=null})}else if(!on&&FWL){await FWL.release();FWL=null}}catch(e){}}
-function foStart(){const f=fo();f.r={t0:Date.now(),dur:f.d,tg:f.tg,tr:f.un.includes(f.tr)?f.tr:'palm',pz:0,pa:0,lp:Date.now()};FBK=null;FCF=0;save();syncNow().catch(()=>{});haptic('medium');if(f.strict)foWake(1);foAuOn();foDraw()}
+function foStart(){const f=fo();delete f.rg;f.r={t0:Date.now(),dur:f.d,tg:f.tg,tr:f.un.includes(f.tr)?f.tr:'palm',pz:0,pa:0,lp:Date.now()};FBK=null;FCF=0;save();syncNow().catch(()=>{});haptic('medium');if(f.strict)foWake(1);foAuOn();foDraw()}
 function foFail(why){const f=fo(),r=f.r;if(!r)return;if(foEl(r)>=6e4)foLog(r,0);f.r=null;f.fail=why==='cancel'?0:{k:r.tr,why};save();syncNow().catch(()=>{});foWake(0);foAuOff();if(why!=='cancel')haptic('heavy');foDraw();render()}
-function foDone(){const f=fo(),r=f.r;if(!r)return;foLog(r,1);const got=Math.round(r.dur/5);f.dt=(f.dt||0)+got;f.r=null;f.last={k:r.tr,dur:r.dur,tg:r.tg,got};FBK={t0:Date.now(),c:0};save();syncNow().catch(()=>{});foWake(0);foBell(t('foGrew_'+r.tr),r.dur+' '+t('foMin')+' · '+foTgN(r.tg)+' · '+t('foBrkN'));haptic('heavy');foDraw();render()}
+function foDone(){const f=fo(),r=f.r;if(!r)return;if(document.hidden)f.rg=Math.min(Date.now(),r.t0+r.dur*6e4+(r.pz||0));else delete f.rg;foLog(r,1);const got=Math.round(r.dur/5);f.dt=(f.dt||0)+got;f.r=null;f.last={k:r.tr,dur:r.dur,tg:r.tg,got};FBK={t0:Date.now(),c:0};save();syncNow().catch(()=>{});foWake(0);foBell(t('foGrew_'+r.tr),r.dur+' '+t('foMin')+' · '+foTgN(r.tg)+' · '+t('foBrkN'));haptic('heavy');foDraw();render()}
 function foTick(){const f=fo(),r=f.r;
  if(r&&!r.pa){const now=Date.now();if(!document.hidden&&now-(r.hb||0)>4000){r.hb=now;save()}
   const p=foPr().find(x=>x.ts>(r.lp||r.t0)&&x.ts<=now);r.lp=now;

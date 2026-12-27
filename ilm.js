@@ -287,7 +287,7 @@ function vRes(){const r=QZ.res,pass=r.pct>=80||QZ.mode==='rv',C=276.5;
     :QZ.mode==='ls'&&pass&&cl>=0&&CH[QZ.src[0]][cl][2]===nOf(QZ.src)?`<button class="ilg" style="width:100%" data-a="ilgo" data-v="ch:${QZ.src[0]}|${cl}">К тесту главы</button>`
     :QZ.mode==='ls'&&pass&&ILD[QZ.src[0]][nOf(QZ.src)]?`<button class="ilg" style="width:100%" data-a="ilgo" data-auto="1" data-v="ls:${QZ.src[0]}${nOf(QZ.src)+1}">Следующий урок ▶</button>`
     :QZ.mode==='ls'&&!pass?`<button class="ilg" style="width:100%" data-a="ilgo" data-v="ls:${QZ.src}">К уроку</button>`
-    :`<button class="ilg" style="width:100%" data-a="ilgo" data-v="${crOf(QZ.src)}">К лестнице</button>`;
+    :`<button class="ilg" style="width:100%" data-a="ilgo" data-v="${QZ.src?crOf(QZ.src):CC}">${QZ.mode==='rv'?'Готово':'К лестнице'}</button>`;
   sheetSet(`<div class="ilhd"><span class="ilye">${ttl}</span>${CLOSE}</div>
   <div class="ilring"><svg viewBox="0 0 100 100" width="150" height="150"><circle cx="50" cy="50" r="44" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="5"/><circle cx="50" cy="50" r="44" fill="none" stroke="${pass?G:'#E5736B'}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${r.pct/100*C} ${C}" transform="rotate(-90 50 50)"/></svg><b><span class="ilsr" style="font-size:38px">${r.ok}/${r.N}</span><span style="font-size:12px;opacity:.7">${r.pct}%</span></b></div>
   <div style="text-align:center;margin-bottom:14px"><div class="ilsr" style="font-size:21px">${QZ.mode==='rv'?'Повторение сделано':pass?'Машаллах!':'Почти! Нужно 80%'}</div><div class="ilmut">${r.task?'Задание «'+(TN[r.task]||TN.l_aqida)+'» отмечено ✓':!pass?'Переслушайте места ниже — пересдать можно через 10 минут':''}</div></div>

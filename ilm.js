@@ -130,7 +130,7 @@ function keep(k){if(HAS[k]||DL[k]||!navigator.onLine)return;DL[k]=1;fetch(AU_URL
 function mkEL(){if(EL)return;EL=new Audio();EL.preload='auto';EL.addEventListener('timeupdate',tick);EL.addEventListener('play',()=>{sess();ui()});EL.addEventListener('pause',()=>{save1(true);ui()});EL.addEventListener('ended',()=>{save1(true);ui()});EL.addEventListener('loadedmetadata',ui);
   /* network failed (offline, old cache): fall back to the copy on the phone */
   EL.addEventListener('error',()=>{if(ELU||!ELK)return;const k=ELK,t=EL.currentTime;idbGet(CK(k)).then(b=>{if(!b||ELK!==k)return;ELU=URL.createObjectURL(b);EL.src=ELU;try{EL.currentTime=t}catch(_){}sess();EL.play().catch(()=>{})})})}
-function setSrc(k,b){mkEL();if(ELU)URL.revokeObjectURL(ELU);ELU='';if(b){ELU=URL.createObjectURL(b);EL.src=ELU}else{EL.src=AU_URL(k);keep(k)}ELK=k;lastT=-1;
+function setSrc(k,b){mkEL();if(ELU)URL.revokeObjectURL(ELU);ELU='';if(b){ELU=URL.createObjectURL(b);EL.src=ELU}else{EL.src=AU_URL(k);EL.addEventListener('playing',()=>setTimeout(()=>{if(ELK===k)keep(k)},20000),{once:true})}ELK=k;lastT=-1;
   let p=lsS(k).p||0;if(p>=durOf(k)-10)p=0;if(p){const go=()=>{try{EL.currentTime=p}catch(_){}};EL.readyState>0?go():EL.addEventListener('loadedmetadata',go,{once:true})}
   EL.playbackRate=H.S().ilRate||1}
 /* online: set the source synchronously, so a tap can start playback at once (iOS needs play() inside the tap) */

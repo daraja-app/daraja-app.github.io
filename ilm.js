@@ -137,7 +137,7 @@ function setSrc(k,b){mkEL();if(ELU)URL.revokeObjectURL(ELU);ELU='';if(b){ELU=URL
 /* online: set the source synchronously, so a tap can start playback at once (iOS needs play() inside the tap) */
 function load(k){if(ELK===k&&EL)return Promise.resolve(true);if(navigator.onLine){setSrc(k,null);return Promise.resolve(true)}
   return idbGet(CK(k)).then(b=>{if(ELK!==k)setSrc(k,b);return true})}
-function tick(){if(!EL||!ELK)return;const c=EL.currentTime,s=lsS(ELK);if(lastT>=0&&!EL.paused){const d=c-lastT;if(d>0&&d<3){const was=(s.h||0)>=need(ELK);s.h=Math.min((s.h||0)+d,durOf(ELK)*1.2);const m=st().tm&&st().tm[0]===today()?st().tm:(st().tm=[today(),0]);m[1]+=d;if(m[1]>=1200&&m[1]-d<1200)mark('ilm')}}lastT=c;s.p=Math.floor(c);save1(false);ui()}
+function tick(){if(!EL||!ELK)return;const c=EL.currentTime,s=lsS(ELK);if(lastT>=0&&!EL.paused){const d=c-lastT;if(d>0&&d<3){const was=(s.h||0)>=need(ELK);s.h=Math.min((s.h||0)+d,durOf(ELK)*1.2);/* «Изучение религии» counts only courses that have no lesson task of their own (e.g. «Другие темы») */if(!TK[crOf(ELK)]){const m=st().tm&&st().tm[0]===today()?st().tm:(st().tm=[today(),0]);m[1]+=d;if(m[1]>=1200&&m[1]-d<1200)mark('ilm')}}}lastT=c;s.p=Math.floor(c);save1(false);ui()}
 let svAt=0;function save1(f){if(f||Date.now()-svAt>5000){svAt=Date.now();save()}}
 /* iPhone: test sounds switch the page to 'ambient' (silent switch mutes it) — lessons must play as 'playback' */
 function sess(){try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback'}catch(_){}}

@@ -1862,7 +1862,7 @@ function dayEarn(d){
   if(cu){if(d>=CCUT)cu=Math.min(cu,CCAP);pts+=cu;st.mind+=cu}
   if(day.done.fast){const fi=fastInfo(d);if(fi.p>0){const v=Math.round(fi.p*m);pts+=v;st.iman+=v}}
   if(day.zb){const v=Math.round(3*Object.keys(day.zb).length*m);pts+=v;st.iman+=v}
-  {const o=otPts(day);if(o){const v=Math.round(o*m);pts+=v;st.iman+=v}}
+  {const o=otPts(day);if(o){const v=Math.round(o*m);pts+=v;st.iman+=v}}   if(day.asm){pts+=5;st.iman+=5}
   /* hayd: the usual points for her fard prayers, if she marked at least one good deed that day */
   if(haydCredit(d)){const v=Math.round(fardSet(d).reduce((a,f)=>a+fpAt(f,d),0)*m);pts+=v;st.iman+=v}
   pts+=day.pen||0;
@@ -2304,6 +2304,7 @@ function hStrip(C){const sk=S.streak||0,R=RANKS[S.rank],ns=nextStep();let steps=
 let DQX=false,FRIX=false;
 /* closed «Знания» section: loaded only for listed accounts */
 const ILU=['DRJ-449A','DRJ-BH6R','DRJ-3DSB'],ilU=()=>ILU.includes(S.code);
+const ASU=['DRJ-449A','DRJ-BH6R'];function asLoad(){if(window.ASM||!ASU.includes(S.code)||document.getElementById('asmjs'))return;window.ASH={S:()=>S,li,esc,haptic,toast,sfx,save,render,sheetIn,getDay,today,addD};const s=document.createElement('script');s.id='asmjs';s.src='asma.js?v=1';document.head.appendChild(s)}
 function ilLoad(){if(window.ILM||!ilU()||document.getElementById('ilmjs'))return;window.ILH={S:()=>S,AU:()=>AU,esc,haptic,toast,sfx,save,render,sheetIn,getDay,today,addD};const s=document.createElement('script');s.id='ilmjs';s.src='ilm.js?v=27';document.head.appendChild(s)}
 function vHome(C){
   const fresh3=diffD(S.created||today(),today())<3&&!S.introOk;
@@ -2376,7 +2377,7 @@ function vQuests(C){
   const d=today();
   /* someone who does not pray: worship goes last, and the tab opens on the next section */
   const off=S.pray==='off',SK=off?['body','mind','ibadah']:['ibadah','body','mind'];
-  ilLoad();const ICS=window.ILM?`<button class="pill ilchip ${seg==='course'?'on':''}" data-a="seg" data-v="course">Курс</button>`:'';
+  ilLoad();asLoad();const ICS=window.ILM?`<button class="pill ilchip ${seg==='course'?'on':''}" data-a="seg" data-v="course">Курс</button>`:'';
   if(seg==='course'&&window.ILM)return `<h1 class="h1 grad">${t('tabQ')}</h1><div class="seg seg4">${SK.map(k=>`<button class="pill" data-a="seg" data-v="${k}">${t('s_'+k)}</button>`).join('')}${ICS}</div>`+ILM.page();
   if(!SEGS[seg]||seg==='ach'||(off&&seg==='ibadah'&&!segPick))seg=SK[0];
   const inMore=SEGM.includes(seg);
@@ -2408,7 +2409,7 @@ function vQuests(C){
     let title=t('g_'+g),small='';
     if(g==='sunnah'){title=S.madhab==='jafari'?t('g_sunnahJ'):t('g_sunnah');small=L3(MZ[S.madhab])}
     if(g==='fard'){const n=FARD.filter(f=>getDay(d).done[f]).length;small=`${n} / 5`}
-    if(g==='quran'){h+=krCard(d)+(TRON?trCard():'')+(RQON?rqCard():'')+`<section class="card">${its.filter(x=>x.id!=='q_listen').map(it=>rowFor(it,d)).join('')}</section>`;continue}
+    if(g==='quran'){h+=krCard(d)+(TRON?trCard():'')+(RQON?rqCard():'')+(window.ASM?ASM.card():'')+`<section class="card">${its.filter(x=>x.id!=='q_listen').map(it=>rowFor(it,d)).join('')}</section>`;continue}
     h+=card(title,small,(g==='dhikr'?`<p class="u-m0-2px-10px mut sm">${t('zGoalN')}</p>`:'')+its.map(it=>rowFor(it,d)).join(''));
   }
   if(seg==='mind')h+=`<section class="card"><div class="h2 u-mb2px">${t('s_more')}</div>${SEGM.map(k=>{const [a,b]=segCnt(k);return `<button class="row smr" data-a="segpick" data-v="${k}"><span class="lb">${t('s_'+k)}</span><b>${b?a+' / '+b:a?'✓ '+a:''}</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>`}).join('')}</section>`;
@@ -2712,7 +2713,7 @@ document.addEventListener('click',e=>{
   if(a==='wdhq'){wdHq();return}
   if(a==='undo'){doUndo();return}
   if(a==='invok'){closeSheet();api('/freq',{code:v}).then(j=>toast((j.accepted?t('nowFr'):t('reqSent'))+(j.n?' · '+j.n:''))).catch(()=>toast(t('rkErr')));return}
-  if((window.ILM&&ILM.click(a,v,b))||tdClick(a,v,b)||msgClick(a,v,b)||tjClick(a,v)||shop2Click(a,v,b)||netClick(a,v,b)||titleClick(a,v)||missClick(a,v,b)||zkClick(a,v,b)||helpClick(a)||bkClick(a)||gClick(a,v)||fbClick(a,v)||qtClick(a,v)||krClick(a,v,b)||rqClick(a,v)||trClick(a,v,b)||foClick(a,v,b))return;
+  if((window.ILM&&ILM.click(a,v,b))||(window.ASM&&ASM.click(a,v,b))||tdClick(a,v,b)||msgClick(a,v,b)||tjClick(a,v)||shop2Click(a,v,b)||netClick(a,v,b)||titleClick(a,v)||missClick(a,v,b)||zkClick(a,v,b)||helpClick(a)||bkClick(a)||gClick(a,v)||fbClick(a,v)||qtClick(a,v)||krClick(a,v,b)||rqClick(a,v)||trClick(a,v,b)||foClick(a,v,b))return;
   if(a==='tab'){PFV='';if(v!=='focus'&&typeof FAU!=='undefined'&&FAU&&FAU.dataset.k==='pv')foAuOff();tab=v;render();scrollTo(0,0);return}
   if(a==='seg'){seg=v;segPick=1;render();return}
   if(a==='gomd'){PFV='md';tab='profile';haptic();render();scrollTo(0,0);return}
@@ -2919,7 +2920,7 @@ function rPts(d){
   if(nw&&haydCredit(d))p+=fardSet(d).reduce((a,f)=>a+fpAt(f,d),0);
   if(day.done.fast){const fi=fastInfo(d);if(fi.p>0)p+=Math.round(fi.p*m)}
   if(day.zb)p+=Math.round(3*Object.keys(day.zb).length*m);
-  {const o=otPts(day);if(o)p+=Math.round(o*m)}
+  {const o=otPts(day);if(o)p+=Math.round(o*m)}   if(day.asm)p+=5;
   return p+(day.pen||0);
 }
 function todayDone(){

@@ -7,21 +7,21 @@ const PATH=[1,112,113,114,108,103,110,109,111,105,106,107,102,97,104,101,100,99,
 const STG=[[0,4],[4,12],[12,22],[22,30],[30,38]];
 const RC={hus:['Husary_64kbps','Махмуд аль-Хусари','Mahmud əl-Husari','Mahmoud Al-Husary'],min:['Minshawy_Murattal_128kbps','Мухаммад аль-Минщави','Məhəmməd əl-Minşavi','Muhammad Al-Minshawi'],afs:['Alafasy_64kbps','Мишари аль-Афаси','Mişari əl-Əfasi','Mishary Alafasy']};
 const IV=[1,1,3,7,14,30,60],OLDCAP=5;
-const T={ru:{t:'Хифз',goal:'Цель · Фатиха и Джуз Амма',of:'из',ay:'аятов',until:'до',today:'Сегодня',nw:'Новое',rc:'Недавнее',ol:'Старое',none:'нет на сегодня',start:'Начать урок',cont:'Продолжить урок',done:'Урок пройден',min:'мин',map:'Карта · Джуз Амма',sur:'сур',leg:['твёрдо','повторить','учу','впереди'],other:'Все суры Корана',set:'Чтец и темп',st:['Для намаза','Короткие и знакомые','Короткие','Средние','Длинные'],
+const T={ru:{t:'Хифз',goal:'Цель · Фатиха и Джуз Амма',of:'из',ay:'аятов',until:'до',today:'Сегодня',nw:'Новое',rc:'Недавнее',ol:'Старое',none:'нет на сегодня',start:'Начать урок',cont:'Продолжить урок',done:'Урок пройден',min:'мин',map:'Карта · Джуз Амма',sur:'сур',leg:['твёрдо','повторить','учу','впереди'],other:'Все суры Корана',fr:'Повторить выученное',frS:'Любая сура, которую вы знаете — когда захотите',frE:'Пока нечего повторять — сначала выучите или отметьте суру',frOk:'Повторение готово',rvThis:'Повторить эту суру',set:'Чтец и темп',st:['Для намаза','Короткие и знакомые','Короткие','Средние','Длинные'],
  k0:'Что вы уже знаете?',k0s:'Отметьте суры, которые уже знаете наизусть. Они пойдут сразу в повторение.',next:'Дальше',rcT:'Ваш чтец',rcS:'Выберите одного и не меняйте: память запоминает аят вместе с мелодией чтеца.',rec:'советую',pace:'Новых аятов в день',paceS:['1 аят','3 аята','5 аятов'],save:'Сохранить',
  s:['Слушайте','Читайте вместе с чтецом','Повторите за чтецом','По памяти с подсказкой','По памяти'],sH:['Послушайте каждый аят 3 раза, следите за текстом','Читайте вслух вместе с чтецом','После чтеца — пауза: повторите аят вслух','Видны только первые буквы. Прочитайте вслух, потом проверьте','Прочитайте весь отрывок по памяти, потом откройте и оцените себя'],step:'Шаг',
  rep:'повтор',your:'Ваша очередь…',show:'Показать текст',hint:'Первые буквы',hide:'Скрыть',again:'Ещё раз',mean:'Смысл',r:['Твёрдо','С запинками','Забыл'],rvT:'Повторение',rvS:'Прочитайте по памяти, потом откройте и оцените',listen:'Послушать',
  fin:'МашаАллах',finN:'— выучено',finR:'Повторение пройдено',when:'Когда повторим',tomorrow:'завтра',inD:'через {n} дн.',tip:'Выученное лучше всего закрепляется в намазе. Прочитайте сегодня {s} в одном из ракаатов.',ok:'Готово',
  learnThis:'Учить эту суру',known:'Я уже знаю её',reset:'Начать суру заново',resetQ:'Сбросить прогресс суры?',prog:'Выучено {a} из {b} аятов',focus:'Сейчас учу',days:'дней подряд',learned:'сур выучено',quran:'Корана',
  card:'Путь: Фатиха и Джуз Амма, от лёгкого к сложному',pts:'Хифз до +10 · 5 минут урока засчитываются как «Чтение Корана» +8',draft:'Черновик · видно только вам',rd:'Чтение Корана',rdS:'5 минут урока',rm:'Напоминание',rmS:'Один тихий пуш в выбранное время, если урок ещё не пройден',rmOff:'Выкл',allDone:'Джуз Амма выучен! Выберите следующую суру в «Все суры Корана».',chooseNext:'Выберите суру',forgot:'Ничего страшного — повторим ещё раз за чтецом',jz:'Джуз',wait:'Загрузка…',net:'Нет связи — звук не загрузился'},
-az:{t:'Hifz',goal:'Hədəf · Fatihə və Əmmə cüzü',of:'/',ay:'ayə',until:'son tarix',today:'Bu gün',nw:'Yeni',rc:'Yaxın',ol:'Köhnə',none:'bu gün yoxdur',start:'Dərsə başla',cont:'Dərsi davam et',done:'Dərs keçildi',min:'dəq',map:'Xəritə · Əmmə cüzü',sur:'surə',leg:['möhkəm','təkrar','öyrənirəm','qarşıda'],other:'Quranın bütün surələri',set:'Qari və temp',st:['Namaz üçün','Qısa və tanış','Qısa','Orta','Uzun'],
+az:{t:'Hifz',goal:'Hədəf · Fatihə və Əmmə cüzü',of:'/',ay:'ayə',until:'son tarix',today:'Bu gün',nw:'Yeni',rc:'Yaxın',ol:'Köhnə',none:'bu gün yoxdur',start:'Dərsə başla',cont:'Dərsi davam et',done:'Dərs keçildi',min:'dəq',map:'Xəritə · Əmmə cüzü',sur:'surə',leg:['möhkəm','təkrar','öyrənirəm','qarşıda'],other:'Quranın bütün surələri',fr:'Öyrəndiklərini təkrarla',frS:'Bildiyiniz istənilən surə — istədiyiniz vaxt',frE:'Hələ təkrar ediləcək surə yoxdur — əvvəlcə surə öyrənin və ya qeyd edin',frOk:'Təkrar hazırdır',rvThis:'Bu surəni təkrarla',set:'Qari və temp',st:['Namaz üçün','Qısa və tanış','Qısa','Orta','Uzun'],
  k0:'Artıq nəyi bilirsiniz?',k0s:'Əzbər bildiyiniz surələri qeyd edin. Onlar dərhal təkrara keçəcək.',next:'Davam',rcT:'Qariniz',rcS:'Birini seçin və dəyişməyin: yaddaş ayəni qarinin melodiyası ilə birlikdə xatırlayır.',rec:'tövsiyə',pace:'Gündə yeni ayə',paceS:['1 ayə','3 ayə','5 ayə'],save:'Yadda saxla',
  s:['Dinləyin','Qari ilə birlikdə oxuyun','Qaridən sonra təkrarlayın','İpucu ilə əzbərdən','Əzbərdən'],sH:['Hər ayəni 3 dəfə dinləyin, mətnə baxın','Qari ilə birlikdə ucadan oxuyun','Qaridən sonra fasilə: ayəni ucadan təkrarlayın','Yalnız ilk hərflər görünür. Ucadan oxuyun, sonra yoxlayın','Bütün hissəni əzbərdən oxuyun, sonra açıb özünüzü qiymətləndirin'],step:'Addım',
  rep:'təkrar',your:'Sizin növbəniz…',show:'Mətni göstər',hint:'İlk hərflər',hide:'Gizlət',again:'Yenə',mean:'Məna',r:['Möhkəm','Tərəddüdlə','Unutdum'],rvT:'Təkrar',rvS:'Əzbərdən oxuyun, sonra açıb qiymətləndirin',listen:'Dinlə',
  fin:'MaşaAllah',finN:'— öyrənildi',finR:'Təkrar keçildi',when:'Nə vaxt təkrarlayacağıq',tomorrow:'sabah',inD:'{n} gündən sonra',tip:'Öyrənilən ən yaxşı namazda möhkəmlənir. Bu gün {s} surəsini rükətlərin birində oxuyun.',ok:'Hazır',
  learnThis:'Bu surəni öyrən',known:'Artıq bilirəm',reset:'Surəni yenidən başla',resetQ:'Surənin irəliləyişi sıfırlansın?',prog:'{b} ayədən {a} öyrənilib',focus:'İndi öyrənirəm',days:'gün ardıcıl',learned:'surə öyrənilib',quran:'Quranın',
  card:'Yol: Fatihə və Əmmə cüzü, asandan çətinə',pts:'Hifz +10-a qədər · 5 dəqiqəlik dərs «Quran oxumaq» +8 kimi sayılır',draft:'Qaralama · yalnız sizə görünür',rd:'Quran oxumaq',rdS:'5 dəqiqəlik dərs',rm:'Xatırlatma',rmS:'Dərs hələ keçilməyibsə, seçilmiş vaxtda bir sakit bildiriş',rmOff:'Söndür',allDone:'Əmmə cüzü öyrənildi! Növbəti surəni «Quranın bütün surələri»ndən seçin.',chooseNext:'Surə seçin',forgot:'Narahat olmayın — qari ilə yenə təkrarlayaq',jz:'Cüz',wait:'Yüklənir…',net:'Bağlantı yoxdur — səs yüklənmədi'},
-en:{t:'Hifz',goal:'Goal · al-Fatiha and Juz Amma',of:'of',ay:'ayahs',until:'by',today:'Today',nw:'New',rc:'Recent',ol:'Old',none:'nothing today',start:'Start lesson',cont:'Continue lesson',done:'Lesson done',min:'min',map:'Map · Juz Amma',sur:'surahs',leg:['solid','review','learning','ahead'],other:'All surahs of the Quran',set:'Reciter and pace',st:['For prayer','Short and familiar','Short','Medium','Long'],
+en:{t:'Hifz',goal:'Goal · al-Fatiha and Juz Amma',of:'of',ay:'ayahs',until:'by',today:'Today',nw:'New',rc:'Recent',ol:'Old',none:'nothing today',start:'Start lesson',cont:'Continue lesson',done:'Lesson done',min:'min',map:'Map · Juz Amma',sur:'surahs',leg:['solid','review','learning','ahead'],other:'All surahs of the Quran',fr:'Review what I know',frS:'Any surah you know — whenever you like',frE:'Nothing to review yet — learn or mark a surah first',frOk:'Review done',rvThis:'Review this surah',set:'Reciter and pace',st:['For prayer','Short and familiar','Short','Medium','Long'],
  k0:'What do you already know?',k0s:'Tick the surahs you know by heart. They go straight to review.',next:'Next',rcT:'Your reciter',rcS:'Pick one and keep him: memory stores an ayah together with the reciter\'s melody.',rec:'recommended',pace:'New ayahs per day',paceS:['1 ayah','3 ayahs','5 ayahs'],save:'Save',
  s:['Listen','Read along with the reciter','Repeat after the reciter','From memory with hints','From memory'],sH:['Listen to each ayah 3 times, follow the text','Read aloud together with the reciter','After the reciter there is a pause: repeat the ayah aloud','Only first letters are shown. Recite aloud, then check','Recite the whole passage from memory, then reveal and rate yourself'],step:'Step',
  rep:'repeat',your:'Your turn…',show:'Show text',hint:'First letters',hide:'Hide',again:'Again',mean:'Meaning',r:['Solid','Hesitant','Forgot'],rvT:'Review',rvS:'Recite from memory, then reveal and rate',listen:'Listen',
@@ -98,9 +98,12 @@ function home(){stopA();V={v:'home'};const a=st(),l=L();if(!a.on){known0();retur
   <div class="hzcard"><div class="hzrow"><b>${l.map}</b><span class="mut sm">${PATH.filter(full).length} ${l.of} ${PATH.length} ${l.sur}</span></div><div class="hzg">${g}</div>
   <p class="mut sm hzlg"><i class="g"></i>${l.leg[0]}<i class="y"></i>${l.leg[1]}<i class="b"></i>${l.leg[2]}<i class="s"></i>${l.leg[3]}</p></div>
   <div class="hzstat"><div><b>🔥 ${curStr()}</b><small>${l.days}</small></div><div><b>${Object.keys(a.b).filter(k=>full(+k)).length}</b><small>${l.learned}</small></div><div><b>${qPct().toFixed(1).replace('.',S().lang==='en'?'.':',')}%</b><small>${l.quran}</small></div></div>
+  <button class="row hzlink" data-a="hzfree"><span class="lb"><span>${l.fr}</span><em>${l.frS}</em></span><span>›</span></button>
   <button class="row hzlink" data-a="hzall"><span class="lb"><span>${l.other}</span></span><span>›</span></button>
   <button class="row hzlink" data-a="hzset"><span class="lb"><span>${l.set}</span><em>${RC[a.rc][1+li()]} · ${l.paceS[[1,3,5].indexOf(a.pace||3)]||a.pace} · ${l.rm.toLowerCase()} ${a.rm||l.rmOff.toLowerCase()}</em></span><span>›</span></button>
   <p class="mut sm" style="text-align:center;margin:10px 0 0">${l.draft}</p></div>`)}
+/* redraw the same screen without jumping to the top */
+function keep(fn){const sh=document.querySelector('#sheetW .sh'),y=sh?sh.scrollTop:0;fn();const s2=document.querySelector('#sheetW .sh');if(s2)s2.scrollTop=y}
 /* ---------- step 0: what do you know + reciter ---------- */
 function known0(){V={v:'k0',sel:V&&V.sel||[]};const l=L();
   const L0=PATH.slice(0,12).concat([102,97,95,94,93]);
@@ -123,7 +126,13 @@ function surS(s){stopA();V={v:'sur',s};const l=L(),n=nOf(s);
   sheetIn(hd(`${s}. ${esc(sur(s))}`)+`<div class="hzw"><div class="hzcard"><p style="margin:0 0 8px">${l.prog.replace('{a}',Math.min(n,tot(s))).replace('{b}',tot(s))}</p><div class="hzbar"><b style="width:${Math.min(100,n/tot(s)*100)}%"></b></div></div>
   ${full(s)?'':`<button class="btn" data-a="hzfoc" data-v="${s}" style="width:100%">${l.learnThis}</button>`}
   ${full(s)?'':`<button class="btn ghost" data-a="hzknow" data-v="${s}" style="width:100%;margin-top:8px">${l.known}</button>`}
+  ${n?`<button class="btn" data-a="hzfr" data-v="${s}" style="width:100%;margin-bottom:8px">${l.rvThis}</button>`:''}
   ${n?`<button class="btn ghost" data-a="hzrst" data-v="${s}" style="width:100%;margin-top:8px;color:var(--red)">${l.reset}</button>`:''}</div>`)}
+/* ---------- free review: any surah already known, any time ---------- */
+const knownS=()=>Object.keys(st().b).map(Number).filter(s=>nOf(s)>0).sort((p,q)=>PATH.indexOf(p)<0?1:PATH.indexOf(q)<0?-1:PATH.indexOf(p)-PATH.indexOf(q));
+function freeS(){stopA();V={v:'fr'};const l=L(),k=knownS();
+  sheetIn(hd(l.fr)+`<div class="hzw"><p class="mut sm" style="margin:0 0 10px">${l.frS}</p>${k.length?`<div class="hzcard">${k.map(s=>`<button class="hzit hzpick" data-a="hzfr" data-v="${s}"><span class="hzdot ${col(s)}"></span><span class="hzl"><b>${esc(sur(s))}</b><small class="mut">${full(s)?ayN(tot(s)):Math.min(nOf(s),tot(s))+' / '+ayN(tot(s))}</small></span><span>›</span></button>`).join('')}</div>`:`<p class="mut">${l.frE}</p>`}
+  <button class="btn ghost" data-a="hzhome" style="width:100%">${l.ok}</button></div>`)}
 /* ---------- lesson ---------- */
 function go(){const p=plan();if(p.nw&&!p.n){arLoad().then(()=>{trLoad(p.nw[0]);learn(0)}).catch(()=>toast(L().net));return}
   const q=p.rc.concat(p.ol);if(q.length&&!p.r){arLoad().then(()=>rev(0)).catch(()=>toast(L().net));return}
@@ -148,8 +157,8 @@ function paint(){const el=document.getElementById('hzar');if(!el||V.v!=='ln')ret
   if(st0)st0.textContent=V.cur<0?'':V.your?l.your:(V.k===0||V.k===2?`${l.rep} ${V.rp+1} / 3`:'')}
 function plSteps(){const k=V.k,list=ays(),me=V;
   playSeq(list,k===1?1:3,k===2,(i,r,y)=>{if(V!==me)return;V.cur=i;V.rp=r;V.your=y;paint()},()=>{if(V!==me)return;V.cur=-1;V.your=0;paint()})}
-function rev(i){stopA();const l=L(),p=plan(),q=p.rc.concat(p.ol);if(i>=q.length){p.r=1;streak();save();finish();return}
-  const s=q[i],n=Math.min(nOf(s),tot(s));V={v:'rv',i,s,show:0,hint:0};
+function rev(i,fq){stopA();const l=L(),p=plan(),q=fq||p.rc.concat(p.ol);if(i>=q.length){p.r=1;streak();save();finish();return}
+  const s=q[i],n=Math.min(nOf(s),tot(s));V={v:'rv',i,s,show:0,hint:0,fq};
   const list=[];for(let a=1;a<=n;a++)list.push([s,a]);
   const body=()=>list.map(([s2,a])=>{const t=ayT(s2,a);return `<div class="hzay"><span class="hzt">${V.show?esc(t):V.hint?esc(fl(t)):`<span class="hzhid">${'•'.repeat(Math.min(14,Math.ceil(strip(t).length/3)))}</span>`}</span><span class="hzn">${a}</span></div>`}).join('');
   V.body=body;
@@ -180,16 +189,18 @@ setInterval(()=>{if(!V||(V.v!=='ln'&&V.v!=='rv')||document.hidden)return;const w
 function click(a,v,b){if(!a||a.slice(0,2)!=='hz')return false;const A=st(),d=today();unlock();
   if(a==='hzhome'){home();return true}
   if(a==='hzgo'){if(!A.on){home();return true}const p=plan();if(lessonDone(p)){if(!document.querySelector('#sheetW:not([hidden]) .hzw'))home();else finish();return true}go();return true}
-  if(a==='hzk'){const s=+v,i=V.sel.indexOf(s);i<0?V.sel.push(s):V.sel.splice(i,1);known0();return true}
+  if(a==='hzk'){const s=+v,i=V.sel.indexOf(s);i<0?V.sel.push(s):V.sel.splice(i,1);keep(known0);return true}
   if(a==='hzk0ok'){for(const s of V.sel)A.b[s]={n:tot(s),bx:2,due:addD(d,1+(s%3)),t:addD(d,-30)};A.day=null;save();setSheet(true);return true}
-  if(a==='hzrc'){V.rc=v;drawSet();return true}
+  if(a==='hzrc'){V.rc=v;keep(drawSet);return true}
   if(a==='hzrcp'){const k=v,o=A.rc;A.rc=k;playSeq([[1,2]],1,false);A.rc=o;return true}
-  if(a==='hzpace'){V.pace=+v;drawSet();return true}
-  if(a==='hzrm'){V.rm=v;drawSet();return true}
+  if(a==='hzpace'){V.pace=+v;keep(drawSet);return true}
+  if(a==='hzrm'){V.rm=v;keep(drawSet);return true}
   if(a==='hzrmt')return true;
   if(a==='hzsetok'){stopA();const ti=document.querySelector('.hztime');if(ti&&/^\d\d:\d\d$/.test(ti.value)&&!['06:30','08:00','20:00'].includes(ti.value))V.rm=ti.value;A.rc=V.rc;A.pace=V.pace;A.rm=V.rm;H.sync();if(V.first)A.on=1;if(A.day&&!A.day.n)A.day=null;save();home();return true}
   if(a==='hzset'){setSheet(false);return true}
   if(a==='hzall'){allS();return true}
+  if(a==='hzfree'){freeS();return true}
+  if(a==='hzfr'){const s=+v;arLoad().then(()=>rev(0,[s])).catch(()=>toast(L().net));return true}
   if(a==='hzs'){surS(+v);return true}
   if(a==='hzfoc'){A.foc=+v;if(A.day&&!A.day.n)A.day=null;save();home();return true}
   if(a==='hzknow'){const s=+v;A.b[s]={n:tot(s),bx:2,due:addD(d,3),t:addD(d,-30)};if(A.foc===s)A.foc=0;if(A.day&&!A.day.n)A.day=null;save();surS(s);return true}
@@ -205,6 +216,7 @@ function click(a,v,b){if(!a||a.slice(0,2)!=='hz')return false;const A=st(),d=tod
     const x=A.b[s]||{n:0,bx:0,due:d,t:d};x.n=Math.max(x.n,a2);x.bx=1;x.due=addD(d,1);x.t=d;if(full2(x,s))x.lv=1;A.b[s]=x;if(full(s)&&A.foc===s)A.foc=0;
     p.n=1;streak();save();give();H.sync();sfx&&sfx('tick');const q=p.rc.concat(p.ol);if(q.length&&!p.r)rev(0);else finish();return true}
   if(a==='hzrr'){if(V.v!=='rv')return true;const x=A.b[V.s];if(x){const j=+v;if(j===0){x.bx=Math.min(6,(x.bx||1)+1);x.due=addD(d,IV[x.bx])}else if(j===1){x.bx=Math.max(1,Math.min(x.bx||1,2));x.due=addD(d,1)}else{x.bx=0;x.due=addD(d,1)}}
+    if(V.fq){const day=getDay(d);if(!day.hzr)day.hzr=1;streak();save();toast('✓ '+L().frOk);freeS();return true}
     const p=plan(),q=p.rc.concat(p.ol);if(V.i+1>=q.length){p.r=1;streak();save();give();finish()}else{save();rev(V.i+1)}return true}
   return false}
 /* stop audio when the sheet closes */

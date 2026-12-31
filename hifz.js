@@ -91,10 +91,10 @@ const ISTI={hus:[18,0.5,5.6],min:[1,1.9,6.9],afs:[67,0.9,7.3]};let ISD=0;
 function bsm(tm,s,rc){if(!tm)return null;const a1=tm.find(x=>+x[0]===1);if(!a1)return null;const z=tm.find(x=>+x[0]===0);let b=z?z[1]:0;const I=ISTI[rc];if(I&&I[0]===s)b=Math.max(b,I[2]);const e=z&&z[2]>b?Math.min(z[2]+0.15,a1[1]-0.12):a1[1]-0.3;return e-b>1?[b,e,I&&I[0]===s?0:0.2]:null}
 /* play a list of [s,a(,part)] — each rep times; gap: pause = the ayah's own length (repeat-after-me).
    A new reading starts with the isti'adha (and the basmala when it starts at ayah 1). */
-function playSeq(list,rep,gap,onAy,onEnd){stopA();const tk={};PL=tk;const rc=st().rc||'hus';
+function playSeq(list,rep,gap,onAy,onEnd,solo){stopA();const tk={};PL=tk;const rc=st().rc||'hus';
   const Q=[];
   if(list.length&&Date.now()-ISD>3e5){const I=ISTI[rc];if(I)Q.push({s:I[0],fx:[I[1],I[2]],i:-1})}
-  if(list.length){const [s0,a0,p0]=list[0];if(a0===1&&!p0&&s0!==1&&s0!==9)Q.push({s:s0,bs:1,i:-1})}
+  if(list.length&&!solo){const [s0,a0,p0]=list[0];if(a0===1&&!p0&&s0!==1&&s0!==9)Q.push({s:s0,bs:1,i:-1})}
   list.forEach(([s,a,pj],i)=>{for(let r=0;r<rep;r++)Q.push({s,a,pj,i,r})});
   if(list.length)tmGet(rc,list[0][0]);
   let q=0;
@@ -167,7 +167,7 @@ function home(){stopA();V={v:'home'};arLoad().catch(()=>{});try{const p0=st().on
   <button class="row hzlink" data-a="hzfree"><span class="lb"><span>${l.fr}</span><em>${l.frS}</em></span><span>›</span></button>
   <button class="row hzlink" data-a="hzall"><span class="lb"><span>${l.other}</span></span><span>›</span></button>
   <button class="row hzlink" data-a="hzset"><span class="lb"><span>${l.set}</span><em>${RC[a.rc][1+li()]} · ${l.paceS[[1,3,5].indexOf(a.pace||3)]||a.pace} · ${l.rm.toLowerCase()} ${a.rm||l.rmOff.toLowerCase()}</em></span><span>›</span></button>
-  <p class="mut sm" style="text-align:center;margin:10px 0 0">${l.draft} · v21</p></div>`)}
+  <p class="mut sm" style="text-align:center;margin:10px 0 0">${l.draft} · v22</p></div>`)}
 /* redraw the same screen without jumping to the top */
 function keep(fn){const sh=document.querySelector('#sheetW .sh'),y=sh?sh.scrollTop:0;fn();const s2=document.querySelector('#sheetW .sh');if(s2)s2.scrollTop=y}
 /* ---------- step 0: what do you know + reciter ---------- */
@@ -227,8 +227,8 @@ function plSteps(){const k=V.k,list=ays(),me=V;
 function rev(i,fq){stopA();tjLoad();try{const q0=fq||plan().rc.concat(plan().ol);if(q0[i]!=null)tmGet(st().rc||'hus',uS(q0[i]))}catch(_){}const l=L(),p=plan(),q=fq||p.rc.concat(p.ol);if(i>=q.length){p.r=1;streak();save();finish();return}
   const s=q[i],n=Math.min(nOf(s),tot(s));V={v:'rv',i,s,show:0,hint:0,fq,cur:-1};
   const list=items(s,1,n);
-  const body=()=>list.map(([s2,a,pj],j)=>{const t=ayT(s2,a,pj);return `<div class="hzay ${V.cur===j?'cur':''}"><span class="hzt">${V.show?colAy(t):V.hint?esc(fl(t)):`<span class="hzhid">${'•'.repeat(Math.min(14,Math.ceil(strip(t).length/3)))}</span>`}</span><span class="hzn">${pj||a}</span></div>`}).join('');
-  V.body=body;
+  const body=()=>list.map(([s2,a,pj],j)=>{const t=ayT(s2,a,pj);return `<div class="hzay hztap ${V.cur===j?'cur':''}" data-a="hzay" data-v="${j}"><span class="hzt">${V.show||V.solo===j?colAy(t):V.hint?esc(fl(t)):`<span class="hzhid">${'•'.repeat(Math.min(14,Math.ceil(strip(t).length/3)))}</span>`}</span><span class="hzn">${pj||a}</span></div>`}).join('');
+  V.body=body;V.list=list;
   sheetIn(hd(l.rvT+` · ${i+1} / ${q.length}`)+`<div class="hzw"><p class="b" style="margin:0">${esc(PU[s]?sur(s):rng(s,1,n))}</p><p class="mut sm" style="margin:2px 0 10px">${l.rvS}</p>
   ${tjBar()}<div class="hzcard hzar" id="hzrv" style="--hzfs:${fsz()}px">${body()}</div><div id="hzleg">${V.show?tjLeg():''}</div>
   <div class="hztab hzrvm" id="hzrvm">${rvTabs()}</div>
@@ -272,7 +272,9 @@ function click(a,v,b){if(!a||a.slice(0,2)!=='hz')return false;const A=st(),d=tod
   if(a==='hzset'){setSheet(false);return true}
   if(a==='hzall'){allS();return true}
   if(a==='hzfree'){freeS();return true}
-  if(a==='hztj'){const e=L().tjE[v];if(e)toast(e);return true}
+  if(a==='hzay'){if(V.v!=='rv'||!V.list)return true;const j=+v,me=V;if(PL&&V.solo===j){stopA();V.cur=-1;V.solo=null;rvPaint();return true}
+    V.cur=j;V.solo=j;rvPaint();playSeq([V.list[j]],1,false,()=>{},()=>{if(V!==me)return;V.cur=-1;V.solo=null;rvPaint()},1);rvPaint();return true}
+  if(a==='hztj'){if(V&&V.v==='rv'){const el=b&&b.closest&&b.closest('[data-a="hzay"]');if(el)return click('hzay',el.dataset.v,el)}const e=L().tjE[v];if(e)toast(e);return true}
   if(a==='hztjo'){A.tj=tjOn()?0:1;save();const x=document.querySelector('.hzsw');if(x)x.classList.toggle('on',tjOn());if(V.v==='ln'){paint();const lg=document.querySelector('.hzleg');if(V.k<=2){if(lg)lg.outerHTML=tjLeg()||'<p class="hzleg" hidden></p>';else{const c=document.getElementById('hzar');if(c&&tjOn())c.insertAdjacentHTML('afterend',tjLeg())}}}else if(V.v==='rv')rvPaint();return true}
   if(a==='hzfs'){const i=Math.max(0,Math.min(FS.length-1,(A.fs!=null?A.fs:1)+(+v)));A.fs=i;save();const c=document.getElementById('hzar')||document.getElementById('hzrv');if(c)c.style.setProperty('--hzfs',fsz()+'px');return true}
   if(a==='hzmore'){const p=plan(),s=nextSur();if(!s||!lessonDone(p))return true;p.nw=chunk(s);p.n=0;p.ex=(p.ex||0)+1;save();arDo(()=>{trLoad(uS(s));learn(0)});return true}
@@ -287,7 +289,7 @@ function click(a,v,b){if(!a||a.slice(0,2)!=='hz')return false;const A=st(),d=tod
   if(a==='hzshow'){V.show=1;if(V.v==='ln'){paint();const r=document.getElementById('hzrate');if(r)r.hidden=false}else if(V.v==='rv'){rvPaint()}return true}
   if(a==='hzhint'){if(V.v==='rv'){V.hint=1;rvPaint()}return true}
   if(a==='hzvm'){if(V.v==='rv'){const k=+v;V.show=k===2?1:0;V.hint=k===1?1:0;rvPaint()}return true}
-  if(a==='hzlis'){if(V.v!=='rv')return true;if(PL){stopA();V.cur=-1;rvPaint();return true}const n=Math.min(nOf(V.s),tot(V.s)),list=items(V.s,1,n),me=V;
+  if(a==='hzlis'){if(V.v!=='rv')return true;const wasSolo=V.solo!=null;V.solo=null;if(PL&&wasSolo){stopA();V.cur=-1}if(PL){stopA();V.cur=-1;rvPaint();return true}const n=Math.min(nOf(V.s),tot(V.s)),list=items(V.s,1,n),me=V;
     playSeq(list,1,false,i=>{if(V!==me)return;V.cur=i;rvPaint();const c=document.querySelector('#hzrv .hzay.cur');if(c)c.scrollIntoView({block:'nearest',behavior:'smooth'})},()=>{if(V!==me)return;V.cur=-1;rvPaint()});rvPaint();return true}
   if(a==='hzlr'){if(V.v!=='ln'||V.k!==4)return true;const p=plan(),s=nwU(p),a2=PT(s)?p.nw[2]:p.nw[2]-uA(s)+1;
     if(v==='2'){toast(L().forgot);learn(2);return true}
@@ -310,6 +312,7 @@ const css=document.createElement('style');css.textContent=`
 .hzpt{font-size:12px;font-weight:700;color:var(--acc);background:rgba(47,107,255,.1);border-radius:12px;padding:4px 9px}
 .hzok{text-align:center;color:var(--acc);font-weight:700;margin:12px 0 0}
 .hzrow{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.hztap{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .hzg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.hzg button{height:46px;border:0;border-radius:12px;font:600 10px Inter,sans-serif;color:#fff;padding:0 2px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
 .hzg button b{font-size:13px;font-weight:700}.hzg button span{font-size:10px;font-weight:500;white-space:nowrap;max-width:100%;overflow:hidden}.hzg button span.lg{font-size:8.5px;letter-spacing:-.2px}
 .hzg .g,.hzdot.g,.hzlg i.g{background:#34C759}.hzg .y,.hzdot.y,.hzlg i.y{background:#F2B33D}.hzg .b,.hzdot.b,.hzlg i.b{background:var(--acc)}.hzg .s{background:var(--track);color:var(--mut)}.hzdot.s,.hzlg i.s{background:var(--track)}

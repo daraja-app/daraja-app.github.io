@@ -101,7 +101,9 @@ function playSeq(list,rep,gap,onAy,onEnd){stopA();const tk={};PL=tk;const rc=st(
   const fail=()=>{if(PL!==tk)return;aSt('');toast(L().net);fin()};
   const go=()=>{if(PL!==tk)return;clearInterval(EW);if(q>=Q.length){fin();return}const c=Q[q];if(c.i>=0)onAy&&onAy(c.i,c.r,false);
     const s=c.s,k=rc+s,cur=rc+':'+s;
-    const run=tm=>{if(PL!==tk)return;const se=c.fx||(c.bs?bsm(tm,s,rc):seg(tm,s,c.a,c.pj));if(!se){if(c.i<0){q++;go();return}fail();return}const t1=se[0];
+    const run=tm=>{if(PL!==tk)return;const se=c.fx||(c.bs?bsm(tm,s,rc):seg(tm,s,c.a,c.pj));if(!se){if(c.i<0){q++;go();return}fail();return}
+      /* start a little before the first word: the iPhone loses the first fraction of a second when sound starts, and the timings begin right at the voice */
+      const t1=Math.max(0,se[0]-(c.fx?0:c.pj>1?0.2:0.6));
       const el=QE();
       if(!el||H.qCur()!==cur){OWN=true;H.qStart(rc,s,c.a||1,t1||0.01)}
       else{el.muted=false;try{el.currentTime=t1}catch(_){}if(el.paused){const p=el.play();if(p)p.catch(()=>{})}}
@@ -161,7 +163,7 @@ function home(){stopA();V={v:'home'};arLoad().catch(()=>{});try{const p0=st().on
   <button class="row hzlink" data-a="hzfree"><span class="lb"><span>${l.fr}</span><em>${l.frS}</em></span><span>›</span></button>
   <button class="row hzlink" data-a="hzall"><span class="lb"><span>${l.other}</span></span><span>›</span></button>
   <button class="row hzlink" data-a="hzset"><span class="lb"><span>${l.set}</span><em>${RC[a.rc][1+li()]} · ${l.paceS[[1,3,5].indexOf(a.pace||3)]||a.pace} · ${l.rm.toLowerCase()} ${a.rm||l.rmOff.toLowerCase()}</em></span><span>›</span></button>
-  <p class="mut sm" style="text-align:center;margin:10px 0 0">${l.draft} · v18</p></div>`)}
+  <p class="mut sm" style="text-align:center;margin:10px 0 0">${l.draft} · v19</p></div>`)}
 /* redraw the same screen without jumping to the top */
 function keep(fn){const sh=document.querySelector('#sheetW .sh'),y=sh?sh.scrollTop:0;fn();const s2=document.querySelector('#sheetW .sh');if(s2)s2.scrollTop=y}
 /* ---------- step 0: what do you know + reciter ---------- */

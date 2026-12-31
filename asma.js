@@ -140,7 +140,7 @@ function home(){V={v:'home'};const a=st(),p=plan(),l=L(),n=learned(),b=a.b,d=tod
   ${dn?`<p class="asok">${l.doneD} · +5</p>`:`<button class="btn" data-a="asstep" data-v="${cur}">${l.go}</button>`}</div>
   <div class="ascard"><div class="asg">${g}</div><p class="mut sm" style="margin:8px 0 0"><span style="color:var(--gold)">■</span> ${l.legend[0]} · <span style="color:#2F6BFF">■</span> ${l.legend[1]} · <span style="color:#E8A33A">□</span> ${l.legend[2]}</p></div>
   <p class="mut sm" style="text-align:center">${l.pts}</p></div>`)}
-const AUD=new Audio();AUD.preload='auto';function play(i){try{AUD.src='au99/'+String(i+1).padStart(2,'0')+'.mp3?v='+(i===59?2:1);AUD.currentTime=0;AUD.play().catch(()=>{})}catch(_){}}
+const AUD=new Audio();AUD.preload='auto';function play(i){try{AUD.src='au99/'+String(i+1).padStart(2,'0')+(i===59?'b':'')+'.mp3';AUD.currentTime=0;AUD.play().catch(()=>{})}catch(_){}}
 const pb=i=>`<span class="asplay" role="button" data-a="asplay" data-v="${i}" aria-label="play">🔊</span>`;
 function name(i,sub){const l=L();return `<div class="asar">${N[i][0]}</div><div class="asrd">${esc(rd(i))}</div>${pb(i)}${sub||''}`}
 function learn(){const p=plan(),l=L(),k=V.i,i=p.nw[k];

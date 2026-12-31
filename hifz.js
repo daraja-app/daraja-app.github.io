@@ -69,38 +69,34 @@ const lessonDone=p=>(!p.nw||p.n)&&(!(p.rc.length+p.ol.length)||p.r);
 function streak(){const a=st(),d=today();if(a.last===d)return;a.str=a.last===addD(d,-1)?a.str+1:1;a.last=d}
 const curStr=()=>{const a=st();return a.str&&(a.last===today()||a.last===addD(today(),-1))?a.str:0};
 /* ---------- audio ---------- */
-const AUD=new Audio();AUD.preload='auto';if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))AUD.crossOrigin='anonymous';let PL=null;
-const url=(s,a)=>`https://everyayah.com/data/${RC[st().rc]?RC[st().rc][0]:RC.hus[0]}/${String(s).padStart(3,'0')}${String(a).padStart(3,'0')}.mp3`;
-/* iPhone lets audio start only from a tap: unlock the player on the first tap, before any loading */
-/* iPhone plays sound only when play() runs inside the tap itself. Every tap in Hifz (when nothing is playing)
-   plays a tiny silent clip with sound on: after that the same player may start the reciter later, after loading. */
-const SIL='data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==';
-function unlock(){if(PL)return;if(AUD.src&&!AUD.src.startsWith('data:'))return;try{H.mSess&&H.mSess(true);AUD.muted=false;AUD.src=SIL;const p=AUD.play();if(p)p.catch(()=>{})}catch(_){}}
-function stopA(){PL=null;try{AUD.pause()}catch(_){}try{H.mSess&&H.mSess(false)}catch(_){}}
-/* sound status line (admin draft): what the player is doing, so a silent iPhone can be diagnosed */
-let AST='';function aSt(x){AST=x;const e=document.getElementById('hzau');if(!e)return;let ss='';try{ss=navigator.audioSession?' · '+navigator.audioSession.type:''}catch(_){}
-  e.innerHTML=x==='blk'?`<button class="btn" data-a="hzau" style="width:100%">▶︎ ${S().lang==='az'?'Səsi aç':S().lang==='en'?'Turn sound on':'Включить звук'}</button>`:x?`<span class="mut sm">🔊 ${esc(x)}${ss}</span>`:''}
-setInterval(()=>{if(!PL||AUD.src.startsWith('data:'))return;const e=document.getElementById('hzau');if(!e||AST==='blk')return;let b=0;try{b=AUD.buffered.length?AUD.buffered.end(AUD.buffered.length-1):0}catch(_){}
-  e.title='';const x=e.querySelector('span');if(x)x.dataset.d=` · ${AUD.currentTime.toFixed(1)}s · rs${AUD.readyState} ns${AUD.networkState} · buf ${b.toFixed(0)}s${AUD.muted?' · muted':''}`},1000);
-['playing','waiting','stalled','error','pause'].forEach(ev=>AUD.addEventListener(ev,()=>{if(AUD.src.startsWith('data:'))return;
-  aSt(ev==='playing'?'играет':ev==='waiting'||ev==='stalled'?'загрузка…':ev==='error'?'ошибка '+((AUD.error&&AUD.error.code)||'?'):PL?'пауза':'')}));
+let PL=null;const url=(s,a)=>'';
+/* sound goes through the «Коран» player itself (same element, same files, same iPhone handling) */
+const QE=()=>H.qEl&&H.qEl();
+function unlock(){}
+function stopA(){const was=!!PL;PL=null;clearInterval(EW);if(was||OWN){OWN=false;try{H.qStop()}catch(_){}}}
+let OWN=false;
+let AST='';function aSt(x){AST=x;const e=document.getElementById('hzau');if(!e)return;e.innerHTML=x?`<span class="mut sm">🔊 ${esc(x)}</span>`:''}
 /* play a list of [s,a] — each rep times; gap: pause = the ayah's own length (repeat-after-me) */
 function playSeq(list,rep,gap,onAy,onEnd){stopA();const tk={};PL=tk;let i=0,r=0;
-  const fin=()=>{PL=null;clearInterval(EW);try{H.mSess&&H.mSess(false)}catch(_){}onEnd&&onEnd()};
+  const fin=()=>{PL=null;clearInterval(EW);OWN=false;try{H.qStop()}catch(_){}onEnd&&onEnd()};
+  const fail=()=>{if(PL!==tk)return;aSt('');toast(L().net);fin()};
   const nx=()=>{r++;if(r>=rep){r=0;i++}go()};
-  const go=()=>{if(PL!==tk)return;clearInterval(EW);if(i>=list.length){fin();return}H.mSess&&H.mSess(true);const [s,a]=list[i];onAy&&onAy(i,r,false);AUD.muted=false;
-    const rc=st().rc||'hus',u=H.krUrl(rc,s),k=rc+s;
-    /* the whole surah (as in «Коран»): jump to the ayah, stop at the start of the next one */
-    const run=tm=>{if(PL!==tk)return;const se=seg(tm,s,a);if(!se){PL=null;toast(L().net);onEnd&&onEnd();return}const [t1,t2]=se;
-      const start=()=>{try{AUD.currentTime=t1}catch(_){}AUD.muted=false;aSt('загрузка…');AUD.play().catch(e=>{if(PL!==tk)return;aSt(e&&e.name==='NotAllowedError'?'blk':'ошибка '+(e&&e.name))})};
-      if(AUD.src!==u){AUD.src=u;AUD.addEventListener('loadedmetadata',()=>{if(PL===tk)try{AUD.currentTime=t1}catch(_){}},{once:true})}
-      start();
-      const done=()=>{if(PL!==tk)return;clearInterval(EW);AUD.onended=null;try{AUD.pause()}catch(_){}if(gap){onAy&&onAy(i,r,true);setTimeout(nx,Math.max(1500,(t2-t1)*1100))}else setTimeout(nx,350)};
-      AUD.onended=done;EW=setInterval(()=>{if(PL!==tk){clearInterval(EW);return}if(!AUD.paused&&AUD.currentTime>=t2-0.04)done()},50)};
-    AUD.onerror=()=>{if(PL!==tk)return;PL=null;clearInterval(EW);toast(L().net);onEnd&&onEnd()};
+  const go=()=>{if(PL!==tk)return;clearInterval(EW);if(i>=list.length){fin();return}const [s,a]=list[i];onAy&&onAy(i,r,false);
+    const rc=st().rc||'hus',k=rc+s,cur=rc+':'+s;
+    const run=tm=>{if(PL!==tk)return;const se=seg(tm,s,a);if(!se){fail();return}const t1=se[0];
+      const el=QE();
+      if(!el||H.qCur()!==cur){OWN=true;H.qStart(rc,s,a,t1||0.01)}
+      else{el.muted=false;try{el.currentTime=t1}catch(_){}if(el.paused){const p=el.play();if(p)p.catch(()=>{})}}
+      aSt('загрузка…');const t0=Date.now();let seen=false;
+      const done=()=>{if(PL!==tk)return;clearInterval(EW);const e=QE();try{e&&e.pause()}catch(_){}if(gap){onAy&&onAy(i,r,true);setTimeout(nx,Math.max(1500,(se[1]-t1)*1100))}else setTimeout(nx,350)};
+      EW=setInterval(()=>{if(PL!==tk){clearInterval(EW);return}const e=QE();if(!e){PL=null;clearInterval(EW);aSt('');onEnd&&onEnd();return}
+        const t2=se[1]<1e8?se[1]:(e.duration||1e9)-0.25;
+        if(!e.paused&&e.currentTime>=t1-0.5&&e.currentTime<t2){if(!seen){seen=true;aSt('')}}
+        if(seen&&e.currentTime>=t2-0.04)done();
+        else if(!seen&&Date.now()-t0>20000)fail()},50)};
     if(TMC[k]!==undefined){run(TMC[k]);return}
-    /* timings not here yet: start loading the file inside the tap (iPhone), then jump once they arrive */
-    if(AUD.src!==u){AUD.src=u;AUD.muted=true;try{const p=AUD.play();if(p)p.catch(()=>{})}catch(_){}}
+    /* timings not here yet: start the player inside the tap (silent), jump once they arrive */
+    if(H.qCur()!==cur){OWN=true;H.qStart(rc,s,a);const e=QE();if(e)e.muted=true}
     aSt('загрузка…');tmGet(rc,s).then(run)};
   go();return tk}
 /* ayah timings of the surah file, cached: [[ayah,startSec],…] → [start,end] of one ayah */
@@ -144,7 +140,7 @@ function home(){stopA();V={v:'home'};arLoad().catch(()=>{});try{const p0=st().on
   <button class="row hzlink" data-a="hzfree"><span class="lb"><span>${l.fr}</span><em>${l.frS}</em></span><span>›</span></button>
   <button class="row hzlink" data-a="hzall"><span class="lb"><span>${l.other}</span></span><span>›</span></button>
   <button class="row hzlink" data-a="hzset"><span class="lb"><span>${l.set}</span><em>${RC[a.rc][1+li()]} · ${l.paceS[[1,3,5].indexOf(a.pace||3)]||a.pace} · ${l.rm.toLowerCase()} ${a.rm||l.rmOff.toLowerCase()}</em></span><span>›</span></button>
-  <p class="mut sm" style="text-align:center;margin:10px 0 0">${l.draft} · v15</p></div>`)}
+  <p class="mut sm" style="text-align:center;margin:10px 0 0">${l.draft} · v16</p></div>`)}
 /* redraw the same screen without jumping to the top */
 function keep(fn){const sh=document.querySelector('#sheetW .sh'),y=sh?sh.scrollTop:0;fn();const s2=document.querySelector('#sheetW .sh');if(s2)s2.scrollTop=y}
 /* ---------- step 0: what do you know + reciter ---------- */
@@ -247,7 +243,6 @@ function click(a,v,b){if(!a||a.slice(0,2)!=='hz')return false;const A=st(),d=tod
   if(a==='hzsetok'){stopA();const ti=document.querySelector('.hztime');if(ti&&/^\d\d:\d\d$/.test(ti.value)&&!['06:30','08:00','20:00'].includes(ti.value))V.rm=ti.value;A.rc=V.rc;A.pace=V.pace;A.rm=V.rm;H.sync();if(V.first)A.on=1;if(A.day&&!A.day.n)A.day=null;save();home();return true}
   if(a==='hzset'){setSheet(false);return true}
   if(a==='hzall'){allS();return true}
-  if(a==='hzau'){try{AUD.muted=false;AUD.play().then(()=>aSt('играет')).catch(e=>aSt('ошибка '+e.name))}catch(_){}return true}
   if(a==='hzfree'){freeS();return true}
   if(a==='hztj'){const e=L().tjE[v];if(e)toast(e);return true}
   if(a==='hztjo'){A.tj=tjOn()?0:1;save();const x=document.querySelector('.hzsw');if(x)x.classList.toggle('on',tjOn());if(V.v==='ln'){paint();const lg=document.querySelector('.hzleg');if(V.k<=2){if(lg)lg.outerHTML=tjLeg()||'<p class="hzleg" hidden></p>';else{const c=document.getElementById('hzar');if(c&&tjOn())c.insertAdjacentHTML('afterend',tjLeg())}}}else if(V.v==='rv')rvPaint();return true}
@@ -323,7 +318,7 @@ function push(at){const a=st(),o=[];if(!a.rm||!a.on)return o;const [h,m]=a.rm.sp
 /* surahs finished through lessons (for the surah medals) and Juz Amma complete (78–114) */
 const medS=()=>Object.keys(st().b).filter(k=>!PU[k]&&st().b[k].lv&&full(+k)).map(Number);
 const amma=()=>{for(let s=78;s<=114;s++)if(!full(s))return false;return true};
-window.HZ={card,click,push,medS,amma,tot,playing:()=>!!PL&&!AUD.paused};
+window.HZ={card,click,push,medS,amma,tot,playing:()=>!!PL};
 /* opened from the hifz push */
 try{const q=new URLSearchParams(location.search);if(q.get('hz')){history.replaceState(null,'',location.pathname);setTimeout(()=>{if(S().onboarded)home()},700)}}catch(_){}
 })();

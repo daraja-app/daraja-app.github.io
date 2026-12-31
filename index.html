@@ -2308,7 +2308,7 @@ function hStrip(C){const sk=S.streak||0,R=RANKS[S.rank],ns=nextStep();let steps=
 let DQX=false,FRIX=false;
 /* closed «Знания» section: loaded only for listed accounts */
 const ILU=['DRJ-449A','DRJ-BH6R','DRJ-3DSB'],ilU=()=>ILU.includes(S.code);
-const HZU=['DRJ-449A','DRJ-BH6R'];function hzLoad(){if(window.HZ||!HZU.includes(S.code)||document.getElementById('hzjs'))return;window.HZH={S:()=>S,li,esc,haptic,toast,sfx,save,render,sheetIn,getDay,today,addD,sur:krSur};const s=document.createElement('script');s.id='hzjs';s.src='hifz.js?v=2';s.onload=()=>{if(tab==='quests')render()};document.head.appendChild(s)}
+const HZU=['DRJ-449A','DRJ-BH6R'];function hzLoad(){if(window.HZ||!HZU.includes(S.code)||document.getElementById('hzjs'))return;window.HZH={S:()=>S,li,esc,haptic,toast,sfx,save,render,sheetIn,getDay,today,addD,sur:krSur,sync:()=>{try{syncSoon()}catch(_){}}};const s=document.createElement('script');s.id='hzjs';s.src='hifz.js?v=3';s.onload=()=>{if(tab==='quests')render()};document.head.appendChild(s)}
 const ASU=[];function asLoad(){if(window.ASM||document.getElementById('asmjs'))return;if(['DRJ-449A','DRJ-BH6R'].includes(S.code)&&!S.asmR1){delete S.asm;S.asmR1=1;save()}window.ASH={S:()=>S,adm:()=>ASU.includes(S.code),li,esc,haptic,toast,sfx,save,render,sheetIn,getDay,today,addD};const s=document.createElement('script');s.id='asmjs';s.src='asma.js?v=10';document.head.appendChild(s)}
 function ilLoad(){if(window.ILM||!ilU()||document.getElementById('ilmjs'))return;window.ILH={S:()=>S,AU:()=>AU,esc,haptic,toast,sfx,save,render,sheetIn,getDay,today,addD};const s=document.createElement('script');s.id='ilmjs';s.src='ilm.js?v=27';document.head.appendChild(s)}
 function vHome(C){
@@ -3697,6 +3697,7 @@ function tdPush(){try{const now=new Date(),d0=tdDay(),out=new Set(),cnt=new Map(
       if(x.al){if(!(x.ak&&x.ak[d])){const f=pd(d);f.setHours(0,m,0,0);ring(f)}if(x.sn&&x.sn[d])ring(new Date(x.sn[d]))}
       else{const f=pd(d);f.setHours(0,m,0,0);if(f>=now-36e5)add1(at(f)+'='+x.tm)}}}
   /* several to-dos at one minute: «…=15:00#2», so the push says «дела» */
+  try{if(window.HZ&&HZ.push)for(const e of HZ.push(at))out.add(e)}catch(_){}
   for(const [k,n] of cnt)out.add(n>1?k+'#'+Math.min(n,9):k);
   /* a running focus session: the server rings at its end and every minute after, for 15 minutes, even with the app closed */
   {const r=S.fo&&S.fo.r,rg=S.fo&&S.fo.rg;if(rg&&!r){for(let k=0;k<15;k++){const x=new Date(Math.ceil((rg+k*6e4)/6e4)*6e4);if(x>=now)out.add(at(x)+'^fo')}}if(r&&!r.pa){const e=r.t0+r.dur*6e4+(r.pz||0);for(let k=0;k<15;k++){const x=new Date(Math.ceil((e+k*6e4)/6e4)*6e4);if(x>=now)out.add(at(x)+'^fo')}}}
@@ -6245,6 +6246,8 @@ function checkMed(){
   {const sn=new Set();for(const k in S.days){if(!S.days[k].done.eidP&&!S.days[k].done.eidW)continue;const e=eidOf(k),h=hij(k);if(!e)continue;const id=e==='f'?'m_eidf':'m_eida';sn.add(id+h.y);if(S.gender==='m'&&!has(id,h.y)){add(id,k,h.y);S.ach[S.ach.length-1].a=1}}
    const nA=S.ach.filter(x=>!(x.a&&(x.id==='m_eidf'||x.id==='m_eida')&&!sn.has(x.id+x.y)));if(nA.length!==S.ach.length){S.ach=nA;save()}}
   {const n=(S.kt&&S.kt.n)||0;for(let i=S.ach.filter(a=>a.id==='m_qlis').length;i<n;i++)add('m_qlis')}
+  /* hifz: a surah finished in lessons gives the surah medal by its length; Juz Amma complete gives m_juz */
+  if(window.HZ&&HZ.medS){for(const s of HZ.medS()){const y='hz'+s;if(!S.ach.some(a=>a.y===y&&/^surah_/.test(a.id))){const n=HZ.tot(s);add(n<=10?'surah_s':n>=100?'surah_l':'surah_m',undefined,y)}}if(HZ.amma()&&!has('m_juz'))add('m_juz')}
   for(const k in FOM){const L=FOM[k],v=foMedVal(k),ids=L.length>1?L.map((_,i)=>k+(i+1)):[k];L.forEach((need,i)=>{if(v>=need&&!has(ids[i]))add(ids[i])})}
   for(const m of MED)if(m.tm&&!(m.il&&!ilU())){const [L,f]=TMV[m.id],v=f();L.forEach((need,i)=>{if(v>=need&&!has(m.multi[i]))add(m.multi[i])})}
   if(typeof rqPlanN==='function'&&RQTX&&RQON&&rqPlanN()===3){S.rqPD=S.rqPD||[];if(!S.rqPD.includes(today())){S.rqPD.push(today());save()}}
@@ -6800,7 +6803,7 @@ catchUp();try{foBoot()}catch(e){}
 try{if(S.qh)qhShow()}catch(e){}
 try{evAdd('open')}catch(e){}
 setTimeout(()=>{if(S.onboarded&&navigator.onLine&&tab!=='top')netLoad('week')},2500);
-{const q=new URLSearchParams(location.search);if(q.get('tab')==='top'&&S.onboarded){tab='top';if(q.get('seg')==='fr')topSeg='fr'}if(q.get('tab')==='focus'&&S.onboarded)tab='focus';
+{const q=new URLSearchParams(location.search);if(q.get('tab')==='top'&&S.onboarded){tab='top';if(q.get('seg')==='fr')topSeg='fr'}if(q.get('tab')==='focus'&&S.onboarded)tab='focus';try{if(new URLSearchParams(location.search).get('hz'))hzLoad()}catch(_){}
  const ri=(q.get('i')||'').toUpperCase().replace(/[^A-Z0-9-]/g,'');
  if(/^DRJ-?[A-Z0-9]{4}$/.test(ri)&&S.refUsed!==ri){S.refUsed=ri;if(S.acc&&S.acc.ok){if(ri.replace('-','')!==(S.code||'').replace('-',''))setTimeout(()=>{if($('#sheetW').hidden)sheet(`<h2 class="u-fs22px h2">${t('invAskT')}</h2><p class="u-m6px-0-14px mut">${t('invAskS').replace('{c}',esc(ri))}</p><button class="btn" data-a="invok" data-v="${esc(ri)}">${t('invAskOk')}</button><button class="btn ghost" data-a="close">${t('cancel')}</button>`)},1500)}else S.ref=ri;save()}
  if(q.has('tab'))try{history.replaceState(null,'',location.pathname+(q.has('i')&&!(S.acc&&S.acc.ok)?'?i='+encodeURIComponent(q.get('i')):''))}catch(e){}}

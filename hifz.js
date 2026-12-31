@@ -139,7 +139,7 @@ function goalPct(){let a=0,b=0;for(const s of PATH){a+=Math.min(nOf(s),tot(s));b
 function untilDate(){const [a,b]=goalPct(),p=st().pace||3;if(a>=b)return '';const d=new Date(today()+'T12:00');d.setDate(d.getDate()+Math.ceil((b-a)/p));return d.toLocaleDateString(S().lang==='az'?'az-AZ':S().lang==='en'?'en-GB':'ru-RU',{day:'numeric',month:'long'})}
 const qPct=()=>{let n=0;for(const k in st().b)n+=PU[k]?0:Math.min(st().b[k].n||0,tot(+k));return n/6236*100};
 function col(s){const x=st().b[s];if(!x||!x.n)return 's';if(!full(s))return 'b';return x.due<=today()?'y':'g'}
-const sab=s=>{const n=sur(s)||'';return n.replace(/^(аль-|ан-|ат-|ас-|аш-|аз-|ад-|ар-|əl-|ən-|ət-|əs-|əş-|əz-|əd-|ər-|al-|an-|at-|as-|ash-|az-|ad-|ar-)/i,'').slice(0,5)};
+const sab=s=>{const n=sur(s)||'';return n.replace(/^(аль-|ан-|ат-|ас-|аш-|аз-|ад-|ар-|əl-|ən-|ət-|əs-|əş-|əz-|əd-|ər-|al-|an-|at-|as-|ash-|az-|ad-|ar-)/i,'');};
 /* ---------- card in the Quran tab ---------- */
 function card(){const a=st(),l=L(),p=plan(),[x,y]=goalPct(),pc=Math.round(x/y*100),dn=lessonDone(p);
   return `<section class="card krc hzc"><div class="hd"><h2 class="u-fs20px h2">${l.t}</h2><button class="krlk" data-a="hzhome">${pc}% ›</button></div>
@@ -151,7 +151,7 @@ function home(){stopA();V={v:'home'};arLoad().catch(()=>{});try{const p0=st().on
   const p=plan(),[x,y]=goalPct(),pc=Math.round(x/y*100),ud=untilDate(),dn=lessonDone(p);
   const row=(ok,t,sub,pt)=>`<div class="hzit"><span class="hzck ${ok?'on':''}">${ok?'✓':''}</span><span class="hzl"><b>${t}</b><small class="mut">${sub}</small></span>${pt?`<span class="hzpt">+${pt}</span>`:''}</div>`;
   const rv=p.rc.length+p.ol.length;
-  let g='';for(const s of PATH)g+=`<button class="${col(s)}" data-a="hzs" data-v="${s}">${esc(sab(s))}</button>`;
+  let g='';for(const s of PATH){const nm=sab(s);g+=`<button class="${col(s)}" data-a="hzs" data-v="${s}"><b>${s}</b><span${nm.length>9?' class="lg"':''}>${esc(nm)}</span></button>`}
   sheetIn(hd(l.t)+`<div class="hzw">
   <div class="hzcard"><div class="mut sm">${l.goal}</div><div class="hzbig"><b>${pc}%</b><span class="mut sm">${x} ${l.of} ${y} ${l.ay}${ud?' · '+l.until+' '+ud:''}</span></div><div class="hzbar"><b style="width:${pc}%"></b></div>${x>=y?`<p class="sm" style="margin:10px 0 0;color:var(--acc)">${l.allDone}</p>`:''}</div>
   <div class="hzcard"><div class="b" style="margin-bottom:2px">${l.today}</div>
@@ -167,7 +167,7 @@ function home(){stopA();V={v:'home'};arLoad().catch(()=>{});try{const p0=st().on
   <button class="row hzlink" data-a="hzfree"><span class="lb"><span>${l.fr}</span><em>${l.frS}</em></span><span>›</span></button>
   <button class="row hzlink" data-a="hzall"><span class="lb"><span>${l.other}</span></span><span>›</span></button>
   <button class="row hzlink" data-a="hzset"><span class="lb"><span>${l.set}</span><em>${RC[a.rc][1+li()]} · ${l.paceS[[1,3,5].indexOf(a.pace||3)]||a.pace} · ${l.rm.toLowerCase()} ${a.rm||l.rmOff.toLowerCase()}</em></span><span>›</span></button>
-  <p class="mut sm" style="text-align:center;margin:10px 0 0">${l.draft} · v20</p></div>`)}
+  <p class="mut sm" style="text-align:center;margin:10px 0 0">${l.draft} · v21</p></div>`)}
 /* redraw the same screen without jumping to the top */
 function keep(fn){const sh=document.querySelector('#sheetW .sh'),y=sh?sh.scrollTop:0;fn();const s2=document.querySelector('#sheetW .sh');if(s2)s2.scrollTop=y}
 /* ---------- step 0: what do you know + reciter ---------- */
@@ -310,7 +310,8 @@ const css=document.createElement('style');css.textContent=`
 .hzpt{font-size:12px;font-weight:700;color:var(--acc);background:rgba(47,107,255,.1);border-radius:12px;padding:4px 9px}
 .hzok{text-align:center;color:var(--acc);font-weight:700;margin:12px 0 0}
 .hzrow{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
-.hzg{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.hzg button{height:38px;border:0;border-radius:10px;font:600 10px Inter,sans-serif;color:#fff;padding:0 2px;overflow:hidden}
+.hzg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.hzg button{height:46px;border:0;border-radius:12px;font:600 10px Inter,sans-serif;color:#fff;padding:0 2px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
+.hzg button b{font-size:13px;font-weight:700}.hzg button span{font-size:10px;font-weight:500;white-space:nowrap;max-width:100%;overflow:hidden}.hzg button span.lg{font-size:8.5px;letter-spacing:-.2px}
 .hzg .g,.hzdot.g,.hzlg i.g{background:#34C759}.hzg .y,.hzdot.y,.hzlg i.y{background:#F2B33D}.hzg .b,.hzdot.b,.hzlg i.b{background:var(--acc)}.hzg .s{background:var(--track);color:var(--mut)}.hzdot.s,.hzlg i.s{background:var(--track)}
 .hzlg{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin:10px 0 0}.hzlg i{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:-6px}
 .hzstat{display:flex;justify-content:space-around;text-align:center;margin:0 0 12px}.hzstat b{display:block;font-size:17px}.hzstat small{color:var(--mut);font-size:12px}

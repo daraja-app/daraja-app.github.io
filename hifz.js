@@ -7,32 +7,38 @@ const PATH=[1,112,113,114,108,103,110,109,111,105,106,107,102,97,104,101,100,99,
 const STG=[[0,4],[4,12],[12,22],[22,30],[30,38]];
 const RC={hus:['Husary_64kbps','Махмуд аль-Хусари','Mahmud əl-Husari','Mahmoud Al-Husary'],min:['Minshawy_Murattal_128kbps','Мухаммад аль-Минщави','Məhəmməd əl-Minşavi','Muhammad Al-Minshawi'],afs:['Alafasy_64kbps','Мишари аль-Афаси','Mişari əl-Əfasi','Mishary Alafasy']};
 const IV=[1,1,3,7,14,30,60],OLDCAP=5;
-const T={ru:{t:'Хифз',goal:'Цель · Фатиха и Джуз Амма',of:'из',ay:'аятов',until:'до',today:'Сегодня',nw:'Новое',rc:'Недавнее',ol:'Старое',none:'нет на сегодня',start:'Начать урок',cont:'Продолжить урок',done:'Урок пройден',min:'мин',map:'Карта · Джуз Амма',sur:'сур',leg:['твёрдо','повторить','учу','впереди'],other:'Все суры Корана',fr:'Повторить выученное',frS:'Любая сура, которую вы знаете — когда захотите',frE:'Пока нечего повторять — сначала выучите или отметьте суру',frOk:'Повторение готово',rvThis:'Повторить эту суру',set:'Чтец и темп',st:['Для намаза','Короткие и знакомые','Короткие','Средние','Длинные'],
+const T={ru:{t:'Хифз',goal:'Цель · Фатиха и Джуз Амма',of:'из',ay:'аятов',until:'до',today:'Сегодня',nw:'Новое',rc:'Недавнее',ol:'Старое',none:'нет на сегодня',start:'Начать урок',cont:'Продолжить урок',done:'Урок пройден',min:'мин',map:'Карта · Джуз Амма',sur:'сур',leg:['твёрдо','повторить','учу','впереди'],other:'Все суры Корана',tjT:'Таджвид',tjL:{m6:'Мадд 6',m4:'Мадд 4–5',m2:'Мадд 2/4/6',m1:'Мадд 2',gn:'Гунна · ихфа · идгам · икляб',qq:'Калькаля',sl:'Не читается'},tjE:{m6:'Мадд — тянуть 6 счётов',m4:'Мадд — тянуть 4–5 счётов: рядом хамза',m2:'Мадд при остановке — 2, 4 или 6 счётов',m1:'Естественный мадд — 2 счёта',gn:'Гунна — звук в нос на 2 счёта (ихфа, идгам, икляб, нун и мим с шаддой)',qq:'Калькаля — лёгкий «отскок» звука на этой букве',sl:'Эта буква не читается при слитном чтении'},psg:'Важные отрывки',psgS:'Учите в любое время, отдельно от пути',learnP:'Учить этот отрывок',fr:'Повторить выученное',frS:'Любая сура, которую вы знаете — когда захотите',frE:'Пока нечего повторять — сначала выучите или отметьте суру',frOk:'Повторение готово',rvThis:'Повторить эту суру',set:'Чтец и темп',st:['Для намаза','Короткие и знакомые','Короткие','Средние','Длинные'],
  k0:'Что вы уже знаете?',k0s:'Отметьте суры, которые уже знаете наизусть. Они пойдут сразу в повторение.',next:'Дальше',rcT:'Ваш чтец',rcS:'Выберите одного и не меняйте: память запоминает аят вместе с мелодией чтеца.',rec:'советую',pace:'Новых аятов в день',paceS:['1 аят','3 аята','5 аятов'],save:'Сохранить',
  s:['Слушайте','Читайте вместе с чтецом','Повторите за чтецом','По памяти с подсказкой','По памяти'],sH:['Послушайте каждый аят 3 раза, следите за текстом','Читайте вслух вместе с чтецом','После чтеца — пауза: повторите аят вслух','Видны только первые буквы. Прочитайте вслух, потом проверьте','Прочитайте весь отрывок по памяти, потом откройте и оцените себя'],step:'Шаг',
  rep:'повтор',your:'Ваша очередь…',show:'Показать текст',hint:'Первые буквы',hide:'Скрыть',again:'Ещё раз',mean:'Смысл',r:['Твёрдо','С запинками','Забыл'],rvT:'Повторение',rvS:'Прочитайте по памяти, потом откройте и оцените',listen:'Послушать',hide:'Скрыть',stop:'Стоп',
  fin:'МашаАллах',finN:'— выучено',finR:'Повторение пройдено',when:'Когда повторим',tomorrow:'завтра',inD:'через {n} дн.',tip:'Выученное лучше всего закрепляется в намазе. Прочитайте сегодня {s} в одном из ракаатов.',ok:'Готово',more:'Выучить ещё порцию',moreS:'Без дополнительных очков — для себя',
- learnThis:'Учить эту суру',known:'Я уже знаю её',reset:'Начать суру заново',resetQ:'Сбросить прогресс суры?',prog:'Выучено {a} из {b} аятов',focus:'Сейчас учу',days:'дней подряд',learned:'сур выучено',quran:'Корана',
+ learnThis:'Учить эту суру',known:'Я уже знаю её',knownP:'Я уже знаю',reset:'Начать суру заново',resetQ:'Сбросить прогресс суры?',prog:'Выучено {a} из {b} аятов',focus:'Сейчас учу',days:'дней подряд',learned:'сур выучено',quran:'Корана',
  card:'Путь: Фатиха и Джуз Амма, от лёгкого к сложному',pts:'Хифз до +10 · 5 минут урока засчитываются как «Чтение Корана» +8',draft:'Черновик · видно только вам',rd:'Чтение Корана',rdS:'5 минут урока',rm:'Напоминание',rmS:'Один тихий пуш в выбранное время, если урок ещё не пройден',rmOff:'Выкл',allDone:'Джуз Амма выучен! Выберите следующую суру в «Все суры Корана».',chooseNext:'Выберите суру',forgot:'Ничего страшного — повторим ещё раз за чтецом',jz:'Джуз',wait:'Загрузка…',net:'Нет связи — звук не загрузился'},
-az:{t:'Hifz',goal:'Hədəf · Fatihə və Əmmə cüzü',of:'/',ay:'ayə',until:'son tarix',today:'Bu gün',nw:'Yeni',rc:'Yaxın',ol:'Köhnə',none:'bu gün yoxdur',start:'Dərsə başla',cont:'Dərsi davam et',done:'Dərs keçildi',min:'dəq',map:'Xəritə · Əmmə cüzü',sur:'surə',leg:['möhkəm','təkrar','öyrənirəm','qarşıda'],other:'Quranın bütün surələri',fr:'Öyrəndiklərini təkrarla',frS:'Bildiyiniz istənilən surə — istədiyiniz vaxt',frE:'Hələ təkrar ediləcək surə yoxdur — əvvəlcə surə öyrənin və ya qeyd edin',frOk:'Təkrar hazırdır',rvThis:'Bu surəni təkrarla',set:'Qari və temp',st:['Namaz üçün','Qısa və tanış','Qısa','Orta','Uzun'],
+az:{t:'Hifz',goal:'Hədəf · Fatihə və Əmmə cüzü',of:'/',ay:'ayə',until:'son tarix',today:'Bu gün',nw:'Yeni',rc:'Yaxın',ol:'Köhnə',none:'bu gün yoxdur',start:'Dərsə başla',cont:'Dərsi davam et',done:'Dərs keçildi',min:'dəq',map:'Xəritə · Əmmə cüzü',sur:'surə',leg:['möhkəm','təkrar','öyrənirəm','qarşıda'],other:'Quranın bütün surələri',tjT:'Təcvid',tjL:{m6:'Mədd 6',m4:'Mədd 4–5',m2:'Mədd 2/4/6',m1:'Mədd 2',gn:'Ğunnə · ixfa · idğam · iqlab',qq:'Qəlqələ',sl:'Oxunmur'},tjE:{m6:'Mədd — 6 hərəkə uzadılır',m4:'Mədd — 4–5 hərəkə: yanında həmzə var',m2:'Dayanarkən mədd — 2, 4 və ya 6 hərəkə',m1:'Təbii mədd — 2 hərəkə',gn:'Ğunnə — burundan 2 hərəkəlik səs (ixfa, idğam, iqlab, şəddəli nun və mim)',qq:'Qəlqələ — bu hərfdə yüngül «sıçrayış»',sl:'Bu hərf birləşik oxunuşda oxunmur'},psg:'Vacib hissələr',psgS:'İstənilən vaxt, yoldan ayrı öyrənin',learnP:'Bu hissəni öyrən',fr:'Öyrəndiklərini təkrarla',frS:'Bildiyiniz istənilən surə — istədiyiniz vaxt',frE:'Hələ təkrar ediləcək surə yoxdur — əvvəlcə surə öyrənin və ya qeyd edin',frOk:'Təkrar hazırdır',rvThis:'Bu surəni təkrarla',set:'Qari və temp',st:['Namaz üçün','Qısa və tanış','Qısa','Orta','Uzun'],
  k0:'Artıq nəyi bilirsiniz?',k0s:'Əzbər bildiyiniz surələri qeyd edin. Onlar dərhal təkrara keçəcək.',next:'Davam',rcT:'Qariniz',rcS:'Birini seçin və dəyişməyin: yaddaş ayəni qarinin melodiyası ilə birlikdə xatırlayır.',rec:'tövsiyə',pace:'Gündə yeni ayə',paceS:['1 ayə','3 ayə','5 ayə'],save:'Yadda saxla',
  s:['Dinləyin','Qari ilə birlikdə oxuyun','Qaridən sonra təkrarlayın','İpucu ilə əzbərdən','Əzbərdən'],sH:['Hər ayəni 3 dəfə dinləyin, mətnə baxın','Qari ilə birlikdə ucadan oxuyun','Qaridən sonra fasilə: ayəni ucadan təkrarlayın','Yalnız ilk hərflər görünür. Ucadan oxuyun, sonra yoxlayın','Bütün hissəni əzbərdən oxuyun, sonra açıb özünüzü qiymətləndirin'],step:'Addım',
  rep:'təkrar',your:'Sizin növbəniz…',show:'Mətni göstər',hint:'İlk hərflər',hide:'Gizlət',again:'Yenə',mean:'Məna',r:['Möhkəm','Tərəddüdlə','Unutdum'],rvT:'Təkrar',rvS:'Əzbərdən oxuyun, sonra açıb qiymətləndirin',listen:'Dinlə',hide:'Gizlət',stop:'Dayan',
  fin:'MaşaAllah',finN:'— öyrənildi',finR:'Təkrar keçildi',when:'Nə vaxt təkrarlayacağıq',tomorrow:'sabah',inD:'{n} gündən sonra',tip:'Öyrənilən ən yaxşı namazda möhkəmlənir. Bu gün {s} surəsini rükətlərin birində oxuyun.',ok:'Hazır',more:'Daha bir hissə öyrən',moreS:'Əlavə xal yoxdur — özünüz üçün',
- learnThis:'Bu surəni öyrən',known:'Artıq bilirəm',reset:'Surəni yenidən başla',resetQ:'Surənin irəliləyişi sıfırlansın?',prog:'{b} ayədən {a} öyrənilib',focus:'İndi öyrənirəm',days:'gün ardıcıl',learned:'surə öyrənilib',quran:'Quranın',
+ learnThis:'Bu surəni öyrən',known:'Artıq bilirəm',knownP:'Artıq bilirəm',reset:'Surəni yenidən başla',resetQ:'Surənin irəliləyişi sıfırlansın?',prog:'{b} ayədən {a} öyrənilib',focus:'İndi öyrənirəm',days:'gün ardıcıl',learned:'surə öyrənilib',quran:'Quranın',
  card:'Yol: Fatihə və Əmmə cüzü, asandan çətinə',pts:'Hifz +10-a qədər · 5 dəqiqəlik dərs «Quran oxumaq» +8 kimi sayılır',draft:'Qaralama · yalnız sizə görünür',rd:'Quran oxumaq',rdS:'5 dəqiqəlik dərs',rm:'Xatırlatma',rmS:'Dərs hələ keçilməyibsə, seçilmiş vaxtda bir sakit bildiriş',rmOff:'Söndür',allDone:'Əmmə cüzü öyrənildi! Növbəti surəni «Quranın bütün surələri»ndən seçin.',chooseNext:'Surə seçin',forgot:'Narahat olmayın — qari ilə yenə təkrarlayaq',jz:'Cüz',wait:'Yüklənir…',net:'Bağlantı yoxdur — səs yüklənmədi'},
-en:{t:'Hifz',goal:'Goal · al-Fatiha and Juz Amma',of:'of',ay:'ayahs',until:'by',today:'Today',nw:'New',rc:'Recent',ol:'Old',none:'nothing today',start:'Start lesson',cont:'Continue lesson',done:'Lesson done',min:'min',map:'Map · Juz Amma',sur:'surahs',leg:['solid','review','learning','ahead'],other:'All surahs of the Quran',fr:'Review what I know',frS:'Any surah you know — whenever you like',frE:'Nothing to review yet — learn or mark a surah first',frOk:'Review done',rvThis:'Review this surah',set:'Reciter and pace',st:['For prayer','Short and familiar','Short','Medium','Long'],
+en:{t:'Hifz',goal:'Goal · al-Fatiha and Juz Amma',of:'of',ay:'ayahs',until:'by',today:'Today',nw:'New',rc:'Recent',ol:'Old',none:'nothing today',start:'Start lesson',cont:'Continue lesson',done:'Lesson done',min:'min',map:'Map · Juz Amma',sur:'surahs',leg:['solid','review','learning','ahead'],other:'All surahs of the Quran',tjT:'Tajweed',tjL:{m6:'Madd 6',m4:'Madd 4–5',m2:'Madd 2/4/6',m1:'Madd 2',gn:'Ghunnah · ikhfa · idgham · iqlab',qq:'Qalqalah',sl:'Not pronounced'},tjE:{m6:'Madd — stretch 6 counts',m4:'Madd — stretch 4–5 counts: a hamza follows',m2:'Madd at a stop — 2, 4 or 6 counts',m1:'Natural madd — 2 counts',gn:'Ghunnah — nasal sound for 2 counts (ikhfa, idgham, iqlab, noon and meem with shadda)',qq:'Qalqalah — a light bounce on this letter',sl:'This letter is not pronounced when reading on'},psg:'Important passages',psgS:'Learn any time, apart from the path',learnP:'Learn this passage',fr:'Review what I know',frS:'Any surah you know — whenever you like',frE:'Nothing to review yet — learn or mark a surah first',frOk:'Review done',rvThis:'Review this surah',set:'Reciter and pace',st:['For prayer','Short and familiar','Short','Medium','Long'],
  k0:'What do you already know?',k0s:'Tick the surahs you know by heart. They go straight to review.',next:'Next',rcT:'Your reciter',rcS:'Pick one and keep him: memory stores an ayah together with the reciter\'s melody.',rec:'recommended',pace:'New ayahs per day',paceS:['1 ayah','3 ayahs','5 ayahs'],save:'Save',
  s:['Listen','Read along with the reciter','Repeat after the reciter','From memory with hints','From memory'],sH:['Listen to each ayah 3 times, follow the text','Read aloud together with the reciter','After the reciter there is a pause: repeat the ayah aloud','Only first letters are shown. Recite aloud, then check','Recite the whole passage from memory, then reveal and rate yourself'],step:'Step',
  rep:'repeat',your:'Your turn…',show:'Show text',hint:'First letters',hide:'Hide',again:'Again',mean:'Meaning',r:['Solid','Hesitant','Forgot'],rvT:'Review',rvS:'Recite from memory, then reveal and rate',listen:'Listen',hide:'Hide',stop:'Stop',
  fin:'MashaAllah',finN:'— memorized',finR:'Review done',when:'Next review',tomorrow:'tomorrow',inD:'in {n} days',tip:'What you memorize settles best in prayer. Recite {s} today in one of the rak‘ahs.',ok:'Done',more:'Learn one more portion',moreS:'No extra points — just for you',
- learnThis:'Learn this surah',known:'I already know it',reset:'Restart this surah',resetQ:'Reset this surah?',prog:'{a} of {b} ayahs memorized',focus:'Learning now',days:'day streak',learned:'surahs learned',quran:'of the Quran',
+ learnThis:'Learn this surah',known:'I already know it',knownP:'I already know it',reset:'Restart this surah',resetQ:'Reset this surah?',prog:'{a} of {b} ayahs memorized',focus:'Learning now',days:'day streak',learned:'surahs learned',quran:'of the Quran',
  card:'Path: al-Fatiha and Juz Amma, from easy to hard',pts:'Hifz up to +10 · 5 minutes of lessons count as «Reading the Quran» +8',draft:'Draft · only you see this',rd:'Reading the Quran',rdS:'5 minutes of lessons',rm:'Reminder',rmS:'One quiet push at the chosen time if the lesson is not done yet',rmOff:'Off',allDone:'Juz Amma memorized! Pick your next surah in «All surahs of the Quran».',chooseNext:'Choose a surah',forgot:'No worries — let\'s repeat after the reciter once more',jz:'Juz',wait:'Loading…',net:'No connection — audio did not load'}};
 const L=()=>T[S().lang]||T.ru;
 const ayN=n=>{const lg=S().lang;if(lg==='ru'){const a=n%10,b=n%100;return n+' '+(a===1&&b!==11?'аят':a>=2&&a<=4&&(b<12||b>14)?'аята':'аятов')}return n+' '+(lg==='en'&&n===1?'ayah':L().ay)};
 const st=()=>{const s=S();if(!s.hz)s.hz={rc:'hus',pace:3,b:{},foc:0,day:null,str:0,last:'',on:0};return s.hz};
-const sur=s=>H.sur(s);
-const tot=s=>AYC[s-1];
+/* important passages, learned as their own units: key -> surah, first ayah, length */
+const PU={k:{s:2,a:255,n:1,nm:['Аят аль-Курси','Ayətəl-Kürsi','Ayat al-Kursi']},b2:{s:2,a:285,n:2,nm:['Конец аль-Бакара · 285–286','Bəqərənin sonu · 285–286','End of al-Baqarah · 285–286']},kf:{s:18,a:1,n:10,nm:['Аль-Кахф · 1–10','Əl-Kəhf · 1–10','Al-Kahf · 1–10']}};
+const PB=['k','b2','kf',67,36];
+const K=k=>isNaN(+k)?String(k):+k;
+const uS=u=>PU[u]?PU[u].s:u,uA=u=>PU[u]?PU[u].a:1;
+const sur=s=>PU[s]?PU[s].nm[li()]:H.sur(s);
+const tot=s=>PU[s]?PU[s].n:AYC[s-1];
+const nwU=p=>p&&p.nw?(p.nw[3]!=null?p.nw[3]:p.nw[0]):0;
 const nOf=s=>(st().b[s]||{}).n||0;
 const full=s=>nOf(s)>=tot(s),full2=(x,s)=>x.n>=tot(s);
 /* ---------- data: arabic text + meaning ---------- */
@@ -40,15 +46,21 @@ let AR=null,TR={};
 const arLoad=()=>AR?Promise.resolve(AR):fetch('qr/ar.json').then(r=>r.json()).then(j=>AR=j);
 const trLoad=s=>{const k=S().lang+s;if(TR[k])return Promise.resolve(TR[k]);return fetch(`tr/${S().lang==='az'?'az':S().lang==='en'?'en':'ru'}/${s}.json`).then(r=>r.json()).then(j=>TR[k]=j).catch(()=>[])};
 const ayT=(s,a)=>AR?AR[s-1][a-1]:'';
+/* tajweed colours (tj.js, loaded once); size of the Arabic text */
+const tjOn=()=>st().tj!==0,FS=[22,26,30,34,38],fsz=()=>FS[st().fs!=null?st().fs:1];
+let TJL=0;function tjLoad(){if(window.TJ||TJL)return;TJL=1;const x=document.createElement('script');x.src='tj.js?v=1';x.onload=()=>{try{if(V&&V.v==='ln')paint();else if(V&&V.v==='rv')rvPaint()}catch(_){}};document.head.appendChild(x)}
+function colAy(t){if(!tjOn()||!window.TJ)return esc(t);let o='',p=0;for(const [x,y,g] of window.TJ(t)){o+=esc(t.slice(p,x))+`<i class="tj ${g}" data-a="hztj" data-v="${g}">${esc(t.slice(x,y))}</i>`;p=y}return o+esc(t.slice(p))}
+function tjBar(){const l=L();return `<div class="hztjb"><button class="hzsw ${tjOn()?'on':''}" data-a="hztjo"><i></i></button><span>${l.tjT}</span><span style="flex:1"></span><button class="hzfs" data-a="hzfs" data-v="-1" aria-label="A-">A−</button><button class="hzfs" data-a="hzfs" data-v="1" aria-label="A+">A+</button></div>`}
+function tjLeg(){if(!tjOn())return '';const l=L();return `<p class="hzleg">${['m6','m4','m2','m1','gn','qq','sl'].map(g=>`<span><b class="tj ${g}">●</b>${l.tjL[g]}</span>`).join('')}</p>`}
 const strip=t=>t.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,'');
 const DIA=/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/;
 const fl=t=>t.split(/\s+/).map(w=>{const c=[...w],base=c.filter(x=>!DIA.test(x));let need=/^[اٱأإآ]ل/.test(base.join(''))&&base.length>3?3:1;let o='',got=0,i=0;while(i<c.length&&DIA.test(c[i]))i++;for(;i<c.length;i++){if(!DIA.test(c[i])){if(got===need)break;got++}o+=c[i]}return o+(got<base.length?'…':'')}).join(' ');
 /* ---------- what to learn ---------- */
 function nextSur(){const a=st();if(a.foc&&!full(a.foc))return a.foc;for(const s of PATH)if(!full(s))return s;for(let s=1;s<=114;s++)if(!full(s))return s;return 0}
-function chunk(s){const a=st(),n=nOf(s),T0=tot(s),p=a.pace||3;let b=Math.min(T0,n+p);if(T0-b<=2&&T0-n<=p+2)b=T0;return [s,n+1,b]}
+function chunk(s){const a=st(),n=nOf(s),T0=tot(s),p=a.pace||3;let b=Math.min(T0,n+p);if(T0-b<=2&&T0-n<=p+2)b=T0;const o=uA(s)-1;return [uS(s),o+n+1,o+b,s]}
 function plan(){const a=st(),d=today();if(a.day&&a.day.d===d)return a.day;
   const s=nextSur(),nw=s?chunk(s):null,rc=[],ol=[];
-  for(const k in a.b){const x=a.b[k];if(!x.n||x.due>d)continue;const s2=+k;if(nw&&s2===nw[0])continue;(x.t>=addD(d,-7)?rc:ol).push(s2)}
+  for(const k in a.b){const x=a.b[k];if(!x.n||x.due>d)continue;const s2=K(k);if(nw&&s2===(nw[3]!=null?nw[3]:nw[0]))continue;(x.t>=addD(d,-7)?rc:ol).push(s2)}
   ol.sort((p,q)=>a.b[p].due<a.b[q].due?-1:1);
   a.day={d,nw,rc,ol:ol.slice(0,OLDCAP),n:0,r:0};save();return a.day}
 const lessonDone=p=>(!p.nw||p.n)&&(!(p.rc.length+p.ol.length)||p.r);
@@ -72,7 +84,7 @@ const rng=(s,a1,a2)=>`${sur(s)} ${a1===1&&a2===tot(s)?'':a1===a2?a1:a1+'–'+a2}
 const estMin=p=>{let m=0;if(p.nw)m+=Math.max(3,(p.nw[2]-p.nw[1]+1)*3);m+=(p.rc.length+p.ol.length)*2;return m};
 function goalPct(){let a=0,b=0;for(const s of PATH){a+=Math.min(nOf(s),tot(s));b+=tot(s)}return [a,b]}
 function untilDate(){const [a,b]=goalPct(),p=st().pace||3;if(a>=b)return '';const d=new Date(today()+'T12:00');d.setDate(d.getDate()+Math.ceil((b-a)/p));return d.toLocaleDateString(S().lang==='az'?'az-AZ':S().lang==='en'?'en-GB':'ru-RU',{day:'numeric',month:'long'})}
-const qPct=()=>{let n=0;for(const k in st().b)n+=Math.min(st().b[k].n||0,tot(+k));return n/6236*100};
+const qPct=()=>{let n=0;for(const k in st().b)n+=PU[k]?0:Math.min(st().b[k].n||0,tot(+k));return n/6236*100};
 function col(s){const x=st().b[s];if(!x||!x.n)return 's';if(!full(s))return 'b';return x.due<=today()?'y':'g'}
 const sab=s=>{const n=sur(s)||'';return n.replace(/^(аль-|ан-|ат-|ас-|аш-|аз-|ад-|ар-|əl-|ən-|ət-|əs-|əş-|əz-|əd-|ər-|al-|an-|at-|as-|ash-|az-|ad-|ar-)/i,'').slice(0,5)};
 /* ---------- card in the Quran tab ---------- */
@@ -97,7 +109,8 @@ function home(){stopA();V={v:'home'};const a=st(),l=L();if(!a.on){known0();retur
   ${dn?`<p class="hzok">${l.done} ✓</p>${moreB()}`:`<button class="btn" data-a="hzgo" style="margin-top:12px;width:100%">${(p.n||p.r)?l.cont:l.start} · ~${estMin(p)} ${l.min}</button>`}</div>
   <div class="hzcard"><div class="hzrow"><b>${l.map}</b><span class="mut sm">${PATH.filter(full).length} ${l.of} ${PATH.length} ${l.sur}</span></div><div class="hzg">${g}</div>
   <p class="mut sm hzlg"><i class="g"></i>${l.leg[0]}<i class="y"></i>${l.leg[1]}<i class="b"></i>${l.leg[2]}<i class="s"></i>${l.leg[3]}</p></div>
-  <div class="hzstat"><div><b>🔥 ${curStr()}</b><small>${l.days}</small></div><div><b>${Object.keys(a.b).filter(k=>full(+k)).length}</b><small>${l.learned}</small></div><div><b>${qPct().toFixed(1).replace('.',S().lang==='en'?'.':',')}%</b><small>${l.quran}</small></div></div>
+  <div class="hzstat"><div><b>🔥 ${curStr()}</b><small>${l.days}</small></div><div><b>${Object.keys(a.b).filter(k=>full(K(k))).length}</b><small>${l.learned}</small></div><div><b>${qPct().toFixed(1).replace('.',S().lang==='en'?'.':',')}%</b><small>${l.quran}</small></div></div>
+  <div class="hzcard"><div class="b">${l.psg}</div><p class="mut sm" style="margin:2px 0 4px">${l.psgS}</p>${PB.map(sRow).join('')}</div>
   <button class="row hzlink" data-a="hzfree"><span class="lb"><span>${l.fr}</span><em>${l.frS}</em></span><span>›</span></button>
   <button class="row hzlink" data-a="hzall"><span class="lb"><span>${l.other}</span></span><span>›</span></button>
   <button class="row hzlink" data-a="hzset"><span class="lb"><span>${l.set}</span><em>${RC[a.rc][1+li()]} · ${l.paceS[[1,3,5].indexOf(a.pace||3)]||a.pace} · ${l.rm.toLowerCase()} ${a.rm||l.rmOff.toLowerCase()}</em></span><span>›</span></button>
@@ -121,15 +134,15 @@ function allS(){stopA();V={v:'all'};const l=L();let h='';
   STG.forEach(([a,b],i)=>{h+=`<p class="hzsh">${i+1} · ${l.st[i]}</p><div class="hzcard">`+PATH.slice(a,b).map(sRow).join('')+'</div>'});
   h+=`<p class="hzsh">${l.other}</p><div class="hzcard">`;for(let s=1;s<=114;s++)if(!PATH.includes(s))h+=sRow(s);h+='</div>';
   sheetIn(hd(l.other)+`<div class="hzw">${h}</div>`)}
-function sRow(s){const l=L(),n=nOf(s),c=col(s);return `<button class="hzit hzpick" data-a="hzs" data-v="${s}"><span class="hzdot ${c}"></span><span class="hzl"><b>${s}. ${esc(sur(s))}</b><small class="mut">${n?Math.min(n,tot(s))+' / ':''}${ayN(tot(s))}${st().foc===s?' · '+l.focus:''}</small></span><span class="mut">›</span></button>`}
+function sRow(s){const l=L(),n=nOf(s),c=col(s);return `<button class="hzit hzpick" data-a="hzs" data-v="${s}"><span class="hzdot ${c}"></span><span class="hzl"><b>${PU[s]?'':s+'. '}${esc(sur(s))}</b><small class="mut">${n?Math.min(n,tot(s))+' / ':''}${ayN(tot(s))}${st().foc===s?' · '+l.focus:''}</small></span><span class="mut">›</span></button>`}
 function surS(s){stopA();V={v:'sur',s};const l=L(),n=nOf(s);
-  sheetIn(hd(`${s}. ${esc(sur(s))}`)+`<div class="hzw"><div class="hzcard"><p style="margin:0 0 8px">${l.prog.replace('{a}',Math.min(n,tot(s))).replace('{b}',tot(s))}</p><div class="hzbar"><b style="width:${Math.min(100,n/tot(s)*100)}%"></b></div></div>
-  ${full(s)?'':`<button class="btn" data-a="hzfoc" data-v="${s}" style="width:100%">${l.learnThis}</button>`}
-  ${full(s)?'':`<button class="btn ghost" data-a="hzknow" data-v="${s}" style="width:100%;margin-top:8px">${l.known}</button>`}
+  sheetIn(hd(`${PU[s]?'':s+'. '}${esc(sur(s))}`)+`<div class="hzw"><div class="hzcard"><p style="margin:0 0 8px">${l.prog.replace('{a}',Math.min(n,tot(s))).replace('{b}',tot(s))}</p><div class="hzbar"><b style="width:${Math.min(100,n/tot(s)*100)}%"></b></div></div>
+  ${full(s)?'':`<button class="btn" data-a="hzfoc" data-v="${s}" style="width:100%">${PU[s]?l.learnP:l.learnThis}</button>`}
+  ${full(s)?'':`<button class="btn ghost" data-a="hzknow" data-v="${s}" style="width:100%;margin-top:8px">${PU[s]?l.knownP:l.known}</button>`}
   ${n?`<button class="btn" data-a="hzfr" data-v="${s}" style="width:100%;margin-bottom:8px">${l.rvThis}</button>`:''}
   ${n?`<button class="btn ghost" data-a="hzrst" data-v="${s}" style="width:100%;margin-top:8px;color:var(--red)">${l.reset}</button>`:''}</div>`)}
 /* ---------- free review: any surah already known, any time ---------- */
-const knownS=()=>Object.keys(st().b).map(Number).filter(s=>nOf(s)>0).sort((p,q)=>PATH.indexOf(p)<0?1:PATH.indexOf(q)<0?-1:PATH.indexOf(p)-PATH.indexOf(q));
+const knownS=()=>Object.keys(st().b).map(K).filter(s=>nOf(s)>0).sort((p,q)=>PATH.indexOf(p)<0?1:PATH.indexOf(q)<0?-1:PATH.indexOf(p)-PATH.indexOf(q));
 function freeS(){stopA();V={v:'fr'};const l=L(),k=knownS();
   sheetIn(hd(l.fr)+`<div class="hzw"><p class="mut sm" style="margin:0 0 10px">${l.frS}</p>${k.length?`<div class="hzcard">${k.map(s=>`<button class="hzit hzpick" data-a="hzfr" data-v="${s}"><span class="hzdot ${col(s)}"></span><span class="hzl"><b>${esc(sur(s))}</b><small class="mut">${full(s)?ayN(tot(s)):Math.min(nOf(s),tot(s))+' / '+ayN(tot(s))}</small></span><span>›</span></button>`).join('')}</div>`:`<p class="mut">${l.frE}</p>`}
   <button class="btn ghost" data-a="hzhome" style="width:100%">${l.ok}</button></div>`)}
@@ -138,12 +151,12 @@ function go(){const p=plan();if(p.nw&&!p.n){arLoad().then(()=>{trLoad(p.nw[0]);l
   const q=p.rc.concat(p.ol);if(q.length&&!p.r){arLoad().then(()=>rev(0)).catch(()=>toast(L().net));return}
   finish()}
 function ays(){const [s,a1,a2]=plan().nw;const o=[];for(let a=a1;a<=a2;a++)o.push([s,a]);return o}
-function learn(k){stopA();const l=L(),p=plan(),[s,a1,a2]=p.nw;V={v:'ln',k,show:0,cur:-1,rp:0,your:0,mean:V&&V.mean||0};
+function learn(k){stopA();tjLoad();const l=L(),p=plan(),[s,a1,a2]=p.nw;V={v:'ln',k,show:0,cur:-1,rp:0,your:0,mean:V&&V.mean||0};
   const list=ays();
   const steps=`<div class="hzsteps">${[0,1,2,3,4].map(i=>`<i class="${i<=k?'on':''}"></i>`).join('')}</div>`;
-  sheetIn(hd(rng(s,a1,a2))+`<div class="hzw"><p class="mut sm" style="margin:0">${l.step} ${k+1} / 5 · <b>${l.s[k]}</b></p>${steps}
+  sheetIn(hd(PU[nwU(p)]?esc(sur(nwU(p))):rng(s,a1,a2))+`<div class="hzw"><p class="mut sm" style="margin:0">${l.step} ${k+1} / 5 · <b>${l.s[k]}</b></p>${steps}
   <p class="mut sm" style="margin:0 0 10px">${l.sH[k]}</p>
-  <div class="hzcard hzar" id="hzar">${arBlock(list,k)}</div>
+  ${tjBar()}<div class="hzcard hzar" id="hzar" style="--hzfs:${fsz()}px">${arBlock(list,k)}</div>${k<=2?tjLeg():''}
   <div id="hzst" class="hzst mut sm"></div>
   ${k<=2?`<div class="hzctl"><button class="btn ghost" data-a="hzpl">${l.again}</button><button class="btn ghost" data-a="hzmean">${l.mean}</button></div>`:''}
   ${k===3?`<button class="btn ghost" data-a="hzshow" style="width:100%">${l.show}</button>`:''}
@@ -151,28 +164,28 @@ function learn(k){stopA();const l=L(),p=plan(),[s,a1,a2]=p.nw;V={v:'ln',k,show:0
   </div>`);
   if(k<=2)plSteps()}
 function arBlock(list,k){const tr=TR[S().lang+list[0][0]]||[];return list.map(([s,a],i)=>{const t=ayT(s,a);let h;
-  if(k<=2||V.show)h=esc(t);else if(k===3)h=esc(fl(t));else h=`<span class="hzhid">${'•'.repeat(Math.min(14,Math.ceil(strip(t).length/3)))}</span>`;
+  if(k<=2||V.show)h=colAy(t);else if(k===3)h=esc(fl(t));else h=`<span class="hzhid">${'•'.repeat(Math.min(14,Math.ceil(strip(t).length/3)))}</span>`;
   return `<div class="hzay ${V.cur===i?'cur':''}" data-i="${i}"><span class="hzt">${h}</span><span class="hzn">${a}</span>${V.mean&&k<=2&&tr[a-1]?`<p class="hzm">${esc(tr[a-1])}</p>`:''}</div>`}).join('')}
 function paint(){const el=document.getElementById('hzar');if(!el||V.v!=='ln')return;el.innerHTML=arBlock(ays(),V.k);const st0=document.getElementById('hzst');const l=L();
   if(st0)st0.textContent=V.cur<0?'':V.your?l.your:(V.k===0||V.k===2?`${l.rep} ${V.rp+1} / 3`:'')}
 function plSteps(){const k=V.k,list=ays(),me=V;
   playSeq(list,k===1?1:3,k===2,(i,r,y)=>{if(V!==me)return;V.cur=i;V.rp=r;V.your=y;paint()},()=>{if(V!==me)return;V.cur=-1;V.your=0;paint()})}
-function rev(i,fq){stopA();const l=L(),p=plan(),q=fq||p.rc.concat(p.ol);if(i>=q.length){p.r=1;streak();save();finish();return}
+function rev(i,fq){stopA();tjLoad();const l=L(),p=plan(),q=fq||p.rc.concat(p.ol);if(i>=q.length){p.r=1;streak();save();finish();return}
   const s=q[i],n=Math.min(nOf(s),tot(s));V={v:'rv',i,s,show:0,hint:0,fq,cur:-1};
-  const list=[];for(let a=1;a<=n;a++)list.push([s,a]);
-  const body=()=>list.map(([s2,a],j)=>{const t=ayT(s2,a);return `<div class="hzay ${V.cur===j?'cur':''}"><span class="hzt">${V.show?esc(t):V.hint?esc(fl(t)):`<span class="hzhid">${'•'.repeat(Math.min(14,Math.ceil(strip(t).length/3)))}</span>`}</span><span class="hzn">${a}</span></div>`}).join('');
+  const list=[];for(let a=1;a<=n;a++)list.push([uS(s),uA(s)+a-1]);
+  const body=()=>list.map(([s2,a],j)=>{const t=ayT(s2,a);return `<div class="hzay ${V.cur===j?'cur':''}"><span class="hzt">${V.show?colAy(t):V.hint?esc(fl(t)):`<span class="hzhid">${'•'.repeat(Math.min(14,Math.ceil(strip(t).length/3)))}</span>`}</span><span class="hzn">${a}</span></div>`}).join('');
   V.body=body;
-  sheetIn(hd(l.rvT+` · ${i+1} / ${q.length}`)+`<div class="hzw"><p class="b" style="margin:0">${esc(rng(s,1,n))}</p><p class="mut sm" style="margin:2px 0 10px">${l.rvS}</p>
-  <div class="hzcard hzar" id="hzrv">${body()}</div>
+  sheetIn(hd(l.rvT+` · ${i+1} / ${q.length}`)+`<div class="hzw"><p class="b" style="margin:0">${esc(PU[s]?sur(s):rng(s,1,n))}</p><p class="mut sm" style="margin:2px 0 10px">${l.rvS}</p>
+  ${tjBar()}<div class="hzcard hzar" id="hzrv" style="--hzfs:${fsz()}px">${body()}</div><div id="hzleg">${V.show?tjLeg():''}</div>
   <div class="hztab hzrvm" id="hzrvm">${rvTabs()}</div>
   <button class="btn ghost" data-a="hzlis" id="hzlisb" style="width:100%;margin-top:8px">▶︎ ${l.listen}</button>
   <div class="hzrate">${l.r.map((t,j)=>`<button class="r${j}" data-a="hzrr" data-v="${j}">${t}</button>`).join('')}</div></div>`)}
 function rvTabs(){const l=L(),m=V.show?2:V.hint?1:0;return [[0,l.hide],[1,l.hint],[2,l.show]].map(([k,t])=>`<button class="${m===k?'on':''}" data-a="hzvm" data-v="${k}">${t}</button>`).join('')}
-function rvPaint(){const b=document.getElementById('hzrv');if(b&&V.body)b.innerHTML=V.body();const m=document.getElementById('hzrvm');if(m)m.innerHTML=rvTabs();const lb=document.getElementById('hzlisb');if(lb)lb.textContent=(PL?'■ '+L().stop:'▶︎ '+L().listen)}
+function rvPaint(){const b=document.getElementById('hzrv');if(b&&V.body){b.innerHTML=V.body();b.style.setProperty('--hzfs',fsz()+'px')}const lg=document.getElementById('hzleg');if(lg)lg.innerHTML=V.show?tjLeg():'';const m=document.getElementById('hzrvm');if(m)m.innerHTML=rvTabs();const lb=document.getElementById('hzlisb');if(lb)lb.textContent=(PL?'■ '+L().stop:'▶︎ '+L().listen)}
 function finish(){stopA();const l=L(),p=plan(),a=st();V={v:'fin'};
-  const nxt=[];if(p.nw&&p.n){const x=a.b[p.nw[0]];if(x)nxt.push([p.nw[0],x.due])}for(const s of p.rc.concat(p.ol)){const x=a.b[s];if(x)nxt.push([s,x.due])}
+  const nxt=[];if(p.nw&&p.n){const u=nwU(p),x=a.b[u];if(x)nxt.push([u,x.due])}for(const s of p.rc.concat(p.ol)){const x=a.b[s];if(x)nxt.push([s,x.due])}
   const dd=d=>{const n=Math.round((new Date(d)-new Date(today()))/864e5);return n<=1?l.tomorrow:l.inD.replace('{n}',n)};
-  const tipS=p.nw&&p.n?p.nw[0]:(p.rc[0]||p.ol[0]);
+  const tipS=p.nw&&p.n?nwU(p):(p.rc[0]||p.ol[0]);
   sheetIn(hd(l.done)+`<div class="hzw" style="text-align:center"><div class="hzbadge">✓</div><div class="hzbigt">${l.fin}</div>
   <p class="mut" style="margin:2px 0 14px">${p.nw&&p.n?esc(rng(...p.nw))+' '+l.finN:l.finR}</p>
   <div class="hzcard" style="text-align:left">${p.nw?`<div class="hzit"><span class="hzck ${p.n?'on':''}">${p.n?'✓':''}</span><span class="hzl"><b>${l.nw}</b><small class="mut">${esc(rng(...p.nw))}</small></span><span class="hzpt">+10</span></div>`:''}
@@ -205,23 +218,26 @@ function click(a,v,b){if(!a||a.slice(0,2)!=='hz')return false;const A=st(),d=tod
   if(a==='hzset'){setSheet(false);return true}
   if(a==='hzall'){allS();return true}
   if(a==='hzfree'){freeS();return true}
-  if(a==='hzmore'){const p=plan(),s=nextSur();if(!s||!lessonDone(p))return true;p.nw=chunk(s);p.n=0;p.ex=(p.ex||0)+1;save();arLoad().then(()=>{trLoad(s);learn(0)}).catch(()=>toast(L().net));return true}
-  if(a==='hzfr'){const s=+v;arLoad().then(()=>rev(0,[s])).catch(()=>toast(L().net));return true}
-  if(a==='hzs'){surS(+v);return true}
-  if(a==='hzfoc'){A.foc=+v;if(A.day&&!A.day.n)A.day=null;save();home();return true}
-  if(a==='hzknow'){const s=+v;A.b[s]={n:tot(s),bx:2,due:addD(d,3),t:addD(d,-30)};if(A.foc===s)A.foc=0;if(A.day&&!A.day.n)A.day=null;save();surS(s);return true}
-  if(a==='hzrst'){if(!confirm(L().resetQ))return true;delete A.b[+v];if(A.day&&!A.day.n)A.day=null;save();surS(+v);return true}
+  if(a==='hztj'){const e=L().tjE[v];if(e)toast(e);return true}
+  if(a==='hztjo'){A.tj=tjOn()?0:1;save();const x=document.querySelector('.hzsw');if(x)x.classList.toggle('on',tjOn());if(V.v==='ln'){paint();const lg=document.querySelector('.hzleg');if(V.k<=2){if(lg)lg.outerHTML=tjLeg()||'<p class="hzleg" hidden></p>';else{const c=document.getElementById('hzar');if(c&&tjOn())c.insertAdjacentHTML('afterend',tjLeg())}}}else if(V.v==='rv')rvPaint();return true}
+  if(a==='hzfs'){const i=Math.max(0,Math.min(FS.length-1,(A.fs!=null?A.fs:1)+(+v)));A.fs=i;save();const c=document.getElementById('hzar')||document.getElementById('hzrv');if(c)c.style.setProperty('--hzfs',fsz()+'px');return true}
+  if(a==='hzmore'){const p=plan(),s=nextSur();if(!s||!lessonDone(p))return true;p.nw=chunk(s);p.n=0;p.ex=(p.ex||0)+1;save();arLoad().then(()=>{trLoad(uS(s));learn(0)}).catch(()=>toast(L().net));return true}
+  if(a==='hzfr'){const s=K(v);arLoad().then(()=>rev(0,[s])).catch(()=>toast(L().net));return true}
+  if(a==='hzs'){surS(K(v));return true}
+  if(a==='hzfoc'){A.foc=K(v);if(A.day&&!A.day.n)A.day=null;save();home();return true}
+  if(a==='hzknow'){const s=K(v);A.b[s]={n:tot(s),bx:2,due:addD(d,3),t:addD(d,-30)};if(A.foc===s)A.foc=0;if(A.day&&!A.day.n)A.day=null;save();surS(s);return true}
+  if(a==='hzrst'){if(!confirm(L().resetQ))return true;delete A.b[K(v)];if(A.day&&!A.day.n)A.day=null;save();surS(K(v));return true}
   if(a==='hzpl'){if(V.v==='ln')plSteps();return true}
   if(a==='hzmean'){if(V.v!=='ln')return true;V.mean=!V.mean;trLoad(plan().nw[0]).then(()=>paint());return true}
   if(a==='hznx'){if(V.v!=='ln')return true;learn(V.k+1);return true}
   if(a==='hzshow'){V.show=1;if(V.v==='ln'){paint();const r=document.getElementById('hzrate');if(r)r.hidden=false}else if(V.v==='rv'){rvPaint()}return true}
   if(a==='hzhint'){if(V.v==='rv'){V.hint=1;rvPaint()}return true}
   if(a==='hzvm'){if(V.v==='rv'){const k=+v;V.show=k===2?1:0;V.hint=k===1?1:0;rvPaint()}return true}
-  if(a==='hzlis'){if(V.v!=='rv')return true;if(PL){stopA();V.cur=-1;rvPaint();return true}const n=Math.min(nOf(V.s),tot(V.s)),list=[],me=V;for(let i=1;i<=n;i++)list.push([V.s,i]);
+  if(a==='hzlis'){if(V.v!=='rv')return true;if(PL){stopA();V.cur=-1;rvPaint();return true}const n=Math.min(nOf(V.s),tot(V.s)),list=[],me=V;for(let i=1;i<=n;i++)list.push([uS(V.s),uA(V.s)+i-1]);
     playSeq(list,1,false,i=>{if(V!==me)return;V.cur=i;rvPaint();const c=document.querySelector('#hzrv .hzay.cur');if(c)c.scrollIntoView({block:'nearest',behavior:'smooth'})},()=>{if(V!==me)return;V.cur=-1;rvPaint()});rvPaint();return true}
-  if(a==='hzlr'){if(V.v!=='ln'||V.k!==4)return true;const p=plan(),[s,a1,a2]=p.nw;
+  if(a==='hzlr'){if(V.v!=='ln'||V.k!==4)return true;const p=plan(),s=nwU(p),a2=p.nw[2]-uA(s)+1;
     if(v==='2'){toast(L().forgot);learn(2);return true}
-    const x=A.b[s]||{n:0,bx:0,due:d,t:d};x.n=Math.max(x.n,a2);x.bx=1;x.due=addD(d,1);x.t=d;if(full2(x,s))x.lv=1;A.b[s]=x;if(full(s)&&A.foc===s)A.foc=0;
+    const x=A.b[s]||{n:0,bx:0,due:d,t:d};x.n=Math.max(x.n,a2);x.bx=1;x.due=addD(d,1);x.t=d;if(full2(x,s))x.lv=1;A.b[s]=x;if(full(s)&&A.foc===s)A.foc=0;if(PU[s]&&full(s))x.lv=0;
     p.n=1;streak();save();give();H.sync();sfx&&sfx('tick');const q=p.rc.concat(p.ol);if(q.length&&!p.r)rev(0);else finish();return true}
   if(a==='hzrr'){if(V.v!=='rv')return true;const x=A.b[V.s];if(x){const j=+v;if(j===0){x.bx=Math.min(6,(x.bx||1)+1);x.due=addD(d,IV[x.bx])}else if(j===1){x.bx=Math.max(1,Math.min(x.bx||1,2));x.due=addD(d,1)}else{x.bx=0;x.due=addD(d,1)}}
     if(V.fq){const day=getDay(d);if(!day.hzr)day.hzr=1;streak();save();toast('✓ '+L().frOk);freeS();return true}
@@ -247,12 +263,17 @@ const css=document.createElement('style');css.textContent=`
 .hzlink{margin-bottom:8px}
 .hzsh{font-size:13px;font-weight:700;color:var(--mut);margin:14px 2px 6px;text-transform:uppercase;letter-spacing:.04em}
 .hzdot{width:12px;height:12px;border-radius:50%;flex:none}
+.tj{font-style:normal}.tj.m6{color:#B0102B}.tj.m4{color:#E0332B}.tj.m2{color:#E8740F}.tj.m1{color:#B98800}.tj.gn{color:#14923A}.tj.qq{color:#1E6FD6}.tj.sl{color:#9AA3B2}
+[data-theme=dark] .tj.m6{color:#FF5A72}[data-theme=dark] .tj.m4{color:#FF7A6B}[data-theme=dark] .tj.m2{color:#FFA14D}[data-theme=dark] .tj.m1{color:#F2C94C}[data-theme=dark] .tj.gn{color:#4ED17A}[data-theme=dark] .tj.qq{color:#6FB0FF}[data-theme=dark] .tj.sl{color:#76829C}
+.hztjb{display:flex;align-items:center;gap:10px;margin:0 0 8px;font:600 14px Inter,sans-serif}.hzsw{width:44px;height:26px;border-radius:13px;border:0;background:var(--track);position:relative;padding:0;flex:none}.hzsw i{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:left .15s}.hzsw.on{background:#22B26B}.hzsw.on i{left:21px}
+.hzfs{min-width:44px;height:34px;border-radius:10px;border:1px solid var(--track);background:var(--card);color:var(--ink);font:600 14px Inter,sans-serif}
+.hzleg{display:flex;flex-wrap:wrap;gap:4px 12px;font:12px Inter,sans-serif;color:var(--mut);margin:8px 2px 0}.hzleg span{display:inline-flex;align-items:center;gap:4px}.hzleg b{font-size:11px}
 .hztime{width:100%;margin-top:8px;padding:10px 12px;border-radius:12px;border:1px solid var(--track);background:var(--card);color:var(--ink);font:500 15px Inter,sans-serif}
 .hztab{display:flex;background:var(--track);border-radius:12px;padding:3px}.hztab button{flex:1;border:0;background:none;padding:9px 4px;border-radius:9px;font:600 13px Inter,sans-serif;color:var(--mut)}.hztab button.on{background:var(--card);color:var(--ink)}
 .hzplay{width:36px;height:36px;border-radius:50%;background:rgba(47,107,255,.1);color:var(--acc);display:grid;place-items:center;flex:none}
 .hzsteps{display:flex;gap:5px;margin:6px 0 10px}.hzsteps i{flex:1;height:5px;border-radius:3px;background:var(--track)}.hzsteps i.on{background:var(--acc)}
 .hzar{direction:rtl}.hzay{padding:6px 4px;border-radius:12px;transition:background .2s}.hzay.cur{background:rgba(47,107,255,.09)}
-.hzt{font-family:"Sch",serif;font-size:26px;line-height:2.05}.hzn{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:50%;border:1.5px solid var(--goldD);color:var(--goldD);font:600 11px Inter,sans-serif;margin-right:6px;vertical-align:middle;direction:ltr}
+.hzt{font-family:"Sch",serif;font-size:var(--hzfs,26px);line-height:2.05}.hzn{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:50%;border:1.5px solid var(--goldD);color:var(--goldD);font:600 11px Inter,sans-serif;margin-right:6px;vertical-align:middle;direction:ltr}
 .hzhid{color:var(--mut);letter-spacing:4px;font-family:Inter,sans-serif;font-size:20px}
 .hzm{direction:ltr;text-align:left;font-size:13px;color:var(--mut);margin:2px 0 4px;line-height:1.45}
 .hzst{text-align:center;min-height:20px;margin:-4px 0 8px;font-weight:600}
@@ -267,7 +288,7 @@ document.head.appendChild(css);
 function push(at){const a=st(),o=[];if(!a.rm||!a.on)return o;const [h,m]=a.rm.split(':').map(Number),now=new Date(),d0=today();
   for(let i=0;i<14;i++){const d=addD(d0,i);if(i===0&&lessonDone(plan()))continue;const f=new Date(d+'T12:00');f.setHours(h,m,0,0);if(f>=now)o.push(at(f)+'^hz')}return o}
 /* surahs finished through lessons (for the surah medals) and Juz Amma complete (78–114) */
-const medS=()=>Object.keys(st().b).filter(k=>st().b[k].lv&&full(+k)).map(Number);
+const medS=()=>Object.keys(st().b).filter(k=>!PU[k]&&st().b[k].lv&&full(+k)).map(Number);
 const amma=()=>{for(let s=78;s<=114;s++)if(!full(s))return false;return true};
 window.HZ={card,click,push,medS,amma,tot};
 /* opened from the hifz push */

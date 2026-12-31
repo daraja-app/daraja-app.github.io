@@ -31,12 +31,20 @@ en:{t:'Hifz',goal:'Goal · al-Fatiha and Juz Amma',of:'of',ay:'ayahs',until:'by'
 const L=()=>T[S().lang]||T.ru;
 /* «из N аята/аятов»: genitive after «из» (1, 21… аята; otherwise аятов) */
 const ayG=n=>{const lg=S().lang;if(lg==='ru')return n%10===1&&n%100!==11?'аята':'аятов';return lg==='en'?(n===1?'ayah':'ayahs'):''};
+const ptW=n=>{const lg=S().lang;if(lg==='ru'){const a=n%10,b=n%100;return a===1&&b!==11?'часть':a>=2&&a<=4&&(b<12||b>14)?'части':'частей'}return lg==='en'?(n===1?'part':'parts'):'hissə'};
 const ayN=n=>{const lg=S().lang;if(lg==='ru'){const a=n%10,b=n%100;return n+' '+(a===1&&b!==11?'аят':a>=2&&a<=4&&(b<12||b>14)?'аята':'аятов')}return n+' '+(lg==='en'&&n===1?'ayah':L().ay)};
 const st=()=>{const s=S();if(!s.hz)s.hz={rc:'hus',pace:3,b:{},foc:0,day:null,str:0,last:'',on:0};return s.hz};
 /* important passages, learned as their own units: key -> surah, first ayah, length */
-const PU={k:{s:2,a:255,n:1,nm:['Аят аль-Курси','Ayətəl-Kürsi','Ayat al-Kursi']},b2:{s:2,a:285,n:2,nm:['Конец аль-Бакара · 285–286','Bəqərənin sonu · 285–286','End of al-Baqarah · 285–286']},kf:{s:18,a:1,n:10,nm:['Аль-Кахф · 1–10','Əl-Kəhf · 1–10','Al-Kahf · 1–10']}};
+const PU={k:{s:2,a:255,n:7,pt:1,nm:['Аят аль-Курси','Ayətəl-Kürsi','Ayat al-Kursi']},b2:{s:2,a:285,n:2,nm:['Конец аль-Бакара · 285–286','Bəqərənin sonu · 285–286','End of al-Baqarah · 285–286']},kf:{s:18,a:1,n:10,nm:['Аль-Кахф · 1–10','Əl-Kəhf · 1–10','Al-Kahf · 1–10']}};
 const PB=['k','b2','kf',67,36];
 const K=k=>isNaN(+k)?String(k):+k;
+/* a long ayah learned in parts: split where all three reciters pause (checked by ear-level analysis of their recordings);
+   text groups of the waqf-mark pieces, and where each part starts in the recording (seconds from the ayah start) */
+const PT=u=>!!(PU[u]&&PU[u].pt);
+const PTG={k:[[0],[1],[2],[3],[4,5],[6,7],[8]]};
+const PTT={k:{hus:[0,8.4,14.7,20.45,29.25,45.2,54.65],min:[0,8.75,15.2,21.65,31.75,51,62.2],afs:[0,8.15,14.2,18.8,26.75,41.6,49.7]}};
+const ptKey=(s,a)=>{for(const u in PU)if(PU[u].pt&&PU[u].s===s&&PU[u].a===a)return u;return null};
+const items=(u,a1,a2)=>{const o=[];for(let i=a1;i<=a2;i++)o.push(PT(u)?[PU[u].s,PU[u].a,i]:[uS(u),uA(u)+i-1]);return o};
 const uS=u=>PU[u]?PU[u].s:u,uA=u=>PU[u]?PU[u].a:1;
 const sur=s=>PU[s]?PU[s].nm[li()]:H.sur(s);
 const tot=s=>PU[s]?PU[s].n:AYC[s-1];
@@ -45,9 +53,10 @@ const nOf=s=>(st().b[s]||{}).n||0;
 const full=s=>nOf(s)>=tot(s),full2=(x,s)=>x.n>=tot(s);
 /* ---------- data: arabic text + meaning ---------- */
 let AR=null,TR={};
+const arDo=f=>AR?f():arLoad().then(f).catch(()=>toast(L().net));
 const arLoad=()=>AR?Promise.resolve(AR):fetch('qr/ar.json').then(r=>r.json()).then(j=>AR=j);
 const trLoad=s=>{const k=S().lang+s;if(TR[k])return Promise.resolve(TR[k]);return fetch(`tr/${S().lang==='az'?'az':S().lang==='en'?'en':'ru'}/${s}.json`).then(r=>r.json()).then(j=>TR[k]=j).catch(()=>[])};
-const ayT=(s,a)=>AR?AR[s-1][a-1]:'';
+const ayT=(s,a,j)=>{if(!AR)return '';const t=AR[s-1][a-1];if(!j)return t;const u=ptKey(s,a);if(!u)return t;const pc=t.split(/(?<=[\u06D6-\u06DB])\s+/);return (PTG[u][j-1]||[]).map(i=>pc[i]).join(' ')};
 /* tajweed colours (tj.js, loaded once); size of the Arabic text */
 const tjOn=()=>st().tj!==0,FS=[22,26,30,34,38],fsz=()=>FS[st().fs!=null?st().fs:1];
 let TJL=0;function tjLoad(){if(window.TJ||TJL)return;TJL=1;const x=document.createElement('script');x.src='tj.js?v=1';x.onload=()=>{try{if(V&&V.v==='ln')paint();else if(V&&V.v==='rv')rvPaint()}catch(_){}};document.head.appendChild(x)}
@@ -59,7 +68,7 @@ const DIA=/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/;
 const fl=t=>t.split(/\s+/).map(w=>{const c=[...w],base=c.filter(x=>!DIA.test(x));let need=/^[اٱأإآ]ل/.test(base.join(''))&&base.length>3?3:1;let o='',got=0,i=0;while(i<c.length&&DIA.test(c[i]))i++;for(;i<c.length;i++){if(!DIA.test(c[i])){if(got===need)break;got++}o+=c[i]}return o+(got<base.length?'…':'')}).join(' ');
 /* ---------- what to learn ---------- */
 function nextSur(){const a=st();if(a.foc&&!full(a.foc))return a.foc;for(const s of PATH)if(!full(s))return s;for(let s=1;s<=114;s++)if(!full(s))return s;return 0}
-function chunk(s){const a=st(),n=nOf(s),T0=tot(s),p=a.pace||3;let b=Math.min(T0,n+p);if(T0-b<=2&&T0-n<=p+2)b=T0;const o=uA(s)-1;return [uS(s),o+n+1,o+b,s]}
+function chunk(s){const a=st(),n=nOf(s),T0=tot(s),p=a.pace||3;let b=Math.min(T0,n+p);if(T0-b<=2&&T0-n<=p+2)b=T0;const o=PT(s)?0:uA(s)-1;return [uS(s),o+n+1,o+b,s]}
 function plan(){const a=st(),d=today();if(a.day&&a.day.d===d)return a.day;
   const s=nextSur(),nw=s?chunk(s):null,rc=[],ol=[];
   for(const k in a.b){const x=a.b[k];if(!x.n||x.due>d)continue;const s2=K(k);if(nw&&s2===(nw[3]!=null?nw[3]:nw[0]))continue;(x.t>=addD(d,-7)?rc:ol).push(s2)}
@@ -81,9 +90,9 @@ function playSeq(list,rep,gap,onAy,onEnd){stopA();const tk={};PL=tk;let i=0,r=0;
   const fin=()=>{PL=null;clearInterval(EW);OWN=false;try{H.qStop()}catch(_){}onEnd&&onEnd()};
   const fail=()=>{if(PL!==tk)return;aSt('');toast(L().net);fin()};
   const nx=()=>{r++;if(r>=rep){r=0;i++}go()};
-  const go=()=>{if(PL!==tk)return;clearInterval(EW);if(i>=list.length){fin();return}const [s,a]=list[i];onAy&&onAy(i,r,false);
+  const go=()=>{if(PL!==tk)return;clearInterval(EW);if(i>=list.length){fin();return}const [s,a,pj]=list[i];onAy&&onAy(i,r,false);
     const rc=st().rc||'hus',k=rc+s,cur=rc+':'+s;
-    const run=tm=>{if(PL!==tk)return;const se=seg(tm,s,a);if(!se){fail();return}const t1=se[0];
+    const run=tm=>{if(PL!==tk)return;const se=seg(tm,s,a,pj);if(!se){fail();return}const t1=se[0];
       const el=QE();
       if(!el||H.qCur()!==cur){OWN=true;H.qStart(rc,s,a,t1||0.01)}
       else{el.muted=false;try{el.currentTime=t1}catch(_){}if(el.paused){const p=el.play();if(p)p.catch(()=>{})}}
@@ -102,7 +111,8 @@ function playSeq(list,rep,gap,onAy,onEnd){stopA();const tk={};PL=tk;let i=0,r=0;
 /* ayah timings of the surah file, cached: [[ayah,startSec],…] → [start,end] of one ayah */
 let EW=0;const TMC={};
 function tmGet(rc,s){const k=rc+s;if(TMC[k]!==undefined)return Promise.resolve(TMC[k]);return Promise.resolve(H.krTm(rc,s)).then(t=>{TMC[k]=t||null;return TMC[k]}).catch(()=>null)}
-function seg(tm,s,a){if(!tm)return null;const i=tm.findIndex(x=>+x[0]===a);if(i<0)return null;const t1=tm[i][1],nx=tm.slice(i+1).find(x=>x[1]>t1);return [t1,nx?nx[1]:1e9]}
+function seg(tm,s,a,j){const r0=segA(tm,s,a);if(!r0||!j)return r0;const u=ptKey(s,a),P=u&&PTT[u][st().rc||'hus'];if(!P)return r0;return [r0[0]+P[j-1],j<P.length?r0[0]+P[j]:r0[1]]}
+function segA(tm,s,a){if(!tm)return null;const i=tm.findIndex(x=>+x[0]===a);if(i<0)return null;const t1=tm[i][1],nx=tm.slice(i+1).find(x=>x[1]>t1);return [t1,nx?nx[1]:1e9]}
 /* ---------- UI helpers ---------- */
 let V=null;
 const hd=t=>`<div class="krhd hzw"><button class="zx" data-a="${V&&V.v!=='home'?'hzhome':'close'}" aria-label="back">${V&&V.v!=='home'?'‹':'✕'}</button><h2 class="h2">${t}</h2><span></span></div>`;
@@ -120,7 +130,7 @@ function card(){const a=st(),l=L(),p=plan(),[x,y]=goalPct(),pc=Math.round(x/y*10
   <div class="krgo" style="margin-top:12px"><button class="krgb" data-a="hzgo" aria-label="${l.start}"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button><button class="krgt" data-a="hzgo"><b>${dn?l.done:(p.n||p.r)?l.cont:l.start}</b><small>${p.nw?l.nw+': '+rng(...p.nw):''}${(p.rc.length+p.ol.length)?' · '+l.rvT.toLowerCase()+' '+(p.rc.length+p.ol.length):''}</small></button></div>
   <p class="mut sm rqcn">${l.pts} · ${l.draft}</p></section>`}
 /* ---------- home ---------- */
-function home(){stopA();V={v:'home'};arLoad().catch(()=>{});try{const p0=st().on&&plan();if(p0&&p0.nw)tmGet(st().rc||'hus',p0.nw[0])}catch(_){}const a=st(),l=L();if(!a.on){known0();return}
+function home(){stopA();V={v:'home'};arLoad().catch(()=>{});try{const p0=st().on&&plan();if(p0&&p0.nw)tmGet(st().rc||'hus',p0.nw[0]);PB.forEach(u=>tmGet(st().rc||'hus',uS(u)))}catch(_){}const a=st(),l=L();if(!a.on){known0();return}
   const p=plan(),[x,y]=goalPct(),pc=Math.round(x/y*100),ud=untilDate(),dn=lessonDone(p);
   const row=(ok,t,sub,pt)=>`<div class="hzit"><span class="hzck ${ok?'on':''}">${ok?'✓':''}</span><span class="hzl"><b>${t}</b><small class="mut">${sub}</small></span>${pt?`<span class="hzpt">+${pt}</span>`:''}</div>`;
   const rv=p.rc.length+p.ol.length;
@@ -140,7 +150,7 @@ function home(){stopA();V={v:'home'};arLoad().catch(()=>{});try{const p0=st().on
   <button class="row hzlink" data-a="hzfree"><span class="lb"><span>${l.fr}</span><em>${l.frS}</em></span><span>›</span></button>
   <button class="row hzlink" data-a="hzall"><span class="lb"><span>${l.other}</span></span><span>›</span></button>
   <button class="row hzlink" data-a="hzset"><span class="lb"><span>${l.set}</span><em>${RC[a.rc][1+li()]} · ${l.paceS[[1,3,5].indexOf(a.pace||3)]||a.pace} · ${l.rm.toLowerCase()} ${a.rm||l.rmOff.toLowerCase()}</em></span><span>›</span></button>
-  <p class="mut sm" style="text-align:center;margin:10px 0 0">${l.draft} · v16</p></div>`)}
+  <p class="mut sm" style="text-align:center;margin:10px 0 0">${l.draft} · v17</p></div>`)}
 /* redraw the same screen without jumping to the top */
 function keep(fn){const sh=document.querySelector('#sheetW .sh'),y=sh?sh.scrollTop:0;fn();const s2=document.querySelector('#sheetW .sh');if(s2)s2.scrollTop=y}
 /* ---------- step 0: what do you know + reciter ---------- */
@@ -160,9 +170,9 @@ function allS(){stopA();V={v:'all'};const l=L();let h='';
   STG.forEach(([a,b],i)=>{h+=`<p class="hzsh">${i+1} · ${l.st[i]}</p><div class="hzcard">`+PATH.slice(a,b).map(sRow).join('')+'</div>'});
   h+=`<p class="hzsh">${l.other}</p><div class="hzcard">`;for(let s=1;s<=114;s++)if(!PATH.includes(s))h+=sRow(s);h+='</div>';
   sheetIn(hd(l.other)+`<div class="hzw">${h}</div>`)}
-function sRow(s){const l=L(),n=nOf(s),c=col(s);return `<button class="hzit hzpick" data-a="hzs" data-v="${s}"><span class="hzdot ${c}"></span><span class="hzl"><b>${PU[s]?'':s+'. '}${esc(sur(s))}</b><small class="mut">${n?Math.min(n,tot(s))+' / ':''}${ayN(tot(s))}${st().foc===s?' · '+l.focus:''}</small></span><span class="mut">›</span></button>`}
+function sRow(s){const l=L(),n=nOf(s),c=col(s);return `<button class="hzit hzpick" data-a="hzs" data-v="${s}"><span class="hzdot ${c}"></span><span class="hzl"><b>${PU[s]?'':s+'. '}${esc(sur(s))}</b><small class="mut">${n?Math.min(n,tot(s))+' / ':''}${(PT(s)?tot(s)+' '+ptW(tot(s)):ayN(tot(s)))}${st().foc===s?' · '+l.focus:''}</small></span><span class="mut">›</span></button>`}
 function surS(s){stopA();V={v:'sur',s};const l=L(),n=nOf(s);
-  sheetIn(hd(`${PU[s]?'':s+'. '}${esc(sur(s))}`)+`<div class="hzw"><div class="hzcard"><p style="margin:0 0 8px">${l.prog.replace('{w}',ayG(tot(s))).replace('{a}',Math.min(n,tot(s))).replace('{b}',tot(s))}</p><div class="hzbar"><b style="width:${Math.min(100,n/tot(s)*100)}%"></b></div></div>
+  sheetIn(hd(`${PU[s]?'':s+'. '}${esc(sur(s))}`)+`<div class="hzw"><div class="hzcard"><p style="margin:0 0 8px">${l.prog.replace('{w}',(PT(s)?ptW(tot(s)):ayG(tot(s)))).replace('{a}',Math.min(n,tot(s))).replace('{b}',tot(s))}</p><div class="hzbar"><b style="width:${Math.min(100,n/tot(s)*100)}%"></b></div></div>
   ${full(s)?'':`<button class="btn" data-a="hzfoc" data-v="${s}" style="width:100%">${PU[s]?l.learnP:l.learnThis}</button>`}
   ${full(s)?'':`<button class="btn ghost" data-a="hzknow" data-v="${s}" style="width:100%;margin-top:8px">${PU[s]?l.knownP:l.known}</button>`}
   ${n?`<button class="btn" data-a="hzfr" data-v="${s}" style="width:100%;margin-bottom:8px">${l.rvThis}</button>`:''}
@@ -170,36 +180,37 @@ function surS(s){stopA();V={v:'sur',s};const l=L(),n=nOf(s);
 /* ---------- free review: any surah already known, any time ---------- */
 const knownS=()=>Object.keys(st().b).map(K).filter(s=>nOf(s)>0).sort((p,q)=>PATH.indexOf(p)<0?1:PATH.indexOf(q)<0?-1:PATH.indexOf(p)-PATH.indexOf(q));
 function freeS(){stopA();V={v:'fr'};const l=L(),k=knownS();
-  sheetIn(hd(l.fr)+`<div class="hzw"><p class="mut sm" style="margin:0 0 10px">${l.frS}</p>${k.length?`<div class="hzcard">${k.map(s=>`<button class="hzit hzpick" data-a="hzfr" data-v="${s}"><span class="hzdot ${col(s)}"></span><span class="hzl"><b>${esc(sur(s))}</b><small class="mut">${full(s)?ayN(tot(s)):Math.min(nOf(s),tot(s))+' / '+ayN(tot(s))}</small></span><span>›</span></button>`).join('')}</div>`:`<p class="mut">${l.frE}</p>`}
+  sheetIn(hd(l.fr)+`<div class="hzw"><p class="mut sm" style="margin:0 0 10px">${l.frS}</p>${k.length?`<div class="hzcard">${k.map(s=>`<button class="hzit hzpick" data-a="hzfr" data-v="${s}"><span class="hzdot ${col(s)}"></span><span class="hzl"><b>${esc(sur(s))}</b><small class="mut">${full(s)?(PT(s)?tot(s)+' '+ptW(tot(s)):ayN(tot(s))):Math.min(nOf(s),tot(s))+' / '+(PT(s)?tot(s)+' '+ptW(tot(s)):ayN(tot(s)))}</small></span><span>›</span></button>`).join('')}</div>`:`<p class="mut">${l.frE}</p>`}
   <button class="btn ghost" data-a="hzhome" style="width:100%">${l.ok}</button></div>`)}
 /* ---------- lesson ---------- */
-function go(){const p=plan();if(p.nw&&!p.n){arLoad().then(()=>{trLoad(p.nw[0]);learn(0)}).catch(()=>toast(L().net));return}
-  const q=p.rc.concat(p.ol);if(q.length&&!p.r){arLoad().then(()=>rev(0)).catch(()=>toast(L().net));return}
+function go(){const p=plan();if(p.nw&&!p.n){if(AR){trLoad(p.nw[0]);learn(0);return}arLoad().then(()=>{trLoad(p.nw[0]);learn(0)}).catch(()=>toast(L().net));return}
+  const q=p.rc.concat(p.ol);if(q.length&&!p.r){if(AR){rev(0);return}arLoad().then(()=>rev(0)).catch(()=>toast(L().net));return}
   finish()}
-function ays(){const [s,a1,a2]=plan().nw;const o=[];for(let a=a1;a<=a2;a++)o.push([s,a]);return o}
+function ays(){const [s,a1,a2,u]=plan().nw;if(PT(u))return items(u,a1,a2);const o=[];for(let a=a1;a<=a2;a++)o.push([s,a]);return o}
 function learn(k){stopA();tjLoad();try{const p0=plan();if(p0.nw)tmGet(st().rc||'hus',p0.nw[0])}catch(_){}const l=L(),p=plan(),[s,a1,a2]=p.nw;V={v:'ln',k,show:0,cur:-1,rp:0,your:0,mean:V&&V.mean||0};
   const list=ays();
   const steps=`<div class="hzsteps">${[0,1,2,3,4].map(i=>`<i class="${i<=k?'on':''}"></i>`).join('')}</div>`;
-  sheetIn(hd(PU[nwU(p)]?esc(sur(nwU(p))):rng(s,a1,a2))+`<div class="hzw"><p class="mut sm" style="margin:0">${l.step} ${k+1} / 5 · <b>${l.s[k]}</b></p>${steps}
+  sheetIn(hd(PU[nwU(p)]?esc(sur(nwU(p)))+(PT(nwU(p))?` · ${a1===a2?a1:a1+'–'+a2} / ${tot(nwU(p))}`:''):rng(s,a1,a2))+`<div class="hzw"><p class="mut sm" style="margin:0">${l.step} ${k+1} / 5 · <b>${l.s[k]}</b></p>${steps}
   <p class="mut sm" style="margin:0 0 10px">${l.sH[k]}</p>
   ${tjBar()}<div class="hzcard hzar" id="hzar" style="--hzfs:${fsz()}px">${arBlock(list,k)}</div>${k<=2?tjLeg():''}
   <div id="hzst" class="hzst mut sm"></div><div id="hzau"></div>
-  ${k<=2?`<div class="hzctl"><button class="btn ghost" data-a="hzpl">${l.again}</button><button class="btn ghost" data-a="hzmean">${l.mean}</button></div>`:''}
+  ${k<=2?`<div class="hzctl"><button class="btn ghost" data-a="hzpl" id="hzplb">${PL?'■ '+l.stop:'▶︎ '+l.listen}</button><button class="btn ghost" data-a="hzmean">${l.mean}</button></div>`:''}
   ${k===3?`<button class="btn ghost" data-a="hzshow" style="width:100%">${l.show}</button>`:''}
   ${k===4?`<button class="btn ghost" data-a="hzshow" style="width:100%">${l.show}</button><div class="hzrate" id="hzrate" hidden>${l.r.map((t,i)=>`<button class="r${i}" data-a="hzlr" data-v="${i}">${t}</button>`).join('')}</div>`:`<button class="btn" data-a="hznx" style="width:100%;margin-top:10px">${l.next} →</button>`}
   </div>`);
   if(k<=2)plSteps()}
-function arBlock(list,k){const tr=TR[S().lang+list[0][0]]||[];return list.map(([s,a],i)=>{const t=ayT(s,a);let h;
+function arBlock(list,k){const tr=TR[S().lang+list[0][0]]||[];return list.map(([s,a,pj],i)=>{const t=ayT(s,a,pj);let h;
   if(k<=2||V.show)h=colAy(t);else if(k===3)h=esc(fl(t));else h=`<span class="hzhid">${'•'.repeat(Math.min(14,Math.ceil(strip(t).length/3)))}</span>`;
-  return `<div class="hzay ${V.cur===i?'cur':''}" data-i="${i}"><span class="hzt">${h}</span><span class="hzn">${a}</span>${V.mean&&k<=2&&tr[a-1]?`<p class="hzm">${esc(tr[a-1])}</p>`:''}</div>`}).join('')}
+  return `<div class="hzay ${V.cur===i?'cur':''}" data-i="${i}"><span class="hzt">${h}</span><span class="hzn">${pj||a}</span>${V.mean&&k<=2&&tr[a-1]&&(!pj||pj===tot(ptKey(s,a)))?`<p class="hzm">${esc(tr[a-1])}</p>`:''}</div>`}).join('')}
 function paint(){const el=document.getElementById('hzar');if(!el||V.v!=='ln')return;el.innerHTML=arBlock(ays(),V.k);const st0=document.getElementById('hzst');const l=L();
+  const pb=document.getElementById('hzplb');if(pb)pb.textContent=PL?'■ '+l.stop:'▶︎ '+l.listen;
   if(st0)st0.textContent=V.cur<0?'':V.your?l.your:(V.k===0||V.k===2?`${l.rep} ${V.rp+1} / 3`:'')}
 function plSteps(){const k=V.k,list=ays(),me=V;
   playSeq(list,k===1?1:3,k===2,(i,r,y)=>{if(V!==me)return;V.cur=i;V.rp=r;V.your=y;paint()},()=>{if(V!==me)return;V.cur=-1;V.your=0;paint()})}
 function rev(i,fq){stopA();tjLoad();try{const q0=fq||plan().rc.concat(plan().ol);if(q0[i]!=null)tmGet(st().rc||'hus',uS(q0[i]))}catch(_){}const l=L(),p=plan(),q=fq||p.rc.concat(p.ol);if(i>=q.length){p.r=1;streak();save();finish();return}
   const s=q[i],n=Math.min(nOf(s),tot(s));V={v:'rv',i,s,show:0,hint:0,fq,cur:-1};
-  const list=[];for(let a=1;a<=n;a++)list.push([uS(s),uA(s)+a-1]);
-  const body=()=>list.map(([s2,a],j)=>{const t=ayT(s2,a);return `<div class="hzay ${V.cur===j?'cur':''}"><span class="hzt">${V.show?colAy(t):V.hint?esc(fl(t)):`<span class="hzhid">${'•'.repeat(Math.min(14,Math.ceil(strip(t).length/3)))}</span>`}</span><span class="hzn">${a}</span></div>`}).join('');
+  const list=items(s,1,n);
+  const body=()=>list.map(([s2,a,pj],j)=>{const t=ayT(s2,a,pj);return `<div class="hzay ${V.cur===j?'cur':''}"><span class="hzt">${V.show?colAy(t):V.hint?esc(fl(t)):`<span class="hzhid">${'•'.repeat(Math.min(14,Math.ceil(strip(t).length/3)))}</span>`}</span><span class="hzn">${pj||a}</span></div>`}).join('');
   V.body=body;
   sheetIn(hd(l.rvT+` · ${i+1} / ${q.length}`)+`<div class="hzw"><p class="b" style="margin:0">${esc(PU[s]?sur(s):rng(s,1,n))}</p><p class="mut sm" style="margin:2px 0 10px">${l.rvS}</p>
   ${tjBar()}<div class="hzcard hzar" id="hzrv" style="--hzfs:${fsz()}px">${body()}</div><div id="hzleg">${V.show?tjLeg():''}</div>
@@ -247,21 +258,21 @@ function click(a,v,b){if(!a||a.slice(0,2)!=='hz')return false;const A=st(),d=tod
   if(a==='hztj'){const e=L().tjE[v];if(e)toast(e);return true}
   if(a==='hztjo'){A.tj=tjOn()?0:1;save();const x=document.querySelector('.hzsw');if(x)x.classList.toggle('on',tjOn());if(V.v==='ln'){paint();const lg=document.querySelector('.hzleg');if(V.k<=2){if(lg)lg.outerHTML=tjLeg()||'<p class="hzleg" hidden></p>';else{const c=document.getElementById('hzar');if(c&&tjOn())c.insertAdjacentHTML('afterend',tjLeg())}}}else if(V.v==='rv')rvPaint();return true}
   if(a==='hzfs'){const i=Math.max(0,Math.min(FS.length-1,(A.fs!=null?A.fs:1)+(+v)));A.fs=i;save();const c=document.getElementById('hzar')||document.getElementById('hzrv');if(c)c.style.setProperty('--hzfs',fsz()+'px');return true}
-  if(a==='hzmore'){const p=plan(),s=nextSur();if(!s||!lessonDone(p))return true;p.nw=chunk(s);p.n=0;p.ex=(p.ex||0)+1;save();arLoad().then(()=>{trLoad(uS(s));learn(0)}).catch(()=>toast(L().net));return true}
-  if(a==='hzfr'){const s=K(v);arLoad().then(()=>rev(0,[s])).catch(()=>toast(L().net));return true}
+  if(a==='hzmore'){const p=plan(),s=nextSur();if(!s||!lessonDone(p))return true;p.nw=chunk(s);p.n=0;p.ex=(p.ex||0)+1;save();arDo(()=>{trLoad(uS(s));learn(0)});return true}
+  if(a==='hzfr'){const s=K(v);arDo(()=>rev(0,[s]));return true}
   if(a==='hzs'){surS(K(v));return true}
   if(a==='hzfoc'){A.foc=K(v);if(A.day&&!A.day.n)A.day=null;save();home();return true}
   if(a==='hzknow'){const s=K(v);A.b[s]={n:tot(s),bx:2,due:addD(d,3),t:addD(d,-30)};if(A.foc===s)A.foc=0;if(A.day&&!A.day.n)A.day=null;save();surS(s);return true}
   if(a==='hzrst'){if(!confirm(L().resetQ))return true;delete A.b[K(v)];if(A.day&&!A.day.n)A.day=null;save();surS(K(v));return true}
-  if(a==='hzpl'){if(V.v==='ln')plSteps();return true}
+  if(a==='hzpl'){if(V.v!=='ln')return true;if(PL){stopA();V.cur=-1;V.your=0;paint()}else plSteps();return true}
   if(a==='hzmean'){if(V.v!=='ln')return true;V.mean=!V.mean;trLoad(plan().nw[0]).then(()=>paint());return true}
   if(a==='hznx'){if(V.v!=='ln')return true;learn(V.k+1);return true}
   if(a==='hzshow'){V.show=1;if(V.v==='ln'){paint();const r=document.getElementById('hzrate');if(r)r.hidden=false}else if(V.v==='rv'){rvPaint()}return true}
   if(a==='hzhint'){if(V.v==='rv'){V.hint=1;rvPaint()}return true}
   if(a==='hzvm'){if(V.v==='rv'){const k=+v;V.show=k===2?1:0;V.hint=k===1?1:0;rvPaint()}return true}
-  if(a==='hzlis'){if(V.v!=='rv')return true;if(PL){stopA();V.cur=-1;rvPaint();return true}const n=Math.min(nOf(V.s),tot(V.s)),list=[],me=V;for(let i=1;i<=n;i++)list.push([uS(V.s),uA(V.s)+i-1]);
+  if(a==='hzlis'){if(V.v!=='rv')return true;if(PL){stopA();V.cur=-1;rvPaint();return true}const n=Math.min(nOf(V.s),tot(V.s)),list=items(V.s,1,n),me=V;
     playSeq(list,1,false,i=>{if(V!==me)return;V.cur=i;rvPaint();const c=document.querySelector('#hzrv .hzay.cur');if(c)c.scrollIntoView({block:'nearest',behavior:'smooth'})},()=>{if(V!==me)return;V.cur=-1;rvPaint()});rvPaint();return true}
-  if(a==='hzlr'){if(V.v!=='ln'||V.k!==4)return true;const p=plan(),s=nwU(p),a2=p.nw[2]-uA(s)+1;
+  if(a==='hzlr'){if(V.v!=='ln'||V.k!==4)return true;const p=plan(),s=nwU(p),a2=PT(s)?p.nw[2]:p.nw[2]-uA(s)+1;
     if(v==='2'){toast(L().forgot);learn(2);return true}
     const x=A.b[s]||{n:0,bx:0,due:d,t:d};x.n=Math.max(x.n,a2);x.bx=1;x.due=addD(d,1);x.t=d;if(full2(x,s))x.lv=1;A.b[s]=x;if(full(s)&&A.foc===s)A.foc=0;if(PU[s]&&full(s))x.lv=0;
     p.n=1;streak();save();give();H.sync();sfx&&sfx('tick');const q=p.rc.concat(p.ol);if(q.length&&!p.r)rev(0);else finish();return true}

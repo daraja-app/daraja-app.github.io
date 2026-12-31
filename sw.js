@@ -56,7 +56,7 @@ self.addEventListener('push',e=>{
 });
 self.addEventListener('notificationclick',e=>{
   e.notification.close();
-  const nd=e.notification.data||{},x=new URL(nd.url||'./',self.registration.scope);
+  const nd=e.notification.data||{};let x=new URL(nd.url||'./',self.registration.scope);if(x.origin!==location.origin)x=new URL('./',self.registration.scope);
   if(e.action==='tick'&&nd.tick){x.searchParams.set('tick',nd.tick);x.searchParams.set('d',nd.d)}
   if((e.action==='tdok'||e.action==='tdsn')&&nd.td){x.search='';x.searchParams.set(e.action,nd.td);x.searchParams.set('d',nd.d)}
   const u=x.href;

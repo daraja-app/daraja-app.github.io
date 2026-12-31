@@ -69,7 +69,7 @@ const lessonDone=p=>(!p.nw||p.n)&&(!(p.rc.length+p.ol.length)||p.r);
 function streak(){const a=st(),d=today();if(a.last===d)return;a.str=a.last===addD(d,-1)?a.str+1:1;a.last=d}
 const curStr=()=>{const a=st();return a.str&&(a.last===today()||a.last===addD(today(),-1))?a.str:0};
 /* ---------- audio ---------- */
-const AUD=new Audio();AUD.preload='auto';let PL=null;
+const AUD=new Audio();AUD.preload='auto';if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))AUD.crossOrigin='anonymous';let PL=null;
 const url=(s,a)=>`https://everyayah.com/data/${RC[st().rc]?RC[st().rc][0]:RC.hus[0]}/${String(s).padStart(3,'0')}${String(a).padStart(3,'0')}.mp3`;
 /* iPhone lets audio start only from a tap: unlock the player on the first tap, before any loading */
 /* iPhone plays sound only when play() runs inside the tap itself. Every tap in Hifz (when nothing is playing)
@@ -80,6 +80,8 @@ function stopA(){PL=null;try{AUD.pause()}catch(_){}try{H.mSess&&H.mSess(false)}c
 /* sound status line (admin draft): what the player is doing, so a silent iPhone can be diagnosed */
 let AST='';function aSt(x){AST=x;const e=document.getElementById('hzau');if(!e)return;let ss='';try{ss=navigator.audioSession?' · '+navigator.audioSession.type:''}catch(_){}
   e.innerHTML=x==='blk'?`<button class="btn" data-a="hzau" style="width:100%">▶︎ ${S().lang==='az'?'Səsi aç':S().lang==='en'?'Turn sound on':'Включить звук'}</button>`:x?`<span class="mut sm">🔊 ${esc(x)}${ss}</span>`:''}
+setInterval(()=>{if(!PL||AUD.src.startsWith('data:'))return;const e=document.getElementById('hzau');if(!e||AST==='blk')return;let b=0;try{b=AUD.buffered.length?AUD.buffered.end(AUD.buffered.length-1):0}catch(_){}
+  e.title='';const x=e.querySelector('span');if(x)x.dataset.d=` · ${AUD.currentTime.toFixed(1)}s · rs${AUD.readyState} ns${AUD.networkState} · buf ${b.toFixed(0)}s${AUD.muted?' · muted':''}`},1000);
 ['playing','waiting','stalled','error','pause'].forEach(ev=>AUD.addEventListener(ev,()=>{if(AUD.src.startsWith('data:'))return;
   aSt(ev==='playing'?'играет':ev==='waiting'||ev==='stalled'?'загрузка…':ev==='error'?'ошибка '+((AUD.error&&AUD.error.code)||'?'):PL?'пауза':'')}));
 /* play a list of [s,a] — each rep times; gap: pause = the ayah's own length (repeat-after-me) */
@@ -90,7 +92,7 @@ function playSeq(list,rep,gap,onAy,onEnd){stopA();const tk={};PL=tk;let i=0,r=0;
     const rc=st().rc||'hus',u=H.krUrl(rc,s),k=rc+s;
     /* the whole surah (as in «Коран»): jump to the ayah, stop at the start of the next one */
     const run=tm=>{if(PL!==tk)return;const se=seg(tm,s,a);if(!se){PL=null;toast(L().net);onEnd&&onEnd();return}const [t1,t2]=se;
-      const start=()=>{try{AUD.currentTime=t1}catch(_){}aSt('загрузка…');AUD.play().catch(e=>{if(PL!==tk)return;aSt(e&&e.name==='NotAllowedError'?'blk':'ошибка '+(e&&e.name))})};
+      const start=()=>{try{AUD.currentTime=t1}catch(_){}AUD.muted=false;aSt('загрузка…');AUD.play().catch(e=>{if(PL!==tk)return;aSt(e&&e.name==='NotAllowedError'?'blk':'ошибка '+(e&&e.name))})};
       if(AUD.src!==u){AUD.src=u;AUD.addEventListener('loadedmetadata',()=>{if(PL===tk)try{AUD.currentTime=t1}catch(_){}},{once:true})}
       start();
       const done=()=>{if(PL!==tk)return;clearInterval(EW);AUD.onended=null;try{AUD.pause()}catch(_){}if(gap){onAy&&onAy(i,r,true);setTimeout(nx,Math.max(1500,(t2-t1)*1100))}else setTimeout(nx,350)};
@@ -98,7 +100,7 @@ function playSeq(list,rep,gap,onAy,onEnd){stopA();const tk={};PL=tk;let i=0,r=0;
     AUD.onerror=()=>{if(PL!==tk)return;PL=null;clearInterval(EW);toast(L().net);onEnd&&onEnd()};
     if(TMC[k]!==undefined){run(TMC[k]);return}
     /* timings not here yet: start loading the file inside the tap (iPhone), then jump once they arrive */
-    if(AUD.src!==u){AUD.src=u;try{const p=AUD.play();if(p)p.catch(()=>{});AUD.pause()}catch(_){}}
+    if(AUD.src!==u){AUD.src=u;AUD.muted=true;try{const p=AUD.play();if(p)p.catch(()=>{})}catch(_){}}
     aSt('загрузка…');tmGet(rc,s).then(run)};
   go();return tk}
 /* ayah timings of the surah file, cached: [[ayah,startSec],…] → [start,end] of one ayah */
@@ -142,7 +144,7 @@ function home(){stopA();V={v:'home'};arLoad().catch(()=>{});try{const p0=st().on
   <button class="row hzlink" data-a="hzfree"><span class="lb"><span>${l.fr}</span><em>${l.frS}</em></span><span>›</span></button>
   <button class="row hzlink" data-a="hzall"><span class="lb"><span>${l.other}</span></span><span>›</span></button>
   <button class="row hzlink" data-a="hzset"><span class="lb"><span>${l.set}</span><em>${RC[a.rc][1+li()]} · ${l.paceS[[1,3,5].indexOf(a.pace||3)]||a.pace} · ${l.rm.toLowerCase()} ${a.rm||l.rmOff.toLowerCase()}</em></span><span>›</span></button>
-  <p class="mut sm" style="text-align:center;margin:10px 0 0">${l.draft} · v14</p></div>`)}
+  <p class="mut sm" style="text-align:center;margin:10px 0 0">${l.draft} · v15</p></div>`)}
 /* redraw the same screen without jumping to the top */
 function keep(fn){const sh=document.querySelector('#sheetW .sh'),y=sh?sh.scrollTop:0;fn();const s2=document.querySelector('#sheetW .sh');if(s2)s2.scrollTop=y}
 /* ---------- step 0: what do you know + reciter ---------- */
@@ -297,6 +299,8 @@ const css=document.createElement('style');css.textContent=`
 .hztjb{display:flex;align-items:center;gap:10px;margin:0 0 8px;font:600 14px Inter,sans-serif}.hzsw{width:44px;height:26px;border-radius:13px;border:0;background:var(--track);position:relative;padding:0;flex:none}.hzsw i{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:left .15s}.hzsw.on{background:#22B26B}.hzsw.on i{left:21px}
 .hzfs{min-width:44px;height:34px;border-radius:10px;border:1px solid var(--track);background:var(--card);color:var(--ink);font:600 14px Inter,sans-serif}
 .hzleg{display:flex;flex-wrap:wrap;gap:4px 12px;font:12px Inter,sans-serif;color:var(--mut);margin:8px 2px 0}.hzleg span{display:inline-flex;align-items:center;gap:4px}.hzleg b{font-size:11px}
+.hzau span[data-d]::after{content:attr(data-d)}
+#hzau span[data-d]::after{content:attr(data-d)}
 .hztime{width:100%;margin-top:8px;padding:10px 12px;border-radius:12px;border:1px solid var(--track);background:var(--card);color:var(--ink);font:500 15px Inter,sans-serif}
 .hztab{display:flex;background:var(--track);border-radius:12px;padding:3px}.hztab button{flex:1;border:0;background:none;padding:9px 4px;border-radius:9px;font:600 13px Inter,sans-serif;color:var(--mut)}.hztab button.on{background:var(--card);color:var(--ink)}
 .hzplay{width:36px;height:36px;border-radius:50%;background:rgba(47,107,255,.1);color:var(--acc);display:grid;place-items:center;flex:none}

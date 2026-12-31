@@ -75,11 +75,11 @@ const url=(s,a)=>`https://everyayah.com/data/${RC[st().rc]?RC[st().rc][0]:RC.hus
 /* iPhone plays sound only when play() runs inside the tap itself. Every tap in Hifz (when nothing is playing)
    plays a tiny silent clip with sound on: after that the same player may start the reciter later, after loading. */
 const SIL='data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==';
-function unlock(){if(PL)return;try{AUD.muted=false;AUD.src=SIL;const p=AUD.play();if(p)p.catch(()=>{})}catch(_){}}
-function stopA(){PL=null;try{AUD.pause()}catch(_){}}
+function unlock(){if(PL)return;try{H.mSess&&H.mSess(true);AUD.muted=false;AUD.src=SIL;const p=AUD.play();if(p)p.catch(()=>{})}catch(_){}}
+function stopA(){PL=null;try{AUD.pause()}catch(_){}try{H.mSess&&H.mSess(false)}catch(_){}}
 /* play a list of [s,a] — each rep times; gap: pause = the ayah's own length (repeat-after-me) */
 function playSeq(list,rep,gap,onAy,onEnd){stopA();const tk={};PL=tk;let i=0,r=0;
-  const go=()=>{if(PL!==tk)return;if(i>=list.length){PL=null;onEnd&&onEnd();return}const [s,a]=list[i];onAy&&onAy(i,r,false);AUD.muted=false;AUD.src=url(s,a);const t0=Date.now();
+  const go=()=>{if(PL!==tk)return;if(i>=list.length){PL=null;try{H.mSess&&H.mSess(false)}catch(_){}onEnd&&onEnd();return}H.mSess&&H.mSess(true);const [s,a]=list[i];onAy&&onAy(i,r,false);AUD.muted=false;AUD.src=url(s,a);const t0=Date.now();
     AUD.onended=()=>{if(PL!==tk)return;const nx=()=>{r++;if(r>=rep){r=0;i++}go()};if(gap){onAy&&onAy(i,r,true);setTimeout(nx,Math.max(1500,(Date.now()-t0)*1.1))}else setTimeout(nx,350)};
     AUD.onerror=()=>{if(PL!==tk)return;PL=null;toast(L().net);onEnd&&onEnd()};AUD.play().catch(()=>{})};go();return tk}
 /* ---------- UI helpers ---------- */
@@ -295,7 +295,7 @@ function push(at){const a=st(),o=[];if(!a.rm||!a.on)return o;const [h,m]=a.rm.sp
 /* surahs finished through lessons (for the surah medals) and Juz Amma complete (78–114) */
 const medS=()=>Object.keys(st().b).filter(k=>!PU[k]&&st().b[k].lv&&full(+k)).map(Number);
 const amma=()=>{for(let s=78;s<=114;s++)if(!full(s))return false;return true};
-window.HZ={card,click,push,medS,amma,tot};
+window.HZ={card,click,push,medS,amma,tot,playing:()=>!!PL&&!AUD.paused};
 /* opened from the hifz push */
 try{const q=new URLSearchParams(location.search);if(q.get('hz')){history.replaceState(null,'',location.pathname);setTimeout(()=>{if(S().onboarded)home()},700)}}catch(_){}
 })();

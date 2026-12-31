@@ -1338,7 +1338,7 @@ h_archery:['Стрельба из лука','Oxatma','Archery'],h_riding:['Ве�
 h_cook:['Кулинария','Kulinariya','Cooking'],h_bake:['Выпечка','Şirniyyat bişirmək','Baking'],h_garden:['Растения и сад','Bitkilər və bağ','Plants and garden'],h_wood:['Столярное дело','Dülgərlik','Woodworking'],h_diy:['Ремонт своими руками','Öz əlinizlə təmir','DIY repairs'],
 h_chess:['Шахматы','Şahmat','Chess'],h_lang:['Иностранный язык','Xarici dil','Foreign language'],h_code:['Программирование','Proqramlaşdırma','Programming'],h_robot:['Конструирование и робототехника','Konstruksiya və robototexnika','Engineering and robotics'],
 h_pets:['Уход за животными','Heyvanlara qulluq','Caring for animals'],h_shelter:['Помощь в приюте для животных','Heyvan sığınacağına kömək','Helping at an animal shelter'],h_climb:['Скалолазание','Qayaya dırmanma','Climbing'],h_calis:['Турник и упражнения со своим весом','Turnik və öz çəki ilə məşqlər','Pull-up bar and bodyweight training'],h_walk:['Длинная пешая прогулка','Uzun piyada gəzinti','Long walk'],h_racket:['Настольный теннис или бадминтон','Stolüstü tennis və ya badminton','Table tennis or badminton'],h_fish:['Рыбалка','Balıq tutmaq','Fishing'],h_stars:['Наблюдение за звёздами','Ulduzları müşahidə etmək','Stargazing'],h_veg:['Огород и заготовки на зиму','Bostan və qışa tədarük','Vegetable garden and winter preserves'],h_bees:['Пчеловодство','Arıçılıq','Beekeeping'],h_puzzle:['Головоломки: кубик Рубика, судоку','Başqatmacalar: Rubik kubu, sudoku','Puzzles: Rubik’s cube, sudoku'],h_diary:['Ведение дневника','Gündəlik yazmaq','Keeping a journal'],h_poem:['Заучивание полезных стихов','Faydalı şeirlər əzbərləmək','Memorizing beneficial poetry'],h_hist:['История ислама и стран','İslam və ölkələr tarixi','History of Islam and nations'],
-q_hifz:['Выучить новые аяты наизусть','Yeni ayələr əzbərləmək','Memorise new ayat'],q_listen:['Слушать Коран 15 мин','15 dəq Quran dinləmək','Listen to the Quran, 15 min'],
+q_hifz:['Выучить новые аяты наизусть','Yeni ayələr əzbərləmək','Memorise new ayat'],asm99:['99 имён Аллаха · урок дня','Allahın 99 adı · günün dərsi','99 Names of Allah · daily lesson'],rq_self:['Рукья самому себе','Özünüzə ruqyə','Self-ruqyah'],rq_short:['Короткая рукья · 12 мин','Qısa ruqyə · 12 dəq','Short ruqyah · 12 min'],az_sp:['Азкары «Сон и пробуждение»','«Yuxu və oyanış» zikrləri','Adhkar «Sleep and waking»'],lkHint:['Отметится само, когда сделаете','Etdikdə özü qeyd olunacaq','Ticks itself when you do it'],q_listen:['Слушать Коран 15 мин','15 dəq Quran dinləmək','Listen to the Quran, 15 min'],
 tsb33:['Тасбих после намаза (33·33·34)','Namazdan sonra təsbeh (33·33·34)','Tasbih after prayer (33·33·34)'],dua:['Личное дуа','Şəxsi dua','Personal dua'],
 l_aqida:['Урок по акыде','Əqidə dərsi','Aqidah lesson'],l_fiqh:['Урок по фикху','Fiqh dərsi','Fiqh lesson'],l_hadith:['Урок по хадисам','Hədis dərsi','Hadith lesson'],l_tafsir:['Урок тафсира','Təfsir dərsi','Tafsir lesson'],l_sira:['Урок по сире (жизнь Пророка ﷺ)','Siyər dərsi (Peyğəmbərin ﷺ həyatı)','Seerah lesson (life of the Prophet ﷺ)'],l_arabic:['Урок арабского','Ərəb dili dərsi','Arabic lesson'],
 silat:['Связь с родственниками (звонок, визит)','Qohumlarla əlaqə (zəng, ziyarət)','Ties with relatives (call, visit)'],helpn:['Помочь кому-то','Kiməsə kömək etmək','Help someone'],feed:['Накормить кого-то','Kimisə yedirtmək','Feed someone'],tongue:['День без гыйбы и сплетен','Qeybətsiz və dedi-qodusuz gün','A day without backbiting or gossip'],sadaqa:['Садака (любая сумма)','Sədəqə (istənilən məbləğ)','Sadaqa (any amount)'],parents:['Добро родителям','Valideynlərə yaxşılıq','Kindness to parents'],
@@ -1392,7 +1392,7 @@ const L3=a=>azPN(a[li()]??a[0]);
 /* ---------------- catalogue by madhab ---------------- */
 const FARD=['fajr','dhuhr','asr','maghrib','isha'];
 const COMMON=[
-{id:'quran',g:'quran',s:'iman',p:8,note:'quran'},{id:'q_hifz',g:'quran',s:'iman',p:10,note:'q_hifz'},{id:'q_listen',g:'quran',s:'iman',p:4},{id:'mulk',g:'quran',s:'iman',p:5},
+{id:'quran',g:'quran',s:'iman',p:8,note:'quran'},{id:'q_hifz',g:'quran',s:'iman',p:10,note:'q_hifz'},{id:'q_listen',g:'quran',s:'iman',p:4},{id:'mulk',g:'quran',s:'iman',p:5},{id:'asm99',g:'quran',s:'iman',p:5,lk:1},{id:'rq_self',g:'quran',s:'iman',p:3,lk:1},{id:'rq_short',g:'quran',s:'iman',p:3,lk:1},{id:'az_sp',g:'dhikr',s:'iman',p:3,lk:1},
 {id:'adh_m',g:'dhikr',s:'iman',p:4},{id:'adh_e',g:'dhikr',s:'iman',p:4},{id:'istighfar',g:'dhikr',s:'iman',t:'tier',tiers:[[100,3],[500,7],[1000,10]],tOld:1},{id:'hamd',g:'dhikr',s:'iman',t:'tier',tiers:[[100,3],[500,7],[1000,10]],tOld:1},{id:'dz_sb',g:'dhikr',s:'iman',t:'tier',tiers:[[100,3],[500,7],[1000,10]]},{id:'dz_tl',g:'dhikr',s:'iman',t:'tier',tiers:[[100,3],[500,7],[1000,10]]},{id:'dz_hw',g:'dhikr',s:'iman',t:'tier',tiers:[[100,3],[500,7],[1000,10]]},{id:'dz_sl',g:'dhikr',s:'iman',t:'tier',tiers:[[100,3],[500,7],[1000,10]]},
 {id:'salawat',g:'dhikr',s:'iman',p:5,gone:1},{id:'jumua',g:'fri',s:'iman',p:15,men:1,note:'jumN'},{id:'ghuslF',g:'fri',s:'iman',p:3},{id:'kahf',g:'fri',s:'iman',p:5,note:'kahfN'},{id:'salF',g:'fri',s:'iman',t:'tier',tiers:[[10,1],[100,3],[1000,5]],note:'salN'},{id:'duaF',g:'fri',s:'iman',p:3},{id:'eidP',g:'eid',s:'iman',p:15,men:1},{id:'tsb33',g:'dhikr',s:'iman',p:4},{id:'dua',g:'dhikr',s:'iman',p:3},
 {id:'ilm',g:'ilm',s:'mind',p:10},{id:'l_aqida',g:'ilm',s:'mind',p:8,note:'les'},{id:'l_fiqh',g:'ilm',s:'mind',p:8,note:'les'},{id:'l_hadith',g:'ilm',s:'mind',p:8,note:'les'},{id:'l_tafsir',g:'ilm',s:'mind',p:8,note:'les'},{id:'l_sira',g:'ilm',s:'mind',p:8,note:'les'},{id:'l_arabic',g:'ilm',s:'mind',p:8,note:'les'},
@@ -1832,11 +1832,14 @@ shaban:{n:['Шаабан','Şaban','Sha‘ban'],s:['Ни в каком меся�
 /* ---------------- points ---------------- */
 const TOLD_TO='2026-12-17',TOLD=[[100,5],[1000,30]];
 function rawPts(it,v,d){
-  if(!v)return 0;if((it.from&&d&&d<it.from)||(it.wom&&S.gender!=='f'))return 0;if(it.pOld!=null&&d&&d<NEWD)it=Object.assign({},it,{p:it.pOld});
+  if(!v||it.lk)return 0;if((it.from&&d&&d<it.from)||(it.wom&&S.gender!=='f'))return 0;if(it.pOld!=null&&d&&d<NEWD)it=Object.assign({},it,{p:it.pOld});
   if(it.t==='count')return Math.min(+v||0,it.max)*it.p;
   if(it.t==='tier'){const o=it.tOld&&d&&d<TOLD_TO&&TOLD.find(x=>x[0]===v);if(o)return o[1];const tr=it.tiers.find(x=>x[0]===v);return tr?tr[1]:0}
   return it.p;
 }
+/* linked habits: ticked by the deed in its own section, which already gives the points */
+const LK={asm99:y=>!!y.asm,rq_self:y=>!!(y.zb&&y.zb.d_ruqya),rq_short:y=>!!(y.zb&&y.zb.rq),az_sp:y=>!!(y.zb&&y.zb.sp)};
+function lkSync(d){const y=S.days[d];if(!y)return;for(const k in LK){const v=LK[k](y);if(v&&!y.done[k])y.done[k]=true;else if(!v&&y.done[k])delete y.done[k]}}
 function satisfied(it,v){if(!it)return true;if(it.t==='count')return (+v||0)>=1;if(it.t==='tier')return (+v||0)>=it.tiers[0][0];return !!v}
 const penaltyActive=()=>S.qada.length>0;
 const multFor=s=>s>=66?1.5:s>=30?1.25:s>=7?1.1:1;
@@ -2122,6 +2125,7 @@ function dqOut(id,d){if(!DQH[id]||DQH[id]>Date.now()+50)return;const go=()=>{del
 const newb=()=>diffD(S.created||today(),today())<14;
 const gloss=id=>!newb()?'':GLOS[id]===0?L3(S.madhab==='maliki'?GLOS.sD:GLOS.sM):GLOS[id]?L3(GLOS[id]):'';
 function rowFor(it,d){
+  if(it.lk){lkSync(d);const v=getDay(d).done[it.id];return `<button class="row ${v?'on':''}" data-a="lkgo" data-id="${it.id}" aria-pressed="${!!v}"><span class="ck">${CK}</span><span class="lb"><span>${nm(it.id)}</span><em>${v?'✓':t('lkHint')}</em></span><span class="pt">+${it.p}</span></button>`}
   const day=getDay(d),v=day.done[it.id];
   const act=!FARD.includes(it.id)||activeFard(d).includes(it.id);
   const penOn=act&&it.pen&&!(it.id==='witr'&&!witrReq(d));
@@ -2404,7 +2408,7 @@ function vQuests(C){
     if(g==='fast'){h+=card(t('g_fast'),esc(hijLabel(d)),fastRows(d))+wdCard(d);continue}
     if(g==='ach'){h+=medGrid();continue}
     if(g==='custom'){h+=card(t('g_custom'),S.custom.length?t('cToday').replace('{a}',customToday(d)).replace('{b}',CCAP):'',(S.custom.length?S.custom.map(c=>rowFor(byId(c.id),d)+`<div class="u-jcflex-end u-mt6px pills"><button class="chip" data-a="habits">${t('myH')}</button><button class="chip" data-a="cdel" data-id="${c.id}">${t('del')}</button></div>`).join(''):`<p class="u-m6px-0-0 mut sm">${t('noCustom')}</p>`)+newQuestForm());continue}
-    const its=catalogue().filter(it=>(it.g===g||(g==='nafl'&&seg==='ibadah'&&it.g==='jan'&&!(hd&&PRG.includes('jan'))))&&visible(it));
+    const its=catalogue().filter(it=>!it.lk&&(it.g===g||(g==='nafl'&&seg==='ibadah'&&it.g==='jan'&&!(hd&&PRG.includes('jan'))))&&visible(it));
     if(!its.length)continue;
     let title=t('g_'+g),small='';
     if(g==='sunnah'){title=S.madhab==='jafari'?t('g_sunnahJ'):t('g_sunnah');small=L3(MZ[S.madhab])}
@@ -2562,7 +2566,7 @@ function vSet(html){const v=$('#view');
     if(bg&&n.nodeType===1&&n.offsetHeight>0&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const h=n.offsetHeight,cs=getComputedStyle(n);
       n.animate([{height:'0px',opacity:0,marginTop:'0px',marginBottom:'0px',paddingTop:'0px',paddingBottom:'0px',overflow:'hidden'},{height:h+'px',opacity:1,marginTop:cs.marginTop,marginBottom:cs.marginBottom,paddingTop:cs.paddingTop,paddingBottom:cs.paddingBottom,overflow:'hidden'}],{duration:320,easing:'cubic-bezier(.2,.7,.2,1)'})}});
   while(cur){const x=cur;cur=cur.nextSibling;x.remove()}}
-function render(){
+function render(){lkSync(today());
   {const sp=document.getElementById('spl');if(sp)sp.remove()}
   document.documentElement.lang=S.lang;
   if(!S.onboarded){renderOb();$('#tabs').hidden=true;save();return}
@@ -6049,6 +6053,7 @@ function vzStop(){const r=VZ.rec,pd=VZ.pend;VZ.run=false;VZ.rec=null;VZ.pend='';
 function vzToggle(m){if(VZ.run){vzStop();haptic();return}m=m||'t';if(!vzCan(m))return;VZ.m=m;VZ.run=true;try{vzStart()}catch(_){VZ.run=false;toast(t('vzErr'))}vzUi();haptic()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&VZ.run)vzStop()});
 function zkClick(a,v,b){
+  if(a==='lkgo'){const m={asm99:['asgo'],rq_self:['rqself'],rq_short:['rqgo','sh0'],az_sp:['zk','sp']}[b.dataset.id];if(m){const go=()=>{const x=document.createElement('button');x.dataset.a=m[0];if(m[1])x.dataset.v=m[1];x.hidden=true;document.body.appendChild(x);x.click();x.remove()};if(m[0]==='asgo'&&!window.ASM){asLoad();const j=document.getElementById('asmjs');if(j)j.addEventListener('load',()=>setTimeout(go,0))}else go()}return true}
   if(a==='zk'){openZk(v);return true}
   if(a==='zt'){zTap();return true}
   if(a==='aunop')return true;

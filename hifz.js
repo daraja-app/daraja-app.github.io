@@ -85,27 +85,38 @@ function unlock(){}
 function stopA(){const was=!!PL;PL=null;clearInterval(EW);if(was||OWN){OWN=false;try{H.qStop()}catch(_){}}}
 let OWN=false;
 let AST='';function aSt(x){AST=x;const e=document.getElementById('hzau');if(!e)return;e.innerHTML=x?`<span class="mut sm">🔊 ${esc(x)}</span>`:''}
-/* play a list of [s,a] — each rep times; gap: pause = the ayah's own length (repeat-after-me) */
-function playSeq(list,rep,gap,onAy,onEnd){stopA();const tk={};PL=tk;let i=0,r=0;
+/* «Аузу билляхи…» in the reciter's own voice: [surah file, start, end] where it is recorded (found by listening analysis) */
+const ISTI={hus:[18,0.5,5.6],min:[1,1.9,6.9],afs:[67,0.9,7.3]};let ISD=0;
+/* basmala before ayah 1: from the start of the surah file up to ayah 1 (after the isti'adha, if that file begins with one) */
+function bsm(tm,s,rc){if(!tm)return null;const a1=tm.find(x=>+x[0]===1);if(!a1)return null;const z=tm.find(x=>+x[0]===0);let b=z?z[1]:0;const I=ISTI[rc];if(I&&I[0]===s)b=Math.max(b,I[2]);return a1[1]-b>1?[b,a1[1]]:null}
+/* play a list of [s,a(,part)] — each rep times; gap: pause = the ayah's own length (repeat-after-me).
+   A new reading starts with the isti'adha (and the basmala when it starts at ayah 1). */
+function playSeq(list,rep,gap,onAy,onEnd){stopA();const tk={};PL=tk;const rc=st().rc||'hus';
+  const Q=[];
+  if(list.length&&Date.now()-ISD>3e5){const I=ISTI[rc];if(I)Q.push({s:I[0],fx:[I[1],I[2]],i:-1});const [s0,a0,p0]=list[0];if(a0===1&&!p0&&s0!==1&&s0!==9)Q.push({s:s0,bs:1,i:-1})}
+  list.forEach(([s,a,pj],i)=>{for(let r=0;r<rep;r++)Q.push({s,a,pj,i,r})});
+  if(list.length)tmGet(rc,list[0][0]);
+  let q=0;
   const fin=()=>{PL=null;clearInterval(EW);OWN=false;try{H.qStop()}catch(_){}onEnd&&onEnd()};
   const fail=()=>{if(PL!==tk)return;aSt('');toast(L().net);fin()};
-  const nx=()=>{r++;if(r>=rep){r=0;i++}go()};
-  const go=()=>{if(PL!==tk)return;clearInterval(EW);if(i>=list.length){fin();return}const [s,a,pj]=list[i];onAy&&onAy(i,r,false);
-    const rc=st().rc||'hus',k=rc+s,cur=rc+':'+s;
-    const run=tm=>{if(PL!==tk)return;const se=seg(tm,s,a,pj);if(!se){fail();return}const t1=se[0];
+  const go=()=>{if(PL!==tk)return;clearInterval(EW);if(q>=Q.length){fin();return}const c=Q[q];if(c.i>=0)onAy&&onAy(c.i,c.r,false);
+    const s=c.s,k=rc+s,cur=rc+':'+s;
+    const run=tm=>{if(PL!==tk)return;const se=c.fx||(c.bs?bsm(tm,s,rc):seg(tm,s,c.a,c.pj));if(!se){if(c.i<0){q++;go();return}fail();return}const t1=se[0];
       const el=QE();
-      if(!el||H.qCur()!==cur){OWN=true;H.qStart(rc,s,a,t1||0.01)}
+      if(!el||H.qCur()!==cur){OWN=true;H.qStart(rc,s,c.a||1,t1||0.01)}
       else{el.muted=false;try{el.currentTime=t1}catch(_){}if(el.paused){const p=el.play();if(p)p.catch(()=>{})}}
       aSt('загрузка…');const t0=Date.now();let seen=false;
-      const done=()=>{if(PL!==tk)return;clearInterval(EW);const e=QE();try{e&&e.pause()}catch(_){}if(gap){onAy&&onAy(i,r,true);setTimeout(nx,Math.max(1500,(se[1]-t1)*1100))}else setTimeout(nx,350)};
+      const done=()=>{if(PL!==tk)return;clearInterval(EW);const e=QE();try{e&&e.pause()}catch(_){}q++;
+        if(c.i>=0&&gap){onAy&&onAy(c.i,c.r,true);setTimeout(go,Math.max(1500,(se[1]-t1)*1100))}else setTimeout(go,c.i<0?150:350)};
       EW=setInterval(()=>{if(PL!==tk){clearInterval(EW);return}const e=QE();if(!e){PL=null;clearInterval(EW);aSt('');onEnd&&onEnd();return}
         const t2=se[1]<1e8?se[1]:(e.duration||1e9)-0.25;
-        if(!e.paused&&e.currentTime>=t1-0.5&&e.currentTime<t2){if(!seen){seen=true;aSt('')}}
+        if(!e.paused&&e.currentTime>=t1-0.5&&e.currentTime<t2){if(!seen){seen=true;aSt('');if(c.i<0)ISD=Date.now()}}
         if(seen&&e.currentTime>=t2-0.04)done();
         else if(!seen&&Date.now()-t0>20000)fail()},50)};
+    if(c.fx){run(null);return}
     if(TMC[k]!==undefined){run(TMC[k]);return}
     /* timings not here yet: start the player inside the tap (silent), jump once they arrive */
-    if(H.qCur()!==cur){OWN=true;H.qStart(rc,s,a);const e=QE();if(e)e.muted=true}
+    if(H.qCur()!==cur){OWN=true;H.qStart(rc,s,c.a||1);const e=QE();if(e)e.muted=true}
     aSt('загрузка…');tmGet(rc,s).then(run)};
   go();return tk}
 /* ayah timings of the surah file, cached: [[ayah,startSec],…] → [start,end] of one ayah */
@@ -150,7 +161,7 @@ function home(){stopA();V={v:'home'};arLoad().catch(()=>{});try{const p0=st().on
   <button class="row hzlink" data-a="hzfree"><span class="lb"><span>${l.fr}</span><em>${l.frS}</em></span><span>›</span></button>
   <button class="row hzlink" data-a="hzall"><span class="lb"><span>${l.other}</span></span><span>›</span></button>
   <button class="row hzlink" data-a="hzset"><span class="lb"><span>${l.set}</span><em>${RC[a.rc][1+li()]} · ${l.paceS[[1,3,5].indexOf(a.pace||3)]||a.pace} · ${l.rm.toLowerCase()} ${a.rm||l.rmOff.toLowerCase()}</em></span><span>›</span></button>
-  <p class="mut sm" style="text-align:center;margin:10px 0 0">${l.draft} · v17</p></div>`)}
+  <p class="mut sm" style="text-align:center;margin:10px 0 0">${l.draft} · v18</p></div>`)}
 /* redraw the same screen without jumping to the top */
 function keep(fn){const sh=document.querySelector('#sheetW .sh'),y=sh?sh.scrollTop:0;fn();const s2=document.querySelector('#sheetW .sh');if(s2)s2.scrollTop=y}
 /* ---------- step 0: what do you know + reciter ---------- */

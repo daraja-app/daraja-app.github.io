@@ -2308,7 +2308,7 @@ function hStrip(C){const sk=S.streak||0,R=RANKS[S.rank],ns=nextStep();let steps=
 let DQX=false,FRIX=false;
 /* closed «Знания» section: loaded only for listed accounts */
 const ILU=['DRJ-449A','DRJ-BH6R','DRJ-3DSB'],ilU=()=>ILU.includes(S.code);
-const HZU=['DRJ-449A','DRJ-BH6R'];function hzLoad(){if(window.HZ||!HZU.includes(S.code)||document.getElementById('hzjs'))return;window.HZH={S:()=>S,li,esc,haptic,toast,sfx,save,render,sheetIn,getDay,today,addD,sur:krSur,qStart:(r,s,a,t)=>krStart(r,s,a,t),qEl:()=>KP&&KP.el,qCur:()=>KP?KP.r+':'+KP.s:'',qStop:()=>{try{krStop()}catch(_){}},krUrl:(r,s)=>krUrl(r,s),krTm:(r,s)=>krTm(r,s),mSess:o=>{try{mSess(o)}catch(_){}},sync:()=>{try{syncSoon()}catch(_){}}};const s=document.createElement('script');s.id='hzjs';s.src='hifz.js?v=17';s.onload=()=>{try{render()}catch(_){}};document.head.appendChild(s)}
+const HZU=['DRJ-449A','DRJ-BH6R'];function hzLoad(){if(window.HZ||!HZU.includes(S.code)||document.getElementById('hzjs'))return;window.HZH={S:()=>S,li,esc,haptic,toast,sfx,save,render,sheetIn,getDay,today,addD,sur:krSur,qStart:(r,s,a,t)=>{krStart(r,s,a,t);if(KP){KP.hzq=1;krBgSync()}},qEl:()=>KP&&KP.el,qCur:()=>KP?KP.r+':'+KP.s:'',qStop:()=>{try{krStop()}catch(_){}},krUrl:(r,s)=>krUrl(r,s),krTm:(r,s)=>krTm(r,s),mSess:o=>{try{mSess(o)}catch(_){}},sync:()=>{try{syncSoon()}catch(_){}}};const s=document.createElement('script');s.id='hzjs';s.src='hifz.js?v=18';s.onload=()=>{try{render()}catch(_){}};document.head.appendChild(s)}
 const ASU=[];function asLoad(){if(window.ASM||document.getElementById('asmjs'))return;if(['DRJ-449A','DRJ-BH6R'].includes(S.code)&&!S.asmR1){delete S.asm;S.asmR1=1;save()}window.ASH={S:()=>S,adm:()=>ASU.includes(S.code),li,esc,haptic,toast,sfx,save,render,sheetIn,getDay,today,addD};const s=document.createElement('script');s.id='asmjs';s.src='asma.js?v=10';document.head.appendChild(s)}
 function ilLoad(){if(window.ILM||!ilU()||document.getElementById('ilmjs'))return;window.ILH={S:()=>S,AU:()=>AU,esc,haptic,toast,sfx,save,render,sheetIn,getDay,today,addD};const s=document.createElement('script');s.id='ilmjs';s.src='ilm.js?v=27';document.head.appendChild(s)}
 function vHome(C){
@@ -5122,7 +5122,7 @@ function krWd(n){if(!KP)return;clearTimeout(KP.wd);const tok=KP.el.src;KP.wd=set
 function krPre(){if(KP.f){KPRE=null;return}const n=krNextPos(KP.s,KP.a);if(!n){KPRE=null;return}const u=krUrl(KP.r,n[0],n[1]);if(KPRE&&KPRE.src===u)return;KPRE=new Audio();KPRE.preload='auto';KPRE.src=u}
 function krNextPos(s,a){if(a<krN(s))return [s,a+1];if(s>=114)return null;return [s+1,krFirst(s+1)]}
 function krStart(r,s,a,t0){
-  if(typeof auStop==='function')auStop();
+  if(typeof auStop==='function')auStop();if(KP)KP.hzq=0;
   if(a==null)a=krFirst(s);
   if(!KP){const el=new Audio();el.preload='auto';if(KIOS)el.crossOrigin='anonymous';KP={el,r,s,a,ld:1,lt:0};krBind(el)}else{if(KP.r!==r||KP.s!==s)KP.el.removeAttribute('src');KP.r=r;KP.s=s;KP.a=a}
   KP.t0=krFull(r)&&t0?t0:0;if(krFull(r)&&!KP.t0)KP.a=krFirst(s);
@@ -5856,9 +5856,9 @@ function krBgPlay(){const E=krBgEls(),a=E[KBk],b=E[1-KBk];clearTimeout(KBQ);KBQ=
   if(!KBTi)KBTi=setInterval(krBgTick,80)}
 function krBgPause(){clearTimeout(KBQ);KBQ=0;if(KBE)KBE.forEach(e=>{if(!e.paused)e.pause()});clearInterval(KBTi);KBTi=0}
 function krBgOn(){return !!(KBE&&KBE.some(e=>!e.paused))}
-function krBgWant(){const s=krBgS();if(!s.id)return false;if(KV&&KV.v==='bg'&&KV.pv&&!$('#sheetW').hidden)return true;return !!(KP&&((!KP.el.paused&&!KP.el.ended)||(KP.hz&&KP.hz.wait)))}
+function krBgWant(){const s=krBgS();if(!s.id||(KP&&KP.hzq))return false;if(KV&&KV.v==='bg'&&KV.pv&&!$('#sheetW').hidden)return true;return !!(KP&&((!KP.el.paused&&!KP.el.ended)||(KP.hz&&KP.hz.wait)))}
 /* a stop that was not a tap (next surah loading, a short stall) waits a moment, so the background does not flicker */
-function krBgSync(){krQVol();const s=krBgS();if(!s.id){krBgPause();return}
+function krBgSync(){krQVol();const s=krBgS();if(!s.id||(KP&&KP.hzq)){krBgPause();return}
   krBgSrc();krBgVol();
   if(krBgWant())krBgPlay();
   else if(krBgOn()){if(Date.now()-KBtap<1500)krBgPause();else if(!KBQ)KBQ=setTimeout(()=>{KBQ=0;if(!krBgWant())krBgPause()},1200)}}

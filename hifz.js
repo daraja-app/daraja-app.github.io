@@ -136,9 +136,13 @@ function segOld(tm,s,a){if(!tm)return null;const i=tm.findIndex(x=>+x[0]===a);if
 let V=null;
 const hd=t=>`<div class="krhd hzw"><button class="zx" data-a="${V&&V.v!=='home'?'hzhome':'close'}" aria-label="back">${V&&V.v!=='home'?'‹':'✕'}</button><h2 class="h2">${t}</h2><span></span></div>`;
 const rng=(s,a1,a2,u)=>u!=null&&PU[u]?sur(u)+(PT(u)?` · ${ptW(a2>a1?2:1)} ${a1===a2?a1:a1+'–'+a2}`:(a1===uA(u)&&a2===uA(u)+tot(u)-1?'':` · ${a1===a2?a1:a1+'–'+a2}`)):`${sur(s)} ${a1===1&&a2===tot(s)?'':a1===a2?a1:a1+'–'+a2}`.trim();
-const estMin=p=>{let m=0;if(p.nw)m+=Math.max(3,(p.nw[2]-p.nw[1]+1)*3);m+=(p.rc.length+p.ol.length)*2;return m};
+/* lesson = listen ×3, along ×1, after-reciter ×3 (with pauses), two rounds from memory ≈ 14 × the passage's length, + a minute of reading the steps */
+const secOf=l=>l.reduce((t,[s,a,j])=>t+strip(ayT(s,a,j)).replace(/\s/g,'').length/({hus:2.5,min:2.9,afs:3.1}[st().rc]||2.7),0);
+const nwMin=p=>{if(!p.nw)return 0;if(!AR)return Math.max(3,(p.nw[2]-p.nw[1]+1)*2);const [s,a1,a2,u]=p.nw;return Math.max(2,Math.round(14*secOf(PT(u)?items(u,a1,a2):(()=>{const o=[];for(let a=a1;a<=a2;a++)o.push([s,a]);return o})())/60+1))};
+const rvMin=p=>{const q=p.rc.concat(p.ol);if(!AR)return q.length*2;return Math.round(q.reduce((t,u)=>t+Math.max(0.5,2.5*secOf(items(u,1,Math.min(nOf(u),tot(u))))/60),0))};
+const estMin=p=>Math.max(1,nwMin(p)+rvMin(p));
 function goalPct(){let a=0,b=0;for(const s of PATH){a+=Math.min(nOf(s),tot(s));b+=tot(s)}return [a,b]}
-function untilDate(){const [a,b]=goalPct(),p=st().pace||3;if(a>=b)return '';const d=new Date(today()+'T12:00');d.setDate(d.getDate()+Math.ceil((b-a)/p));if(S().lang==='az')return d.getDate()+' '+['yanvar','fevral','mart','aprel','may','iyun','iyul','avqust','sentyabr','oktyabr','noyabr','dekabr'][d.getMonth()];return d.toLocaleDateString(S().lang==='az'?'az-AZ':S().lang==='en'?'en-GB':'ru-RU',{day:'numeric',month:'long'})}
+function untilDate(){const [a,b]=goalPct(),p=st().pace||3,f=st().foc,fx=f&&PU[f]&&!full(f)?tot(f)-nOf(f):0;if(a>=b)return '';const d=new Date(today()+'T12:00');d.setDate(d.getDate()+Math.ceil((b-a+fx)/p));if(S().lang==='az')return d.getDate()+' '+['yanvar','fevral','mart','aprel','may','iyun','iyul','avqust','sentyabr','oktyabr','noyabr','dekabr'][d.getMonth()];return d.toLocaleDateString(S().lang==='az'?'az-AZ':S().lang==='en'?'en-GB':'ru-RU',{day:'numeric',month:'long'})}
 const qPct=()=>{let n=0;for(const k in st().b)n+=PU[k]?0:Math.min(st().b[k].n||0,tot(+k));return n/6236*100};
 function col(s){const x=st().b[s];if(!x||!x.n)return 's';if(!full(s))return 'b';return x.due<=today()?'y':'g'}
 const sab=s=>{const n=sur(s)||'';return n.replace(/^(аль-|ан-|ат-|ас-|аш-|аз-|ад-|ар-|əl-|ən-|ət-|əs-|əş-|əz-|əd-|ər-|al-|an-|at-|as-|ash-|az-|ad-|ar-)/i,'');};
@@ -155,9 +159,9 @@ function home(){stopA();V={v:'home'};arLoad().catch(()=>{});try{const p0=st().on
   const rv=p.rc.length+p.ol.length;
   let g='';for(const s of PATH){const nm=sab(s);g+=`<button class="${col(s)}" data-a="hzs" data-v="${s}"><b>${s}</b><span${nm.length>9?' class="lg"':''}>${esc(nm)}</span></button>`}
   sheetIn(hd(l.t)+`<div class="hzw">
-  <div class="hzcard"><div class="mut sm">${l.goal}</div><div class="hzbig"><b>${pc}%</b><span class="mut sm">${x} ${l.of} ${y} ${l.ay}${ud?' · '+l.until+' '+ud:''}</span></div><div class="hzbar"><b style="width:${pc}%"></b></div>${x>=y?`<p class="sm" style="margin:10px 0 0;color:var(--acc)">${l.allDone}</p>`:''}</div>
+  <div class="hzcard"><div class="mut sm">${l.goal}</div><div class="hzbig"><b>${pc}%</b><span class="mut sm">${x} ${l.of} ${y} ${l.ay}${ud?' · '+l.until+' '+ud:''}</span></div><div class="hzbar"><b style="width:${pc}%"></b></div>${(()=>{const dn2=PB.filter(u=>full(u)).length,on2=PB.some(u=>nOf(u)>0);return on2?`<p class="mut sm" style="margin:8px 0 0">${l.psg} · ${dn2} ${l.of} ${PB.length}</p>`:''})()}${x>=y?`<p class="sm" style="margin:10px 0 0;color:var(--acc)">${l.allDone}</p>`:''}</div>
   <div class="hzcard"><div class="b" style="margin-bottom:2px">${l.today}</div>
-  ${row(p.n,l.nw,p.nw?rng(...p.nw)+' · ~'+Math.max(3,(p.nw[2]-p.nw[1]+1)*3)+' '+l.min:l.none,10)}
+  ${row(p.n,l.nw,p.nw?rng(...p.nw)+' · ~'+nwMin(p)+' '+l.min:l.none,10)}
   ${row(p.r&&p.rc.length,l.rc,p.rc.length?p.rc.map(sur).join(' · '):l.none,rv&&!p.nw?5:0)}
   ${row(p.r&&p.ol.length,l.ol,p.ol.length?p.ol.map(sur).join(' · '):l.none,0)}
   ${row(getDay(today()).done.quran,l.rd,l.rdS+' · '+Math.min(5,Math.floor((p.sec||0)/60))+' / 5 '+l.min,8)}
@@ -169,7 +173,7 @@ function home(){stopA();V={v:'home'};arLoad().catch(()=>{});try{const p0=st().on
   <button class="row hzlink" data-a="hzfree"><span class="lb"><span>${l.fr}</span><em>${l.frS}</em></span><span>›</span></button>
   <button class="row hzlink" data-a="hzall"><span class="lb"><span>${l.other}</span></span><span>›</span></button>
   <button class="row hzlink" data-a="hzset"><span class="lb"><span>${l.set}</span><em>${RC[a.rc][1+li()]} · ${l.paceS[[1,3,5].indexOf(a.pace||3)]||a.pace} · ${l.rm.toLowerCase()} ${a.rm||l.rmOff.toLowerCase()}</em></span><span>›</span></button>
-  <p class="mut sm" style="text-align:center;margin:10px 0 0">${l.draft} · v23</p></div>`)}
+  <p class="mut sm" style="text-align:center;margin:10px 0 0">${l.draft} · v24</p></div>`)}
 /* redraw the same screen without jumping to the top */
 function keep(fn){const sh=document.querySelector('#sheetW .sh'),y=sh?sh.scrollTop:0;fn();const s2=document.querySelector('#sheetW .sh');if(s2)s2.scrollTop=y}
 /* ---------- step 0: what do you know + reciter ---------- */
@@ -264,7 +268,7 @@ function click(a,v,b){if(!a||a.slice(0,2)!=='hz')return false;window.HZ.dirty=1;
   if(a==='hzhome'){home();return true}
   if(a==='hzgo'){if(!A.on){home();return true}const p=plan();if(lessonDone(p)){if(!document.querySelector('#sheetW:not([hidden]) .hzw'))home();else finish();return true}go();return true}
   if(a==='hzk'){const s=+v,i=V.sel.indexOf(s);i<0?V.sel.push(s):V.sel.splice(i,1);keep(known0);return true}
-  if(a==='hzk0ok'){for(const s of V.sel)A.b[s]={n:tot(s),bx:2,due:addD(d,1+(s%3)),t:addD(d,-30)};A.day=null;save();setSheet(true);return true}
+  if(a==='hzk0ok'){for(const s of V.sel)A.b[s]={n:tot(s),bx:2,due:d,t:addD(d,-30)};A.day=null;save();setSheet(true);return true}
   if(a==='hzrc'){V.rc=v;keep(drawSet);return true}
   if(a==='hzrcp'){const k=v,o=A.rc;A.rc=k;playSeq([[1,2]],1,false);A.rc=o;return true}
   if(a==='hzpace'){V.pace=+v;keep(drawSet);return true}
@@ -283,7 +287,7 @@ function click(a,v,b){if(!a||a.slice(0,2)!=='hz')return false;window.HZ.dirty=1;
   if(a==='hzfr'){const s=K(v);arDo(()=>rev(0,[s]));return true}
   if(a==='hzs'){surS(K(v));return true}
   if(a==='hzfoc'){A.foc=K(v);if(A.day&&!A.day.n)A.day=null;save();home();return true}
-  if(a==='hzknow'){const s=K(v);A.b[s]={n:tot(s),bx:2,due:addD(d,3),t:addD(d,-30)};if(A.foc===s)A.foc=0;if(A.day&&!A.day.n)A.day=null;save();surS(s);return true}
+  if(a==='hzknow'){const s=K(v);A.b[s]={n:tot(s),bx:2,due:d,t:addD(d,-30)};if(A.foc===s)A.foc=0;if(A.day&&!A.day.r)A.day=null;save();surS(s);return true}
   if(a==='hzrst'){if(!confirm(L().resetQ))return true;delete A.b[K(v)];if(A.day&&!A.day.n)A.day=null;save();surS(K(v));return true}
   if(a==='hzpl'){if(V.v!=='ln')return true;if(PL){stopA();V.cur=-1;V.your=0;paint()}else{plSteps();paint()}return true}
   if(a==='hzmean'){if(V.v!=='ln')return true;V.mean=!V.mean;trLoad(plan().nw[0]).then(()=>paint());return true}

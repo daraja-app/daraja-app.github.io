@@ -2618,7 +2618,9 @@ function tqShow(){if(!TQ.length)return;const el=document.createElement('div');el
 function sheet(html){const w=$('#sheetW');shGuard();w.innerHTML=`<div class="sh" role="dialog"><div class="grab"></div>${html}</div>`;w.hidden=false;if(typeof krDock==='function')krDock()}
 /* swipe a sheet down by its handle (or its top edge) to close it */
 let SD=null;
-document.addEventListener('touchstart',e=>{const sh=e.target.closest&&e.target.closest('#sheetW .sh');if(!sh||e.touches.length>1)return;const cb=sh.querySelector('[data-a="close"]');if(!cb)return;
+document.addEventListener('touchstart',e=>{const sh=e.target.closest&&e.target.closest('#sheetW .sh');if(!sh||e.touches.length>1)return;let cb=sh.querySelector('[data-a="close"]')||sh.querySelector('.zx[aria-label="✕"]');
+  /* screens with only a back arrow (sub-pages of a section) also swipe down to close the whole sheet; a test in progress does not */
+  if(!cb){const bk=sh.querySelector('.krhd>button:first-child,.krhd .zx,.krbk,.krbk2,.bk,.ilbk');if(bk&&bk.dataset.a!=='ilqx')cb={click:()=>closeSheet()}}if(!cb)return;
   const y=e.touches[0].clientY,top=sh.getBoundingClientRect().top,g=e.target.closest('.grab');
   if(!g&&(y-top>64||sh.scrollTop>0||e.target.closest('button,input,textarea,select,a,label,.krsb')))return;
   SD={sh,cb,y0:y,t0:Date.now(),dy:0}},{passive:true});

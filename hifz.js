@@ -72,7 +72,10 @@ const curStr=()=>{const a=st();return a.str&&(a.last===today()||a.last===addD(to
 const AUD=new Audio();AUD.preload='auto';let PL=null;
 const url=(s,a)=>`https://everyayah.com/data/${RC[st().rc]?RC[st().rc][0]:RC.hus[0]}/${String(s).padStart(3,'0')}${String(a).padStart(3,'0')}.mp3`;
 /* iPhone lets audio start only from a tap: unlock the player on the first tap, before any loading */
-let UN=0;function unlock(){if(UN)return;UN=1;try{AUD.muted=true;AUD.src=url(1,1);const p=AUD.play();if(p)p.then(()=>{if(!PL)AUD.pause()}).catch(()=>{})}catch(_){}}
+/* iPhone plays sound only when play() runs inside the tap itself. Every tap in Hifz (when nothing is playing)
+   plays a tiny silent clip with sound on: after that the same player may start the reciter later, after loading. */
+const SIL='data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==';
+function unlock(){if(PL)return;try{AUD.muted=false;AUD.src=SIL;const p=AUD.play();if(p)p.catch(()=>{})}catch(_){}}
 function stopA(){PL=null;try{AUD.pause()}catch(_){}}
 /* play a list of [s,a] — each rep times; gap: pause = the ayah's own length (repeat-after-me) */
 function playSeq(list,rep,gap,onAy,onEnd){stopA();const tk={};PL=tk;let i=0,r=0;
@@ -96,7 +99,7 @@ function card(){const a=st(),l=L(),p=plan(),[x,y]=goalPct(),pc=Math.round(x/y*10
   <div class="krgo" style="margin-top:12px"><button class="krgb" data-a="hzgo" aria-label="${l.start}"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button><button class="krgt" data-a="hzgo"><b>${dn?l.done:(p.n||p.r)?l.cont:l.start}</b><small>${p.nw?l.nw+': '+rng(...p.nw):''}${(p.rc.length+p.ol.length)?' · '+l.rvT.toLowerCase()+' '+(p.rc.length+p.ol.length):''}</small></button></div>
   <p class="mut sm rqcn">${l.pts} · ${l.draft}</p></section>`}
 /* ---------- home ---------- */
-function home(){stopA();V={v:'home'};const a=st(),l=L();if(!a.on){known0();return}
+function home(){stopA();V={v:'home'};arLoad().catch(()=>{});const a=st(),l=L();if(!a.on){known0();return}
   const p=plan(),[x,y]=goalPct(),pc=Math.round(x/y*100),ud=untilDate(),dn=lessonDone(p);
   const row=(ok,t,sub,pt)=>`<div class="hzit"><span class="hzck ${ok?'on':''}">${ok?'✓':''}</span><span class="hzl"><b>${t}</b><small class="mut">${sub}</small></span>${pt?`<span class="hzpt">+${pt}</span>`:''}</div>`;
   const rv=p.rc.length+p.ol.length;

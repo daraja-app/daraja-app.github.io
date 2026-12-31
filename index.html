@@ -4290,8 +4290,8 @@ async function openStats(){
   ${j.ev&&j.ev.length?`<p class="u-m16px-0-6px mut sm">${t('stEv')}</p><div class="stev">${j.ev.map(x=>`<div><span>${esc(x.k)}</span><b>${fmt(x.u)}</b><small>${fmt(x.n)}</small></div>`).join('')}</div>`:''}
   <p class="u-fs12px u-m12px-0-0 mut">${t('stNote')}</p>`;
 }
-/* anonymous usage counters: which buttons and sections are used, per day. No account id is stored on the server:
-   it keeps only totals (taps, and how many people tapped). Sent in batches. */
+/* anonymous usage counters: which buttons and sections are used, per day. The server keeps only totals (taps, and how many people
+   tapped), except invite/share taps, which it also keeps per account and day (see privacy.html). Sent in batches. */
 let EVQ={};
 function evTap(a,v){if(!/^[a-z0-9_]{1,24}$/i.test(a))return;let k=a;if(v&&/^[a-z0-9_]{1,16}$/i.test(v))k+=':'+v;evAdd(k)}
 function evAdd(k){k=k.slice(0,40);let m;try{m=JSON.parse(localStorage.getItem('daraja_ev')||'{}')}catch(e){m={}}const d=today();if(m.d!==d)m={d,k:[]};

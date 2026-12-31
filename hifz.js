@@ -75,7 +75,7 @@ const url=(s,a)=>`https://everyayah.com/data/${RC[st().rc]?RC[st().rc][0]:RC.hus
 /* iPhone plays sound only when play() runs inside the tap itself. Every tap in Hifz (when nothing is playing)
    plays a tiny silent clip with sound on: after that the same player may start the reciter later, after loading. */
 const SIL='data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==';
-function unlock(){if(PL)return;try{H.mSess&&H.mSess(true);AUD.muted=false;AUD.src=SIL;const p=AUD.play();if(p)p.catch(()=>{})}catch(_){}}
+function unlock(){if(PL)return;if(AUD.src&&!AUD.src.startsWith('data:'))return;try{H.mSess&&H.mSess(true);AUD.muted=false;AUD.src=SIL;const p=AUD.play();if(p)p.catch(()=>{})}catch(_){}}
 function stopA(){PL=null;try{AUD.pause()}catch(_){}try{H.mSess&&H.mSess(false)}catch(_){}}
 /* sound status line (admin draft): what the player is doing, so a silent iPhone can be diagnosed */
 let AST='';function aSt(x){AST=x;const e=document.getElementById('hzau');if(!e)return;let ss='';try{ss=navigator.audioSession?' · '+navigator.audioSession.type:''}catch(_){}
@@ -84,9 +84,27 @@ let AST='';function aSt(x){AST=x;const e=document.getElementById('hzau');if(!e)r
   aSt(ev==='playing'?'играет':ev==='waiting'||ev==='stalled'?'загрузка…':ev==='error'?'ошибка '+((AUD.error&&AUD.error.code)||'?'):PL?'пауза':'')}));
 /* play a list of [s,a] — each rep times; gap: pause = the ayah's own length (repeat-after-me) */
 function playSeq(list,rep,gap,onAy,onEnd){stopA();const tk={};PL=tk;let i=0,r=0;
-  const go=()=>{if(PL!==tk)return;if(i>=list.length){PL=null;try{H.mSess&&H.mSess(false)}catch(_){}onEnd&&onEnd();return}H.mSess&&H.mSess(true);const [s,a]=list[i];onAy&&onAy(i,r,false);AUD.muted=false;AUD.src=url(s,a);const t0=Date.now();
-    AUD.onended=()=>{if(PL!==tk)return;const nx=()=>{r++;if(r>=rep){r=0;i++}go()};if(gap){onAy&&onAy(i,r,true);setTimeout(nx,Math.max(1500,(Date.now()-t0)*1.1))}else setTimeout(nx,350)};
-    AUD.onerror=()=>{if(PL!==tk)return;PL=null;toast(L().net);onEnd&&onEnd()};aSt('загрузка…');AUD.play().catch(e=>{if(PL!==tk)return;aSt(e&&e.name==='NotAllowedError'?'blk':'ошибка '+(e&&e.name))})};go();return tk}
+  const fin=()=>{PL=null;clearInterval(EW);try{H.mSess&&H.mSess(false)}catch(_){}onEnd&&onEnd()};
+  const nx=()=>{r++;if(r>=rep){r=0;i++}go()};
+  const go=()=>{if(PL!==tk)return;clearInterval(EW);if(i>=list.length){fin();return}H.mSess&&H.mSess(true);const [s,a]=list[i];onAy&&onAy(i,r,false);AUD.muted=false;
+    const rc=st().rc||'hus',u=H.krUrl(rc,s),k=rc+s;
+    /* the whole surah (as in «Коран»): jump to the ayah, stop at the start of the next one */
+    const run=tm=>{if(PL!==tk)return;const se=seg(tm,s,a);if(!se){PL=null;toast(L().net);onEnd&&onEnd();return}const [t1,t2]=se;
+      const start=()=>{try{AUD.currentTime=t1}catch(_){}aSt('загрузка…');AUD.play().catch(e=>{if(PL!==tk)return;aSt(e&&e.name==='NotAllowedError'?'blk':'ошибка '+(e&&e.name))})};
+      if(AUD.src!==u){AUD.src=u;AUD.addEventListener('loadedmetadata',()=>{if(PL===tk)try{AUD.currentTime=t1}catch(_){}},{once:true})}
+      start();
+      const done=()=>{if(PL!==tk)return;clearInterval(EW);AUD.onended=null;try{AUD.pause()}catch(_){}if(gap){onAy&&onAy(i,r,true);setTimeout(nx,Math.max(1500,(t2-t1)*1100))}else setTimeout(nx,350)};
+      AUD.onended=done;EW=setInterval(()=>{if(PL!==tk){clearInterval(EW);return}if(!AUD.paused&&AUD.currentTime>=t2-0.04)done()},50)};
+    AUD.onerror=()=>{if(PL!==tk)return;PL=null;clearInterval(EW);toast(L().net);onEnd&&onEnd()};
+    if(TMC[k]!==undefined){run(TMC[k]);return}
+    /* timings not here yet: start loading the file inside the tap (iPhone), then jump once they arrive */
+    if(AUD.src!==u){AUD.src=u;try{const p=AUD.play();if(p)p.catch(()=>{});AUD.pause()}catch(_){}}
+    aSt('загрузка…');tmGet(rc,s).then(run)};
+  go();return tk}
+/* ayah timings of the surah file, cached: [[ayah,startSec],…] → [start,end] of one ayah */
+let EW=0;const TMC={};
+function tmGet(rc,s){const k=rc+s;if(TMC[k]!==undefined)return Promise.resolve(TMC[k]);return Promise.resolve(H.krTm(rc,s)).then(t=>{TMC[k]=t||null;return TMC[k]}).catch(()=>null)}
+function seg(tm,s,a){if(!tm)return null;const i=tm.findIndex(x=>+x[0]===a);if(i<0)return null;const t1=tm[i][1],nx=tm.slice(i+1).find(x=>x[1]>t1);return [t1,nx?nx[1]:1e9]}
 /* ---------- UI helpers ---------- */
 let V=null;
 const hd=t=>`<div class="krhd hzw"><button class="zx" data-a="${V&&V.v!=='home'?'hzhome':'close'}" aria-label="back">${V&&V.v!=='home'?'‹':'✕'}</button><h2 class="h2">${t}</h2><span></span></div>`;
@@ -104,7 +122,7 @@ function card(){const a=st(),l=L(),p=plan(),[x,y]=goalPct(),pc=Math.round(x/y*10
   <div class="krgo" style="margin-top:12px"><button class="krgb" data-a="hzgo" aria-label="${l.start}"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button><button class="krgt" data-a="hzgo"><b>${dn?l.done:(p.n||p.r)?l.cont:l.start}</b><small>${p.nw?l.nw+': '+rng(...p.nw):''}${(p.rc.length+p.ol.length)?' · '+l.rvT.toLowerCase()+' '+(p.rc.length+p.ol.length):''}</small></button></div>
   <p class="mut sm rqcn">${l.pts} · ${l.draft}</p></section>`}
 /* ---------- home ---------- */
-function home(){stopA();V={v:'home'};arLoad().catch(()=>{});const a=st(),l=L();if(!a.on){known0();return}
+function home(){stopA();V={v:'home'};arLoad().catch(()=>{});try{const p0=st().on&&plan();if(p0&&p0.nw)tmGet(st().rc||'hus',p0.nw[0])}catch(_){}const a=st(),l=L();if(!a.on){known0();return}
   const p=plan(),[x,y]=goalPct(),pc=Math.round(x/y*100),ud=untilDate(),dn=lessonDone(p);
   const row=(ok,t,sub,pt)=>`<div class="hzit"><span class="hzck ${ok?'on':''}">${ok?'✓':''}</span><span class="hzl"><b>${t}</b><small class="mut">${sub}</small></span>${pt?`<span class="hzpt">+${pt}</span>`:''}</div>`;
   const rv=p.rc.length+p.ol.length;
@@ -124,7 +142,7 @@ function home(){stopA();V={v:'home'};arLoad().catch(()=>{});const a=st(),l=L();i
   <button class="row hzlink" data-a="hzfree"><span class="lb"><span>${l.fr}</span><em>${l.frS}</em></span><span>›</span></button>
   <button class="row hzlink" data-a="hzall"><span class="lb"><span>${l.other}</span></span><span>›</span></button>
   <button class="row hzlink" data-a="hzset"><span class="lb"><span>${l.set}</span><em>${RC[a.rc][1+li()]} · ${l.paceS[[1,3,5].indexOf(a.pace||3)]||a.pace} · ${l.rm.toLowerCase()} ${a.rm||l.rmOff.toLowerCase()}</em></span><span>›</span></button>
-  <p class="mut sm" style="text-align:center;margin:10px 0 0">${l.draft} · v13</p></div>`)}
+  <p class="mut sm" style="text-align:center;margin:10px 0 0">${l.draft} · v14</p></div>`)}
 /* redraw the same screen without jumping to the top */
 function keep(fn){const sh=document.querySelector('#sheetW .sh'),y=sh?sh.scrollTop:0;fn();const s2=document.querySelector('#sheetW .sh');if(s2)s2.scrollTop=y}
 /* ---------- step 0: what do you know + reciter ---------- */
@@ -161,7 +179,7 @@ function go(){const p=plan();if(p.nw&&!p.n){arLoad().then(()=>{trLoad(p.nw[0]);l
   const q=p.rc.concat(p.ol);if(q.length&&!p.r){arLoad().then(()=>rev(0)).catch(()=>toast(L().net));return}
   finish()}
 function ays(){const [s,a1,a2]=plan().nw;const o=[];for(let a=a1;a<=a2;a++)o.push([s,a]);return o}
-function learn(k){stopA();tjLoad();const l=L(),p=plan(),[s,a1,a2]=p.nw;V={v:'ln',k,show:0,cur:-1,rp:0,your:0,mean:V&&V.mean||0};
+function learn(k){stopA();tjLoad();try{const p0=plan();if(p0.nw)tmGet(st().rc||'hus',p0.nw[0])}catch(_){}const l=L(),p=plan(),[s,a1,a2]=p.nw;V={v:'ln',k,show:0,cur:-1,rp:0,your:0,mean:V&&V.mean||0};
   const list=ays();
   const steps=`<div class="hzsteps">${[0,1,2,3,4].map(i=>`<i class="${i<=k?'on':''}"></i>`).join('')}</div>`;
   sheetIn(hd(PU[nwU(p)]?esc(sur(nwU(p))):rng(s,a1,a2))+`<div class="hzw"><p class="mut sm" style="margin:0">${l.step} ${k+1} / 5 · <b>${l.s[k]}</b></p>${steps}
@@ -180,7 +198,7 @@ function paint(){const el=document.getElementById('hzar');if(!el||V.v!=='ln')ret
   if(st0)st0.textContent=V.cur<0?'':V.your?l.your:(V.k===0||V.k===2?`${l.rep} ${V.rp+1} / 3`:'')}
 function plSteps(){const k=V.k,list=ays(),me=V;
   playSeq(list,k===1?1:3,k===2,(i,r,y)=>{if(V!==me)return;V.cur=i;V.rp=r;V.your=y;paint()},()=>{if(V!==me)return;V.cur=-1;V.your=0;paint()})}
-function rev(i,fq){stopA();tjLoad();const l=L(),p=plan(),q=fq||p.rc.concat(p.ol);if(i>=q.length){p.r=1;streak();save();finish();return}
+function rev(i,fq){stopA();tjLoad();try{const q0=fq||plan().rc.concat(plan().ol);if(q0[i]!=null)tmGet(st().rc||'hus',uS(q0[i]))}catch(_){}const l=L(),p=plan(),q=fq||p.rc.concat(p.ol);if(i>=q.length){p.r=1;streak();save();finish();return}
   const s=q[i],n=Math.min(nOf(s),tot(s));V={v:'rv',i,s,show:0,hint:0,fq,cur:-1};
   const list=[];for(let a=1;a<=n;a++)list.push([uS(s),uA(s)+a-1]);
   const body=()=>list.map(([s2,a],j)=>{const t=ayT(s2,a);return `<div class="hzay ${V.cur===j?'cur':''}"><span class="hzt">${V.show?colAy(t):V.hint?esc(fl(t)):`<span class="hzhid">${'•'.repeat(Math.min(14,Math.ceil(strip(t).length/3)))}</span>`}</span><span class="hzn">${a}</span></div>`}).join('');

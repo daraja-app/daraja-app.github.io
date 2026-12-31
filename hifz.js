@@ -124,7 +124,7 @@ function home(){stopA();V={v:'home'};arLoad().catch(()=>{});const a=st(),l=L();i
   <button class="row hzlink" data-a="hzfree"><span class="lb"><span>${l.fr}</span><em>${l.frS}</em></span><span>›</span></button>
   <button class="row hzlink" data-a="hzall"><span class="lb"><span>${l.other}</span></span><span>›</span></button>
   <button class="row hzlink" data-a="hzset"><span class="lb"><span>${l.set}</span><em>${RC[a.rc][1+li()]} · ${l.paceS[[1,3,5].indexOf(a.pace||3)]||a.pace} · ${l.rm.toLowerCase()} ${a.rm||l.rmOff.toLowerCase()}</em></span><span>›</span></button>
-  <p class="mut sm" style="text-align:center;margin:10px 0 0">${l.draft}</p></div>`)}
+  <p class="mut sm" style="text-align:center;margin:10px 0 0">${l.draft} · v13</p></div>`)}
 /* redraw the same screen without jumping to the top */
 function keep(fn){const sh=document.querySelector('#sheetW .sh'),y=sh?sh.scrollTop:0;fn();const s2=document.querySelector('#sheetW .sh');if(s2)s2.scrollTop=y}
 /* ---------- step 0: what do you know + reciter ---------- */

@@ -88,12 +88,13 @@ let AST='';function aSt(x){AST=x;const e=document.getElementById('hzau');if(!e)r
 /* «Аузу билляхи…» in the reciter's own voice: [surah file, start, end] where it is recorded (found by listening analysis) */
 const ISTI={hus:[18,0.5,5.6],min:[1,1.9,6.9],afs:[67,0.9,7.3]};let ISD=0;
 /* basmala before ayah 1: from the start of the surah file up to ayah 1 (after the isti'adha, if that file begins with one) */
-function bsm(tm,s,rc){if(!tm)return null;const a1=tm.find(x=>+x[0]===1);if(!a1)return null;const z=tm.find(x=>+x[0]===0);let b=z?z[1]:0;const I=ISTI[rc];if(I&&I[0]===s)b=Math.max(b,I[2]);return a1[1]-b>1?[b,a1[1]]:null}
+function bsm(tm,s,rc){if(!tm)return null;const a1=tm.find(x=>+x[0]===1);if(!a1)return null;const z=tm.find(x=>+x[0]===0);let b=z?z[1]:0;const I=ISTI[rc];if(I&&I[0]===s)b=Math.max(b,I[2]);const e=z&&z[2]>b?Math.min(z[2]+0.15,a1[1]-0.12):a1[1]-0.3;return e-b>1?[b,e,I&&I[0]===s?0:0.2]:null}
 /* play a list of [s,a(,part)] — each rep times; gap: pause = the ayah's own length (repeat-after-me).
    A new reading starts with the isti'adha (and the basmala when it starts at ayah 1). */
 function playSeq(list,rep,gap,onAy,onEnd){stopA();const tk={};PL=tk;const rc=st().rc||'hus';
   const Q=[];
-  if(list.length&&Date.now()-ISD>3e5){const I=ISTI[rc];if(I)Q.push({s:I[0],fx:[I[1],I[2]],i:-1});const [s0,a0,p0]=list[0];if(a0===1&&!p0&&s0!==1&&s0!==9)Q.push({s:s0,bs:1,i:-1})}
+  if(list.length&&Date.now()-ISD>3e5){const I=ISTI[rc];if(I)Q.push({s:I[0],fx:[I[1],I[2]],i:-1})}
+  if(list.length){const [s0,a0,p0]=list[0];if(a0===1&&!p0&&s0!==1&&s0!==9)Q.push({s:s0,bs:1,i:-1})}
   list.forEach(([s,a,pj],i)=>{for(let r=0;r<rep;r++)Q.push({s,a,pj,i,r})});
   if(list.length)tmGet(rc,list[0][0]);
   let q=0;
@@ -103,18 +104,18 @@ function playSeq(list,rep,gap,onAy,onEnd){stopA();const tk={};PL=tk;const rc=st(
     const s=c.s,k=rc+s,cur=rc+':'+s;
     const run=tm=>{if(PL!==tk)return;const se=c.fx||(c.bs?bsm(tm,s,rc):seg(tm,s,c.a,c.pj));if(!se){if(c.i<0){q++;go();return}fail();return}
       /* start a little before the first word: the iPhone loses the first fraction of a second when sound starts, and the timings begin right at the voice */
-      const t1=Math.max(0,se[0]-(c.fx?0:c.pj>1?0.2:0.6));
+      const t1=Math.max(0,se[0]-(c.fx?0:se[2]!=null?se[2]:0.3));
       const el=QE();
       if(!el||H.qCur()!==cur){OWN=true;H.qStart(rc,s,c.a||1,t1||0.01)}
       else{el.muted=false;try{el.currentTime=t1}catch(_){}if(el.paused){const p=el.play();if(p)p.catch(()=>{})}}
       aSt('загрузка…');const t0=Date.now();let seen=false;
       const done=()=>{if(PL!==tk)return;clearInterval(EW);const e=QE();try{e&&e.pause()}catch(_){}q++;
-        if(c.i>=0&&gap){onAy&&onAy(c.i,c.r,true);setTimeout(go,Math.max(1500,(se[1]-t1)*1100))}else setTimeout(go,c.i<0?150:350)};
+        if(c.i>=0&&gap){onAy&&onAy(c.i,c.r,true);setTimeout(go,Math.max(1500,(se[1]-t1)*1100))}else setTimeout(go,c.i<0?800:1000)};
       EW=setInterval(()=>{if(PL!==tk){clearInterval(EW);return}const e=QE();if(!e){PL=null;clearInterval(EW);aSt('');onEnd&&onEnd();return}
         const t2=se[1]<1e8?se[1]:(e.duration||1e9)-0.25;
         if(!e.paused&&e.currentTime>=t1-0.5&&e.currentTime<t2){if(!seen){seen=true;aSt('');if(c.i<0)ISD=Date.now()}}
-        if(seen&&e.currentTime>=t2-0.04)done();
-        else if(!seen&&Date.now()-t0>20000)fail()},50)};
+        if(seen&&e.currentTime>=t2-0.03)done();
+        else if(!seen&&Date.now()-t0>20000)fail()},25)};
     if(c.fx){run(null);return}
     if(TMC[k]!==undefined){run(TMC[k]);return}
     /* timings not here yet: start the player inside the tap (silent), jump once they arrive */
@@ -124,8 +125,11 @@ function playSeq(list,rep,gap,onAy,onEnd){stopA();const tk={};PL=tk;const rc=st(
 /* ayah timings of the surah file, cached: [[ayah,startSec],…] → [start,end] of one ayah */
 let EW=0;const TMC={};
 function tmGet(rc,s){const k=rc+s;if(TMC[k]!==undefined)return Promise.resolve(TMC[k]);return Promise.resolve(H.krTm(rc,s)).then(t=>{TMC[k]=t||null;return TMC[k]}).catch(()=>null)}
-function seg(tm,s,a,j){const r0=segA(tm,s,a);if(!r0||!j)return r0;const u=ptKey(s,a),P=u&&PTT[u][st().rc||'hus'];if(!P)return r0;return [r0[0]+P[j-1],j<P.length?r0[0]+P[j]:r0[1]]}
-function segA(tm,s,a){if(!tm)return null;const i=tm.findIndex(x=>+x[0]===a);if(i<0)return null;const t1=tm[i][1],nx=tm.slice(i+1).find(x=>x[1]>t1);return [t1,nx?nx[1]:1e9]}
+function seg(tm,s,a,j){const r0=segA(tm,s,a);if(!r0||!j)return r0;const u=ptKey(s,a),P=u&&PTT[u][st().rc||'hus'];if(!P)return r0;return [r0[0]+P[j-1],j<P.length?r0[0]+P[j]-0.08:r0[1],j>1?0.2:r0[2]]}
+function segA(tm,s,a){if(!tm)return null;const i0=tm.findIndex(x=>+x[0]===a);if(i0<0)return null;const x=tm[i0],pv=tm[i0-1],nx=tm.slice(i0+1).find(y=>y[1]>x[1]);
+  const pe=pv?(pv[2]||pv[1]):0,ne=nx?nx[1]:1e9;let e=x[2]&&x[2]>x[1]?Math.min(x[2]+0.15,ne-0.12):ne-0.3;
+  return [x[1],e,Math.max(0,Math.min(0.6,(x[1]-pe)*0.6))]}
+function segOld(tm,s,a){if(!tm)return null;const i=tm.findIndex(x=>+x[0]===a);if(i<0)return null;const t1=tm[i][1],nx=tm.slice(i+1).find(x=>x[1]>t1);return [t1,nx?nx[1]:1e9]}
 /* ---------- UI helpers ---------- */
 let V=null;
 const hd=t=>`<div class="krhd hzw"><button class="zx" data-a="${V&&V.v!=='home'?'hzhome':'close'}" aria-label="back">${V&&V.v!=='home'?'‹':'✕'}</button><h2 class="h2">${t}</h2><span></span></div>`;
@@ -163,7 +167,7 @@ function home(){stopA();V={v:'home'};arLoad().catch(()=>{});try{const p0=st().on
   <button class="row hzlink" data-a="hzfree"><span class="lb"><span>${l.fr}</span><em>${l.frS}</em></span><span>›</span></button>
   <button class="row hzlink" data-a="hzall"><span class="lb"><span>${l.other}</span></span><span>›</span></button>
   <button class="row hzlink" data-a="hzset"><span class="lb"><span>${l.set}</span><em>${RC[a.rc][1+li()]} · ${l.paceS[[1,3,5].indexOf(a.pace||3)]||a.pace} · ${l.rm.toLowerCase()} ${a.rm||l.rmOff.toLowerCase()}</em></span><span>›</span></button>
-  <p class="mut sm" style="text-align:center;margin:10px 0 0">${l.draft} · v19</p></div>`)}
+  <p class="mut sm" style="text-align:center;margin:10px 0 0">${l.draft} · v20</p></div>`)}
 /* redraw the same screen without jumping to the top */
 function keep(fn){const sh=document.querySelector('#sheetW .sh'),y=sh?sh.scrollTop:0;fn();const s2=document.querySelector('#sheetW .sh');if(s2)s2.scrollTop=y}
 /* ---------- step 0: what do you know + reciter ---------- */

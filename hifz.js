@@ -77,11 +77,16 @@ const url=(s,a)=>`https://everyayah.com/data/${RC[st().rc]?RC[st().rc][0]:RC.hus
 const SIL='data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==';
 function unlock(){if(PL)return;try{H.mSess&&H.mSess(true);AUD.muted=false;AUD.src=SIL;const p=AUD.play();if(p)p.catch(()=>{})}catch(_){}}
 function stopA(){PL=null;try{AUD.pause()}catch(_){}try{H.mSess&&H.mSess(false)}catch(_){}}
+/* sound status line (admin draft): what the player is doing, so a silent iPhone can be diagnosed */
+let AST='';function aSt(x){AST=x;const e=document.getElementById('hzau');if(!e)return;let ss='';try{ss=navigator.audioSession?' · '+navigator.audioSession.type:''}catch(_){}
+  e.innerHTML=x==='blk'?`<button class="btn" data-a="hzau" style="width:100%">▶︎ ${S().lang==='az'?'Səsi aç':S().lang==='en'?'Turn sound on':'Включить звук'}</button>`:x?`<span class="mut sm">🔊 ${esc(x)}${ss}</span>`:''}
+['playing','waiting','stalled','error','pause'].forEach(ev=>AUD.addEventListener(ev,()=>{if(AUD.src.startsWith('data:'))return;
+  aSt(ev==='playing'?'играет':ev==='waiting'||ev==='stalled'?'загрузка…':ev==='error'?'ошибка '+((AUD.error&&AUD.error.code)||'?'):PL?'пауза':'')}));
 /* play a list of [s,a] — each rep times; gap: pause = the ayah's own length (repeat-after-me) */
 function playSeq(list,rep,gap,onAy,onEnd){stopA();const tk={};PL=tk;let i=0,r=0;
   const go=()=>{if(PL!==tk)return;if(i>=list.length){PL=null;try{H.mSess&&H.mSess(false)}catch(_){}onEnd&&onEnd();return}H.mSess&&H.mSess(true);const [s,a]=list[i];onAy&&onAy(i,r,false);AUD.muted=false;AUD.src=url(s,a);const t0=Date.now();
     AUD.onended=()=>{if(PL!==tk)return;const nx=()=>{r++;if(r>=rep){r=0;i++}go()};if(gap){onAy&&onAy(i,r,true);setTimeout(nx,Math.max(1500,(Date.now()-t0)*1.1))}else setTimeout(nx,350)};
-    AUD.onerror=()=>{if(PL!==tk)return;PL=null;toast(L().net);onEnd&&onEnd()};AUD.play().catch(()=>{})};go();return tk}
+    AUD.onerror=()=>{if(PL!==tk)return;PL=null;toast(L().net);onEnd&&onEnd()};aSt('загрузка…');AUD.play().catch(e=>{if(PL!==tk)return;aSt(e&&e.name==='NotAllowedError'?'blk':'ошибка '+(e&&e.name))})};go();return tk}
 /* ---------- UI helpers ---------- */
 let V=null;
 const hd=t=>`<div class="krhd hzw"><button class="zx" data-a="${V&&V.v!=='home'?'hzhome':'close'}" aria-label="back">${V&&V.v!=='home'?'‹':'✕'}</button><h2 class="h2">${t}</h2><span></span></div>`;
@@ -162,7 +167,7 @@ function learn(k){stopA();tjLoad();const l=L(),p=plan(),[s,a1,a2]=p.nw;V={v:'ln'
   sheetIn(hd(PU[nwU(p)]?esc(sur(nwU(p))):rng(s,a1,a2))+`<div class="hzw"><p class="mut sm" style="margin:0">${l.step} ${k+1} / 5 · <b>${l.s[k]}</b></p>${steps}
   <p class="mut sm" style="margin:0 0 10px">${l.sH[k]}</p>
   ${tjBar()}<div class="hzcard hzar" id="hzar" style="--hzfs:${fsz()}px">${arBlock(list,k)}</div>${k<=2?tjLeg():''}
-  <div id="hzst" class="hzst mut sm"></div>
+  <div id="hzst" class="hzst mut sm"></div><div id="hzau"></div>
   ${k<=2?`<div class="hzctl"><button class="btn ghost" data-a="hzpl">${l.again}</button><button class="btn ghost" data-a="hzmean">${l.mean}</button></div>`:''}
   ${k===3?`<button class="btn ghost" data-a="hzshow" style="width:100%">${l.show}</button>`:''}
   ${k===4?`<button class="btn ghost" data-a="hzshow" style="width:100%">${l.show}</button><div class="hzrate" id="hzrate" hidden>${l.r.map((t,i)=>`<button class="r${i}" data-a="hzlr" data-v="${i}">${t}</button>`).join('')}</div>`:`<button class="btn" data-a="hznx" style="width:100%;margin-top:10px">${l.next} →</button>`}
@@ -183,7 +188,7 @@ function rev(i,fq){stopA();tjLoad();const l=L(),p=plan(),q=fq||p.rc.concat(p.ol)
   sheetIn(hd(l.rvT+` · ${i+1} / ${q.length}`)+`<div class="hzw"><p class="b" style="margin:0">${esc(PU[s]?sur(s):rng(s,1,n))}</p><p class="mut sm" style="margin:2px 0 10px">${l.rvS}</p>
   ${tjBar()}<div class="hzcard hzar" id="hzrv" style="--hzfs:${fsz()}px">${body()}</div><div id="hzleg">${V.show?tjLeg():''}</div>
   <div class="hztab hzrvm" id="hzrvm">${rvTabs()}</div>
-  <button class="btn ghost" data-a="hzlis" id="hzlisb" style="width:100%;margin-top:8px">▶︎ ${l.listen}</button>
+  <button class="btn ghost" data-a="hzlis" id="hzlisb" style="width:100%;margin-top:8px">▶︎ ${l.listen}</button><div id="hzau" style="text-align:center;margin-top:6px"></div>
   <div class="hzrate">${l.r.map((t,j)=>`<button class="r${j}" data-a="hzrr" data-v="${j}">${t}</button>`).join('')}</div></div>`)}
 function rvTabs(){const l=L(),m=V.show?2:V.hint?1:0;return [[0,l.hide],[1,l.hint],[2,l.show]].map(([k,t])=>`<button class="${m===k?'on':''}" data-a="hzvm" data-v="${k}">${t}</button>`).join('')}
 function rvPaint(){const b=document.getElementById('hzrv');if(b&&V.body){b.innerHTML=V.body();b.style.setProperty('--hzfs',fsz()+'px')}const lg=document.getElementById('hzleg');if(lg)lg.innerHTML=V.show?tjLeg():'';const m=document.getElementById('hzrvm');if(m)m.innerHTML=rvTabs();const lb=document.getElementById('hzlisb');if(lb)lb.textContent=(PL?'■ '+L().stop:'▶︎ '+L().listen)}
@@ -209,7 +214,7 @@ function give(){const p=plan(),d=today(),day=getDay(d);
 setInterval(()=>{if(!V||(V.v!=='ln'&&V.v!=='rv')||document.hidden)return;const w=document.getElementById('sheetW');if(!w||w.hidden||!w.querySelector('.hzw'))return;
   const p=plan();p.sec=(p.sec||0)+5;const day=getDay(today());if(p.sec>=300&&!day.done.quran){day.done.quran=true;toast('✓ '+L().rd+' · +8');try{haptic('medium')}catch(_){}}save()},5000);
 /* ---------- clicks ---------- */
-function click(a,v,b){if(!a||a.slice(0,2)!=='hz')return false;const A=st(),d=today();unlock();
+function click(a,v,b){if(!a||a.slice(0,2)!=='hz')return false;const A=st(),d=today();if(a!=='hzau')unlock();
   if(a==='hzhome'){home();return true}
   if(a==='hzgo'){if(!A.on){home();return true}const p=plan();if(lessonDone(p)){if(!document.querySelector('#sheetW:not([hidden]) .hzw'))home();else finish();return true}go();return true}
   if(a==='hzk'){const s=+v,i=V.sel.indexOf(s);i<0?V.sel.push(s):V.sel.splice(i,1);keep(known0);return true}
@@ -222,6 +227,7 @@ function click(a,v,b){if(!a||a.slice(0,2)!=='hz')return false;const A=st(),d=tod
   if(a==='hzsetok'){stopA();const ti=document.querySelector('.hztime');if(ti&&/^\d\d:\d\d$/.test(ti.value)&&!['06:30','08:00','20:00'].includes(ti.value))V.rm=ti.value;A.rc=V.rc;A.pace=V.pace;A.rm=V.rm;H.sync();if(V.first)A.on=1;if(A.day&&!A.day.n)A.day=null;save();home();return true}
   if(a==='hzset'){setSheet(false);return true}
   if(a==='hzall'){allS();return true}
+  if(a==='hzau'){try{AUD.muted=false;AUD.play().then(()=>aSt('играет')).catch(e=>aSt('ошибка '+e.name))}catch(_){}return true}
   if(a==='hzfree'){freeS();return true}
   if(a==='hztj'){const e=L().tjE[v];if(e)toast(e);return true}
   if(a==='hztjo'){A.tj=tjOn()?0:1;save();const x=document.querySelector('.hzsw');if(x)x.classList.toggle('on',tjOn());if(V.v==='ln'){paint();const lg=document.querySelector('.hzleg');if(V.k<=2){if(lg)lg.outerHTML=tjLeg()||'<p class="hzleg" hidden></p>';else{const c=document.getElementById('hzar');if(c&&tjOn())c.insertAdjacentHTML('afterend',tjLeg())}}}else if(V.v==='rv')rvPaint();return true}

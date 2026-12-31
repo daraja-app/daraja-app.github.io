@@ -1,4 +1,4 @@
-/* DARAJA «99 имён Аллаха» — draft, visible to admins only. Daily deck: review → new names → mini-test; +5 when all three steps are done. */
+/* DARAJA «99 имён Аллаха» — open to everyone; the review list of all 99 stays admin-only. Daily deck: review → new names → mini-test; +5 when all three steps are done. */
 (()=>{
 const H=window.ASH,{esc,haptic,toast,sfx,save,render,sheetIn,getDay,today,addD}=H,S=H.S,li=H.li;
 /* [arabic, ru reading, latin reading, ru, az, en, ru meaning, az meaning, en meaning] */
@@ -122,7 +122,7 @@ function card(){const a=st(),p=plan(),l=L(),n=learned(),du=dueList().length;
   <button class="krst" data-a="asm"><span class="krsk">${av}<i>+96</i></span><span class="mut sm">${l.lrn}: ${n} ${l.of} 99</span></button>
   <div class="krgo"><button class="krgb" data-a="asgo" aria-label="${l.go}"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button><button class="krgt" data-a="asgo"><b>${dayDone()?l.doneD:l.start}</b><small>${mnt()?l.mnt:`${l.s1} ${p.rv.length} · ${l.s2.toLowerCase()} ${p.nw.length} · ${l.s3.toLowerCase()}`}</small></button></div>
   <div class="krch"><button data-a="asm"><i>▦</i><span><b>${l.grid}</b><small>${n} / 99</small></span></button><button data-a="asm"><i>★</i><span><b>${l.ser}</b><small>🔥 ${a.str&&(a.last===today()||a.last===addD(today(),-1))?a.str:0} ${l.dn}</small></span></button></div>
-  <p class="mut sm rqcn">${l.pts}${du>CAP?' · '+l.pause:''}<br><span style="color:var(--goldD)">${l.dr}</span></p></section>`}
+  <p class="mut sm rqcn">${l.pts}${du>CAP?' · '+l.pause:''}</p></section>`}
 let V=null,TM=0;
 const arm=()=>{clearTimeout(TM);TM=setTimeout(()=>document.querySelectorAll('.asw [data-lk]').forEach(b=>{b.disabled=false;b.removeAttribute('data-lk')}),1500)};
 const hd=(t)=>`<div class="krhd asw"><button class="zx" data-a="${V&&V.v!=='home'?(V.from==='all'?'asall':'asm'):'close'}" aria-label="back">${V&&V.v!=='home'?'‹':'✕'}</button><h2 class="h2">${t}</h2><span></span></div>`;

@@ -1,4 +1,4 @@
-/* DARAJA «Хифз» — draft, admin-only. Path: al-Fatiha, then Juz Amma from short and familiar to long.
+/* DARAJA «Хифз». Path: al-Fatiha, then Juz Amma from short and familiar to long.
    Daily lesson: new (5 steps) → recent (learned this week) → old (spaced repetition). Per-ayah audio from everyayah. */
 (()=>{
 const H=window.HZH,{esc,haptic,toast,sfx,save,render,sheetIn,getDay,today,addD}=H,S=H.S,li=H.li;
@@ -151,7 +151,7 @@ function card(){const a=st(),l=L(),p=plan(),[x,y]=goalPct(),pc=Math.round(x/y*10
   return `<section class="card krc hzc"><div class="hd"><h2 class="u-fs20px h2">${l.t}</h2><button class="krlk" data-a="hzhome">${pc}% ›</button></div>
   <p class="mut sm" style="margin:0 0 8px">${l.card}</p><div class="hzbar"><b style="width:${pc}%"></b></div>
   <div class="krgo" style="margin-top:12px"><button class="krgb" data-a="hzgo" aria-label="${l.start}"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button><button class="krgt" data-a="hzgo"><b>${dn?l.done:(p.n||p.r)?l.cont:l.start}</b><small>${p.nw?l.nw+': '+rng(...p.nw):''}${(p.rc.length+p.ol.length)?' · '+l.rvT.toLowerCase()+' '+(p.rc.length+p.ol.length):''}</small></button></div>
-  <p class="mut sm rqcn">${l.pts} · ${l.draft}</p></section>`}
+  <p class="mut sm rqcn">${l.pts}</p></section>`}
 /* ---------- home ---------- */
 function home(){stopA();V={v:'home'};arLoad().catch(()=>{});try{const p0=st().on&&plan();if(p0&&p0.nw)tmGet(st().rc||'hus',p0.nw[0]);PB.forEach(u=>tmGet(st().rc||'hus',uS(u)))}catch(_){}const a=st(),l=L();if(!a.on){known0();return}
   const p=plan(),[x,y]=goalPct(),pc=Math.round(x/y*100),ud=untilDate(),dn=lessonDone(p);
@@ -172,8 +172,7 @@ function home(){stopA();V={v:'home'};arLoad().catch(()=>{});try{const p0=st().on
   <div class="hzcard"><div class="b">${l.psg}</div><p class="mut sm" style="margin:2px 0 4px">${l.psgS}</p>${PB.map(sRow).join('')}</div>
   <button class="row hzlink" data-a="hzfree"><span class="lb"><span>${l.fr}</span><em>${l.frS}</em></span><span>›</span></button>
   <button class="row hzlink" data-a="hzall"><span class="lb"><span>${l.other}</span></span><span>›</span></button>
-  <button class="row hzlink" data-a="hzset"><span class="lb"><span>${l.set}</span><em>${RC[a.rc][1+li()]} · ${l.paceS[[1,3,5].indexOf(a.pace||3)]||a.pace} · ${l.rm.toLowerCase()} ${a.rm||l.rmOff.toLowerCase()}</em></span><span>›</span></button>
-  <p class="mut sm" style="text-align:center;margin:10px 0 0">${l.draft} · v24</p></div>`)}
+  <button class="row hzlink" data-a="hzset"><span class="lb"><span>${l.set}</span><em>${RC[a.rc][1+li()]} · ${l.paceS[[1,3,5].indexOf(a.pace||3)]||a.pace} · ${l.rm.toLowerCase()} ${a.rm||l.rmOff.toLowerCase()}</em></span><span>›</span></button></div>`)}
 /* redraw the same screen without jumping to the top */
 function keep(fn){const sh=document.querySelector('#sheetW .sh'),y=sh?sh.scrollTop:0;fn();const s2=document.querySelector('#sheetW .sh');if(s2)s2.scrollTop=y}
 /* ---------- step 0: what do you know + reciter ---------- */

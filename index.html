@@ -6860,7 +6860,7 @@ function applyTheme(){
   const m=S.theme||'auto',wk=(()=>{try{return WPV?WPV.k:wpOn()}catch(e){return ''}})(),wi=wk&&WPF.find(x=>x[0]===wk),wm=wi?wpMd(WPV?WPV.m:wpMode(wk)):null;
   const r=wi?wm.t:m!=='auto'?m:tg?(tg.colorScheme==='light'?'light':'dark'):(MQ&&MQ.matches?'light':'dark');
   const de=document.documentElement;de.dataset.theme=r;de.dataset.style=wi?(wm.g?'glass':'std'):S.style==='glass'?'glass':'std';
-  let ws=document.getElementById('wpst');if(wi){if(!ws){ws=document.createElement('style');ws.id='wpst';document.head.appendChild(ws)}const css=`html:not(.fotab) #bg{background:${wpBg(wk,r)}!important}`;if(ws.textContent!==css)ws.textContent=css}else if(ws)ws.textContent='';
+  let ws=document.getElementById('wpst');if(wi){if(!ws){ws=document.createElement('style');ws.id='wpst';document.head.appendChild(ws)}const css=`html:not(.fotab) #bg{background:${wpBg(wk,r)}!important}html.fotab #bg{background:${wpBg(wk,'dark')}!important}`;if(ws.textContent!==css)ws.textContent=css}else if(ws)ws.textContent='';
   {const st=de.style;if(wi&&r==='dark'){const h=wi[4].dark[0],n=parseInt(h.slice(1),16),c=[n>>16,n>>8&255,n&255],L=f=>c.map(v=>Math.round(v+(255-v)*f)).join(',');st.setProperty('--sheetBg',wm.g?`rgba(${L(.06)},.6)`:`rgba(${L(.07)},.97)`);st.setProperty('--tab',wm.g?'rgba(255,255,255,.1)':`rgba(${L(.14)},.7)`)}else{st.removeProperty('--sheetBg');st.removeProperty('--tab')}}
   const base=wi?wi[4][r][0]:getComputedStyle(de).getPropertyValue('--base').trim()||'#0D2347';
   const mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=base;

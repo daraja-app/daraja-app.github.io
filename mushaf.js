@@ -42,7 +42,7 @@ const ad=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 let Q=null,MP=null,TR={},ld=null;
 function load(){if(Q&&MP)return Promise.resolve();if(!ld)ld=Promise.all([H.quran(),fetch('qr/mp.json').then(r=>{if(!r.ok)throw 0;return r.json()})]).then(([q,m])=>{Q=q;MP=m}).catch(e=>{ld=null;throw e});return ld}
 /* ---------- state ---------- */
-function st(){const s=S();if(!s.ms)s.ms={p:1,h:{n:1,st:H.today(),d:30,r:''},hc:0,f:[],a:[],th:'n',fz:1,md:'pg',tr:0,dl:{}};const m=s.ms;if(!m.h)m.h={n:1,st:H.today(),d:30,r:''};if(!m.dl)m.dl={};if(!m.f)m.f=[];if(!m.a)m.a=[];return m}
+function st(){const s=S();if(!s.mush||typeof s.mush!=='object')s.mush={p:1,h:{n:1,st:H.today(),d:30,r:''},hc:0,f:[],a:[],th:'n',fz:1,md:'pg',tr:0,dl:{}};const m=s.mush;if(!m.h)m.h={n:1,st:H.today(),d:30,r:''};if(!m.dl)m.dl={};if(!m.f)m.f=[];if(!m.a)m.a=[];return m}
 const isRead=p=>st().h.r.charAt(p-1)==='1';
 function setRead(p){const h=st().h;let r=h.r.padEnd(NP,'0');if(r.charAt(p-1)==='1')return false;r=r.slice(0,p-1)+'1'+r.slice(p);h.r=r.replace(/0+$/,'');return true}
 const readCnt=()=>{const r=st().h.r;let n=0;for(const c of r)if(c==='1')n++;return n};
@@ -111,7 +111,7 @@ let pgT=null,pgAt=0,wl=null;
 function juzBar(){if(!MP)return '';let h='';for(let k=0;k<30;k++){const [a,b]=juzPages(k);let n=0;for(let p=a;p<=b;p++)if(isRead(p))n++;const f=n/(b-a+1);h+=`<i><b style="transform:scaleX(${f.toFixed(3)});transform-origin:right"></b></i>`}return `<div class="mjz" dir="rtl">${h}</div>`}
 /* ---------- card in the Quran tab ---------- */
 function card(){addCss();const l=L(),m=st();
-  if(!Q||!MP){load().then(()=>{try{render()}catch(_){}}).catch(()=>{});return `<section class="card mscard"><div class="msk">${l.t.toUpperCase()}</div><div class="mut2" style="margin-top:6px">…</div></section>`}
+  if(!Q||!MP){load().then(()=>{try{render()}catch(_){}}).catch(()=>{if(!card.e){card.e=1;setTimeout(()=>{card.e=0;try{render()}catch(_){}},4000)}});return `<section class="card mscard"><div class="msk">${l.t.toUpperCase()}</div><div class="mut2" style="margin-top:6px">…</div></section>`}
   const pi=planInfo(),p=m.p||1,s=pageAyat(p)[0][0];
   return `<section class="card mscard"><div style="display:flex;justify-content:space-between;align-items:center"><span class="msk">${l.t.toUpperCase()}</span><span class="mut2">${l.hatmN}${m.h.n} · ${Math.round(pi.done/NP*100)}%</span></div>
   <div style="font-size:20px;font-weight:700;margin:8px 0 2px">${l.cont}: ${l.pg} ${p}</div><div class="mut2">${esc(surName(s))} · ${l.juz} ${juzOf(p)}</div>${juzBar()}

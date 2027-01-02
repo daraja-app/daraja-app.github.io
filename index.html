@@ -742,6 +742,8 @@ body.krdk #app{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))}
 html.fotab #bg{background:linear-gradient(180deg,#040C20 0,var(--deep) 55vh,#101E3B 100vh,#101E3B)}
 /* iOS leaves a strip under the fixed background (home-indicator area): paint the page itself the same colour as the bottom of the Focus background */
 html.fotab{background:#101E3B}
+/* the fade under the tab bar ends in the same colour, so it meets the iPhone strip (theme-color) without an edge */
+html.fotab #tbf{background:#101E3B;-webkit-backdrop-filter:none;backdrop-filter:none}
 .fow{max-width:440px;margin:0 auto;color:var(--ink0)}
 .fohd{display:flex;align-items:center;gap:12px;margin-bottom:14px}.fohd .zx{flex:none}
 .foseg,.foseg2{flex:1;display:flex;background:rgba(255,255,255,.1);border-radius:12px;padding:3px}.foseg button,.foseg2 button{flex:1;border:0;background:none;color:rgba(255,255,255,.65);font:600 15px/1 inherit;padding:9px 0;border-radius:8px;cursor:pointer}.foseg button.on,.foseg2 button.on{background:var(--blue);color:#fff}

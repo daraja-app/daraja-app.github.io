@@ -29,13 +29,13 @@ const THICK=new Set([6,13,14,15,16,18,20]);
 const SIM=[[1,2,3,24,27],[2,3,1,24,27],[3,2,1,24],[5,6,4],[4,6,5],[4,5,17],[8,9,10],[7,10,9],[10,9,7],[9,8,7],[12,13],[11,13],[14,11,10],[13,8,15],[16,14],[15,16,8],[18,26,5],[17,19],[20,21],[19,21,22],[20,19],[22,20],[21,23],[24,26],[1,2,27],[5,17,8],[25,8,10],[24,1,2]];
 const VW=[['а','a','a'],['и','i','i'],['у','u','u']],HC=['a','i','u'],HK=['\u064E','\u0650','\u064F'],TK=['\u064B','\u064D','\u064C'];
 const TNW=[['ан','an','an'],['ин','in','in'],['ун','un','un']];
-const T={ru:{t:'Азбука Корана',lv:'Уровень',ls:'Урок',exam:'Экзамен',start:'Начать урок',cont:'Следующий урок',rep:'Повторить',of:'из',lt:'Буквы',learned:'выучено',today:'сегодня',ahead:'впереди',q0:'Умеете читать по-арабски?',q0s:'Подберём, с чего начать',z0:'Нет, с нуля',z0s:'начнём с первой буквы',z1:'Немного знаю',z1s:'экзамен по буквам — пройдёте, сразу к огласовкам',z2:'Да, читаю',z2s:'сразу в Хифз',soon:'Готовится',lock:'Откроется после предыдущего урока',lockL:'Откроется после экзамена прошлого уровня',hear:'Услышьте и выберите букву',hearS:'Услышьте и выберите слог',see:'Какая это буква?',pick:'Найдите букву «{n}»',read:'Как читается?',again:'Послушать ещё раз',play:'Послушать',next:'Дальше',right:'Верно',wrong:'Ошибка — правильно:',new:'Новая буква',newS:'Новый знак',done:'Урок пройден',fail:'Нужно 80% — попробуйте ещё раз',score:'верно',retry:'Ещё раз',fin:'Готово',all:'Все уроки',nx:'Дальше:',sim:'Похожие буквы',thick:'толстая буква — звучит «толще»',draft:'Черновик · видно только вам',ptsT:'Урок Азбуки',back:'Назад',min:'мин',lvN:['Буквы','Огласовки','Танвин','Долгие гласные','Буквы в слове','Чтение слов','Сукун и шадда','Мадд и особые правила'],
+const T={ru:{wF:'Слоги с фатхой складываются в слово: «да-ра-ка» → «дарака». Читайте слитно, без остановок.',twF:'Слова с фатхой',wA:'В словах алиф после фатхи тянет звук: «каала», «кяана».',twA:'Слова с долгим «а»',wK:'Кясра в середине слова и йа, которое тянет «и»: «шариба», «раамии».',twK:'Слова с кясрой и долгим «и»',wD:'Дамма в словах: «кутиба», «карума». В конце — короткие выражения с «иза».',twD:'Слова с даммой',mA:'Алиф после фатхи тянет звук: «ба» → «баа». Тянуть на длину одного алифа.',mI:'Йа после кясры тянет звук: «би» → «бии».',mU:'Вав после даммы тянет звук: «бу» → «буу».',mM:'Короткие и долгие вперемешку',noSndW:'Для этого урока пока нет записи — только чтение.',hearW:'Услышьте и выберите',readW:'Как читается?',t:'Азбука Корана',lv:'Уровень',ls:'Урок',exam:'Экзамен',start:'Начать урок',cont:'Следующий урок',rep:'Повторить',of:'из',lt:'Буквы',learned:'выучено',today:'сегодня',ahead:'впереди',q0:'Умеете читать по-арабски?',q0s:'Подберём, с чего начать',z0:'Нет, с нуля',z0s:'начнём с первой буквы',z1:'Немного знаю',z1s:'экзамен по буквам — пройдёте, сразу к огласовкам',z2:'Да, читаю',z2s:'сразу в Хифз',soon:'Готовится',lock:'Откроется после предыдущего урока',lockL:'Откроется после экзамена прошлого уровня',hear:'Услышьте и выберите букву',hearS:'Услышьте и выберите слог',see:'Какая это буква?',pick:'Найдите букву «{n}»',read:'Как читается?',again:'Послушать ещё раз',play:'Послушать',next:'Дальше',right:'Верно',wrong:'Ошибка — правильно:',new:'Новая буква',newS:'Новый знак',done:'Урок пройден',fail:'Нужно 80% — попробуйте ещё раз',score:'верно',retry:'Ещё раз',fin:'Готово',all:'Все уроки',nx:'Дальше:',sim:'Похожие буквы',thick:'толстая буква — звучит «толще»',draft:'Черновик · видно только вам',ptsT:'Урок Азбуки',back:'Назад',min:'мин',lvN:['Буквы','Огласовки','Танвин','Долгие гласные','Слова','Сукун','Шадда и танвин','Особые правила'],
   hF:'Фатха — чёрточка над буквой. Читается коротко «а».',hK:'Кясра — чёрточка под буквой. Читается коротко «и».',hD:'Дамма — маленькая «запятая» над буквой. Читается коротко «у».',hM:'Фатха, кясра и дамма вперемешку',
   tF:'Фатхатан — две чёрточки над буквой. Читается «-ан».',tK:'Кясратан — две чёрточки под буквой. Читается «-ин».',tD:'Даммятан — две «запятые» над буквой. Читается «-ун».',tM:'Танвин и огласовки вперемешку',noSnd:'Для танвина звука пока нет — только чтение.',exS:'Все буквы · нужно 80%'},
- az:{t:'Quran əlifbası',lv:'Səviyyə',ls:'Dərs',exam:'İmtahan',start:'Dərsə başla',cont:'Növbəti dərs',rep:'Təkrar et',of:'/',lt:'Hərflər',learned:'öyrənilib',today:'bu gün',ahead:'qarşıda',q0:'Ərəbcə oxuya bilirsiniz?',q0s:'Haradan başlayacağımızı seçək',z0:'Xeyr, sıfırdan',z0s:'ilk hərfdən başlayaq',z1:'Bir az bilirəm',z1s:'hərflər imtahanı — keçsəniz, hərəkələrə',z2:'Bəli, oxuyuram',z2s:'birbaşa Hifzə',soon:'Hazırlanır',lock:'Əvvəlki dərsdən sonra açılacaq',lockL:'Əvvəlki səviyyənin imtahanından sonra açılacaq',hear:'Eşidin və hərfi seçin',hearS:'Eşidin və hecanı seçin',see:'Bu hansı hərfdir?',pick:'«{n}» hərfini tapın',read:'Necə oxunur?',again:'Yenidən dinlə',play:'Dinlə',next:'Davam',right:'Düzdür',wrong:'Səhv — düzgün:',new:'Yeni hərf',newS:'Yeni işarə',done:'Dərs keçildi',fail:'80% lazımdır — yenidən cəhd edin',score:'düz',retry:'Yenidən',fin:'Hazır',all:'Bütün dərslər',nx:'Növbəti:',sim:'Oxşar hərflər',thick:'qalın hərf — «qalın» səslənir',draft:'Qaralama · yalnız sizə görünür',ptsT:'Əlifba dərsi',back:'Geri',min:'dəq',lvN:['Hərflər','Hərəkələr','Tənvin','Uzun saitlər','Sözdə hərflər','Söz oxumaq','Sükun və şəddə','Mədd və xüsusi qaydalar'],
+ az:{wF:'Fəthəli hecalar sözə birləşir: «da-ra-ka» → «daraka». Dayanmadan, bitişik oxuyun.',twF:'Fəthəli sözlər',wA:'Sözdə fəthədən sonra gələn əlif səsi uzadır: «qâla», «kâna».',twA:'Uzun «a» ilə sözlər',wK:'Sözün ortasında kəsrə və «i»-ni uzadan ye: «şariba», «râmî».',twK:'Kəsrə və uzun «i» ilə sözlər',wD:'Sözlərdə zəmmə: «kutiba», «karuma». Sonda «izâ» ilə qısa ifadələr.',twD:'Zəmməli sözlər',mA:'Fəthədən sonra gələn əlif səsi uzadır: «bə» → «bâ». Bir əlif miqdarı uzadılır.',mI:'Kəsrədən sonra gələn ye səsi uzadır: «bi» → «bî».',mU:'Zəmmədən sonra gələn vav səsi uzadır: «bu» → «bû».',mM:'Qısa və uzun qarışıq',noSndW:'Bu dərs üçün hələ səs yazısı yoxdur — yalnız oxumaq.',hearW:'Dinləyin və seçin',readW:'Necə oxunur?',t:'Quran əlifbası',lv:'Səviyyə',ls:'Dərs',exam:'İmtahan',start:'Dərsə başla',cont:'Növbəti dərs',rep:'Təkrar et',of:'/',lt:'Hərflər',learned:'öyrənilib',today:'bu gün',ahead:'qarşıda',q0:'Ərəbcə oxuya bilirsiniz?',q0s:'Haradan başlayacağımızı seçək',z0:'Xeyr, sıfırdan',z0s:'ilk hərfdən başlayaq',z1:'Bir az bilirəm',z1s:'hərflər imtahanı — keçsəniz, hərəkələrə',z2:'Bəli, oxuyuram',z2s:'birbaşa Hifzə',soon:'Hazırlanır',lock:'Əvvəlki dərsdən sonra açılacaq',lockL:'Əvvəlki səviyyənin imtahanından sonra açılacaq',hear:'Eşidin və hərfi seçin',hearS:'Eşidin və hecanı seçin',see:'Bu hansı hərfdir?',pick:'«{n}» hərfini tapın',read:'Necə oxunur?',again:'Yenidən dinlə',play:'Dinlə',next:'Davam',right:'Düzdür',wrong:'Səhv — düzgün:',new:'Yeni hərf',newS:'Yeni işarə',done:'Dərs keçildi',fail:'80% lazımdır — yenidən cəhd edin',score:'düz',retry:'Yenidən',fin:'Hazır',all:'Bütün dərslər',nx:'Növbəti:',sim:'Oxşar hərflər',thick:'qalın hərf — «qalın» səslənir',draft:'Qaralama · yalnız sizə görünür',ptsT:'Əlifba dərsi',back:'Geri',min:'dəq',lvN:['Hərflər','Hərəkələr','Tənvin','Uzun saitlər','Sözlər','Sükun','Şəddə və tənvin','Xüsusi qaydalar'],
   hF:'Fəthə (üstün) — hərfin üstündə xətt. Qısa «a» oxunur.',hK:'Kəsrə (əsrə) — hərfin altında xətt. Qısa «i» oxunur.',hD:'Zəmmə (ötrə) — hərfin üstündə kiçik «vergül». Qısa «u» oxunur.',hM:'Fəthə, kəsrə və zəmmə qarışıq',
   tF:'İki üstün — hərfin üstündə iki xətt. «-an» oxunur.',tK:'İki əsrə — hərfin altında iki xətt. «-in» oxunur.',tD:'İki ötrə — hərfin üstündə iki «vergül». «-un» oxunur.',tM:'Tənvin və hərəkələr qarışıq',noSnd:'Tənvin üçün hələ səs yoxdur — yalnız oxumaq.',exS:'Bütün hərflər · 80% lazımdır'},
- en:{t:'Quran Alphabet',lv:'Level',ls:'Lesson',exam:'Exam',start:'Start lesson',cont:'Next lesson',rep:'Repeat',of:'of',lt:'Letters',learned:'learned',today:'today',ahead:'ahead',q0:'Can you read Arabic?',q0s:'Let’s pick where to start',z0:'No, from zero',z0s:'start with the first letter',z1:'A little',z1s:'letters exam — pass it to go to vowels',z2:'Yes, I read',z2s:'go straight to Hifz',soon:'Coming soon',lock:'Opens after the previous lesson',lockL:'Opens after the previous level’s exam',hear:'Listen and pick the letter',hearS:'Listen and pick the syllable',see:'Which letter is this?',pick:'Find the letter “{n}”',read:'How is it read?',again:'Listen again',play:'Listen',next:'Next',right:'Correct',wrong:'Wrong — correct:',new:'New letter',newS:'New sign',done:'Lesson complete',fail:'80% needed — try again',score:'correct',retry:'Try again',fin:'Done',all:'All lessons',nx:'Next:',sim:'Similar letters',thick:'heavy letter — sounds “thicker”',draft:'Draft · visible only to you',ptsT:'Alphabet lesson',back:'Back',min:'min',lvN:['Letters','Vowel signs','Tanwin','Long vowels','Letters in a word','Reading words','Sukun and shadda','Madd and special rules'],
+ en:{wF:'Syllables with fatha join into a word: “da-ra-ka” → “daraka”. Read it smoothly, without stopping.',twF:'Words with fatha',wA:'In words an alif after fatha lengthens the sound: “qāla”, “kāna”.',twA:'Words with long “a”',wK:'Kasra inside a word, and ya that lengthens “i”: “shariba”, “rāmī”.',twK:'Words with kasra and long “i”',wD:'Damma in words: “kutiba”, “karuma”. At the end, short phrases with “idhā”.',twD:'Words with damma',mA:'Alif after fatha lengthens the sound: “ba” → “bā”. Hold it for one alif.',mI:'Ya after kasra lengthens the sound: “bi” → “bī”.',mU:'Waw after damma lengthens the sound: “bu” → “bū”.',mM:'Short and long mixed',noSndW:'No recording for this lesson yet — reading only.',hearW:'Listen and choose',readW:'How is it read?',t:'Quran Alphabet',lv:'Level',ls:'Lesson',exam:'Exam',start:'Start lesson',cont:'Next lesson',rep:'Repeat',of:'of',lt:'Letters',learned:'learned',today:'today',ahead:'ahead',q0:'Can you read Arabic?',q0s:'Let’s pick where to start',z0:'No, from zero',z0s:'start with the first letter',z1:'A little',z1s:'letters exam — pass it to go to vowels',z2:'Yes, I read',z2s:'go straight to Hifz',soon:'Coming soon',lock:'Opens after the previous lesson',lockL:'Opens after the previous level’s exam',hear:'Listen and pick the letter',hearS:'Listen and pick the syllable',see:'Which letter is this?',pick:'Find the letter “{n}”',read:'How is it read?',again:'Listen again',play:'Listen',next:'Next',right:'Correct',wrong:'Wrong — correct:',new:'New letter',newS:'New sign',done:'Lesson complete',fail:'80% needed — try again',score:'correct',retry:'Try again',fin:'Done',all:'All lessons',nx:'Next:',sim:'Similar letters',thick:'heavy letter — sounds “thicker”',draft:'Draft · visible only to you',ptsT:'Alphabet lesson',back:'Back',min:'min',lvN:['Letters','Vowel signs','Tanwin','Long vowels','Words','Sukun','Shadda and tanwin','Special rules'],
   hF:'Fatha — a stroke above the letter. Read as a short “a”.',hK:'Kasra — a stroke below the letter. Read as a short “i”.',hD:'Damma — a small “comma” above the letter. Read as a short “u”.',hM:'Fatha, kasra and damma mixed',
   tF:'Fathatan — two strokes above. Read “-an”.',tK:'Kasratan — two strokes below. Read “-in”.',tD:'Dammatan — two “commas” above. Read “-un”.',tM:'Tanwin and vowels mixed',noSnd:'No recordings for tanwin yet — reading only.',exS:'All letters · 80% needed'}};
 const L=()=>T[['ru','az','en'][li()]];
@@ -46,11 +46,47 @@ const ttr=(i,h)=>{const c=CN[i][li()];return (c||'')+TNW[h][li()]};
 /* ---------- course ---------- */
 const G1=[[0,1,2,3],[4,5,6],[7,8,9,10],[11,12,13,14],[15,16,17,18],[19,20,21,22],[23,24,25,26,27]];
 const ALL=[...Array(28).keys()];
+/* ---------- word items: {w: written, t: [ru,az,en], a: audio file or ''} ---------- */
+const LNG=[['аа','â','ā'],['ии','î','ī'],['уу','û','ū']],LM=['\u0627','\u064A','\u0648'];
+/* recordings cut from the Elifba lessons: long a — all 28 (lam read as لا); long i — all but lam; long u — none yet */
+const HASL=(i,h)=>h===0||(h===1&&i!==22);
+function unit(i,h,l){const c=CN[i];if(!l)return {w:syl(i,h),t:[0,1,2].map(k=>(c[k]||'')+VW[h][k]),a:String(i+1).padStart(2,'0')+HC[h],i,h,l:0};
+  const w=i===0&&h===0?'\u0622':i===22&&h===0?'\u0644\u064E\u0627':AR[i]+HK[h]+LM[h];
+  return {w,t:[0,1,2].map(k=>(c[k]||'')+LNG[h][k]),a:HASL(i,h)?String(i+1).padStart(2,'0')+['aa','ii'][h]:'',i,h,l:1}}
+const uT=u=>u.t[li()];
+/* transliteration of a fully vowelled word, per interface language (0 ru, 1 az, 2 en) */
+const SUK='\u0652',SHD='\u0651';
+function trW(s,k){let o='',pv=-1,lc='';const c=[...s];
+  for(let j=0;j<c.length;j++){const ch=c[j],nx=c[j+1]||'',h=HK.indexOf(ch),tn=TK.indexOf(ch);
+    if(h>=0){o+=VW[h][k];pv=h;continue}
+    if(tn>=0){o+=TNW[tn][k];pv=-1;continue}
+    if(ch===' '){o+=' ';pv=-1;continue}
+    if(ch===SUK){pv=-1;continue}
+    if(ch===SHD){o+=lc;continue}
+    const vow=HK.includes(nx)||TK.includes(nx)||nx===SHD;
+    if(!vow&&pv>=0&&((ch==='\u0627'||ch==='\u0649')&&pv===0||ch==='\u064A'&&pv===1||ch==='\u0648'&&pv===2)){o=o.slice(0,o.length-VW[pv][k].length)+LNG[pv][k];pv=-1;continue}
+    if(ch==='\u0622'){o+=LNG[0][k];pv=-1;lc='';continue}
+    let i=AR.indexOf(ch);if(ch==='\u0623'||ch==='\u0625')i=0;if(ch==='\u0629')i=2;if(ch==='\u0649'||ch==='\u0627'&&!vow){pv=-1;continue}
+    lc=i>=0?(CN[i][k]||''):'';o+=lc;pv=-1}
+  return o}
+const wU=(w,a)=>({w,t:[0,1,2].map(k=>trW(w,k)),a,l:1});
+/* words read aloud in the Elifba lessons 28–31; audio abc/w<set><NN>.mp3 */
+const WS={
+ f:'دَرَكَ دَرَجَ وَرَدَ وَزَنَ وَزَرَ رَزَقَ ذَهَبَ وَجَبَ وَجَدَ وَلَدَ جَلَدَ كَذَبَ جَذَبَ جَزَرَ تَرَكَ نَزَلَ كَسَرَ كَسَبَ كَتَبَ جَلَبَ وَثَبَ رَزَقَ صَدَقَ فَرَقَ صَدَرَ قَدَرَ دَخَلَ خَلَدَ رَصَدَ حَسَدَ قَتَلَ خَلَقَ وَقَبَ نَصَرَ خَبَرَ صَبَرَ',
+ a:'دَامَ رَامَ زَادَ زَارَ زَانَ مَادَامَ مَازَادَ مَارَامَ مَازَارَ مَازَانَ قَالَ قَامَ شَانَ كَانَ ذَاقَ مَاقَالَ مَاكَانَ مَاشَانَ مَاذَاقَالَ جَابَ طَابَ طَارَ فَاتَ مَاتَ أَمَاتَ أَجَابَ أَجَادَ أَذَابَ أَرَادَ بَادَرَ بَاذَلَ جَاوَرَ جَاوَبَ جَاهَدَ بَاعَدَ تَبَاعَدَ تَبَارَكَ تَجَاوَبَ تَجَاهَدَ',
+ k:'وَرِمَ وَرِثَ أَزِفَ أَذِنَ رَدِفَ لَزِمَ شَرِبَ شَهِدَ حَسِبَ رَكِبَ رَغِبَ رَحِمَ خَدِمَ رَبِحَ سَلِمَ حَمِدَ حَفِظَ غَرِقَ قَبِلَ فَهِمَ رَضِيَ بَقِيَ غَبِيَ لَقِيَ خَشِيَ رَامِي رَاجِي رَاضِي نَادِي نَابِي كَافِي وَافِي سَاعِي رَاعِي عَالِي زِيدَ قِيلَ قِيدَ نِيلَ كِيدَ',
+ d:'وُزِنَ رُزِقَ ذُكِرَ نُشِرَ شُكِرَ زُرِعَ كُتِبَ تُرِكَ كُشِفَ أُجِرَ كَرُمَ كَبُرَ كَمُلَ قَرُبَ حَسُنَ كَثُرَ عَشُبَ عَظُمَ ضَعُفَ حَمُرَ حُشِرَ وُجِدَ وُصِفَ شُرِعَ جُمِعَ إِذَا_ذُكِرَ إِذَا_وُصِفَ إِذَا_جُمِعَ إِذَا_شُرِعَ إِذَا_وُجِدَ إِذَا_ضَعُفَ إِذَا_تُرِكَ إِذَا_قَرُبَ إِذَا_كُتِبَ إِذَا_زُرِعَ إِذَا_شُكِرَ إِذَا_نُشِرَ'};
+const WSA={};/* set -> list of units (filled lazily); words without a verified recording get a:'' */
+const WOK={};/* set -> string of 0/1 per word: recording verified */
+function wset(k){if(WSA[k])return WSA[k];const L=WS[k].split(' ').map(x=>x.replace(/_/g,' ')),ok=WOK[k]||'';
+  return WSA[k]=L.map((w,j)=>wU(w,ok[j]==='0'?'':'w'+k+String(j+1).padStart(2,'0')))}
 const LV=[
  {k:'lt',ls:G1.map((g,i)=>({id:'1.'+(i+1),ty:'let',nw:g,rv:G1.slice(0,i).flat()})).concat([{id:'1.x',ty:'lex',ex:1}])},
  {k:'hr',ls:[{id:'2.1',ty:'har',h:[0],intro:'hF'},{id:'2.2',ty:'har',h:[1],intro:'hK'},{id:'2.3',ty:'har',h:[2],intro:'hD'},{id:'2.4',ty:'har',h:[0,1,2],intro:'hM',part:0},{id:'2.5',ty:'har',h:[0,1,2],intro:'hM',part:1},{id:'2.x',ty:'har',h:[0,1,2],ex:1}]},
  {k:'tn',ls:[{id:'3.1',ty:'tan',h:[0],intro:'tF'},{id:'3.2',ty:'tan',h:[1],intro:'tK'},{id:'3.3',ty:'tan',h:[2],intro:'tD'},{id:'3.4',ty:'tan',h:[0,1,2],mix:1,intro:'tM'},{id:'3.x',ty:'tan',h:[0,1,2],mix:1,ex:1}]},
- {soon:1},{soon:1},{soon:1},{soon:1},{soon:1}];
+ {k:'md',ls:[{id:'4.1',ty:'md',h:[0],intro:'mA'},{id:'4.2',ty:'md',h:[1],intro:'mI'},{id:'4.3',ty:'md',h:[2],intro:'mU'},{id:'4.4',ty:'md',h:[0,1,2],mix:1,intro:'mM'},{id:'4.x',ty:'md',h:[0,1,2],mix:1,ex:1}]},
+ {k:'wd',ls:[{id:'5.1',ty:'wd',set:['f'],intro:'wF'},{id:'5.2',ty:'wd',set:['a'],intro:'wA'},{id:'5.3',ty:'wd',set:['k'],intro:'wK'},{id:'5.4',ty:'wd',set:['d'],intro:'wD'},{id:'5.x',ty:'wd',set:['f','a','k','d'],ex:1}]},
+ {soon:1},{soon:1},{soon:1}];
 const st=()=>{const s=S();if(!s.abc||typeof s.abc!=='object')s.abc={};const a=s.abc;if(!a.d||typeof a.d!=='object'||Array.isArray(a.d))a.d={};if(typeof a.lv!=='number'||a.lv<0||a.lv>7)a.lv=0;return a};
 const sc=id=>{const v=st().d[id];return typeof v==='number'&&v>=0&&v<=100?v:-1};
 const passed=id=>sc(id)>=80;
@@ -59,13 +95,14 @@ const lsOpen=(n,j)=>lvOpen(n)&&(j===0||passed(LV[n].ls[j-1].id));
 const stars=v=>v>=95?3:v>=88?2:v>=80?1:0;
 function nextLs(){for(let n=0;n<LV.length;n++){if(LV[n].soon)return null;for(let j=0;j<LV[n].ls.length;j++)if(!passed(LV[n].ls[j].id))return lsOpen(n,j)?[n,j]:null}return null}
 const known=()=>{const s=new Set();G1.forEach((g,i)=>{if(passed('1.'+(i+1)))g.forEach(x=>s.add(x))});if(passed('1.x'))ALL.forEach(x=>s.add(x));return s};
-const lsTitle=(n,j)=>{const x=LV[n].ls[j],l=L();if(x.ex)return l.exam;if(x.ty==='let')return x.nw.map(i=>AR[i]).join(' ');if(x.ty==='har')return x.h.length>1?l.hM:hName(x.h[0]);return x.mix?l.tM:tName(x.h[0])};
-const lsSub=(n,j)=>{const x=LV[n].ls[j],l=L();if(x.ex)return n===0?l.exS:l.lvN[n]+' · 80%';if(x.ty==='let')return x.nw.map(nm).join(', ');if(x.ty==='har')return x.h.map(h=>'بَ بِ بُ'.split(' ')[h]).join(' ');return x.h.map(h=>AR[1]+TK[h]).join(' ')};
+const lsTitle=(n,j)=>{const x=LV[n].ls[j],l=L();if(x.ex)return l.exam;if(x.ty==='let')return x.nw.map(i=>AR[i]).join(' ');if(x.ty==='har')return x.h.length>1?l.hM:hName(x.h[0]);if(x.ty==='wd')return l['t'+x.intro]||l.exam;if(x.ty==='md')return x.mix?l.mM:unit(1,x.h[0],1).w+' · '+uT(unit(1,x.h[0],1));return x.mix?l.tM:tName(x.h[0])};
+const lsSub=(n,j)=>{const x=LV[n].ls[j],l=L();if(x.ex)return n===0?l.exS:l.lvN[n]+' · 80%';if(x.ty==='let')return x.nw.map(nm).join(', ');if(x.ty==='har')return x.h.map(h=>'بَ بِ بُ'.split(' ')[h]).join(' ');if(x.ty==='md')return x.h.map(h=>unit(1,h,1).w).join(' ');if(x.ty==='wd')return wset(x.set[0]).slice(0,3).map(u=>u.w).join(' ');return x.h.map(h=>AR[1]+TK[h]).join(' ')};
 const hName=h=>[['Фатха','Fəthə','Fatha'],['Кясра','Kəsrə','Kasra'],['Дамма','Zəmmə','Damma']][h][li()];
 const tName=h=>[['Фатхатан','İki üstün','Fathatan'],['Кясратан','İki əsrə','Kasratan'],['Даммятан','İki ötrə','Dammatan']][h][li()];
 /* ---------- sound ---------- */
 let AU=null;const AUB='abc/';
 function play(i,h,t){try{if(!AU){AU=new Audio();AU.setAttribute('playsinline','')}AU.pause();AU.src=AUB+String(i+1).padStart(2,'0')+(t?['an','in','un'][h]:HC[h])+'.mp3';AU.currentTime=0;const p=AU.play();if(p&&p.catch)p.catch(()=>{})}catch(_){}}
+function playF(f){if(!f)return;try{if(!AU){AU=new Audio();AU.setAttribute('playsinline','')}AU.pause();AU.src=AUB+f+'.mp3';AU.currentTime=0;const p=AU.play();if(p&&p.catch)p.catch(()=>{})}catch(_){}}
 function stop(){try{if(AU)AU.pause()}catch(_){}}
 /* ---------- helpers ---------- */
 const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -87,6 +124,21 @@ function build(n,j){const x=LV[n].ls[j],Q=[];
       for(const s of wrongL(i,kn,6)){if(ops.size>=4)break;const k=s+':'+h;if(tr(s,h)!==tr(i,h))ops.set(k,[s,h])}
       const opt=sh([...ops.values()].slice(0,4));
       Q.push(q%2===0?{k:'hsyl',i,h,opt}:{k:'rsyl',i,h,opt:opt})}
+  }else if(x.ty==='wd'){
+    const P=[].concat(...x.set.map(wset));if(!x.ex)Q.push({k:'usign',s:x.intro,ex:P.slice(0,3)});
+    const N=x.ex?18:12,tg=pick(P,N);
+    tg.forEach((u,q)=>{const M=new Map([[u.w,u]]);for(const o of sh(P.slice())){if(M.size>=4)break;if(!M.has(o.w)&&uT(o)!==uT(u))M.set(o.w,o)}
+      Q.push({k:u.a&&q%2===0?'hu':'ru',u,opt:sh([...M.values()])})});
+  }else if(x.ty==='md'){
+    const ex=[1,7,12].map(i=>unit(i,x.h[0],1));Q.push({k:'usign',s:x.intro,ex:x.mix?[unit(1,0,1),unit(1,1,1),unit(1,2,1)]:ex});
+    const N=x.ex?18:12;let last=-1;
+    for(let q=0;q<N;q++){let i;do{i=Math.floor(Math.random()*28)}while(i===last);last=i;const h=x.h[Math.floor(Math.random()*x.h.length)];
+      const tg=(x.mix&&Math.random()<.35)?unit(i,h,0):unit(i,h,1);
+      const M=new Map([[tg.w,tg]]);const alt=[unit(i,h,tg.l?0:1)];if(x.mix)for(const hh of [0,1,2])alt.push(unit(i,hh,1),unit(i,hh,0));
+      for(const u of sh(alt))if(M.size<3&&!M.has(u.w))M.set(u.w,u);
+      for(const s2 of wrongL(i,ALL,6)){if(M.size>=4)break;const u=unit(s2,h,tg.l);if(!M.has(u.w)&&uT(u)!==uT(tg))M.set(u.w,u)}
+      const opt=sh([...M.values()]);const hear=tg.a&&q%2===0;
+      Q.push({k:hear?'hu':'ru',u:tg,opt})}
   }else{
     Q.push({k:'sign',s:x.intro,h:x.h,tan:1});const N=x.ex?16:10;
     for(let q=0;q<N;q++){const i=Math.floor(Math.random()*28),h=x.h[Math.floor(Math.random()*x.h.length)],tn=x.mix?Math.random()<.6:true;
@@ -95,7 +147,7 @@ function build(n,j){const x=LV[n].ls[j],Q=[];
       if(tn&&q%3===1){const ops=new Map();ops.set(i+':'+h,[i,h]);for(const hh of sh([0,1,2]))if(ops.size<3)ops.set(i+':'+hh,[i,hh]);for(const s2 of wrongL(i,ALL,6)){if(ops.size>=4)break;ops.set(s2+':'+h,[s2,h])}Q.push({k:'htan',i,h,tn:1,opt:sh([...ops.values()])});continue}
       Q.push({k:'rtan',i,h,tn,ans,opt:sh([...set])})}
   }
-  return {n,j,Q,p:0,ok:0,tot:Q.filter(q=>!['intro','sign'].includes(q.k)).length,ans:null}}
+  return {n,j,Q,p:0,ok:0,tot:Q.filter(q=>!['intro','sign','usign'].includes(q.k)).length,ans:null}}
 /* ---------- views ---------- */
 let V=null,R=null;
 const hd=(t,back)=>`<div class="krhd abhd"><button class="zx" data-a="${back?'abhome':'close'}" aria-label="${L().back}">${back?'‹':'✕'}</button><h2 class="h2">${t}</h2><span></span></div>`;
@@ -126,6 +178,8 @@ function optB(o,q){const l=L();let inner,ok;
   else if(q.k==='see'){inner=`<span class="abon">${esc(nm(o))}${hn(o)?`<small>${esc(hn(o))}</small>`:''}</span>`;ok=o===q.i}
   else if(q.k==='hsyl'){inner=`<span class="zf abo">${syl(o[0],o[1])}</span>`;ok=o[0]===q.i&&o[1]===q.h}
   else if(q.k==='htan'){inner=`<span class="zf abo">${tsyl(o[0],o[1])}</span>`;ok=o[0]===q.i&&o[1]===q.h}
+  else if(q.k==='hu'){inner=`<span class="zf abo">${o.w}</span>`;ok=o.w===q.u.w}
+  else if(q.k==='ru'){inner=`<span class="abon">${esc(uT(o))}</span>`;ok=uT(o)===uT(q.u)}
   else if(q.k==='rsyl'){inner=`<span class="abon">${esc(tr(o[0],o[1]))}</span>`;ok=tr(o[0],o[1])===tr(q.i,q.h)}
   else{inner=`<span class="abon">${esc(o)}</span>`;ok=o===q.ans}
   const A=R.ans;let c='';if(A){if(ok)c='ok';else if(A.pick===o)c='no'}
@@ -137,21 +191,25 @@ function step(){const l=L();if(R.p>=R.Q.length){finish();return}const q=R.Q[R.p]
     <button class="btn abnx" data-a="abnx">${l.next}</button>`;setTimeout(()=>play(i,0),250)}
   else if(q.k==='sign'){const ex=q.tan?q.h.map(h=>tsyl(1,h)).join(' · '):q.h.map(h=>syl(1,h)).join(' · ');
     body=`<p class="abk0">${l.newS}</p><div class="abnew"><div class="abbig zf">${ex}</div><p>${esc(l[q.s])}</p>${q.tan?`<div class="absy zf">${q.h.map(h=>`<button data-a="abpl" data-v="1.${h}.1">${tsyl(1,h)}<small>${esc(ttr(1,h))}</small></button>`).join('')}</div>`:`<div class="absy zf">${q.h.map(h=>`<button data-a="abpl" data-v="1.${h}">${syl(1,h)}<small>${esc(tr(1,h))}</small></button>`).join('')}</div>`}</div><button class="btn abnx" data-a="abnx">${l.next}</button>`}
+  else if(q.k==='usign'){const anyA=q.ex.some(u=>u.a);
+    body=`<p class="abk0">${l.newS}</p><div class="abnew"><div class="abbig zf">${q.ex[0].w}</div><p>${esc(l[q.s])}</p><div class="absy zf">${q.ex.map(u=>`<button ${u.a?`data-a="abpf" data-v="${u.a}"`:''}>${u.w}<small>${esc(uT(u))}</small></button>`).join('')}</div>${anyA?'':`<p class="mut sm">${l.noSndW}</p>`}</div><button class="btn abnx" data-a="abnx">${l.next}</button>`;if(q.ex[0].a)setTimeout(()=>playF(q.ex[0].a),250)}
   else{let ttl,prm='';
     if(q.k==='hear'){ttl=l.hear;prm=`<button class="chip abag" data-a="abpl" data-v="${q.i}.0">▶ ${l.again}</button>`;if(!R.ans)setTimeout(()=>play(q.i,0),200)}
     else if(q.k==='hsyl'){ttl=l.hearS;prm=`<button class="chip abag" data-a="abpl" data-v="${q.i}.${q.h}">▶ ${l.again}</button>`;if(!R.ans)setTimeout(()=>play(q.i,q.h),200)}
     else if(q.k==='htan'){ttl=l.hearS;prm=`<button class="chip abag" data-a="abpl" data-v="${q.i}.${q.h}.1">▶ ${l.again}</button>`;if(!R.ans)setTimeout(()=>play(q.i,q.h,1),200)}
     else if(q.k==='see'){ttl=l.see;prm=`<div class="abbig zf">${AR[q.i]}</div>`}
     else if(q.k==='pick'){ttl=l.pick.replace('{n}',nm(q.i)+(hn(q.i)?' ('+hn(q.i)+')':''));prm=''}
+    else if(q.k==='hu'){ttl=l.hearW;prm=`<button class="chip abag" data-a="abpf" data-v="${q.u.a}">▶ ${l.again}</button>`;if(!R.ans)setTimeout(()=>playF(q.u.a),200)}
+    else if(q.k==='ru'){ttl=l.readW;prm=`<div class="abbig zf">${q.u.w}</div>`}
     else if(q.k==='rsyl'){ttl=l.read;prm=`<div class="abbig zf">${syl(q.i,q.h)}</div>`}
     else{ttl=l.read;prm=`<div class="abbig zf">${q.tn?tsyl(q.i,q.h):syl(q.i,q.h)}</div>`}
-    let fb='';if(R.ans){const rt=q.k==='rtan'?q.ans:q.k==='htan'?tsyl(q.i,q.h)+' · '+ttr(q.i,q.h):q.k==='rsyl'?tr(q.i,q.h):q.k==='hsyl'?syl(q.i,q.h)+' · '+tr(q.i,q.h):AR[q.i]+' · '+nm(q.i);
-      fb=`<div class="abfb ${R.ans.ok?'ok':'no'}"><b>${R.ans.ok?l.right:l.wrong} <span class="zf">${esc(rt)}</span></b>${!R.ans.ok&&q.i!=null&&TIP[q.i]&&q.k!=='rtan'?`<p class="mut sm">${esc(TIP[q.i][li()])}</p>`:''}</div><button class="btn abnx" data-a="abnx">${l.next}</button>`}
+    let fb='';if(R.ans){const rt=q.u?q.u.w+' · '+uT(q.u):q.k==='rtan'?q.ans:q.k==='htan'?tsyl(q.i,q.h)+' · '+ttr(q.i,q.h):q.k==='rsyl'?tr(q.i,q.h):q.k==='hsyl'?syl(q.i,q.h)+' · '+tr(q.i,q.h):AR[q.i]+' · '+nm(q.i);
+      fb=`<div class="abfb ${R.ans.ok?'ok':'no'}"><b>${R.ans.ok?l.right:l.wrong} <span class="zf">${esc(rt)}</span></b>${!R.ans.ok&&q.i!=null&&TIP[q.i]&&q.k!=='rtan'&&!q.u?`<p class="mut sm">${esc(TIP[q.i][li()])}</p>`:''}</div><button class="btn abnx" data-a="abnx">${l.next}</button>`}
     body=`<h2 class="h2 abttl">${esc(ttl)}</h2>${prm}<div class="abops">${q.opt.map(o=>optB(o,q)).join('')}</div>${fb}`}
   sheetIn(`<div class="abw abls2">${bar()}${body}</div>`)}
 function answer(v){const q=R.Q[R.p];if(!q||R.ans||!q.opt)return;let o;try{o=JSON.parse(decodeURIComponent(v))}catch(_){return}
-  let ok;if(q.k==='hear'||q.k==='see'||q.k==='pick')ok=o===q.i;else if(q.k==='hsyl'||q.k==='htan')ok=Array.isArray(o)&&o[0]===q.i&&o[1]===q.h;else if(q.k==='rsyl')ok=Array.isArray(o)&&tr(o[0],o[1])===tr(q.i,q.h);else ok=o===q.ans;
-  R.ans={ok,pick:q.opt.find(x=>JSON.stringify(x)===JSON.stringify(o))};if(ok){R.ok++;try{haptic('light')}catch(_){}}else{try{haptic('medium')}catch(_){}if(q.i!=null&&(q.k==='hear'||q.k==='hsyl'))play(q.i,q.h||0)}if(q.k==='rtan'||q.k==='htan')play(q.i,q.h,q.tn)
+  let ok;if(q.k==='hear'||q.k==='see'||q.k==='pick')ok=o===q.i;else if(q.k==='hsyl'||q.k==='htan')ok=Array.isArray(o)&&o[0]===q.i&&o[1]===q.h;else if(q.k==='rsyl')ok=Array.isArray(o)&&tr(o[0],o[1])===tr(q.i,q.h);else if(q.k==='hu')ok=!!o&&o.w===q.u.w;else if(q.k==='ru')ok=!!o&&Array.isArray(o.t)&&uT(o)===uT(q.u);else ok=o===q.ans;
+  R.ans={ok,pick:q.opt.find(x=>JSON.stringify(x)===JSON.stringify(o))};if(ok){R.ok++;try{haptic('light')}catch(_){}}else{try{haptic('medium')}catch(_){}if(q.i!=null&&(q.k==='hear'||q.k==='hsyl'))play(q.i,q.h||0)}if(q.k==='rtan'||q.k==='htan')play(q.i,q.h,q.tn);if(q.u&&q.u.a&&(q.k==='ru'||!ok))playF(q.u.a)
   step()}
 function finish(){stop();const l=L(),x=LV[R.n].ls[R.j],pc=R.tot?Math.round(R.ok/R.tot*100):100,a=st();
   if(pc>sc(x.id))a.d[x.id]=pc;a.last=H.today();
@@ -171,6 +229,7 @@ function click(a,v,b){
   if(a==='abgo'){const nx=nextLs();if(!st().st){first();return true}if(nx)go(nx[0],nx[1]);else home();return true}
   if(a==='abls'){const m=/^(\d)\.(\d+)$/.exec(v||'');if(!m)return true;const n=+m[1],j=+m[2];if(LV[n]&&LV[n].ls&&LV[n].ls[j]&&lsOpen(n,j))go(n,j);return true}
   if(a==='abpl'){const m=/^(\d+)\.(\d)(\.1)?$/.exec(v||'');if(m)play(+m[1],+m[2],!!m[3]);return true}
+  if(a==='abpf'){if(/^[a-z0-9_]{2,24}$/.test(v||''))playF(v);return true}
   if(a==='abans'){if(R&&v)answer(v);return true}
   if(a==='abnx'){if(!R)return true;R.p++;R.ans=null;step();return true}
   return false}
@@ -201,6 +260,6 @@ const css=document.createElement('style');css.textContent=`
 [data-theme=dark] .abtabs .chip.on{background:#fff;color:#0E1A33}[data-theme=dark] .abfb.ok{color:#5FD48E}[data-theme=dark] .abfb.no{color:#FF8A9C}
 `;document.head.appendChild(css);
 /* for automated checks: index of the right option on the current question */
-const okIdx=()=>{if(!R||!R.Q[R.p]||!R.Q[R.p].opt)return -1;const q=R.Q[R.p];return q.opt.findIndex(o=>q.k==='hear'||q.k==='see'||q.k==='pick'?o===q.i:q.k==='hsyl'||q.k==='htan'?o[0]===q.i&&o[1]===q.h:q.k==='rsyl'?tr(o[0],o[1])===tr(q.i,q.h):o===q.ans)};
+const okIdx=()=>{if(!R||!R.Q[R.p]||!R.Q[R.p].opt)return -1;const q=R.Q[R.p];return q.opt.findIndex(o=>q.k==='hear'||q.k==='see'||q.k==='pick'?o===q.i:q.k==='hsyl'||q.k==='htan'?o[0]===q.i&&o[1]===q.h:q.k==='rsyl'?tr(o[0],o[1])===tr(q.i,q.h):q.k==='hu'?o.w===q.u.w:q.k==='ru'?uT(o)===uT(q.u):o===q.ans)};
 window.ABC={card,click,home,open:home,okIdx,playing:()=>!!(AU&&!AU.paused)};
 })();

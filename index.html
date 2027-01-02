@@ -2635,7 +2635,7 @@ function render(){lkSync(today());
   const C=calc();
   {const ids=dailyIds(S.rank,today()).map(byId).filter(x=>x&&visible(x)),dy=S.days[today()],ad=!!dy&&ids.length>0&&ids.every(it=>satisfied(it,dy.done[it.id]));if(lastAll===false&&ad){sfx('done');haptic('medium');setTimeout(()=>burst(document.querySelector('.card.dq .bar'),22),80);if(S.honD!==today()){S.honD=today();setTimeout(honAsk,900)}ivMaybe()}lastAll=ad}
   checkSteps(C);
-  vSet(tab==='home'?vHome(C):tab==='quests'?vQuests(C):tab==='ranks'?vRanks(C):tab==='focus'?vFocus():tab==='top'?vTop():vProfile(C));document.documentElement.classList.toggle('fotab',tab==='focus');segShow();if(tab==='focus')setTimeout(foTick,0);
+  vSet(tab==='home'?vHome(C):tab==='quests'?vQuests(C):tab==='ranks'?vRanks(C):tab==='focus'?vFocus():tab==='top'?vTop():vProfile(C));{const fo=tab==='focus',was=document.documentElement.classList.contains('fotab');document.documentElement.classList.toggle('fotab',tab==='focus');if(fo!==was)applyTheme()}segShow();if(tab==='focus')setTimeout(foTick,0);
   {const tb=$('#tabs'),th=['home','quests','focus','top','profile'].map(k=>`<button class="tb ${tab===k?'on':''}" data-a="tab" data-v="${k}" aria-label="${t(LAB[k])}"${tab===k?' aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg><span>${t(LAB[k])}</span>${k==='quests'&&window.ILM&&ILM.due()?'<i class="ildot" aria-hidden="true"></i>':''}</button>`).join('');if(tb.innerHTML!==th)tb.innerHTML=th}
   updBadge();
   checkTitles(C);
@@ -6914,7 +6914,9 @@ function gBoot(){
 const MQ=window.matchMedia?matchMedia('(prefers-color-scheme: light)'):null;
 function applyTheme(){
   const m=S.theme||'auto',wk=(()=>{try{return WPV?WPV.k:wpOn()}catch(e){return ''}})(),wi=wk&&WPF.find(x=>x[0]===wk),wm=wi?wpMd(WPV?WPV.m:wpMode(wk)):null;
-  const r=wi?wm.t:m!=='auto'?m:tg?(tg.colorScheme==='light'?'light':'dark'):(MQ&&MQ.matches?'light':'dark');
+  const r0=wi?wm.t:m!=='auto'?m:tg?(tg.colorScheme==='light'?'light':'dark'):(MQ&&MQ.matches?'light':'dark');
+  /* Focus is always the night theme: tab bar, cards, page and status-bar colours included */
+  const r=(typeof tab!=='undefined'&&tab==='focus'&&S.onboarded)?'dark':r0;
   const de=document.documentElement;de.dataset.theme=r;de.dataset.style=wi?(wm.g?'glass':'std'):S.style==='glass'?'glass':'std';
   let ws=document.getElementById('wpst');if(wi){if(!ws){ws=document.createElement('style');ws.id='wpst';document.head.appendChild(ws)}const css=`html:not(.fotab) #bg{background:${wpBg(wk,r)}!important}html.fotab #bg{background:${wpBg(wk,'dark')}!important}`;if(ws.textContent!==css)ws.textContent=css}else if(ws)ws.textContent='';
   {const st=de.style;if(wi&&r==='dark'){const h=wi[4].dark[0],n=parseInt(h.slice(1),16),c=[n>>16,n>>8&255,n&255],L=f=>c.map(v=>Math.round(v+(255-v)*f)).join(',');st.setProperty('--sheetBg',wm.g?`rgba(${L(.06)},.6)`:`rgba(${L(.07)},.97)`);st.setProperty('--tab',wm.g?'rgba(255,255,255,.1)':`rgba(${L(.14)},.7)`)}else{st.removeProperty('--sheetBg');st.removeProperty('--tab')}}

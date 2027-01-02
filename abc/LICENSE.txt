@@ -1,0 +1,3 @@
+Letter sounds (abc/*.mp3): from the dataset "Pelafalan Huruf Hijaiyah" by Reinjin (Hugging Face),
+recorded at Pondok Tahfidz Yanbuul Qur'an, Kudus. Licensed under the Academic Free License v3.0 (AFL-3.0).
+Speaker: Fadli. Files were trimmed, normalised and converted to MP3.

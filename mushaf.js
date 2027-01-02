@@ -42,7 +42,7 @@ const ad=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 let Q=null,MP=null,TR={},ld=null;
 function load(){if(Q&&MP)return Promise.resolve();if(!ld)ld=Promise.all([H.quran(),fetch('qr/mp.json').then(r=>{if(!r.ok)throw 0;return r.json()})]).then(([q,m])=>{Q=q;MP=m}).catch(e=>{ld=null;throw e});return ld}
 /* ---------- state ---------- */
-function st(){const s=S();if(!s.mush||typeof s.mush!=='object')s.mush={p:1,h:{n:1,st:H.today(),d:30,r:''},hc:0,f:[],a:[],th:'n',fz:1,md:'pg',tr:0,dl:{}};const m=s.mush;if(!m.h)m.h={n:1,st:H.today(),d:30,r:''};if(!m.dl)m.dl={};if(!m.f)m.f=[];if(!m.a)m.a=[];return m}
+function st(){const s=S();if(!s.mush||typeof s.mush!=='object')s.mush={p:1,h:{n:1,st:H.today(),d:30,r:''},hc:0,f:[],a:[],th:'n',fz:1,md:'pg',tr:0,dl:{}};const m=s.mush;if(!m.h||typeof m.h!=='object')m.h={n:1,st:H.today(),d:30,r:''};if(typeof m.h.r!=='string')m.h.r='';if(!m.dl||typeof m.dl!=='object')m.dl={};if(!Array.isArray(m.f))m.f=[];if(!Array.isArray(m.a))m.a=[];if(!(m.p>=1&&m.p<=604))m.p=1;m.p=Math.round(m.p);if(m.lp&&typeof m.lp!=='object')delete m.lp;if(m.la&&!/^\d+:\d+$/.test(m.la))delete m.la;return m}
 const isRead=p=>st().h.r.charAt(p-1)==='1';
 function setRead(p){const h=st().h;let r=h.r.padEnd(NP,'0');if(r.charAt(p-1)==='1')return false;r=r.slice(0,p-1)+'1'+r.slice(p);h.r=r.replace(/0+$/,'');return true}
 const readCnt=()=>{const r=st().h.r;let n=0;for(const c of r)if(c==='1')n++;return n};
@@ -186,8 +186,9 @@ function readH(){const l=L(),m=st(),p=m.p||1,A=pageAyat(p),s0=A[0][0];const ln=m
   <div class="mnav"><button data-a="mspg" data-v="${p+1}" ${p>=NP?'disabled style="opacity:.3"':''}>‹ ${l.pg} ${Math.min(NP,p+1)}</button><span>${isRead(p)?'✓':''} ${p} / ${NP}</span><button data-a="mspg" data-v="${p-1}" ${p<=1?'disabled style="opacity:.3"':''}>${l.pg} ${Math.max(1,p-1)} ›</button></div></div>`}
 function trTxt(s,a){const lg=S().lang||'ru',k=lg+s;if(TR[k])return esc(TR[k][a-1]||'');loadTr(s);return `<span style="opacity:.6">${L().trLoad}</span>`}
 function loadTr(s){const lg=S().lang||'ru',k=lg+s;if(TR[k]||TR['_'+k])return;TR['_'+k]=1;fetch(`tr/${lg}/${s}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{TR[k]=j;delete TR['_'+k];if(V){V.keep=1;draw()}}).catch(()=>{delete TR['_'+k];toast(L().trErr)})}
+const nrm=x=>String(x).toLowerCase().replace(/ё/g,'е').replace(/йа/g,'я').replace(/йу/g,'ю').replace(/[ıİ]/g,'i').replace(/ə/g,'e').replace(/[\s\-‘’'`ʼ]/g,'').replace(/[\u064B-\u065F\u0670]/g,'');
 function pickH(){const l=L(),m=st(),p=m.p||1,cs=pageAyat(p)[0][0],cj=juzOf(p);let list='';
-  if(V.it!=='j'){for(let s=1;s<=114;s++){const fv=m.f.includes(s);list+=`<div class="msu2${s===cs?' cur':''}" data-k="${s} ${esc(surName(s).toLowerCase())} ${esc(surAr(s))}"><button data-a="msgo" data-v="${pageOf(s,1)}" style="display:flex;align-items:center;gap:12px;flex:1;background:none;border:0;color:inherit;text-align:start;padding:0;font:inherit;min-width:0"><span class="n">${s}</span><span class="x"><b>${esc(surName(s))}</b><small>${Q[s-1].length} ${l.ay} · ${l.pg} ${pageOf(s,1)}</small></span><span class="ar">${esc(surAr(s))}</span></button><button class="mstar" data-a="msfav" data-v="${s}" aria-label="${l.fav}">${fv?'★':'☆'}</button></div>`}}
+  if(V.it!=='j'){for(let s=1;s<=114;s++){const fv=m.f.includes(s);list+=`<div class="msu2${s===cs?' cur':''}" data-k="${s}" data-n="${esc(nrm(surName(s)+'|'+surAr(s)))}"><button data-a="msgo" data-v="${pageOf(s,1)}" style="display:flex;align-items:center;gap:12px;flex:1;background:none;border:0;color:inherit;text-align:start;padding:0;font:inherit;min-width:0"><span class="n">${s}</span><span class="x"><b>${esc(surName(s))}</b><small>${Q[s-1].length} ${l.ay} · ${l.pg} ${pageOf(s,1)}</small></span><span class="ar">${esc(surAr(s))}</span></button><button class="mstar" data-a="msfav" data-v="${s}" aria-label="${l.fav}">${fv?'★':'☆'}</button></div>`}}
   else{list='<div class="mjg">'+Array.from({length:30},(_,k)=>`<button class="${k+1===cj?'cur':''}" data-a="msgo" data-v="${juzPages(k)[0]}">${k+1}<small>${l.pg} ${juzPages(k)[0]}</small></button>`).join('')+'</div>'}
   return `<div class="mpk"><div class="mpkh"><div style="display:flex;align-items:center;gap:8px"><b style="flex:1;font-size:20px">${l.idx}</b><button class="mib" data-a="mspickx">✕</button></div>
   <div class="mseg" style="margin:0"><button class="${V.it!=='j'?'on':''}" data-a="msit" data-v="s">${l.suras}</button><button class="${V.it==='j'?'on':''}" data-a="msit" data-v="j">${l.juzs}</button></div>
@@ -226,7 +227,7 @@ function goPage(p,sel){p=Math.max(1,Math.min(NP,p));const m=st();stopAuIfOff(p);
 /* ---------- swipe (RTL book: finger to the right = next page) ---------- */
 function bindSwipe(w){let x0=0,y0=0,t0=0;w.addEventListener('touchstart',e=>{if(!V||V.v!=='read'||e.touches.length>1)return;x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now()},{passive:true});
   w.addEventListener('touchend',e=>{if(!V||V.v!=='read'||!t0)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;t0=0;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.6){if(e.target.closest('.mpanx,.mset,.mpl'))return;goPage(st().p+(dx>0?1:-1))}},{passive:true});
-  w.addEventListener('input',e=>{if((e.target.id==='msq'||e.target.id==='msq2')&&V){V.q=e.target.value;const q=V.q.trim().toLowerCase();w.querySelectorAll('[data-k]').forEach(r=>{r.style.display=!q||r.dataset.k.split(' ')[0]===q||r.dataset.k.includes(q)?'':'none'})}})}
+  w.addEventListener('input',e=>{if((e.target.id==='msq'||e.target.id==='msq2')&&V){V.q=e.target.value;const q=nrm(V.q.trim());w.querySelectorAll('[data-k]').forEach(r=>{r.style.display=!q||r.dataset.k===q||(!/^\d+$/.test(q)&&(r.dataset.n||'').includes(q))?'':'none'})}})}
 /* ---------- wake lock ---------- */
 async function reqWake(){try{if(!wl&&navigator.wakeLock)wl=await navigator.wakeLock.request('screen');if(wl)wl.addEventListener('release',()=>{wl=null})}catch(_){}}
 function relWake(){try{if(wl)wl.release()}catch(_){}wl=null}
@@ -274,21 +275,21 @@ function click(a,v,b){
   case 'mstr':m.tr=m.tr?0:1;save();V.keep=1;draw();return true;
   case 'msfz':m.fz=+v;save();V.keep=1;draw();return true;
   case 'mstj':{const s=S();s.tjw=s.tjw?0:1;if(!s.tjw)delete s.tjw;save();if(s.tjw&&!H.tjReady())H.tjLoad().then(()=>{if(V){V.keep=1;draw()}}).catch(()=>toast(l.trErr));V.keep=1;draw();return true}
-  case 'msplay':{const [s,x]=V.sel;if(v==='page'){const A=pageAyat(m.p);const i=A.findIndex(q=>q[0]===s&&q[1]===x);playQ(A.slice(Math.max(0,i)),1,m.p)}else playQ([[s,x]],+v,m.p);return true}
+  case 'msplay':{if(!V.sel)return true;const [s,x]=V.sel;if(v==='page'){const A=pageAyat(m.p);const i=A.findIndex(q=>q[0]===s&&q[1]===x);playQ(A.slice(Math.max(0,i)),1,m.p)}else playQ([[s,x]],+v,m.p);return true}
   case 'mspp':if(AU.el){if(AU.el.paused){const pr=AU.el.play();if(pr&&pr.catch)pr.catch(()=>{})}else AU.el.pause()}updPl();return true;
   case 'msstop':stopAu();V.keep=1;draw();return true;
-  case 'msls':{const [s,x]=V.sel;V.ls={s,a1:x,a2:x};V.keep=1;draw();return true}
+  case 'msls':{if(!V.sel)return true;const [s,x]=V.sel;V.ls={s,a1:x,a2:x};V.keep=1;draw();return true}
   case 'msquiet':{const w=document.getElementById('msW');w.classList.toggle('quiet');return true}
   case 'mslsx':V.ls=null;V.keep=1;draw();return true;
-  case 'msrg':{const [k,d]=v.split(':'),n=Q[V.ls.s-1].length;V.ls[k]=Math.max(1,Math.min(n,V.ls[k]+ +d));if(V.ls.a2<V.ls.a1)V.ls.a2=V.ls.a1;V.keep=1;draw();try{haptic('light')}catch(_){}return true}
-  case 'msrq':V.ls.a2=+v;V.keep=1;draw();return true;
+  case 'msrg':{if(!V.ls)return true;const [k,d]=v.split(':'),n=Q[V.ls.s-1].length;V.ls[k]=Math.max(1,Math.min(n,V.ls[k]+ +d));if(V.ls.a2<V.ls.a1)V.ls.a2=V.ls.a1;V.keep=1;draw();try{haptic('light')}catch(_){}return true}
+  case 'msrq':if(!V.ls)return true;V.ls.a2=+v;V.keep=1;draw();return true;
   case 'mslo':{const [k,x]=v.split(':');lp()[k]=+x;save();V.keep=1;draw();return true}
   case 'mshide':lp().hide=lp().hide?0:1;save();V.keep=1;draw();return true;
-  case 'mslsgo':{const {s,a1,a2}=V.ls,L2=[];for(let x=a1;x<=a2;x++)L2.push([s,x]);playQ(L2,lp().rep,pageOf(s,a1));return true}
+  case 'mslsgo':{if(!V.ls)return true;const {s,a1,a2}=V.ls,L2=[];for(let x=a1;x<=a2;x++)L2.push([s,x]);playQ(L2,lp().rep,pageOf(s,a1));return true}
   case 'msrate':{const r=[.75,1,1.25],i=(r.indexOf(AU.rate)+1)%3;AU.rate=r[i];lp().rate=r[i];save();if(AU.el){AU.el.defaultPlaybackRate=AU.rate;AU.el.playbackRate=AU.rate}updPl();return true}
-  case 'msstar':{const [s,x]=V.sel,k=s+':'+x,i=m.a.indexOf(k);if(i>=0)m.a.splice(i,1);else m.a.unshift(k);if(m.a.length>200)m.a.length=200;save();V.keep=1;draw();try{haptic('light')}catch(_){}return true}
+  case 'msstar':{if(!V.sel)return true;const [s,x]=V.sel,k=s+':'+x,i=m.a.indexOf(k);if(i>=0)m.a.splice(i,1);else m.a.unshift(k);if(m.a.length>200)m.a.length=200;save();V.keep=1;draw();try{haptic('light')}catch(_){}return true}
   case 'msbm':m.bm=m.p;save();toast('🔖 '+l.bmSet);V.sel=null;V.keep=1;draw();return true;
-  case 'mscopy':{const [s,x]=V.sel;const txt=Q[s-1][x-1]+` (${surName(s)} ${x})`;try{navigator.clipboard.writeText(txt).then(()=>toast(l.copied),()=>toast(l.copied))}catch(_){}return true}
+  case 'mscopy':{if(!V.sel)return true;const [s,x]=V.sel;const txt=Q[s-1][x-1]+` (${surName(s)} ${x})`;try{navigator.clipboard.writeText(txt).then(()=>toast(l.copied),()=>toast(l.copied))}catch(_){}return true}
   }return true}
 function info(){if(!Q||!MP){load().then(()=>{try{render()}catch(_){}}).catch(()=>{});return null}const m=st(),p=m.p||1,s=pageAyat(p)[0][0],l=L();return {p,sur:surName(s),pg:l.pg+' '+p,sub:`${l.t} · ${l.hatm} ${Math.round(readCnt()/NP*100)}%`}}
 window.MUS={card,click,open,close,info};

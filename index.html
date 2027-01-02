@@ -3069,16 +3069,16 @@ function pubCard(){return `<section class="card u-mt14px"><div class="set" style
 /* leagues («Камни»): 7 stones from the server (/lg). Only public profiles take part; a stone opens when 20 people earn it */
 const LGC=[['#E8A13A','#A35F12'],['#3CC7C2','#157C7A'],['#A77BEA','#5B2FA8'],['#2FC27A','#0E7445'],['#4C7DFF','#1B3FB5'],['#F0506A','#A0142E'],['#BFE6FF','#5E9CC4']];
 let lgU=0;
-function gemA(i,s){i=Math.max(0,Math.min(6,i));const [c1,c2]=LGC[i],g='lg'+(++lgU),bl=2+i*1.6;
+function gemA(i,s){i=Math.max(0,Math.min(6,i));const [c1,c2]=LGC[i],g='lg'+(++lgU),bl=1.2+i*.55;
   const sp=[[40,10],[8,14],[42,36]].slice(0,Math.max(0,i-3)).map(([x,y])=>`<path d="M${x},${y-3}l1,2 2,1-2,1-1,2-1-2-2-1 2-1z" fill="#fff" opacity=".9"/>`).join('');
-  return `<svg width="${s}" height="${s}" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient><filter id="${g}f" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="${bl}"/></filter></defs><path d="M14 10h20l8 10-18 20L6 20z" fill="${c1}" opacity=".55" filter="url(#${g}f)"/><path d="M14 10h20l8 10-18 20L6 20z" fill="url(#${g})"/><path d="M6 20h36M14 10l5 10 5-10 5 10 5-10M19 20l5 20 5-20" stroke="#fff" stroke-opacity=".5" stroke-width="1" fill="none"/><path d="M14 10h10l-5 10H6z" fill="#fff" opacity=".28"/>${sp}</svg>`}
+  return `<svg width="${s}" height="${s}" viewBox="-7 -7 62 62" overflow="visible" style="overflow:visible" aria-hidden="true"><defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient><filter id="${g}f" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="${bl}"/></filter></defs><path d="M14 10h20l8 10-18 20L6 20z" fill="${c1}" opacity=".55" filter="url(#${g}f)"/><path d="M14 10h20l8 10-18 20L6 20z" fill="url(#${g})"/><path d="M6 20h36M14 10l5 10 5-10 5 10 5-10M19 20l5 20 5-20" stroke="#fff" stroke-opacity=".5" stroke-width="1" fill="none"/><path d="M14 10h10l-5 10H6z" fill="#fff" opacity=".28"/>${sp}</svg>`}
 const lgN=l=>t('lgNm').split(',')[Math.max(1,Math.min(7,l))-1];
 function lgZones(k,lg){const up=lg>=7?0:k>=5?Math.max(1,Math.round(k*.2)):k>=2?1:0,dn=lg<=1?0:Math.round(k*.2);return {up,dn}}
-function lgLadder(open,lg){return `<div class="lglad">${[7,6,5,4,3,2,1].map(l=>`<div class="lgst ${l===lg?'cur':''} ${l>open?'lk':''}">${gemA(l-1,36)}<div class="u-fx1"><b>${lgN(l)}</b><small>${t('lgNth').replace('{n}',l)}${l>open?' · '+t('lgLock'):''}</small></div>${l===lg?`<em>${t('lgHere')}</em>`:''}</div>`).join('')}</div>`}
+function lgLadder(open,lg){return `<div class="lglad">${[7,6,5,4,3,2,1].map(l=>`<div class="lgst ${l===lg?'cur':''} ${l>open?'lk':''}">${gemA(l-1,44)}<div class="u-fx1"><b>${lgN(l)}</b><small>${t('lgNth').replace('{n}',l)}${l>open?' · '+t('lgLock'):''}</small></div>${l===lg?`<em>${t('lgHere')}</em>`:''}</div>`).join('')}</div>`}
 function lgRes(L){if(!L||S.lgSeen===L.wk)return '';const k={'1':'lgR1','0':'lgR0','-1':'lgRd','2':'lgR2','3':'lgR3'}[String(L.res)]||'lgR0',to=L.res==2?Math.min(7,(L.nlg||L.lg)+1):(L.nlg||L.lg);
-  return `<section class="lgres">${gemA(to-1,52)}<div class="u-fx1"><small>${t('lgWkRes')}${L.pl?' · '+t('lgPl').replace('{n}',L.pl):''}</small><b>${t(k).replace('{s}',lgN(to))}</b></div><button class="lgx" data-a="lgseen" data-v="${esc(L.wk)}" aria-label="${t('shCl')}">✕</button></section>`}
+  return `<section class="lgres">${gemA(to-1,58)}<div class="u-fx1"><small>${t('lgWkRes')}${L.pl?' · '+t('lgPl').replace('{n}',L.pl):''}</small><b>${t(k).replace('{s}',lgN(to))}</b></div><button class="lgx" data-a="lgseen" data-v="${esc(L.wk)}" aria-label="${t('shCl')}">✕</button></section>`}
 function vLeague(D){
-  if(D.st==='soon')return `<section class="card lgsoon"><div class="lghi">${gemA(2,56)}</div><h2 class="h2">${t('lgSoon')}</h2><p class="mut sm">${t('lgSoonS')}</p></section><div class="u-fs15px u-m14px-0-6px h2">${t('lgAll')}</div>${lgLadder(7,0)}<p class="u-m12px-0-0 mut sm">${t('lgHow')}</p>`;
+  if(D.st==='soon')return `<section class="card lgsoon"><div class="lghi">${gemA(2,66)}</div><h2 class="h2">${t('lgSoon')}</h2><p class="mut sm">${t('lgSoonS')}</p></section><div class="u-fs15px u-m14px-0-6px h2">${t('lgAll')}</div>${lgLadder(7,0)}<p class="u-m12px-0-0 mut sm">${t('lgHow')}</p>`;
   if(D.st==='hid')return `<section class="card"><p class="u-m6px-0 mut">${t('lgHid')}</p></section>`+pubCard();
   const lg=D.lg||1,L=D.list||[],me=L.findIndex(x=>x.p===D.mypid),k=L.length,Z=lgZones(k,lg),[c1,c2]=LGC[lg-1];
   let line;
@@ -3087,8 +3087,8 @@ function vLeague(D){
   else if(Z.up&&me>=0){const need=L[Z.up-1].s-L[me].s+1;line=t('lgPl').replace('{n}',me+1)+' · '+t('lgToUp').replace('{n}',fmt(need))}
   else line=t('lgPl').replace('{n}',me+1);
   let h=lgRes(D.last);
-  h+=`<section class="lghero" style="background:linear-gradient(135deg,${c2},${c1})"><span class="lghi">${gemA(lg-1,60)}</span><div class="u-fx1"><small>${t('lgOf').replace('{n}',lg)}</small><b>${lgN(lg)}</b><span>${line}</span></div></section>`;
-  if(D.q&&lg<7)h+=`<section class="card lgq"><div>${gemA(lg,40)}</div><div class="u-fx1"><b>${t('lgQ').replace('{s}',lgN(lg+1))}</b><div class="mut sm">${t('lgQS').replace('{n}',D.qn||0).replace(/\{m\}/g,D.need||20)}</div><div class="lgbar"><i style="width:${Math.min(100,Math.round(100*(D.qn||0)/(D.need||20)))}%"></i></div></div></section>`;
+  h+=`<section class="lghero" style="background:linear-gradient(135deg,${c2},${c1})"><span class="lghi">${gemA(lg-1,70)}</span><div class="u-fx1"><small>${t('lgOf').replace('{n}',lg)}</small><b>${lgN(lg)}</b><span>${line}</span></div></section>`;
+  if(D.q&&lg<7)h+=`<section class="card lgq"><div>${gemA(lg,48)}</div><div class="u-fx1"><b>${t('lgQ').replace('{s}',lgN(lg+1))}</b><div class="mut sm">${t('lgQS').replace('{n}',D.qn||0).replace(/\{m\}/g,D.need||20)}</div><div class="lgbar"><i style="width:${Math.min(100,Math.round(100*(D.qn||0)/(D.need||20)))}%"></i></div></div></section>`;
   else if(lg===D.open&&lg<7&&D.qn)h+=`<p class="u-m8px-0-0 mut sm">${t('lgQO').replace('{s}',lgN(lg+1)).replace('{n}',D.qn).replace('{m}',D.need||20)}</p>`;
   h+=`<div class="lgdays">${[1,2,3,4,5,6,7].map(i=>`<i class="${i<=D.dn?'on':''}"></i>`).join('')}<span>${t('lgDays').replace('{n}',D.dn||0)}</span></div>`;
   if(!k)h+=`<section class="u-tacenter card"><p class="u-m6px-0 mut">${t('lgEmpty')}</p></section>`;

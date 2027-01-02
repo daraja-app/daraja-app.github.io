@@ -1,6 +1,6 @@
 /* DARAJA «Азбука Корана». Order of the Turkish Elifba: letters → fatha, kasra, damma → tanwin → (later) long vowels,
    letter forms, words, sukun and shadda, madd and special rules. Lesson = short exercises, pass mark 80%, lessons open one by one.
-   Sound: one adult male voice, 28 letters × fatha/kasra/damma (abc/NNa|i|u.mp3). Tanwin has no recordings yet: reading exercises only. */
+   Sound: one adult male voice, 28 letters × fatha/kasra/damma (abc/NNa|i|u.mp3). Tanwin: abc/NNan|in|un.mp3. Recordings cut from the Elifba lessons and cleaned. */
 (()=>{
 const H=window.ABH,{esc,haptic,toast,save,sheetIn}=H,S=H.S,li=H.li;
 const AR='ابتثجحخدذرزسشصضطظعغفقكلمنهوي'.split('');
@@ -65,7 +65,7 @@ const hName=h=>[['Фатха','Fəthə','Fatha'],['Кясра','Kəsrə','Kasra'
 const tName=h=>[['Фатхатан','İki üstün','Fathatan'],['Кясратан','İki əsrə','Kasratan'],['Даммятан','İki ötrə','Dammatan']][h][li()];
 /* ---------- sound ---------- */
 let AU=null;const AUB='abc/';
-function play(i,h){try{if(!AU){AU=new Audio();AU.setAttribute('playsinline','')}AU.pause();AU.src=AUB+String(i+1).padStart(2,'0')+HC[h]+'.mp3';AU.currentTime=0;const p=AU.play();if(p&&p.catch)p.catch(()=>{})}catch(_){}}
+function play(i,h,t){try{if(!AU){AU=new Audio();AU.setAttribute('playsinline','')}AU.pause();AU.src=AUB+String(i+1).padStart(2,'0')+(t?['an','in','un'][h]:HC[h])+'.mp3';AU.currentTime=0;const p=AU.play();if(p&&p.catch)p.catch(()=>{})}catch(_){}}
 function stop(){try{if(AU)AU.pause()}catch(_){}}
 /* ---------- helpers ---------- */
 const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -92,6 +92,7 @@ function build(n,j){const x=LV[n].ls[j],Q=[];
     for(let q=0;q<N;q++){const i=Math.floor(Math.random()*28),h=x.h[Math.floor(Math.random()*x.h.length)],tn=x.mix?Math.random()<.6:true;
       const ans=tn?ttr(i,h):tr(i,h);const set=new Set([ans]);const cand=[ttr(i,0),ttr(i,1),ttr(i,2),tr(i,0),tr(i,1),tr(i,2)];
       for(const c of sh(cand))if(set.size<4)set.add(c);
+      if(tn&&q%3===1){const ops=new Map();ops.set(i+':'+h,[i,h]);for(const hh of sh([0,1,2]))if(ops.size<3)ops.set(i+':'+hh,[i,hh]);for(const s2 of wrongL(i,ALL,6)){if(ops.size>=4)break;ops.set(s2+':'+h,[s2,h])}Q.push({k:'htan',i,h,tn:1,opt:sh([...ops.values()])});continue}
       Q.push({k:'rtan',i,h,tn,ans,opt:sh([...set])})}
   }
   return {n,j,Q,p:0,ok:0,tot:Q.filter(q=>!['intro','sign'].includes(q.k)).length,ans:null}}
@@ -124,6 +125,7 @@ function optB(o,q){const l=L();let inner,ok;
   if(q.k==='hear'||q.k==='pick'){inner=`<span class="zf abo">${AR[o]}</span>`;ok=o===q.i}
   else if(q.k==='see'){inner=`<span class="abon">${esc(nm(o))}${hn(o)?`<small>${esc(hn(o))}</small>`:''}</span>`;ok=o===q.i}
   else if(q.k==='hsyl'){inner=`<span class="zf abo">${syl(o[0],o[1])}</span>`;ok=o[0]===q.i&&o[1]===q.h}
+  else if(q.k==='htan'){inner=`<span class="zf abo">${tsyl(o[0],o[1])}</span>`;ok=o[0]===q.i&&o[1]===q.h}
   else if(q.k==='rsyl'){inner=`<span class="abon">${esc(tr(o[0],o[1]))}</span>`;ok=tr(o[0],o[1])===tr(q.i,q.h)}
   else{inner=`<span class="abon">${esc(o)}</span>`;ok=o===q.ans}
   const A=R.ans;let c='';if(A){if(ok)c='ok';else if(A.pick===o)c='no'}
@@ -134,21 +136,22 @@ function step(){const l=L();if(R.p>=R.Q.length){finish();return}const q=R.Q[R.p]
     <div class="absim"><span class="mut sm">${l.sim}:</span> ${sim.map(s=>`<span class="zf">${AR[s]}</span> <small class="mut">${esc(nm(s))}</small>`).join(' · ')}</div>
     <button class="btn abnx" data-a="abnx">${l.next}</button>`;setTimeout(()=>play(i,0),250)}
   else if(q.k==='sign'){const ex=q.tan?q.h.map(h=>tsyl(1,h)).join(' · '):q.h.map(h=>syl(1,h)).join(' · ');
-    body=`<p class="abk0">${l.newS}</p><div class="abnew"><div class="abbig zf">${ex}</div><p>${esc(l[q.s])}</p>${q.tan?`<p class="mut sm">${l.noSnd}</p>`:`<div class="absy zf">${q.h.map(h=>`<button data-a="abpl" data-v="1.${h}">${syl(1,h)}<small>${esc(tr(1,h))}</small></button>`).join('')}</div>`}</div><button class="btn abnx" data-a="abnx">${l.next}</button>`}
+    body=`<p class="abk0">${l.newS}</p><div class="abnew"><div class="abbig zf">${ex}</div><p>${esc(l[q.s])}</p>${q.tan?`<div class="absy zf">${q.h.map(h=>`<button data-a="abpl" data-v="1.${h}.1">${tsyl(1,h)}<small>${esc(ttr(1,h))}</small></button>`).join('')}</div>`:`<div class="absy zf">${q.h.map(h=>`<button data-a="abpl" data-v="1.${h}">${syl(1,h)}<small>${esc(tr(1,h))}</small></button>`).join('')}</div>`}</div><button class="btn abnx" data-a="abnx">${l.next}</button>`}
   else{let ttl,prm='';
     if(q.k==='hear'){ttl=l.hear;prm=`<button class="chip abag" data-a="abpl" data-v="${q.i}.0">▶ ${l.again}</button>`;if(!R.ans)setTimeout(()=>play(q.i,0),200)}
     else if(q.k==='hsyl'){ttl=l.hearS;prm=`<button class="chip abag" data-a="abpl" data-v="${q.i}.${q.h}">▶ ${l.again}</button>`;if(!R.ans)setTimeout(()=>play(q.i,q.h),200)}
+    else if(q.k==='htan'){ttl=l.hearS;prm=`<button class="chip abag" data-a="abpl" data-v="${q.i}.${q.h}.1">▶ ${l.again}</button>`;if(!R.ans)setTimeout(()=>play(q.i,q.h,1),200)}
     else if(q.k==='see'){ttl=l.see;prm=`<div class="abbig zf">${AR[q.i]}</div>`}
     else if(q.k==='pick'){ttl=l.pick.replace('{n}',nm(q.i)+(hn(q.i)?' ('+hn(q.i)+')':''));prm=''}
     else if(q.k==='rsyl'){ttl=l.read;prm=`<div class="abbig zf">${syl(q.i,q.h)}</div>`}
     else{ttl=l.read;prm=`<div class="abbig zf">${q.tn?tsyl(q.i,q.h):syl(q.i,q.h)}</div>`}
-    let fb='';if(R.ans){const rt=q.k==='rtan'?q.ans:q.k==='rsyl'?tr(q.i,q.h):q.k==='hsyl'?syl(q.i,q.h)+' · '+tr(q.i,q.h):AR[q.i]+' · '+nm(q.i);
+    let fb='';if(R.ans){const rt=q.k==='rtan'?q.ans:q.k==='htan'?tsyl(q.i,q.h)+' · '+ttr(q.i,q.h):q.k==='rsyl'?tr(q.i,q.h):q.k==='hsyl'?syl(q.i,q.h)+' · '+tr(q.i,q.h):AR[q.i]+' · '+nm(q.i);
       fb=`<div class="abfb ${R.ans.ok?'ok':'no'}"><b>${R.ans.ok?l.right:l.wrong} <span class="zf">${esc(rt)}</span></b>${!R.ans.ok&&q.i!=null&&TIP[q.i]&&q.k!=='rtan'?`<p class="mut sm">${esc(TIP[q.i][li()])}</p>`:''}</div><button class="btn abnx" data-a="abnx">${l.next}</button>`}
     body=`<h2 class="h2 abttl">${esc(ttl)}</h2>${prm}<div class="abops">${q.opt.map(o=>optB(o,q)).join('')}</div>${fb}`}
   sheetIn(`<div class="abw abls2">${bar()}${body}</div>`)}
 function answer(v){const q=R.Q[R.p];if(!q||R.ans||!q.opt)return;let o;try{o=JSON.parse(decodeURIComponent(v))}catch(_){return}
-  let ok;if(q.k==='hear'||q.k==='see'||q.k==='pick')ok=o===q.i;else if(q.k==='hsyl')ok=Array.isArray(o)&&o[0]===q.i&&o[1]===q.h;else if(q.k==='rsyl')ok=Array.isArray(o)&&tr(o[0],o[1])===tr(q.i,q.h);else ok=o===q.ans;
-  R.ans={ok,pick:q.opt.find(x=>JSON.stringify(x)===JSON.stringify(o))};if(ok){R.ok++;try{haptic('light')}catch(_){}}else{try{haptic('medium')}catch(_){}if(q.i!=null&&(q.k==='hear'||q.k==='hsyl'))play(q.i,q.h||0)}
+  let ok;if(q.k==='hear'||q.k==='see'||q.k==='pick')ok=o===q.i;else if(q.k==='hsyl'||q.k==='htan')ok=Array.isArray(o)&&o[0]===q.i&&o[1]===q.h;else if(q.k==='rsyl')ok=Array.isArray(o)&&tr(o[0],o[1])===tr(q.i,q.h);else ok=o===q.ans;
+  R.ans={ok,pick:q.opt.find(x=>JSON.stringify(x)===JSON.stringify(o))};if(ok){R.ok++;try{haptic('light')}catch(_){}}else{try{haptic('medium')}catch(_){}if(q.i!=null&&(q.k==='hear'||q.k==='hsyl'))play(q.i,q.h||0)}if(q.k==='rtan'||q.k==='htan')play(q.i,q.h,q.tn)
   step()}
 function finish(){stop();const l=L(),x=LV[R.n].ls[R.j],pc=R.tot?Math.round(R.ok/R.tot*100):100,a=st();
   if(pc>sc(x.id))a.d[x.id]=pc;a.last=H.today();save();const s=stars(pc),nx=nextLs();V={v:'fin'};
@@ -164,7 +167,7 @@ function click(a,v,b){
   if(a==='ablv'){const n=+v;if(n>=0&&n<8){st().lv=n;save();home()}return true}
   if(a==='abgo'){const nx=nextLs();if(!st().st){first();return true}if(nx)go(nx[0],nx[1]);else home();return true}
   if(a==='abls'){const m=/^(\d)\.(\d+)$/.exec(v||'');if(!m)return true;const n=+m[1],j=+m[2];if(LV[n]&&LV[n].ls&&LV[n].ls[j]&&lsOpen(n,j))go(n,j);return true}
-  if(a==='abpl'){const m=/^(\d+)\.(\d)$/.exec(v||'');if(m)play(+m[1],+m[2]);return true}
+  if(a==='abpl'){const m=/^(\d+)\.(\d)(\.1)?$/.exec(v||'');if(m)play(+m[1],+m[2],!!m[3]);return true}
   if(a==='abans'){if(R&&v)answer(v);return true}
   if(a==='abnx'){if(!R)return true;R.p++;R.ans=null;step();return true}
   return false}
@@ -195,6 +198,6 @@ const css=document.createElement('style');css.textContent=`
 [data-theme=dark] .abtabs .chip.on{background:#fff;color:#0E1A33}[data-theme=dark] .abfb.ok{color:#5FD48E}[data-theme=dark] .abfb.no{color:#FF8A9C}
 `;document.head.appendChild(css);
 /* for automated checks: index of the right option on the current question */
-const okIdx=()=>{if(!R||!R.Q[R.p]||!R.Q[R.p].opt)return -1;const q=R.Q[R.p];return q.opt.findIndex(o=>q.k==='hear'||q.k==='see'||q.k==='pick'?o===q.i:q.k==='hsyl'?o[0]===q.i&&o[1]===q.h:q.k==='rsyl'?tr(o[0],o[1])===tr(q.i,q.h):o===q.ans)};
+const okIdx=()=>{if(!R||!R.Q[R.p]||!R.Q[R.p].opt)return -1;const q=R.Q[R.p];return q.opt.findIndex(o=>q.k==='hear'||q.k==='see'||q.k==='pick'?o===q.i:q.k==='hsyl'||q.k==='htan'?o[0]===q.i&&o[1]===q.h:q.k==='rsyl'?tr(o[0],o[1])===tr(q.i,q.h):o===q.ans)};
 window.ABC={card,click,home,open:home,okIdx,playing:()=>!!(AU&&!AU.paused)};
 })();

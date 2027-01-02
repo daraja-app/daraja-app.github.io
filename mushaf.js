@@ -6,7 +6,7 @@
 (()=>{
 const H=window.MSH,{esc,haptic,toast,save,render}=H,S=H.S;
 const T={
- ru:{auTap:'Нажмите ▶ ещё раз',lsT:'Слушать',lsFrom:'С аята',lsTo:'По аят',lsThis:'Этот аят',lsPage:'До конца страницы',lsSur:'До конца суры',lsRepA:'Повтор каждого аята',lsRepAll:'Повтор отрывка',lsGap:'Пауза между повторами',lsSec:'с',lsRate:'Скорость',lsHide:'Скрыть текст (проверить себя)',lsHideS:'нажмите на аят, чтобы увидеть',lsGo:'Слушать',lsAy:'аят',lsRp:'повтор',lsLast:'Здесь вы остановились',t:'Мусхаф',draft:'Черновик · видно только вам',cont:'Продолжить',pg:'стр.',juz:'джуз',read:'Читать',today:'Сегодня',of:'из',
+ ru:{rtT:'Чтение засчитается через 5 минут · {m} из {n} мин',auTap:'Нажмите ▶ ещё раз',lsT:'Слушать',lsFrom:'С аята',lsTo:'По аят',lsThis:'Этот аят',lsPage:'До конца страницы',lsSur:'До конца суры',lsRepA:'Повтор каждого аята',lsRepAll:'Повтор отрывка',lsGap:'Пауза между повторами',lsSec:'с',lsRate:'Скорость',lsHide:'Скрыть текст (проверить себя)',lsHideS:'нажмите на аят, чтобы увидеть',lsGo:'Слушать',lsAy:'аят',lsRp:'повтор',lsLast:'Здесь вы остановились',t:'Мусхаф',draft:'Черновик · видно только вам',cont:'Продолжить',pg:'стр.',juz:'джуз',read:'Читать',today:'Сегодня',of:'из',
   wird:'Вирд на сегодня',streak:'дн. подряд',plan:'Хатм по плану',planS:'Выберите срок — приложение разделит 604 страницы по дням',
   days:'дней',perDay:'стр. в день',until:'закончите к',hatm:'Хатм',hatmN:'Хатм №',done:'завершено',idx:'Оглавление',suras:'Суры',juzs:'Джузы',
   search:'Поиск суры',ay:'аятов',fav:'Избранные суры',favE:'Нажмите ☆ у суры в оглавлении — она появится здесь',my:'Мои аяты',myE:'Нажмите на аят и ★ — он сохранится здесь',
@@ -16,7 +16,7 @@ const T={
   credit:'Чтение Корана · +8',hatmDone:'Хатм завершён',hatmDoneS:'Машаллах! Вы прочитали весь Коран',newHatm:'Начать новый хатм',
   left:'осталось',pagesRead:'прочитано',noPlan:'без срока',change:'Изменить',close:'Закрыть',hint:'Листайте пальцем: вправо — следующая страница',repN:'повтор',
   sura:'сура',ayah:'аят',setPlan:'Выбрать',startHere:'Начать отсюда'},
- az:{auTap:'▶ düyməsinə yenidən basın',lsT:'Dinlə',lsFrom:'Ayədən',lsTo:'Ayəyədək',lsThis:'Bu ayə',lsPage:'Səhifənin sonunadək',lsSur:'Surənin sonunadək',lsRepA:'Hər ayənin təkrarı',lsRepAll:'Hissənin təkrarı',lsGap:'Təkrarlar arası fasilə',lsSec:'san',lsRate:'Sürət',lsHide:'Mətni gizlət (özünü yoxla)',lsHideS:'görmək üçün ayəyə basın',lsGo:'Dinlə',lsAy:'ayə',lsRp:'təkrar',lsLast:'Burada dayanmışdınız',t:'Mushaf',draft:'Qaralama · yalnız sizə görünür',cont:'Davam et',pg:'səh.',juz:'cüz',read:'Oxu',today:'Bu gün',of:'/',
+ az:{rtT:'Oxu 5 dəqiqədən sonra sayılacaq · {m}/{n} dəq',auTap:'▶ düyməsinə yenidən basın',lsT:'Dinlə',lsFrom:'Ayədən',lsTo:'Ayəyədək',lsThis:'Bu ayə',lsPage:'Səhifənin sonunadək',lsSur:'Surənin sonunadək',lsRepA:'Hər ayənin təkrarı',lsRepAll:'Hissənin təkrarı',lsGap:'Təkrarlar arası fasilə',lsSec:'san',lsRate:'Sürət',lsHide:'Mətni gizlət (özünü yoxla)',lsHideS:'görmək üçün ayəyə basın',lsGo:'Dinlə',lsAy:'ayə',lsRp:'təkrar',lsLast:'Burada dayanmışdınız',t:'Mushaf',draft:'Qaralama · yalnız sizə görünür',cont:'Davam et',pg:'səh.',juz:'cüz',read:'Oxu',today:'Bu gün',of:'/',
   wird:'Bu günün virdi',streak:'gün ardıcıl',plan:'Planlı xətm',planS:'Müddəti seçin — 604 səhifə günlərə bölünəcək',
   days:'gün',perDay:'səh. gündə',until:'bitmə tarixi',hatm:'Xətm',hatmN:'Xətm №',done:'tamamlandı',idx:'Mündəricat',suras:'Surələr',juzs:'Cüzlər',
   search:'Surə axtar',ay:'ayə',fav:'Seçilmiş surələr',favE:'Mündəricatda surənin yanındakı ☆ düyməsinə basın',my:'Ayələrim',myE:'Ayəyə basın və ★ — burada saxlanacaq',
@@ -26,7 +26,7 @@ const T={
   credit:'Quran oxumaq · +8',hatmDone:'Xətm tamamlandı',hatmDoneS:'Maşallah! Bütün Quranı oxudunuz',newHatm:'Yeni xətmə başla',
   left:'qalıb',pagesRead:'oxunub',noPlan:'müddətsiz',change:'Dəyiş',close:'Bağla',hint:'Barmağınızla sürüşdürün: sağa — növbəti səhifə',repN:'təkrar',
   sura:'surə',ayah:'ayə',setPlan:'Seç',startHere:'Buradan başla'},
- en:{auTap:'Tap ▶ again',lsT:'Listen',lsFrom:'From ayah',lsTo:'To ayah',lsThis:'This ayah',lsPage:'To end of page',lsSur:'To end of surah',lsRepA:'Repeat each ayah',lsRepAll:'Repeat passage',lsGap:'Pause between repeats',lsSec:'s',lsRate:'Speed',lsHide:'Hide text (test yourself)',lsHideS:'tap an ayah to reveal it',lsGo:'Listen',lsAy:'ayah',lsRp:'repeat',lsLast:'You stopped here',t:'Mushaf',draft:'Draft · only you see this',cont:'Continue',pg:'p.',juz:'juz',read:'Read',today:'Today',of:'of',
+ en:{rtT:'Reading counts after 5 minutes · {m} of {n} min',auTap:'Tap ▶ again',lsT:'Listen',lsFrom:'From ayah',lsTo:'To ayah',lsThis:'This ayah',lsPage:'To end of page',lsSur:'To end of surah',lsRepA:'Repeat each ayah',lsRepAll:'Repeat passage',lsGap:'Pause between repeats',lsSec:'s',lsRate:'Speed',lsHide:'Hide text (test yourself)',lsHideS:'tap an ayah to reveal it',lsGo:'Listen',lsAy:'ayah',lsRp:'repeat',lsLast:'You stopped here',t:'Mushaf',draft:'Draft · only you see this',cont:'Continue',pg:'p.',juz:'juz',read:'Read',today:'Today',of:'of',
   wird:'Today\u2019s wird',streak:'days in a row',plan:'Khatm plan',planS:'Pick a period — the 604 pages are split across the days',
   days:'days',perDay:'pages a day',until:'finish by',hatm:'Khatm',hatmN:'Khatm #',done:'done',idx:'Contents',suras:'Surahs',juzs:'Juz',
   search:'Search surah',ay:'ayahs',fav:'Favourite surahs',favE:'Tap ☆ next to a surah in Contents to add it here',my:'My ayahs',myE:'Tap an ayah and ★ to save it here',
@@ -37,7 +37,7 @@ const T={
   left:'left',pagesRead:'read',noPlan:'no deadline',change:'Change',close:'Close',hint:'Swipe: to the right — next page',repN:'repeat',
   sura:'surah',ayah:'ayah',setPlan:'Choose',startHere:'Start here'}};
 const L=()=>T[S().lang]||T.ru;
-const FZ=[25,30,35,41,48],NP=604,AUD='https://api.daraja.workers.dev/qa/Husary_64kbps/',AUD2='https://everyayah.com/data/Husary_64kbps/';
+const FZ=[30,36,42,48,56],NP=604,AUD='https://api.daraja.workers.dev/qa/Husary_64kbps/',AUD2='https://everyayah.com/data/Husary_64kbps/';
 const ad=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 let Q=null,MP=null,TR={},ld=null;
 function load(){if(Q&&MP)return Promise.resolve();if(!ld)ld=Promise.all([H.quran(),fetch('qr/mp.json').then(r=>{if(!r.ok)throw 0;return r.json()})]).then(([q,m])=>{Q=q;MP=m}).catch(e=>{ld=null;throw e});return ld}
@@ -79,7 +79,7 @@ const css=`#msW{position:fixed;inset:0;z-index:60;display:flex;flex-direction:co
 #msW .mpg{background:var(--pg);border:1px solid var(--ln);border-radius:18px;padding:10px 10px 8px;color:var(--txt)}
 #msW.p .mpg{border:2px solid var(--gold);border-radius:6px;box-shadow:inset 0 0 0 4px var(--pg),inset 0 0 0 5px #1F5E4B}
 #msW .mhdx{display:flex;justify-content:space-between;font-family:Sch,serif;font-size:13px;color:var(--mut);direction:rtl;margin-bottom:2px}
-#msW .msu{text-align:center;margin:8px 0 4px}#msW .msu span{display:inline-block;font-family:Sch,serif;padding:2px 26px;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);color:var(--gold);font-size:20px}
+#msW .msu{text-align:center;margin:22px 0 8px;padding-top:14px;border-top:1px dashed color-mix(in srgb,var(--gold) 45%,transparent);scroll-margin-top:10px}.mpg>.msu:first-of-type,.mhdx+.msu{margin-top:6px;border-top:0;padding-top:0}.msu small{display:block;margin-top:6px;font-size:13px;color:var(--mut);font-family:inherit}.msu.fl span{animation:msfl 1.6s ease 2}@keyframes msfl{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--gold) 35%,transparent)}}#msW .msu span{display:inline-block;font-family:Sch,serif;padding:6px 34px;border:1.5px solid var(--gold);border-radius:14px;color:var(--gold);font-size:24px}
 #msW.p .msu span{border:1.5px solid var(--gold);border-radius:20px;background:linear-gradient(90deg,#E9DDB8,#FFF6DC,#E9DDB8);color:#1F5E4B;padding:2px 40px}
 #msW .mbs{font-family:Sch,serif;text-align:center;direction:rtl;font-size:calc(var(--fz)*.9);line-height:2}
 #msW .mqx{font-family:Sch,serif;direction:rtl;text-align:justify;text-align-last:center;font-size:var(--fz);line-height:2.25;word-spacing:.04em}
@@ -89,7 +89,7 @@ const css=`#msW{position:fixed;inset:0;z-index:60;display:flex;flex-direction:co
 #msW .mli{padding:10px 2px;border-bottom:1px solid var(--ln)}#msW .mli .mqx{text-align:right;text-align-last:right;line-height:2}
 #msW .mtr{font-size:14px;line-height:1.5;color:var(--mut);direction:ltr;text-align:start;font-family:inherit}
 #msW .mpn{text-align:center;font-family:Sch,serif;color:var(--mut);font-size:13px;margin-top:4px}
-#msW .mnav{display:flex;justify-content:space-between;align-items:center;margin:12px 0 0;color:var(--mut);font-size:13px}#msW .mnav button{background:var(--card);border:0;color:var(--ink);border-radius:20px;height:40px;padding:0 16px;font-family:inherit;font-size:14px}
+#msW .mrt{text-align:center;color:var(--mut);font-size:12px;margin:8px 0 0;min-height:1em}.mnav{display:flex;justify-content:space-between;align-items:center;margin:12px 0 0;color:var(--mut);font-size:13px}#msW .mnav button{background:var(--card);border:0;color:var(--ink);border-radius:20px;height:40px;padding:0 16px;font-family:inherit;font-size:14px}
 #msW .mpanx{position:absolute;left:0;right:0;bottom:0;background:var(--card);border-radius:24px 24px 0 0;padding:10px 16px calc(env(safe-area-inset-bottom,0px) + 14px);box-shadow:0 -10px 30px rgba(0,0,0,.35);max-height:70vh;overflow-y:auto;z-index:2}
 #msW .mpanx .grab{width:40px;height:5px;border-radius:3px;background:var(--ln);margin:0 auto 10px}
 #msW .mpb{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}#msW .mpb button{height:46px;border-radius:14px;border:0;background:var(--bg);color:var(--ink);font-size:13px;font-family:inherit}#msW .mpb button.on,#msW .mpb button.pri{background:var(--gold);color:var(--bg);font-weight:700}
@@ -156,7 +156,7 @@ function homeH(){const l=L(),m=st(),pi=planInfo(),p=m.p||1;
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="mrow" data-a="msidx" style="margin:0"><span class="x"><b>${l.idx}</b><small>114 · 30 ${l.juz}</small></span></button><button class="mrow" data-a="msplan" style="margin:0"><span class="x"><b>${l.plan}</b><small>${m.h.d?m.h.d+' '+l.days:l.noPlan}</small></span></button></div>`;
   if(m.bm)h+=`<button class="mrow" data-a="msgo" data-v="${m.bm}" style="margin-top:8px"><span class="n">🔖</span><span class="x"><b>${l.bm}</b><small>${l.pg} ${m.bm} · ${esc(surName(pageAyat(m.bm)[0][0]))}</small></span></button>`;
   h+=`<div class="mh">${l.fav.toUpperCase()}</div>`;
-  h+=m.f.length?`<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${m.f.map(s=>`<button class="mrow" data-a="msgo" data-v="${pageOf(s,1)}" style="display:block;margin:0"><div class="ar" style="text-align:right">${esc(surAr(s))}</div><b>${esc(surName(s))}</b><small>${l.pg} ${pageOf(s,1)}</small></button>`).join('')}</div>`:`<p style="color:var(--mut);font-size:13px;margin:0 2px">${l.favE}</p>`;
+  h+=m.f.length?`<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${m.f.map(s=>`<button class="mrow" data-a="msgo" data-v="${pageOf(s,1)}:${s}" style="display:block;margin:0"><div class="ar" style="text-align:right">${esc(surAr(s))}</div><b>${esc(surName(s))}</b><small>${l.pg} ${pageOf(s,1)}</small></button>`).join('')}</div>`:`<p style="color:var(--mut);font-size:13px;margin:0 2px">${l.favE}</p>`;
   h+=`<div class="mh">${l.my.toUpperCase()} ★</div>`;
   h+=m.a.length?m.a.map(k=>{const [s,a]=k.split(':').map(Number);return `<button class="mrow" data-a="msgoay" data-v="${k}"><span class="x"><b>${esc(surName(s))} ${a}</b><small class="ar" style="font-family:Sch,serif;direction:rtl;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(Q[s-1][a-1])}</small></span></button>`}).join(''):`<p style="color:var(--mut);font-size:13px;margin:0 2px">${l.myE}</p>`;
   return h+'</div>'}
@@ -164,7 +164,7 @@ function fmtD(d){if(!d)return '';const [y,mo,da]=d.split('-').map(Number);return
 function idxH(){const l=L(),m=st();let h=topH(l.idx,'')+`<div class="msbx"><div class="mseg"><button class="${V.it==='s'?'on':''}" data-a="msit" data-v="s">${l.suras}</button><button class="${V.it==='j'?'on':''}" data-a="msit" data-v="j">${l.juzs}</button></div>`;
   if(V.it==='s'){h+=`<input class="msrch" id="msq" placeholder="${l.search}" value="${esc(V.q)}" autocomplete="off">`;const q=V.q.trim().toLowerCase();
     for(let s=1;s<=114;s++){const nm=surName(s);if(q&&!(String(s)===q||nm.toLowerCase().includes(q)||surAr(s).includes(q)))continue;const fv=m.f.includes(s);
-      h+=`<div class="mrow" style="padding:6px 8px 6px 14px"><button data-a="msgo" data-v="${pageOf(s,1)}" style="display:flex;align-items:center;gap:12px;flex:1;background:transparent;border:0;color:inherit;text-align:start;padding:6px 0;font-family:inherit;font-size:15px;min-width:0"><span class="n">${s}</span><span class="x"><b>${esc(nm)}</b><small>${Q[s-1].length} ${l.ay} · ${l.pg} ${pageOf(s,1)}</small></span><span class="ar">${esc(surAr(s))}</span></button><button class="mstar" data-a="msfav" data-v="${s}" aria-label="${l.fav}">${fv?'★':'☆'}</button></div>`}}
+      h+=`<div class="mrow" style="padding:6px 8px 6px 14px"><button data-a="msgo" data-v="${pageOf(s,1)}:${s}" style="display:flex;align-items:center;gap:12px;flex:1;background:transparent;border:0;color:inherit;text-align:start;padding:6px 0;font-family:inherit;font-size:15px;min-width:0"><span class="n">${s}</span><span class="x"><b>${esc(nm)}</b><small>${Q[s-1].length} ${l.ay} · ${l.pg} ${pageOf(s,1)}</small></span><span class="ar">${esc(surAr(s))}</span></button><button class="mstar" data-a="msfav" data-v="${s}" aria-label="${l.fav}">${fv?'★':'☆'}</button></div>`}}
   else{for(let k=0;k<30;k++){const [a,b]=juzPages(k);let n=0;for(let p=a;p<=b;p++)if(isRead(p))n++;h+=`<button class="mrow" data-a="msgo" data-v="${a}"><span class="n">${k+1}</span><span class="x"><b>${l.juz} ${k+1}</b><small>${esc(surName(MP.j[k][0]))} ${MP.j[k][1]} · ${l.pg} ${a}</small></span><small>${n}/${b-a+1}</small></button>`}}
   return h+'</div>'}
 function planH(){const l=L(),m=st();const opts=[7,15,30,60,90,0];let h=topH(l.plan,'')+`<div class="msbx"><p style="color:var(--mut);font-size:14px;margin:0 2px 4px">${l.planS}</p><div class="mplan">${opts.map(d=>`<button class="${(m.h.d||0)===d?'on':''}" data-a="msdays" data-v="${d}">${d?`<b>${d}</b>${l.days}<br><small style="opacity:.75">~${Math.ceil(NP/d)} ${l.perDay}</small>`:`<b>∞</b>${l.noPlan}`}</button>`).join('')}</div>`;
@@ -177,17 +177,17 @@ function ayH(s,a){let x=Q[s-1][a-1];const tj=S().tjw&&H.tjReady();const inner=tj
 function basm(){const x=Q[0][0];return `<div class="mbs">${S().tjw&&H.tjReady()?H.tjH(1,0,x):esc(x)}</div>`}
 function readH(){const l=L(),m=st(),p=m.p||1,A=pageAyat(p),s0=A[0][0];const ln=m.md==='ln'||m.tr;
   let body='',cur=null;const flush=()=>{if(cur){body+=`<div class="mqx">${cur}</div>`;cur=null}};
-  for(const [s,a] of A){if(a===1){flush();body+=`<div class="msu"><span>سُورَةُ ${esc(surAr(s))}</span></div>`;if(s!==1&&s!==9)body+=basm()}
+  for(const [s,a] of A){if(a===1){flush();body+=`<div class="msu${V&&V.focus===s?' fl':''}" id="msu${s}"><span>سُورَةُ ${esc(surAr(s))}</span><small>${s}. ${esc(surName(s))} · ${Q[s-1].length} ${l.ay}</small></div>`;if(s!==1&&s!==9)body+=basm()}
     if(ln){body+=`<div class="mli"><div class="mqx ln">${ayH(s,a)}</div>${m.tr?`<div class="mtr" id="mt${s}_${a}">${trTxt(s,a)}</div>`:''}</div>`}else{cur=(cur||'')+ayH(s,a)}}
   flush();
   const right=`<div style="display:flex;gap:6px"><button class="mib ${S().tjw?'on':''}" data-a="mstj" aria-pressed="${!!S().tjw}">●</button><button class="mib" data-a="msset">Aa</button></div>`;
-  return topH(`<button class="mttl" data-a="mspick">${esc(surName(s0))} <span class="mcar">▾</span><small>${l.juz} ${juzOf(p)} · ${l.pg} ${p}</small></button>`,'',right)+`<div class="msbx" id="msbody"><div class="mpg"><div class="mhdx"><span>${esc(surAr(s0))}</span><span>الجزء ${ad(juzOf(p))}</span></div>${body}<div class="mpn">${ad(p)}</div></div>${S().tjw&&H.tjLg?`<div class="mslg">${H.tjLg()}</div>`:''}
-  <div class="mnav"><button data-a="mspg" data-v="${p+1}" ${p>=NP?'disabled style="opacity:.3"':''}>‹ ${l.pg} ${Math.min(NP,p+1)}</button><span>${isRead(p)?'✓':''} ${p} / ${NP}</span><button data-a="mspg" data-v="${p-1}" ${p<=1?'disabled style="opacity:.3"':''}>${l.pg} ${Math.max(1,p-1)} ›</button></div></div>`}
+  return topH(`<button class="mttl" data-a="mspick">${esc(surName(V&&V.focus&&A.some(x=>x[0]===V.focus)?V.focus:s0))} <span class="mcar">▾</span><small>${l.juz} ${juzOf(p)} · ${l.pg} ${p}</small></button>`,'',right)+`<div class="msbx" id="msbody"><div class="mpg"><div class="mhdx"><span>${esc(surAr(s0))}</span><span>الجزء ${ad(juzOf(p))}</span></div>${body}<div class="mpn">${ad(p)}</div></div>${S().tjw&&H.tjLg?`<div class="mslg">${H.tjLg()}</div>`:''}
+  <div class="mnav"><button data-a="mspg" data-v="${p+1}" ${p>=NP?'disabled style="opacity:.3"':''}>‹ ${l.pg} ${Math.min(NP,p+1)}</button><span>${isRead(p)?'✓':''} ${p} / ${NP}</span><button data-a="mspg" data-v="${p-1}" ${p<=1?'disabled style="opacity:.3"':''}>${l.pg} ${Math.max(1,p-1)} ›</button></div><p id="msrt" class="mrt"></p></div>`}
 function trTxt(s,a){const lg=S().lang||'ru',k=lg+s;if(TR[k])return esc(TR[k][a-1]||'');loadTr(s);return `<span style="opacity:.6">${L().trLoad}</span>`}
 function loadTr(s){const lg=S().lang||'ru',k=lg+s;if(TR[k]||TR['_'+k])return;TR['_'+k]=1;fetch(`tr/${lg}/${s}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{TR[k]=j;delete TR['_'+k];if(V){V.keep=1;draw()}}).catch(()=>{delete TR['_'+k];toast(L().trErr)})}
 const nrm=x=>String(x).toLowerCase().replace(/ё/g,'е').replace(/йа/g,'я').replace(/йу/g,'ю').replace(/[ıİ]/g,'i').replace(/ə/g,'e').replace(/[\s\-‘’'`ʼ]/g,'').replace(/[\u064B-\u065F\u0670]/g,'');
 function pickH(){const l=L(),m=st(),p=m.p||1,cs=pageAyat(p)[0][0],cj=juzOf(p);let list='';
-  if(V.it!=='j'){for(let s=1;s<=114;s++){const fv=m.f.includes(s);list+=`<div class="msu2${s===cs?' cur':''}" data-k="${s}" data-n="${esc(nrm(surName(s)+'|'+surAr(s)))}"><button data-a="msgo" data-v="${pageOf(s,1)}" style="display:flex;align-items:center;gap:12px;flex:1;background:none;border:0;color:inherit;text-align:start;padding:0;font:inherit;min-width:0"><span class="n">${s}</span><span class="x"><b>${esc(surName(s))}</b><small>${Q[s-1].length} ${l.ay} · ${l.pg} ${pageOf(s,1)}</small></span><span class="ar">${esc(surAr(s))}</span></button><button class="mstar" data-a="msfav" data-v="${s}" aria-label="${l.fav}">${fv?'★':'☆'}</button></div>`}}
+  if(V.it!=='j'){for(let s=1;s<=114;s++){const fv=m.f.includes(s);list+=`<div class="msu2${s===cs?' cur':''}" data-k="${s}" data-n="${esc(nrm(surName(s)+'|'+surAr(s)))}"><button data-a="msgo" data-v="${pageOf(s,1)}:${s}" style="display:flex;align-items:center;gap:12px;flex:1;background:none;border:0;color:inherit;text-align:start;padding:0;font:inherit;min-width:0"><span class="n">${s}</span><span class="x"><b>${esc(surName(s))}</b><small>${Q[s-1].length} ${l.ay} · ${l.pg} ${pageOf(s,1)}</small></span><span class="ar">${esc(surAr(s))}</span></button><button class="mstar" data-a="msfav" data-v="${s}" aria-label="${l.fav}">${fv?'★':'☆'}</button></div>`}}
   else{list='<div class="mjg">'+Array.from({length:30},(_,k)=>`<button class="${k+1===cj?'cur':''}" data-a="msgo" data-v="${juzPages(k)[0]}">${k+1}<small>${l.pg} ${juzPages(k)[0]}</small></button>`).join('')+'</div>'}
   return `<div class="mpk"><div class="mpkh"><div style="display:flex;align-items:center;gap:8px"><b style="flex:1;font-size:20px">${l.idx}</b><button class="mib" data-a="mspickx">✕</button></div>
   <div class="mseg" style="margin:0"><button class="${V.it!=='j'?'on':''}" data-a="msit" data-v="s">${l.suras}</button><button class="${V.it==='j'?'on':''}" data-a="msit" data-v="j">${l.juzs}</button></div>
@@ -216,15 +216,21 @@ function panelH(){const l=L(),[s,a]=V.sel,m=st(),k=s+':'+a,fav=m.a.includes(k);
   <div class="mpb"><button class="pri" data-a="msls">▶ ${l.lsT}…</button>
   <button class="${fav?'on':''}" data-a="msstar">${fav?'★':'☆'} ${fav?l.unstar:l.star}</button><button data-a="msbm">🔖 ${l.bm}</button><button data-a="mscopy">⎘ ${l.copy}</button></div></div>`}
 /* ---------- page timing / credit ---------- */
-function enterPage(){leavePage();reqWake();pgAt=Date.now();pgT=setTimeout(()=>{markRead(st().p)},20000)}
+function enterPage(){leavePage();reqWake();pgAt=Date.now();actAt=Date.now();pgT=setTimeout(()=>{markRead(st().p)},20000);if(!rtT)rtT=setInterval(rtTick,10000);rtShow()}
+/* Quran reading counts for the day after 5 minutes of reading (visible reader, some activity in the last 8 min) */
+const RT_NEED=300;let rtT=null,actAt=0;
+function rtSec(){const m=st(),d=H.today();if(!m.rt||m.rt.d!==d)m.rt={d,s:0};return m.rt}
+function rtTick(){const w=document.getElementById('msW');if(!V||V.v!=='read'||!w||document.visibilityState!=='visible'){if(!w&&rtT){clearInterval(rtT);rtT=null}return}
+  if(Date.now()-actAt>480000)return;const r=rtSec();r.s=Math.min(86400,r.s+10);
+  const day=H.getDay(H.today());if(r.s>=RT_NEED&&!day.done.quran){day.done.quran=true;toast('✓ '+L().credit);try{haptic('medium')}catch(_){}save();H.sync()}else if(r.s%60===0)save();rtShow()}
+function rtShow(){const e=document.getElementById('msrt');if(!e)return;const r=rtSec(),done=H.getDay(H.today()).done.quran;e.textContent=done?'':L().rtT.replace('{m}',Math.min(5,Math.floor(r.s/60))).replace('{n}',5)}
 function leavePage(){if(pgT){clearTimeout(pgT);pgT=null}}
 function markRead(p){if(!setRead(p))return;const m=st(),d=H.today();m.dl[d]=(m.dl[d]||0)+1;for(const k of Object.keys(m.dl))if(dayDiff(k,d)>120)delete m.dl[k];
-  const day=H.getDay(d);if(!day.done.quran){day.done.quran=true;toast('✓ '+L().credit);try{haptic('medium')}catch(_){}}
-  if(readCnt()>=NP){m.hc=(m.hc||0)+1;m.h={n:m.h.n+1,st:d,d:m.h.d,r:''};save();H.sync();if(V){V.v='done';draw()}return}
+    if(readCnt()>=NP){m.hc=(m.hc||0)+1;m.h={n:m.h.n+1,st:d,d:m.h.d,r:''};save();H.sync();if(V){V.v='done';draw()}return}
   save();H.sync();if(V&&V.v==='read'){const e=document.querySelector('#msW .mnav span');if(e)e.textContent='✓ '+p+' / '+NP}}
-function goPage(p,sel){p=Math.max(1,Math.min(NP,p));const m=st();stopAuIfOff(p);m.p=p;save();V.v='read';V.sel=sel||null;V.ls=null;V.set=false;V.rule=null;V.pick=false;draw();enterPage();const b=document.getElementById('msbody');if(b&&!sel)b.scrollTop=0;if(sel){const e=document.getElementById(`ma${sel[0]}_${sel[1]}`);if(e)e.scrollIntoView({block:'center'})}}
+function goPage(p,sel,kf){p=Math.max(1,Math.min(NP,p));if(!kf)V.focus=0;const m=st();stopAuIfOff(p);m.p=p;save();V.v='read';V.sel=sel||null;V.ls=null;V.set=false;V.rule=null;V.pick=false;draw();enterPage();const b=document.getElementById('msbody');if(b&&!sel)b.scrollTop=0;if(sel){const e=document.getElementById(`ma${sel[0]}_${sel[1]}`);if(e)e.scrollIntoView({block:'center'})}}
 /* ---------- swipe (RTL book: finger to the right = next page) ---------- */
-function bindSwipe(w){let x0=0,y0=0,t0=0;w.addEventListener('touchstart',e=>{if(!V||V.v!=='read'||e.touches.length>1)return;x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now()},{passive:true});
+function bindSwipe(w){const act=()=>{actAt=Date.now()};w.addEventListener('touchstart',act,{passive:true});w.addEventListener('scroll',act,{passive:true,capture:true});w.addEventListener('click',act);let x0=0,y0=0,t0=0;w.addEventListener('touchstart',e=>{if(!V||V.v!=='read'||e.touches.length>1)return;x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now()},{passive:true});
   w.addEventListener('touchend',e=>{if(!V||V.v!=='read'||!t0)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;t0=0;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.6){if(e.target.closest('.mpanx,.mset,.mpl'))return;goPage(st().p+(dx>0?1:-1))}},{passive:true});
   w.addEventListener('input',e=>{if((e.target.id==='msq'||e.target.id==='msq2')&&V){V.q=e.target.value;const q=nrm(V.q.trim());w.querySelectorAll('[data-k]').forEach(r=>{r.style.display=!q||r.dataset.k===q||(!/^\d+$/.test(q)&&(r.dataset.n||'').includes(q))?'':'none'})}})}
 /* ---------- wake lock ---------- */
@@ -259,7 +265,7 @@ function click(a,v,b){
   case 'msidx':V.dir=0;goPage(m.p||1);V.pick=true;V.it='s';draw();return true;
   case 'msplan':V.v='plan';draw();return true;
   case 'msit':V.it=v;V.keep=!V.pick;draw();return true;
-  case 'msgo':V.dir=0;goPage(+v);return true;
+  case 'msgo':{V.dir=0;const [pg,su]=String(v).split(':');V.focus=+su||0;goPage(+pg,null,1);if(V.focus){const e=document.getElementById('msu'+V.focus);if(e&&e.offsetTop>40)e.scrollIntoView({block:'start'})}return true}
   case 'msgoay':{const [s,x]=v.split(':').map(Number);goPage(pageOf(s,x),[s,x]);return true}
   case 'msfav':{const s=+v,i=m.f.indexOf(s);if(i>=0)m.f.splice(i,1);else m.f.push(s);save();if(b&&V.pick){b.textContent=i>=0?'☆':'★';try{haptic('light')}catch(_){}return true}V.keep=1;draw();try{haptic('light')}catch(_){}return true}
   case 'msdays':{const d=+v;if(d!==(m.h.d||0)){m.h.d=d;m.h.st=H.today();save();H.sync()}V.keep=1;draw();return true}

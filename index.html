@@ -739,7 +739,9 @@ body.krdk #app{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))}
 .krvp{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:16px;font-weight:700;color:#E3ECFB;pointer-events:none;font-variant-numeric:tabular-nums}
 .krbgn{font-size:13px;line-height:1.45;color:#8E9FC2;margin:14px 0 0}
 .krbgc{margin:14px 0 6px;font-size:12px;color:#8A94AB}.krbgc summary{cursor:pointer;font-weight:600}.krbgc ul{margin:8px 0 0;padding-left:18px;line-height:1.6}.krbgc a{color:var(--ice)}.krbgc p{margin:6px 0 0}
-html.fotab #bg{background:linear-gradient(180deg,#040C20 0%,var(--deep) 55%,var(--navy) 100%)}
+html.fotab #bg{background:linear-gradient(180deg,#040C20 0,var(--deep) 55vh,#101E3B 100vh,#101E3B)}
+/* iOS leaves a strip under the fixed background (home-indicator area): paint the page itself the same colour as the bottom of the Focus background */
+html.fotab{background:#101E3B}
 .fow{max-width:440px;margin:0 auto;color:var(--ink0)}
 .fohd{display:flex;align-items:center;gap:12px;margin-bottom:14px}.fohd .zx{flex:none}
 .foseg,.foseg2{flex:1;display:flex;background:rgba(255,255,255,.1);border-radius:12px;padding:3px}.foseg button,.foseg2 button{flex:1;border:0;background:none;color:rgba(255,255,255,.65);font:600 15px/1 inherit;padding:9px 0;border-radius:8px;cursor:pointer}.foseg button.on,.foseg2 button.on{background:var(--blue);color:#fff}

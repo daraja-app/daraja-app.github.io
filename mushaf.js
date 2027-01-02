@@ -37,7 +37,7 @@ const T={
   left:'left',pagesRead:'read',noPlan:'no deadline',change:'Change',close:'Close',hint:'Swipe: to the right — next page',repN:'repeat',
   sura:'surah',ayah:'ayah',setPlan:'Choose',startHere:'Start here'}};
 const L=()=>T[S().lang]||T.ru;
-const NP=604,AUD='https://everyayah.com/data/Husary_64kbps/';
+const FZ=[25,30,35,41,48],NP=604,AUD='https://everyayah.com/data/Husary_64kbps/';
 const ad=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 let Q=null,MP=null,TR={},ld=null;
 function load(){if(Q&&MP)return Promise.resolve();if(!ld)ld=Promise.all([H.quran(),fetch('qr/mp.json').then(r=>{if(!r.ok)throw 0;return r.json()})]).then(([q,m])=>{Q=q;MP=m}).catch(e=>{ld=null;throw e});return ld}
@@ -64,7 +64,7 @@ const css=`#msW{position:fixed;inset:0;z-index:60;display:flex;flex-direction:co
 #msW .mst b{flex:1;font-size:16px;text-align:center;line-height:1.2}#msW .mst small{display:block;color:var(--mut);font-size:12px;font-weight:400}
 #msW .mib{min-width:40px;height:40px;border-radius:20px;border:1px solid var(--ln);background:transparent;color:var(--ink);font-size:15px;padding:0 10px;font-family:inherit}
 #msW .mib.on{background:var(--gold);color:var(--bg);border-color:var(--gold)}
-#msW .msbx{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 14px calc(env(safe-area-inset-bottom,0px) + 90px)}
+#msW .msbx{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 8px calc(env(safe-area-inset-bottom,0px) + 90px)}
 #msW .mcard{background:var(--card);border-radius:20px;padding:16px;margin:0 0 12px}
 #msW .mh{font-size:12px;color:var(--gold);font-weight:700;letter-spacing:1px;margin:16px 2px 8px}
 #msW .mbtn{display:flex;align-items:center;justify-content:center;height:48px;border-radius:24px;border:0;background:var(--gold);color:var(--bg);font-weight:700;font-size:16px;width:100%;font-family:inherit}
@@ -76,16 +76,16 @@ const css=`#msW{position:fixed;inset:0;z-index:60;display:flex;flex-direction:co
 #msW .mstar{background:transparent;border:0;color:var(--gold);font-size:22px;padding:4px 6px;flex:none}
 #msW .mseg{display:flex;gap:6px;margin:0 0 10px;flex-wrap:wrap}#msW .mseg button{padding:7px 13px;border-radius:999px;border:0;background:var(--card);color:var(--mut);font-size:13px;font-family:inherit}#msW .mseg button.on{background:var(--gold);color:var(--bg)}
 #msW .msrch{width:100%;height:42px;border-radius:12px;border:1px solid var(--ln);background:var(--card);color:var(--ink);padding:0 12px;font-size:15px;margin-bottom:10px;font-family:inherit}
-#msW .mpg{background:var(--pg);border:1px solid var(--ln);border-radius:20px;padding:12px 12px 8px;color:var(--txt)}
+#msW .mpg{background:var(--pg);border:1px solid var(--ln);border-radius:18px;padding:10px 10px 8px;color:var(--txt)}
 #msW.p .mpg{border:2px solid var(--gold);border-radius:6px;box-shadow:inset 0 0 0 4px var(--pg),inset 0 0 0 5px #1F5E4B}
 #msW .mhdx{display:flex;justify-content:space-between;font-family:Sch,serif;font-size:13px;color:var(--mut);direction:rtl;margin-bottom:2px}
 #msW .msu{text-align:center;margin:8px 0 4px}#msW .msu span{display:inline-block;font-family:Sch,serif;padding:2px 26px;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);color:var(--gold);font-size:20px}
 #msW.p .msu span{border:1.5px solid var(--gold);border-radius:20px;background:linear-gradient(90deg,#E9DDB8,#FFF6DC,#E9DDB8);color:#1F5E4B;padding:2px 40px}
 #msW .mbs{font-family:Sch,serif;text-align:center;direction:rtl;font-size:calc(var(--fz)*.9);line-height:2}
-#msW .mqx{font-family:Sch,serif;direction:rtl;text-align:justify;text-align-last:center;font-size:var(--fz);line-height:2.15}
+#msW .mqx{font-family:Sch,serif;direction:rtl;text-align:justify;text-align-last:center;font-size:var(--fz);line-height:2.25;word-spacing:.04em}
 #msW .mqx.ln{text-align:right;text-align-last:right}
 #msW .mA{border-radius:6px;cursor:pointer;-webkit-tap-highlight-color:transparent}#msW .mA.sel,#msW .mA.play{background:var(--hl)}
-#msW .mN{display:inline-flex;min-width:24px;height:24px;border-radius:12px;border:1px solid var(--gold);color:var(--gold);font-size:13px;align-items:center;justify-content:center;vertical-align:middle;margin:0 3px;padding:0 3px;font-family:Sch,serif}
+#msW .mN{display:inline-flex;min-width:1.05em;height:1.05em;border-radius:.6em;border:1px solid var(--gold);color:var(--gold);font-size:.62em;align-items:center;justify-content:center;vertical-align:middle;margin:0 3px;padding:0 3px;font-family:Sch,serif}
 #msW .mli{padding:10px 2px;border-bottom:1px solid var(--ln)}#msW .mli .mqx{text-align:right;text-align-last:right;line-height:2}
 #msW .mtr{font-size:14px;line-height:1.5;color:var(--mut);direction:ltr;text-align:start;font-family:inherit}
 #msW .mpn{text-align:center;font-family:Sch,serif;color:var(--mut);font-size:13px;margin-top:4px}
@@ -99,7 +99,16 @@ const css=`#msW{position:fixed;inset:0;z-index:60;display:flex;flex-direction:co
 #msW .mset{position:absolute;right:12px;top:calc(env(safe-area-inset-top,0px) + 58px);background:var(--card);border-radius:18px;padding:12px;z-index:3;box-shadow:0 10px 30px rgba(0,0,0,.4);width:250px}
 #msW .mset .mseg{margin:6px 0 10px}#msW .mset small{color:var(--mut);font-size:12px}
 #msW .mplan{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}#msW .mplan button{border:0;border-radius:14px;padding:12px 4px;background:var(--bg);color:var(--ink);font-family:inherit}#msW .mplan button.on{background:var(--gold);color:var(--bg)}#msW .mplan b{display:block;font-size:20px}
-.mslg{margin-top:10px}#msW.p .mslg .tjch{background:#fff;color:#2A2110}
+.mslg{margin-top:10px}
+#msW .mttl{background:var(--card);border:1px solid var(--ln);color:var(--ink);border-radius:16px;padding:6px 14px;font:inherit;font-size:16px;font-weight:700;max-width:100%;line-height:1.2}#msW .mttl small{display:block;color:var(--mut);font-size:12px;font-weight:400}#msW .mcar{color:var(--gold);font-size:12px}
+#msW .mpk{position:absolute;inset:0;background:var(--bg);z-index:5;display:flex;flex-direction:column}
+#msW .mpk .mpkl{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 14px calc(env(safe-area-inset-bottom,0px) + 30px)}
+#msW .mpkh{padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 8px;display:flex;flex-direction:column;gap:8px}
+#msW .msu2{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--card);border-radius:16px;margin-bottom:8px;width:100%;border:0;color:var(--ink);text-align:start;font:inherit;font-size:16px;min-height:60px}
+#msW .msu2.cur{outline:2px solid var(--gold)}#msW .msu2 .n{color:var(--gold);font-weight:700;width:30px;text-align:center;flex:none}#msW .msu2 .x{flex:1;min-width:0}#msW .msu2 small{display:block;color:var(--mut);font-size:12px}
+#msW .msu2 .ar{font-family:Sch,serif;color:var(--gold);font-size:22px;direction:rtl}
+#msW .mjg{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}#msW .mjg button{height:56px;border-radius:14px;border:0;background:var(--card);color:var(--ink);font:inherit;font-size:17px;font-weight:700}#msW .mjg button small{display:block;font-size:10px;color:var(--mut);font-weight:400}#msW .mjg button.cur{background:var(--gold);color:var(--bg)}
+#msW.p .mslg .tjch{background:#fff;color:#2A2110}
 body:has(#msW) #sheetW{z-index:70}body:has(#msW) #toast{z-index:75}
 .mscard{background:linear-gradient(135deg,#0B1530,#1C2B52)!important;color:#F2F6FF!important}.mscard .msk{font-size:12px;color:#E8C46A;font-weight:700;letter-spacing:1px}.mscard .mut2{color:#B4C2DE;font-size:13px}
 .mscard .mjz{display:flex;gap:2px;margin:12px 0 6px}.mscard .mjz i{flex:1;height:10px;border-radius:2px;background:#2A3A63;position:relative;overflow:hidden}.mscard .mjz i b{position:absolute;inset:0;background:#E8C46A}
@@ -119,13 +128,13 @@ function card(){addCss();const l=L(),m=st();
   <div class="mgo"><button data-a="msopen" style="flex:1;background:#E8C46A;color:#0B1530">${l.read}</button><button data-a="mshome" style="padding:0 16px;background:#24345E;color:#F2F6FF">☰</button></div>
   <p style="margin:10px 0 0;font-size:12px;color:#8FA0C4">${l.draft}</p></section>`}
 /* ---------- overlay ---------- */
-function wrap(){let w=document.getElementById('msW');if(!w){w=document.createElement('div');w.id='msW';document.body.appendChild(w);bindSwipe(w)}w.className=st().th==='p'?'p':'';w.style.setProperty('--fz',[20,23,27,32][st().fz??1]+'px');return w}
+function wrap(){let w=document.getElementById('msW');if(!w){w=document.createElement('div');w.id='msW';document.body.appendChild(w);bindSwipe(w)}w.className=st().th==='p'?'p':'';w.style.setProperty('--fz',FZ[Math.min(4,st().fz??1)]+'px');return w}
 function open(v){addCss();if(S().tjw&&!H.tjReady())H.tjLoad().then(()=>{if(V){V.keep=1;draw()}}).catch(()=>{});load().then(()=>{V={v,it:'s',q:'',dir:v==='read'};draw();if(v==='read')enterPage()}).catch(()=>toast(L().trErr))}
 function close(){stopAu();leavePage();relWake();const w=document.getElementById('msW');if(w)w.remove();V=null;try{render()}catch(_){}}
 function draw(){const w=wrap(),l=L();let h='';
   if(V.v==='home')h=homeH();else if(V.v==='idx')h=idxH();else if(V.v==='plan')h=planH();else if(V.v==='done')h=doneH();else h=readH();
   const sc=w.querySelector('.msbx');const y=sc&&V.keep?sc.scrollTop:0;w.innerHTML=h;V.keep=0;const nb=w.querySelector('.msbx');if(nb&&y)nb.scrollTop=y;
-  if(V.v==='read'){if(AU.on)w.insertAdjacentHTML('beforeend',playerH());if(V.sel)w.insertAdjacentHTML('beforeend',panelH());if(V.set)w.insertAdjacentHTML('beforeend',setH());if(V.rule!=null)w.insertAdjacentHTML('beforeend',ruleH());markPlay()}}
+  if(V.v==='read'){if(AU.on)w.insertAdjacentHTML('beforeend',playerH());if(V.sel)w.insertAdjacentHTML('beforeend',panelH());if(V.set)w.insertAdjacentHTML('beforeend',setH());if(V.rule!=null)w.insertAdjacentHTML('beforeend',ruleH());if(V.pick){w.insertAdjacentHTML('beforeend',pickH());const c=w.querySelector('#mpkl .cur');if(c)c.scrollIntoView({block:'center'})}markPlay()}}
 const topH=(title,sub,right='')=>`<div class="mst"><button class="mib" data-a="msback" aria-label="${L().close}">‹</button><b>${title}${sub?`<small>${sub}</small>`:''}</b>${right||'<span style="width:40px"></span>'}</div>`;
 function homeH(){const l=L(),m=st(),pi=planInfo(),p=m.p||1;
   const from=p,to=Math.min(NP,p+Math.max(0,(pi.need||0)-pi.todayN)-1);
@@ -162,13 +171,19 @@ function readH(){const l=L(),m=st(),p=m.p||1,A=pageAyat(p),s0=A[0][0];const ln=m
     if(ln){body+=`<div class="mli"><div class="mqx ln">${ayH(s,a)}</div>${m.tr?`<div class="mtr" id="mt${s}_${a}">${trTxt(s,a)}</div>`:''}</div>`}else{cur=(cur||'')+ayH(s,a)}}
   flush();
   const right=`<div style="display:flex;gap:6px"><button class="mib ${S().tjw?'on':''}" data-a="mstj" aria-pressed="${!!S().tjw}">●</button><button class="mib" data-a="msset">Aa</button></div>`;
-  return topH(esc(surName(s0)),`${l.juz} ${juzOf(p)} · ${l.pg} ${p}`,right)+`<div class="msbx" id="msbody"><div class="mpg"><div class="mhdx"><span>${esc(surAr(s0))}</span><span>الجزء ${ad(juzOf(p))}</span></div>${body}<div class="mpn">${ad(p)}</div></div>${S().tjw&&H.tjLg?`<div class="mslg">${H.tjLg()}</div>`:''}
+  return topH(`<button class="mttl" data-a="mspick">${esc(surName(s0))} <span class="mcar">▾</span><small>${l.juz} ${juzOf(p)} · ${l.pg} ${p}</small></button>`,'',right)+`<div class="msbx" id="msbody"><div class="mpg"><div class="mhdx"><span>${esc(surAr(s0))}</span><span>الجزء ${ad(juzOf(p))}</span></div>${body}<div class="mpn">${ad(p)}</div></div>${S().tjw&&H.tjLg?`<div class="mslg">${H.tjLg()}</div>`:''}
   <div class="mnav"><button data-a="mspg" data-v="${p+1}" ${p>=NP?'disabled style="opacity:.3"':''}>‹ ${l.pg} ${Math.min(NP,p+1)}</button><span>${isRead(p)?'✓':''} ${p} / ${NP}</span><button data-a="mspg" data-v="${p-1}" ${p<=1?'disabled style="opacity:.3"':''}>${l.pg} ${Math.max(1,p-1)} ›</button></div></div>`}
 function trTxt(s,a){const lg=S().lang||'ru',k=lg+s;if(TR[k])return esc(TR[k][a-1]||'');loadTr(s);return `<span style="opacity:.6">${L().trLoad}</span>`}
 function loadTr(s){const lg=S().lang||'ru',k=lg+s;if(TR[k]||TR['_'+k])return;TR['_'+k]=1;fetch(`tr/${lg}/${s}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{TR[k]=j;delete TR['_'+k];if(V){V.keep=1;draw()}}).catch(()=>{delete TR['_'+k];toast(L().trErr)})}
+function pickH(){const l=L(),m=st(),p=m.p||1,cs=pageAyat(p)[0][0],cj=juzOf(p);let list='';
+  if(V.it!=='j'){for(let s=1;s<=114;s++){const fv=m.f.includes(s);list+=`<div class="msu2${s===cs?' cur':''}" data-k="${s} ${esc(surName(s).toLowerCase())} ${esc(surAr(s))}"><button data-a="msgo" data-v="${pageOf(s,1)}" style="display:flex;align-items:center;gap:12px;flex:1;background:none;border:0;color:inherit;text-align:start;padding:0;font:inherit;min-width:0"><span class="n">${s}</span><span class="x"><b>${esc(surName(s))}</b><small>${Q[s-1].length} ${l.ay} · ${l.pg} ${pageOf(s,1)}</small></span><span class="ar">${esc(surAr(s))}</span></button><button class="mstar" data-a="msfav" data-v="${s}" aria-label="${l.fav}">${fv?'★':'☆'}</button></div>`}}
+  else{list='<div class="mjg">'+Array.from({length:30},(_,k)=>`<button class="${k+1===cj?'cur':''}" data-a="msgo" data-v="${juzPages(k)[0]}">${k+1}<small>${l.pg} ${juzPages(k)[0]}</small></button>`).join('')+'</div>'}
+  return `<div class="mpk"><div class="mpkh"><div style="display:flex;align-items:center;gap:8px"><b style="flex:1;font-size:20px">${l.idx}</b><button class="mib" data-a="mspickx">✕</button></div>
+  <div class="mseg" style="margin:0"><button class="${V.it!=='j'?'on':''}" data-a="msit" data-v="s">${l.suras}</button><button class="${V.it==='j'?'on':''}" data-a="msit" data-v="j">${l.juzs}</button></div>
+  ${V.it!=='j'?`<input class="msrch" id="msq2" placeholder="${l.search}" autocomplete="off" style="margin:0" enterkeyhint="search">`:''}</div><div class="mpkl" id="mpkl">${list}</div></div>`}
 function setH(){const l=L(),m=st();return `<div class="mset"><small>${l.night} / ${l.paper}</small><div class="mseg"><button class="${m.th!=='p'?'on':''}" data-a="msth" data-v="n">${l.night}</button><button class="${m.th==='p'?'on':''}" data-a="msth" data-v="p">${l.paper}</button></div>
   <small>${l.pages} / ${l.lenta}</small><div class="mseg"><button class="${m.md!=='ln'?'on':''}" data-a="msmd" data-v="pg">${l.pages}</button><button class="${m.md==='ln'?'on':''}" data-a="msmd" data-v="ln">${l.lenta}</button><button class="${m.tr?'on':''}" data-a="mstr">${l.tr}</button></div>
-  <small>${l.size}</small><div class="mseg">${[0,1,2,3].map(i=>`<button class="${(m.fz??1)===i?'on':''}" data-a="msfz" data-v="${i}" style="font-size:${12+i*2}px">Aa</button>`).join('')}</div>
+  <small>${l.size}</small><div class="mseg">${[0,1,2,3,4].map(i=>`<button class="${(m.fz??1)===i?'on':''}" data-a="msfz" data-v="${i}" style="font-size:${12+i*2}px">Aa</button>`).join('')}</div>
   <small>${l.tj}</small><div class="mseg"><button class="${S().tjw?'on':''}" data-a="mstj">${l.tj} ${S().tjw?'✓':''}</button></div></div>`}
 function ruleH(){const R=H.tjRules(),g=V.rule;const rows=(g>=0?[R[g]]:R).map(([c,n,d])=>`<div style="display:flex;gap:12px;align-items:flex-start;margin:10px 0"><i class="tjd ${c}" style="flex:none;margin-top:5px"></i><div><b>${esc(n)}</b><div class="mtr">${esc(d)}</div></div></div>`).join('');
   return `<div class="mpanx"><div class="grab"></div><div style="display:flex;justify-content:space-between;align-items:center"><b>${L().tj}</b><button class="mstar" data-a="msrulex" style="color:var(--mut)">✕</button></div>${g<0?`<p class="mtr">${esc(H.tjNote())}</p>`:''}${rows}${g>=0?`<button class="mbtn g" data-a="tjall" style="margin-top:8px">${esc(H.tjAll())} ›</button>`:''}</div>`}
@@ -184,11 +199,11 @@ function markRead(p){if(!setRead(p))return;const m=st(),d=H.today();m.dl[d]=(m.d
   const day=H.getDay(d);if(!day.done.quran){day.done.quran=true;toast('✓ '+L().credit);try{haptic('medium')}catch(_){}}
   if(readCnt()>=NP){m.hc=(m.hc||0)+1;m.h={n:m.h.n+1,st:d,d:m.h.d,r:''};save();H.sync();if(V){V.v='done';draw()}return}
   save();H.sync();if(V&&V.v==='read'){const e=document.querySelector('#msW .mnav span');if(e)e.textContent='✓ '+p+' / '+NP}}
-function goPage(p,sel){p=Math.max(1,Math.min(NP,p));const m=st();stopAuIfOff(p);m.p=p;save();V.v='read';V.sel=sel||null;V.set=false;V.rule=null;draw();enterPage();const b=document.getElementById('msbody');if(b&&!sel)b.scrollTop=0;if(sel){const e=document.getElementById(`ma${sel[0]}_${sel[1]}`);if(e)e.scrollIntoView({block:'center'})}}
+function goPage(p,sel){p=Math.max(1,Math.min(NP,p));const m=st();stopAuIfOff(p);m.p=p;save();V.v='read';V.sel=sel||null;V.set=false;V.rule=null;V.pick=false;draw();enterPage();const b=document.getElementById('msbody');if(b&&!sel)b.scrollTop=0;if(sel){const e=document.getElementById(`ma${sel[0]}_${sel[1]}`);if(e)e.scrollIntoView({block:'center'})}}
 /* ---------- swipe (RTL book: finger to the right = next page) ---------- */
 function bindSwipe(w){let x0=0,y0=0,t0=0;w.addEventListener('touchstart',e=>{if(!V||V.v!=='read'||e.touches.length>1)return;x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now()},{passive:true});
   w.addEventListener('touchend',e=>{if(!V||V.v!=='read'||!t0)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;t0=0;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.6){if(e.target.closest('.mpanx,.mset,.mpl'))return;goPage(st().p+(dx>0?1:-1))}},{passive:true});
-  w.addEventListener('input',e=>{if(e.target.id==='msq'&&V){V.q=e.target.value;const pos=e.target.selectionStart;draw();const n=document.getElementById('msq');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(_){}}}})}
+  w.addEventListener('input',e=>{if((e.target.id==='msq'||e.target.id==='msq2')&&V){V.q=e.target.value;const q=V.q.trim().toLowerCase();w.querySelectorAll('[data-k]').forEach(r=>{r.style.display=!q||r.dataset.k.split(' ')[0]===q||r.dataset.k.includes(q)?'':'none'})}})}
 /* ---------- wake lock ---------- */
 async function reqWake(){try{if(!wl&&navigator.wakeLock)wl=await navigator.wakeLock.request('screen');if(wl)wl.addEventListener('release',()=>{wl=null})}catch(_){}}
 function relWake(){try{if(wl)wl.release()}catch(_){}wl=null}
@@ -214,18 +229,20 @@ function click(a,v,b){
   if(a==='msrulex'){V.rule=null;V.keep=1;draw();return true}
   if(!a.startsWith('ms'))return false;if(!V)return true;const m=st(),l=L();
   switch(a){
-  case 'msback':if(V.v==='read'&&(V.sel||V.set||V.rule!=null)){V.sel=null;V.set=false;V.rule=null;draw();return true}if(V.v==='home'||(V.v==='read'&&V.dir)){close();return true}leavePage();stopAu();V.v='home';V.sel=null;V.set=false;draw();return true;
+  case 'msback':if(V.v==='read'&&(V.sel||V.set||V.rule!=null||V.pick)){V.sel=null;V.set=false;V.rule=null;V.pick=false;draw();return true}if(V.v==='home'||(V.v==='read'&&V.dir)){close();return true}leavePage();stopAu();V.v='home';V.sel=null;V.set=false;draw();return true;
   case 'msread':V.dir=0;goPage(m.p||1);return true;
-  case 'msidx':V.v='idx';draw();return true;
+  case 'msidx':V.dir=0;goPage(m.p||1);V.pick=true;V.it='s';draw();return true;
   case 'msplan':V.v='plan';draw();return true;
-  case 'msit':V.it=v;draw();return true;
+  case 'msit':V.it=v;V.keep=!V.pick;draw();return true;
   case 'msgo':V.dir=0;goPage(+v);return true;
   case 'msgoay':{const [s,x]=v.split(':').map(Number);goPage(pageOf(s,x),[s,x]);return true}
-  case 'msfav':{const s=+v,i=m.f.indexOf(s);if(i>=0)m.f.splice(i,1);else m.f.push(s);save();V.keep=1;draw();try{haptic('light')}catch(_){}return true}
+  case 'msfav':{const s=+v,i=m.f.indexOf(s);if(i>=0)m.f.splice(i,1);else m.f.push(s);save();if(b&&V.pick){b.textContent=i>=0?'☆':'★';try{haptic('light')}catch(_){}return true}V.keep=1;draw();try{haptic('light')}catch(_){}return true}
   case 'msdays':{const d=+v;if(d!==(m.h.d||0)){m.h.d=d;m.h.st=H.today();save();H.sync()}V.keep=1;draw();return true}
   case 'mspg':goPage(+v);return true;
   case 'msay':{const [s,x]=v.split(':').map(Number);V.sel=[s,x];V.set=false;V.keep=1;draw();try{haptic('light')}catch(_){}return true}
   case 'msunsel':V.sel=null;V.keep=1;draw();return true;
+  case 'mspick':V.pick=true;V.sel=null;V.set=false;V.rule=null;V.it='s';draw();return true;
+  case 'mspickx':V.pick=false;V.keep=1;draw();return true;
   case 'msset':V.set=!V.set;V.sel=null;V.keep=1;draw();return true;
   case 'msth':m.th=v;save();V.keep=1;draw();return true;
   case 'msmd':m.md=v;if(v==='pg')m.tr=0;save();V.keep=1;draw();return true;

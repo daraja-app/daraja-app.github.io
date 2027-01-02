@@ -129,7 +129,7 @@ function card(){addCss();const l=L(),m=st();
   <p style="margin:10px 0 0;font-size:12px;color:#8FA0C4">${l.draft}</p></section>`}
 /* ---------- overlay ---------- */
 function wrap(){let w=document.getElementById('msW');if(!w){w=document.createElement('div');w.id='msW';document.body.appendChild(w);bindSwipe(w)}w.className=st().th==='p'?'p':'';w.style.setProperty('--fz',FZ[Math.min(4,st().fz??1)]+'px');return w}
-function open(v){addCss();if(S().tjw&&!H.tjReady())H.tjLoad().then(()=>{if(V){V.keep=1;draw()}}).catch(()=>{});load().then(()=>{V={v,it:'s',q:'',dir:v==='read'};draw();if(v==='read')enterPage()}).catch(()=>toast(L().trErr))}
+function open(v){addCss();if(H.shut)H.shut();if(S().tjw&&!H.tjReady())H.tjLoad().then(()=>{if(V){V.keep=1;draw()}}).catch(()=>{});load().then(()=>{V={v,it:'s',q:'',dir:v==='read'};draw();if(v==='read')enterPage()}).catch(()=>toast(L().trErr))}
 function close(){stopAu();leavePage();relWake();const w=document.getElementById('msW');if(w)w.remove();V=null;try{render()}catch(_){}}
 function draw(){const w=wrap(),l=L();let h='';
   if(V.v==='home')h=homeH();else if(V.v==='idx')h=idxH();else if(V.v==='plan')h=planH();else if(V.v==='done')h=doneH();else h=readH();
@@ -224,7 +224,7 @@ function updPl(){const w=document.getElementById('msW');if(!w)return;const o=w.q
 function click(a,v,b){
   if(a==='msopen'){open('read');return true}
   if(a==='mshome'){open('home');return true}
-  if(a==='msgoS'){addCss();load().then(()=>{V={v:'read',it:'s',q:'',dir:1};goPage(pageOf(+v,1))}).catch(()=>toast(L().trErr));return true}
+  if(a==='msgoS'){addCss();if(H.shut)H.shut();load().then(()=>{V={v:'read',it:'s',q:'',dir:1};goPage(pageOf(+v,1))}).catch(()=>toast(L().trErr));return true}
   if(V&&(a==='tjr'||a==='tjall')){V.rule=a==='tjr'?+v:-1;V.sel=null;V.set=false;V.keep=1;draw();return true}
   if(a==='msrulex'){V.rule=null;V.keep=1;draw();return true}
   if(!a.startsWith('ms'))return false;if(!V)return true;const m=st(),l=L();

@@ -136,8 +136,7 @@ function card(){addCss();const l=L(),m=st();
   return `<section class="card mscard"><div style="display:flex;justify-content:space-between;align-items:center"><span class="msk">${l.t.toUpperCase()}</span><span class="mut2">${l.hatmN}${m.h.n} · ${Math.round(pi.done/NP*100)}%</span></div>
   <div style="font-size:20px;font-weight:700;margin:8px 0 2px">${l.cont}: ${l.pg} ${p}</div><div class="mut2">${esc(surName(s))} · ${l.juz} ${juzOf(p)}</div>${juzBar()}
   <div class="mut2">${l.today}: ${pi.todayN}${m.h.d?' '+l.of+' '+pi.need:''} ${l.pg} · 🔥 ${streak()}</div>
-  <div class="mgo"><button data-a="msopen" style="flex:1;background:#E8C46A;color:#0B1530">${l.read}</button><button data-a="mshome" style="padding:0 16px;background:#24345E;color:#F2F6FF">☰</button></div>
-  <p style="margin:10px 0 0;font-size:12px;color:#8FA0C4">${l.draft}</p></section>`}
+  <div class="mgo"><button data-a="msopen" style="flex:1;background:#E8C46A;color:#0B1530">${l.read}</button><button data-a="mshome" style="padding:0 16px;background:#24345E;color:#F2F6FF">☰</button></div></section>`}
 /* ---------- overlay ---------- */
 function wrap(){let w=document.getElementById('msW');if(!w){w=document.createElement('div');w.id='msW';document.body.appendChild(w);bindSwipe(w)}w.className=(st().th==='p'?'p':'')+(AU.on?' quiet':'')+(AU.on&&lp().hide?' hid':'');w.style.setProperty('--fz',FZ[Math.min(4,st().fz??1)]+'px');return w}
 function open(v){addCss();if(H.shut)H.shut();if(S().tjw&&!H.tjReady())H.tjLoad().then(()=>{if(V){V.keep=1;draw()}}).catch(()=>{});load().then(()=>{V={v,it:'s',q:'',dir:v==='read',last:v==='read'};draw();if(v==='read')enterPage()}).catch(()=>toast(L().trErr))}
@@ -149,7 +148,7 @@ function draw(){const w=wrap(),l=L();let h='';
 const topH=(title,sub,right='')=>`<div class="mst"><button class="mib" data-a="msback" aria-label="${L().close}">‹</button><b>${title}${sub?`<small>${sub}</small>`:''}</b>${right||'<span style="width:40px"></span>'}</div>`;
 function homeH(){const l=L(),m=st(),pi=planInfo(),p=m.p||1;
   const from=p,to=Math.min(NP,p+Math.max(0,(pi.need||0)-pi.todayN)-1);
-  let h=topH(l.t,l.draft)+`<div class="msbx"><div class="mcard" style="background:radial-gradient(circle at 80% 0%,rgba(110,155,255,.25),var(--card) 60%)"><div class="mh" style="margin:0">${l.wird.toUpperCase()}</div>
+  let h=topH(l.t,'')+`<div class="msbx"><div class="mcard" style="background:radial-gradient(circle at 80% 0%,rgba(110,155,255,.25),var(--card) 60%)"><div class="mh" style="margin:0">${l.wird.toUpperCase()}</div>
   <div style="font-size:20px;font-weight:700;margin:8px 0 2px">${m.h.d?(pi.todayN>=pi.need?'✓ ':'')+`${pi.todayN} ${l.of} ${pi.need} ${l.pg}`:`${pi.todayN} ${l.pg}`}</div>
   <div style="color:var(--mut);font-size:13px">${m.h.d&&to>from&&pi.todayN<pi.need?`${l.pg} ${from}–${to} · `:''}🔥 ${streak()} ${l.streak}</div>${juzBar()}
   <div style="display:flex;justify-content:space-between;color:var(--mut);font-size:12px;margin-bottom:12px"><span>${l.hatmN}${m.h.n} · ${pi.done} / ${NP}</span><span>${m.h.d?l.until+' '+fmtD(pi.end):l.noPlan}</span></div>

@@ -120,7 +120,7 @@ function card(){addCss();const l=L(),m=st();
   <p style="margin:10px 0 0;font-size:12px;color:#8FA0C4">${l.draft}</p></section>`}
 /* ---------- overlay ---------- */
 function wrap(){let w=document.getElementById('msW');if(!w){w=document.createElement('div');w.id='msW';document.body.appendChild(w);bindSwipe(w)}w.className=st().th==='p'?'p':'';w.style.setProperty('--fz',[20,23,27,32][st().fz??1]+'px');return w}
-function open(v){addCss();if(S().tjw&&!H.tjReady())H.tjLoad().then(()=>{if(V){V.keep=1;draw()}}).catch(()=>{});load().then(()=>{V={v,it:'s',q:''};draw();if(v==='read')enterPage()}).catch(()=>toast(L().trErr))}
+function open(v){addCss();if(S().tjw&&!H.tjReady())H.tjLoad().then(()=>{if(V){V.keep=1;draw()}}).catch(()=>{});load().then(()=>{V={v,it:'s',q:'',dir:v==='read'};draw();if(v==='read')enterPage()}).catch(()=>toast(L().trErr))}
 function close(){stopAu();leavePage();relWake();const w=document.getElementById('msW');if(w)w.remove();V=null;try{render()}catch(_){}}
 function draw(){const w=wrap(),l=L();let h='';
   if(V.v==='home')h=homeH();else if(V.v==='idx')h=idxH();else if(V.v==='plan')h=planH();else if(V.v==='done')h=doneH();else h=readH();
@@ -209,16 +209,17 @@ function updPl(){const w=document.getElementById('msW');if(!w)return;const o=w.q
 function click(a,v,b){
   if(a==='msopen'){open('read');return true}
   if(a==='mshome'){open('home');return true}
+  if(a==='msgoS'){addCss();load().then(()=>{V={v:'read',it:'s',q:'',dir:1};goPage(pageOf(+v,1))}).catch(()=>toast(L().trErr));return true}
   if(V&&(a==='tjr'||a==='tjall')){V.rule=a==='tjr'?+v:-1;V.sel=null;V.set=false;V.keep=1;draw();return true}
   if(a==='msrulex'){V.rule=null;V.keep=1;draw();return true}
   if(!a.startsWith('ms'))return false;if(!V)return true;const m=st(),l=L();
   switch(a){
-  case 'msback':if(V.v==='read'&&(V.sel||V.set||V.rule!=null)){V.sel=null;V.set=false;V.rule=null;draw();return true}if(V.v==='home'){close();return true}leavePage();stopAu();V.v='home';V.sel=null;V.set=false;draw();return true;
-  case 'msread':goPage(m.p||1);return true;
+  case 'msback':if(V.v==='read'&&(V.sel||V.set||V.rule!=null)){V.sel=null;V.set=false;V.rule=null;draw();return true}if(V.v==='home'||(V.v==='read'&&V.dir)){close();return true}leavePage();stopAu();V.v='home';V.sel=null;V.set=false;draw();return true;
+  case 'msread':V.dir=0;goPage(m.p||1);return true;
   case 'msidx':V.v='idx';draw();return true;
   case 'msplan':V.v='plan';draw();return true;
   case 'msit':V.it=v;draw();return true;
-  case 'msgo':goPage(+v);return true;
+  case 'msgo':V.dir=0;goPage(+v);return true;
   case 'msgoay':{const [s,x]=v.split(':').map(Number);goPage(pageOf(s,x),[s,x]);return true}
   case 'msfav':{const s=+v,i=m.f.indexOf(s);if(i>=0)m.f.splice(i,1);else m.f.push(s);save();V.keep=1;draw();try{haptic('light')}catch(_){}return true}
   case 'msdays':{const d=+v;if(d!==(m.h.d||0)){m.h.d=d;m.h.st=H.today();save();H.sync()}V.keep=1;draw();return true}
@@ -239,5 +240,6 @@ function click(a,v,b){
   case 'msbm':m.bm=m.p;save();toast('🔖 '+l.bmSet);V.sel=null;V.keep=1;draw();return true;
   case 'mscopy':{const [s,x]=V.sel;const txt=Q[s-1][x-1]+` (${surName(s)} ${x})`;try{navigator.clipboard.writeText(txt).then(()=>toast(l.copied),()=>toast(l.copied))}catch(_){}return true}
   }return true}
-window.MUS={card,click,open,close};
+function info(){if(!Q||!MP){load().then(()=>{try{render()}catch(_){}}).catch(()=>{});return null}const m=st(),p=m.p||1,s=pageAyat(p)[0][0],l=L();return {p,sur:surName(s),pg:l.pg+' '+p,sub:`${l.t} · ${l.hatm} ${Math.round(readCnt()/NP*100)}%`}}
+window.MUS={card,click,open,close,info};
 })();
